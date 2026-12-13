@@ -1,15 +1,15 @@
 # DesignSlide
 
-Bible Study Presentation Maker: sermon and Bible study slides with animated transitions and parallax backgrounds.
+Bible Study Presentation Maker: preaching and Bible study slides with animated transitions and parallax backgrounds.
 
 **Use it online: https://masterjonlazaro.github.io/DesignSlide/**
 
 ## How it works
 
-1. Open the app. The **New sermon or Bible study** dialog opens.
+1. Open the app. The **New message or Bible study** dialog opens.
 2. Choose a Bible translation.
 3. Choose a passage: type a reference (`John 3:16-21`, `Ps 23`, `1 Cor 13:4-7`) or pick book, chapter and verses.
-4. Add a topic if you like, pick Sermon or Bible study, colours and lettering, then **Create presentation**.
+4. Add a topic if you like, pick Message or Bible study, colours and lettering, then **Create presentation**.
    The draft has a title, the reading, the scripture split across slides, a key verse, background, points,
    reflection or discussion questions, application, a prayer and a closing slide. Each slide gets a
    Bible-themed parallax background (sunrise, cross, dove, harvest, starry night, sea, fire, path,
