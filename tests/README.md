@@ -1,0 +1,35 @@
+# DesignSlide tests
+
+Browser tests that open the app in Chromium and click through it like a person would.
+They start their own small web server, and they mock the Bible APIs and Claude,
+so you need no API keys and no internet once everything is installed.
+
+## Run them
+
+You need [Node.js](https://nodejs.org) 20 or newer. From this `tests` folder:
+
+```bash
+npm install
+```
+
+```bash
+npx playwright install chromium
+```
+
+```bash
+npm test
+```
+
+The first two commands are only needed once per computer. A full run takes about a minute.
+To run one file, use `node --test emphasis.test.js`. If you already have Chromium somewhere,
+point at it with `CHROMIUM_PATH=/path/to/chromium npm test` and skip the second command.
+
+## What they check
+
+| File | Checks |
+|---|---|
+| `translations.test.js` | NIV, NLT and ESV with keys: bad-key message with no retry loop, previews, a passage across chapters, the copyright notice on the last slide, FUMS reporting; keyed translations hidden inside Claude; a reference typed while a translation loads is kept |
+| `emphasis.test.js` | Marks Claude suggests (underline, highlight, circle); adding and removing marks from the Emphasis popover; PowerPoint and HTML export; circles loop in the exported player; all eight styles render and export |
+| `look.test.js` | Brand in light and dark mode; every template in the For church, Creative styles and General groups adds a slide without errors in a dark and a light theme; no "sermon" wording on slides |
+
+Screenshots and exported files land in `tests/out/` (not committed), so you can look at them after a run.

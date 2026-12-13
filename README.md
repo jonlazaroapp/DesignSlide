@@ -93,3 +93,8 @@ Then visit http://localhost:8000. The online version at https://masterjonlazaro.
 
 Fonts load from Google Fonts and the PowerPoint exporter loads from jsDelivr, so those need an internet connection.
 In PowerPoint, install Cinzel and Lora (free from Google Fonts) to see the slides in the same lettering.
+
+## Tests
+
+Browser tests live in [`tests/`](tests/README.md). From that folder run `npm install`, `npx playwright install chromium`,
+then `npm test`.

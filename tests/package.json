@@ -1,0 +1,12 @@
+{
+  "name": "designslide-tests",
+  "private": true,
+  "description": "Browser tests for DesignSlide. Run from this folder: npm install, npx playwright install chromium, npm test.",
+  "scripts": {
+    "test": "node --test --test-concurrency=1"
+  },
+  "devDependencies": {
+    "playwright": "^1.63.0",
+    "pptxgenjs": "^3.12.0"
+  }
+}
