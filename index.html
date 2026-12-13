@@ -2631,8 +2631,7 @@ async function renderHome(){
  const q = HM.q.trim().toLowerCase(), shown = q ? list.filter(m => m.name.toLowerCase().includes(q)) : list;
  const recent = list.flatMap(m => m.edits.map(e => ({m, ...e}))).sort((a, b) => b.at - a.at).slice(0, 8);
  $('#hmIn').innerHTML = `<div class="hmh"><div class="logo"><svg viewBox="0 0 120 60" aria-hidden="true"><path d="M6 30C30 6 72 6 98 30 72 54 30 54 6 30ZM96 30 116 13V47Z" fill="#f2b33d"/><path class="eye" d="M42 21 58 30 42 39Z"/></svg><span>DesignSlide</span></div>
-   <button class="btn" data-hnew="blank">Blank presentation</button><button class="btn pri" data-hnew="wiz">New from a passage</button>
-   ${isSample ? '' : '<button class="btn" data-hclose>Back to editing</button>'}</div>
+   <button class="btn" data-hnew="blank">Blank presentation</button><button class="btn pri" data-hnew="wiz">New from a passage</button></div>
   ${recent.length ? `<h2>Recent edits</h2><div class="rl">${recent.map(r => { const sl = r.m.peeks?.[r.s] || (r.s === 0 ? r.m.first.slide : null);
     return `<button class="re" data-hopen="${r.m.id}" data-hs="${r.s}">${sl ? `<div class="tv">${slideWith(sl, r.s === 0 ? r.m.first.assets : {})}</div>` : ''}<span><b>${esc(r.m.name)}</b><small>Slide ${r.s + 1} · edited ${ago(r.at)}</small></span></button>`; }).join('')}</div>` : ''}
   <h2>Your presentations<small>${list.length || ''}</small></h2>
@@ -2683,9 +2682,8 @@ $('#logoBtn').addEventListener('click', ev => { ev.preventDefault(); openHome();
 $('#home').addEventListener('input', ev => { if (ev.target.matches('[data-hq]')){ HM.q = ev.target.value; HM.focus = true; renderHome(); } });
 $('#home').addEventListener('keydown', ev => { const c = ev.target.closest?.('.dc[data-hopen]'); if (c && ev.target === c && (ev.key === 'Enter' || ev.key === ' ')){ ev.preventDefault(); openDeck(c.dataset.hopen); } });
 $('#home').addEventListener('click', async ev => {
- const b = ev.target.closest('[data-hnew],[data-hclose],[data-hdup],[data-hdel],[data-hopen]'); if (!b) return;
+ const b = ev.target.closest('[data-hnew],[data-hdup],[data-hdel],[data-hopen]'); if (!b) return;
  const d = b.dataset;
- if (d.hclose !== undefined) return closeHome();
  if (d.hnew === 'blank'){ await newDeck('Untitled presentation', [tplSlide(TPLS.length - 1, 'grace')]); closeHome(); return; }
  if (d.hnew === 'wiz'){ closeHome(); W.mode = 'new'; openWiz(); return; }
  if (d.hdup){

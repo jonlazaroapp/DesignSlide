@@ -100,7 +100,6 @@ test('the dashboard is the home screen, and the logo links to it', async () => {
   await p.waitForSelector('#home:not([hidden]) .hmh');
   assert.ok(await p.locator('#wiz').isHidden(), 'no wizard pop-up on a first visit');
   assert.match(await p.textContent('#home'), /No presentations yet/);
-  assert.equal(await p.locator('#home [data-hclose]').count(), 0, 'nothing to go back to yet');
   await p.keyboard.press('Escape'); assert.ok(await p.locator('#home').isVisible(), 'Escape keeps the home screen when there is no presentation');
 
   // closing the wizard without making anything returns home
@@ -111,7 +110,7 @@ test('the dashboard is the home screen, and the logo links to it', async () => {
   // even with one presentation, a reload starts on the dashboard
   await p.reload(); await p.waitForSelector('#home:not([hidden]) .dc[data-hopen]');
   assert.equal(new URL(p.url()).hash, '#presentations');
-  await p.click('#home [data-hclose]'); await p.waitForSelector('#home', { state: 'hidden' });
+  await p.click('#home .dc:has(.now)'); await p.waitForSelector('#home', { state: 'hidden' });
   assert.equal(new URL(p.url()).hash, '', 'leaving the dashboard clears the link');
 
   // the logo is a link to the dashboard, and Back returns to the editor

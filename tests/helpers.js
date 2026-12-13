@@ -54,8 +54,8 @@ const wizardReady = async p => { await openWizard(p); await p.waitForFunction(()
 // from the dashboard to the editor: back to the open presentation, or a blank one when there is none yet
 async function toEditor(p) {
   await p.waitForSelector('#home:not([hidden]) .hmh', { timeout: 20000 });
-  const back = p.locator('#home [data-hclose]');
-  if (await back.count()) await back.click(); else await p.click('#home [data-hnew="blank"]');
+  const open = p.locator('#home .dc:has(.now)');
+  if (await open.count()) await open.click(); else await p.click('#home [data-hnew="blank"]');
   await p.waitForSelector('#home', { state: 'hidden' });
 }
 const deck = p => p.evaluate(() => JSON.parse(localStorage.getItem('designslide.v2')));
