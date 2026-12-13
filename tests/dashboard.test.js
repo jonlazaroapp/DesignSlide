@@ -1,0 +1,94 @@
+// The Presentations dashboard: every deck kept in the browser, recent edits, open, duplicate, delete.
+const { test, before, after } = require('node:test');
+const assert = require('node:assert/strict');
+const path = require('path');
+const { OUT, serve, launch, watchErrors, wizardReady, deck } = require('./helpers');
+
+let srv, browser;
+before(async () => { srv = await serve(); browser = await launch(); });
+after(async () => { await browser?.close(); await srv?.close(); });
+
+async function draft(p, kind, ref) {
+  await wizardReady(p);
+  await p.click(`#wiz [data-wkind="${kind}"]`);
+  await p.selectOption('#wiz [data-btr]', 'KJV'); await p.waitForTimeout(500);
+  await p.fill('#wiz [data-bref]', ref); await p.waitForTimeout(400);
+  await p.click('[data-wgo]'); await p.waitForSelector('#wiz', { state: 'hidden' }); await p.waitForTimeout(500);
+}
+const cards = p => p.$$eval('#home .dc[data-hopen] b', a => a.map(x => x.textContent));
+const home = async p => { await p.click('#homeBtn'); await p.waitForSelector('#home:not([hidden]) .dc'); };
+
+test('presentations are kept, listed with recent edits, and can be reopened', async () => {
+  const c = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const errs = []; const p = await c.newPage(); watchErrors(p, errs);
+  await p.goto(srv.url);
+  assert.equal(await p.locator('#wiz [data-wmode]').count(), 0, 'first draft: no "where to put it" choice');
+  await draft(p, 'sermon', 'John 3:16-21');
+  const a = await deck(p);
+
+  await home(p);
+  assert.deepEqual(await cards(p), ['John 3:16–21']);
+  assert.equal(await p.locator('#home .dc .now').count(), 1, 'marks the open presentation');
+  await p.keyboard.press('Escape'); assert.ok(await p.locator('#home').isHidden());
+
+  // edit slide 3, then it shows under Recent edits
+  await p.click('#fthumbs [data-i="2"]'); await p.click('#bar button[data-tab="bg"]'); await p.click('[data-theme="paper"]'); await p.waitForTimeout(900);
+
+  // a second presentation from the dashboard
+  await home(p); await p.click('#home .dc.new');
+  await draft(p, 'study', 'Psalm 23:1-6');
+  const b = await deck(p);
+  assert.notEqual(a.id, b.id, 'a new presentation, not a replacement');
+  await home(p);
+  assert.deepEqual(await cards(p), ['Psalm 23', 'John 3:16–21'], 'most recent first');
+  const rec = await p.$$eval('#home .re small', x => x.map(e => e.textContent));
+  assert.ok(rec.some(t => /^Slide 3 · edited just now/.test(t)), 'recent edit on slide 3 is listed: ' + rec.join(' / '));
+  await p.screenshot({ path: path.join(OUT, 'dashboard.png') });
+
+  // open the recent edit: John 3 at slide 3, with the change kept
+  await p.locator('#home .re', { hasText: 'Slide 3' }).first().click(); await p.waitForTimeout(400);
+  let d = await deck(p);
+  assert.equal(d.id, a.id); assert.equal(d.slides[2].bg.theme, 'paper');
+  assert.equal(await p.getAttribute('#fthumbs .ft.on', 'data-i'), '2');
+  assert.equal(await p.inputValue('#deckName'), 'John 3:16–21');
+
+  // reload: with two presentations the app starts on the dashboard; Escape goes back to the last one
+  await p.reload(); await p.waitForSelector('#home:not([hidden]) .dc');
+  assert.equal((await cards(p)).length, 2);
+  await p.keyboard.press('Escape'); assert.equal((await deck(p)).id, a.id);
+
+  // duplicate, then delete the copy
+  await home(p);
+  await p.click(`#home [data-hdup="${a.id}"]`); await p.waitForFunction(() => document.querySelectorAll('#home .dc[data-hopen]').length === 3);
+  assert.ok((await cards(p)).includes('John 3:16–21 (copy)'));
+  const copyId = await p.$eval('#home .dc[data-hopen]:has(b:text-is("John 3:16–21 (copy)"))', e => e.dataset.hopen).catch(async () =>
+    p.$$eval('#home .dc[data-hopen]', a => a.find(x => x.querySelector('b').textContent.endsWith('(copy)')).dataset.hopen));
+  p.once('dialog', dl => dl.accept());
+  await p.click(`#home [data-hdel="${copyId}"]`); await p.waitForFunction(() => document.querySelectorAll('#home .dc[data-hopen]').length === 2);
+
+  // blank presentation
+  await p.click('#home [data-hnew="blank"]'); await p.waitForTimeout(400);
+  d = await deck(p); assert.equal(d.slides.length, 1); assert.equal(d.name, 'Untitled presentation');
+  await home(p); assert.equal((await cards(p)).length, 3);
+
+  // "Add to this one" still appends to the open presentation
+  await p.keyboard.press('Escape'); await p.click('#sermon'); await wizardReady(p);
+  await p.click('#wiz [data-wmode="append"]');
+  await p.selectOption('#wiz [data-btr]', 'KJV'); await p.waitForTimeout(400); await p.fill('#wiz [data-bref]', 'Ps 23:1'); await p.waitForTimeout(300);
+  await p.click('[data-wgo]'); await p.waitForSelector('#wiz', { state: 'hidden' }); await p.waitForTimeout(400);
+  const d2 = await deck(p); assert.equal(d2.id, d.id); assert.ok(d2.slides.length > 1);
+  assert.deepEqual(errs, []);
+  await c.close();
+});
+
+test('a deck saved before the dashboard existed is kept once, not duplicated', async () => {
+  const c = await browser.newContext(); const p = await c.newPage();
+  await p.goto(srv.url); await draft(p, 'sermon', 'John 1:1-5');
+  await p.evaluate(() => { const d = JSON.parse(localStorage.getItem('designslide.v2')); delete d.id; delete d.edits; delete d.created; delete d.updated; localStorage.setItem('designslide.v2', JSON.stringify(d)); });
+  for (let i = 0; i < 2; i++) { await p.reload(); await p.waitForTimeout(900); }
+  await p.keyboard.press('Escape');
+  await home(p);
+  const names = await cards(p);
+  assert.equal(names.filter(n => n === 'John 1:1–5').length, 2, 'the original plus the copy kept from the first load, no more');
+  await c.close();
+});

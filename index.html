@@ -315,6 +315,34 @@ textarea.fld{resize:vertical;line-height:1.45}
 .ck{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:14px 0 4px}
 .ck input{margin-top:3px;width:17px;height:17px;accent-color:var(--acc);flex:none}
 .swb.auto{background:conic-gradient(from 200deg,#24123f,#f3d9b1,#2e3a20,#0e6b70,#3b1f2b,#24123f);color:#fff;text-shadow:0 1px 3px rgb(0 0 0/.6);grid-column:span 3;height:42px}
+#home{position:fixed;inset:0;z-index:55;background:var(--bg);overflow:auto}
+#home[hidden]{display:none}
+.hm{max-width:1200px;margin:0 auto;padding:26px 24px 64px}
+.hmh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:26px}
+.hmh .logo{margin-right:auto}
+.hm h2{font:800 22px/1.2 Syne,sans-serif;letter-spacing:-.01em;margin:30px 0 14px}
+.hm h2 small{font:500 14px Inter,sans-serif;color:var(--mute);margin-left:8px}
+.hmf{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.hmf .fld{width:min(320px,100%)}
+.hmg{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:18px}
+.dc{position:relative;display:block;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 10px 12px;text-align:left;color:inherit;font:inherit;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.dc:hover{transform:translateY(-2px);box-shadow:0 12px 30px -16px rgb(0 0 0/.35)}
+.dc b{display:block;margin:10px 2px 2px;font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dc small{display:block;margin:0 2px;color:var(--mute);font-size:12.5px}
+.dc .now{position:absolute;left:18px;top:18px;background:var(--acc);color:var(--on-acc);font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;z-index:2}
+.dca{position:absolute;right:16px;top:16px;display:flex;gap:6px;opacity:0;transition:opacity .15s;z-index:2}
+.dc:hover .dca,.dc:focus-within .dca{opacity:1}
+@media(pointer:coarse){.dca{opacity:1}}
+.dca button{width:32px;height:32px;border-radius:50%;border:0;background:rgb(0 0 0/.62);color:#fff;display:grid;place-items:center;cursor:pointer}
+.dca svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dc.new{display:grid;place-items:center;align-content:center;gap:8px;min-height:190px;border-style:dashed;color:var(--mute);font-weight:600}
+.dc.new i{font-style:normal;font-size:34px;line-height:1;color:var(--acc)}
+.rl{display:grid;gap:6px}
+.re{display:flex;align-items:center;gap:14px;width:100%;padding:8px;border:0;border-radius:12px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.re:hover{background:var(--soft)}
+.re .tv{width:112px;flex:none}
+.re span{flex:1;min-width:0}.re b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.re small{color:var(--mute)}
+.hme{color:var(--mute);padding:18px 0}
+@media(max-width:560px){.dc.new{min-height:84px;grid-auto-flow:column}.hm{padding:18px 16px 48px}}
 #wiz{position:fixed;inset:0;z-index:60;background:rgb(10 10 16/.55);backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px}
 .wz{background:var(--panel);border-radius:20px;width:min(1040px,100%);max-height:calc(100dvh - 40px);display:flex;flex-direction:column;box-shadow:0 30px 80px -20px rgb(0 0 0/.5);overflow:hidden}
 .wzh{display:flex;gap:16px;align-items:flex-start;padding:22px 24px 6px}
@@ -340,6 +368,7 @@ body.wzon{overflow:hidden}
 <div class="app" id="app">
  <header>
   <div class="logo"><svg viewBox="0 0 120 60" aria-hidden="true"><path d="M6 30C30 6 72 6 98 30 72 54 30 54 6 30ZM96 30 116 13V47Z" fill="#f2b33d"/><path class="eye" d="M42 21 58 30 42 39Z"/></svg><span>DesignSlide</span></div>
+  <button class="btn" id="homeBtn" title="Your presentations"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span class="lbl">Presentations</span></button>
   <input id="deckName" aria-label="Deck name" value="Untitled deck">
   <div class="sp"></div>
   <button class="btn" id="undo" title="Undo (Ctrl+Z)" aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></button>
@@ -355,6 +384,7 @@ body.wzon{overflow:hidden}
   <button class="btn pri" id="present"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="currentColor"/></svg><span class="lbl">Present</span></button>
  </header>
 
+ <div id="home" hidden role="dialog" aria-modal="true" aria-label="Your presentations"><div class="hm" id="hmIn"></div></div>
  <nav class="bar" id="bar" aria-label="Tools"></nav>
  <aside class="drawer" id="drawer"></aside>
 
@@ -707,7 +737,10 @@ function cleanDeck(d){
  if (!d || !Array.isArray(d.slides) || !d.slides.length) return null;
  const assets = {};
  for (const [k, v] of Object.entries(d.assets || {})) if (IDRE.test(k) && typeof v === 'string' && IMGRE.test(v)) assets[k] = v;
- return {version:2, name:String(d.name ?? 'Untitled deck'), assets, slides:d.slides.map(s => cleanSlide(s, assets))};
+ const t = Date.now(), tm = v => Number.isFinite(v) && v > 0 && v <= t + 864e5 ? v : t;
+ return {version:2, id: IDRE.test(d.id || '') ? d.id : uid(), name:String(d.name ?? 'Untitled deck'), created:tm(d.created), updated:tm(d.updated),
+  edits:(Array.isArray(d.edits) ? d.edits : []).filter(e => e && Number.isFinite(e.at) && Number.isInteger(e.s)).slice(-30).map(e => ({at:e.at, s:Math.max(0, e.s)})),
+  assets, slides:d.slides.map(s => cleanSlide(s, assets))};
 }
 // version 1 decks were fixed layouts; turn each into free elements
 function fromV1(s, assets){
@@ -984,9 +1017,10 @@ else {
 }
 const FRESH = !deck && !PLAYER;
 if (!deck) deck = cleanDeck(SAMPLE_V1);
-let warned = false;
+let warned = false, isSample = FRESH;
 function save(){
  if (PLAYER) return;
+ libSoon();
  try { localStorage.setItem(KEY, JSON.stringify(deck)); warned = false; }
  catch(e) { if (!warned) { warned = true; toast('Browser storage is full, so recent changes last only until you close this tab. Remove some uploads or export the deck to keep them.', 7000); } }
 }
@@ -998,6 +1032,9 @@ let undoS = [], redoS = [], lastMark = 0, lastGroup = '';
 const snap = () => JSON.stringify({name:deck.name, slides:deck.slides, cur});
 function mark(group){
  const now = Date.now();
+ isSample = false; deck.updated = now;
+ const le = deck.edits.at(-1);
+ if (le && le.s === cur && now - le.at < 120000) le.at = now; else { deck.edits.push({at:now, s:cur}); if (deck.edits.length > 30) deck.edits.shift(); }
  if (group && group === lastGroup && now - lastMark < 1200) { lastMark = now; return; }
  undoS.push(snap()); if (undoS.length > 120) undoS.shift();
  redoS = []; lastMark = now; lastGroup = group || ''; syncUndo();
@@ -1806,6 +1843,7 @@ pres.addEventListener('pointermove', () => { pres.classList.add('cur'); clearTim
 /* ================= keyboard ================= */
 document.addEventListener('keydown', ev => {
  const k = ev.key, mod = ev.metaKey || ev.ctrlKey, lk = k.toLowerCase();
+ if (!$('#home').hidden){ if (k === 'Escape') closeHome(); return; }
  if (presenting){
   if (['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(k)) { ev.preventDefault(); pGo(1); }
   else if (['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k)) { ev.preventDefault(); pGo(-1); }
@@ -2462,7 +2500,7 @@ $('#drawer').addEventListener('click', ev => {
 });
 
 /* ---- the sermon dialog ---- */
-const W = {kind:'sermon', theme:'auto', sty:'classic', mode:'replace', nums:true, ai:true, sq:null};
+const W = {kind:'sermon', theme:'auto', sty:'classic', mode:'new', nums:true, ai:true, sq:null};
 const wSq = () => W.sq ?? W.kind === 'study';
 let wCtl = null;
 const wiz = $('#wiz');
@@ -2479,8 +2517,8 @@ function wOpts(){
   ${SAMPLE ? `<label class="ck"><input type="checkbox" data-wai${W.ai ? ' checked' : ''}> Let Claude write the message: title, big idea, points, questions and prayer</label>
    <p class="tip">Claude reads the passage and drafts the content. The first time, you'll be asked to allow it; it uses your Claude account.</p>`
    : `<p class="tip">The draft uses the passage itself: reading slides, a key verse, points taken from the verses, questions and a prayer, all ready for you to edit.</p>`}
-  <h4>Your current slides</h4>${chipRow('data-wmode', {replace:'Replace them', append:'Add after them'}, W.mode)}
-  ${W.mode === 'replace' ? '<p class="tip">You can bring them back with Undo.</p>' : ''}`;
+  ${isSample ? '' : `<h4>Where to put it</h4>${chipRow('data-wmode', {new:'New presentation', append:'Add to this one'}, W.mode)}
+  ${W.mode === 'new' ? '<p class="tip">Your current presentation stays in Presentations.</p>' : ''}`}`;
 }
 function openWiz(){
  if (PLAYER) return;
@@ -2522,10 +2560,9 @@ async function wGo(){
  }
  if (wiz.hidden) return;
  const d = mkDeck(p, o, ai);
- mark();
- if (W.mode === 'replace'){ deck.slides = d.slides; deck.name = d.name; $('#deckName').value = d.name; cur = 0; }
- else { cur = deck.slides.length; deck.slides.push(...d.slides); }
- save(); wStat(''); closeWiz(); sel = []; renderAll();
+ if (W.mode === 'new' || isSample) await newDeck(d.name, d.slides);
+ else { mark(); cur = deck.slides.length; deck.slides.push(...d.slides); save(); }
+ wStat(''); closeWiz(); sel = []; renderAll();
  toast(`Your ${o.kind === 'study' ? 'study' : 'message'} draft is ready: ${d.slides.length} slides. Click anything to change it.`, 5500);
 }
 $('#sermon').onclick = openWiz;
@@ -2535,6 +2572,142 @@ if (!PLAYER){
  if (FRESH) setTimeout(openWiz, 300);
 }
 
+
+/* ================= presentations library + dashboard ================= */
+// Every presentation is kept in the browser: IndexedDB when it is there (room for photos), else localStorage.
+const LIBX = (() => {
+ let dbp = null;
+ const open = () => dbp || (dbp = new Promise((res, rej) => {
+  try { const r = indexedDB.open('designslide', 1);
+   r.onupgradeneeded = () => { r.result.createObjectStore('meta', {keyPath:'id'}); r.result.createObjectStore('decks', {keyPath:'id'}); };
+   r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); } catch(e) { rej(e); }
+ }));
+ const run = async (stores, mode, fn) => { const db = await open(); return new Promise((res, rej) => {
+  const t = db.transaction(stores, mode); const q = fn(t); t.oncomplete = () => res(q && 'result' in q ? q.result : undefined); t.onerror = () => rej(t.error); t.onabort = () => rej(t.error); }); };
+ const idb = {
+  all: () => run(['meta'], 'readonly', t => t.objectStore('meta').getAll()),
+  get: id => run(['decks'], 'readonly', t => t.objectStore('decks').get(id)),
+  put: (m, d) => run(['meta', 'decks'], 'readwrite', t => { t.objectStore('meta').put(m); t.objectStore('decks').put(d); }),
+  del: id => run(['meta', 'decks'], 'readwrite', t => { t.objectStore('meta').delete(id); t.objectStore('decks').delete(id); })};
+ const LK = 'designslide.lib', rd = () => { try { return JSON.parse(localStorage.getItem(LK)) || {}; } catch(e) { return {}; } };
+ const ls = {
+  all: async () => Object.values(rd()),
+  get: async id => { try { return JSON.parse(localStorage.getItem(LK + '.' + id)); } catch(e) { return null; } },
+  put: async (m, d) => { localStorage.setItem(LK + '.' + m.id, JSON.stringify(d)); const a = rd(); a[m.id] = m; localStorage.setItem(LK, JSON.stringify(a)); },
+  del: async id => { localStorage.removeItem(LK + '.' + id); const a = rd(); delete a[id]; localStorage.setItem(LK, JSON.stringify(a)); }};
+ let use = typeof indexedDB === 'undefined' ? ls : idb;
+ const call = (k, ...a) => use[k](...a).catch(e => { if (use === idb){ use = ls; return ls[k](...a); } throw e; });
+ return {all:() => call('all'), get:id => call('get', id), put:(m, d) => call('put', m, d), del:id => call('del', id)};
+})();
+function libMeta(d){
+ const first = d.slides[0], used = [first.bg.img, ...first.els.map(e => e.src)].filter(id => id && has(d.assets, id));
+ return {id:d.id, name:d.name, created:d.created, updated:d.updated, count:d.slides.length, edits:d.edits.slice(-30),
+  first:{slide:first, assets:Object.fromEntries(used.map(id => [id, d.assets[id]]))},
+  peeks:Object.fromEntries([...new Set(d.edits.slice(-12).map(e => e.s))].filter(i => d.slides[i]).map(i => [i, d.slides[i]]))};
+}
+let libT = 0;
+function libSoon(){ if (PLAYER) return; clearTimeout(libT); libT = setTimeout(libNow, 700); }
+async function libNow(){
+ clearTimeout(libT); if (PLAYER || isSample) return;
+ try { await LIBX.put(libMeta(deck), JSON.parse(JSON.stringify(deck))); }
+ catch(e) { if (!warned){ warned = true; toast('There is no room left to keep this presentation in Presentations. Export it to keep a copy.', 7000); } }
+}
+// render a stored slide with its own pictures (slideHTML looks pictures up in the open deck)
+function slideWith(sl, assets){ const keep = deck.assets; deck.assets = assets || {}; try { return slideHTML(sl, 'static'); } finally { deck.assets = keep; } }
+function ago(t){
+ const m = Math.round((Date.now() - t) / 60000);
+ if (m < 1) return 'just now'; if (m < 60) return `${m} min ago`;
+ const h = Math.round(m / 60); if (h < 24) return `${h} hour${h > 1 ? 's' : ''} ago`;
+ const d = Math.round(h / 24); if (d < 7) return d === 1 ? 'yesterday' : `${d} days ago`;
+ return new Date(t).toLocaleDateString(undefined, {month:'short', day:'numeric', year: new Date(t).getFullYear() === new Date().getFullYear() ? undefined : 'numeric'});
+}
+const HM = {q:''};
+const svgI = p => `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+async function renderHome(){
+ await libNow();
+ let list = [];
+ try { list = await LIBX.all(); } catch(e) {}
+ list.sort((a, b) => b.updated - a.updated);
+ const q = HM.q.trim().toLowerCase(), shown = q ? list.filter(m => m.name.toLowerCase().includes(q)) : list;
+ const recent = list.flatMap(m => m.edits.map(e => ({m, ...e}))).sort((a, b) => b.at - a.at).slice(0, 8);
+ $('#hmIn').innerHTML = `<div class="hmh"><div class="logo"><svg viewBox="0 0 120 60" aria-hidden="true"><path d="M6 30C30 6 72 6 98 30 72 54 30 54 6 30ZM96 30 116 13V47Z" fill="#f2b33d"/><path class="eye" d="M42 21 58 30 42 39Z"/></svg><span>DesignSlide</span></div>
+   <button class="btn" data-hnew="blank">Blank presentation</button><button class="btn pri" data-hnew="wiz">New from a passage</button>
+   ${isSample ? '' : '<button class="btn" data-hclose>Back to editing</button>'}</div>
+  ${recent.length ? `<h2>Recent edits</h2><div class="rl">${recent.map(r => { const sl = r.m.peeks?.[r.s] || (r.s === 0 ? r.m.first.slide : null);
+    return `<button class="re" data-hopen="${r.m.id}" data-hs="${r.s}">${sl ? `<div class="tv">${slideWith(sl, r.s === 0 ? r.m.first.assets : {})}</div>` : ''}<span><b>${esc(r.m.name)}</b><small>Slide ${r.s + 1} · edited ${ago(r.at)}</small></span></button>`; }).join('')}</div>` : ''}
+  <h2>Your presentations<small>${list.length}</small></h2>
+  ${list.length > 4 ? `<div class="hmf" style="margin-bottom:14px"><input class="fld" type="search" data-hq placeholder="Find a presentation" value="${esc(HM.q)}" aria-label="Find a presentation"></div>` : ''}
+  <div class="hmg">
+   ${q ? '' : `<button class="dc new" data-hnew="wiz"><i>+</i>New presentation</button>`}
+   ${shown.map(m => `<div class="dc" role="button" tabindex="0" data-hopen="${m.id}" aria-label="Open ${esc(m.name)}">
+     ${m.id === deck.id && !isSample ? '<span class="now">Open now</span>' : ''}
+     <div class="dca"><button data-hdup="${m.id}" title="Duplicate" aria-label="Duplicate ${esc(m.name)}">${svgI('<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>')}</button>
+      <button data-hdel="${m.id}" title="Delete" aria-label="Delete ${esc(m.name)}">${svgI('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>')}</button></div>
+     <div class="tv">${slideWith(m.first.slide, m.first.assets)}</div>
+     <b>${esc(m.name)}</b><small>${m.count} slide${m.count === 1 ? '' : 's'} · edited ${ago(m.updated)}</small></div>`).join('')}
+  </div>
+  ${q && !shown.length ? '<p class="hme">No presentation has that name.</p>' : ''}
+  <p class="tip" style="margin-top:28px">Presentations are kept in this browser on this device. Export one to keep a copy or open it elsewhere.</p>`;
+ const f = $('#hmIn [data-hq]'); if (f && HM.focus){ f.focus(); f.setSelectionRange(f.value.length, f.value.length); }
+}
+async function openHome(){
+ if (PLAYER) return;
+ endEdit(true); stopPlay(true); closePop?.();
+ await renderHome();
+ $('#home').hidden = false; document.body.classList.add('wzon'); $('#home').scrollTop = 0;
+ $('#hmIn [data-hnew="wiz"]')?.focus({preventScroll:true});
+}
+function closeHome(){ $('#home').hidden = true; document.body.classList.remove('wzon'); HM.focus = false; }
+function useDeck(d, slide = 0){
+ deck = d; cur = Math.max(0, Math.min(slide, deck.slides.length - 1)); sel = []; undoS = []; redoS = []; lastGroup = ''; syncUndo();
+ try { localStorage.setItem(KEY, JSON.stringify(deck)); } catch(e) {}
+ renderAll();
+}
+async function openDeck(id, slide){
+ await libNow();
+ let d = null; try { d = cleanDeck(await LIBX.get(id)); } catch(e) {}
+ if (!d){ toast('That presentation could not be opened.'); return; }
+ isSample = false; useDeck(d, slide ?? (d.edits.at(-1)?.s || 0)); closeHome();
+}
+async function newDeck(name, slides){
+ await libNow();
+ const t = Date.now();
+ const d = cleanDeck({version:2, id:uid(), name, created:t, updated:t, edits:[{at:t, s:0}], assets:{}, slides});
+ isSample = false; useDeck(d, 0); await libNow();
+}
+$('#homeBtn').onclick = openHome;
+$('#home').addEventListener('input', ev => { if (ev.target.matches('[data-hq]')){ HM.q = ev.target.value; HM.focus = true; renderHome(); } });
+$('#home').addEventListener('keydown', ev => { const c = ev.target.closest?.('.dc[data-hopen]'); if (c && ev.target === c && (ev.key === 'Enter' || ev.key === ' ')){ ev.preventDefault(); openDeck(c.dataset.hopen); } });
+$('#home').addEventListener('click', async ev => {
+ const b = ev.target.closest('[data-hnew],[data-hclose],[data-hdup],[data-hdel],[data-hopen]'); if (!b) return;
+ const d = b.dataset;
+ if (d.hclose !== undefined) return closeHome();
+ if (d.hnew === 'blank'){ await newDeck('Untitled presentation', [tplSlide(TPLS.length - 1, 'grace')]); closeHome(); return; }
+ if (d.hnew === 'wiz'){ closeHome(); W.mode = 'new'; openWiz(); return; }
+ if (d.hdup){
+  const src = cleanDeck(await LIBX.get(d.hdup)); if (!src) return;
+  const t = Date.now(); Object.assign(src, {id:uid(), name:src.name + ' (copy)', created:t, updated:t, edits:[{at:t, s:0}]});
+  await LIBX.put(libMeta(src), src); toast('Duplicated.'); return renderHome();
+ }
+ if (d.hdel){
+  const all = await LIBX.all(), m = all.find(x => x.id === d.hdel); if (!m) return;
+  if (!confirm(`Delete “${m.name}”? This can't be undone.`)) return;
+  await LIBX.del(m.id);
+  if (m.id === deck.id){
+   const next = all.filter(x => x.id !== m.id).sort((a, b) => b.updated - a.updated)[0];
+   if (next){ const nd = cleanDeck(await LIBX.get(next.id)); if (nd) useDeck(nd, 0); }
+   else { useDeck(cleanDeck(SAMPLE_V1), 0); isSample = true; }
+  }
+  toast('Deleted.'); return renderHome();
+ }
+ if (d.hopen) return openDeck(d.hopen, d.hs !== undefined ? +d.hs : undefined);
+});
+if (!PLAYER){
+ window.addEventListener('pagehide', () => { if (!isSample) LIBX.put(libMeta(deck), JSON.parse(JSON.stringify(deck))).catch(() => {}); });
+ // keep the open presentation in the library, and start on the dashboard when there is more than one
+ if (!isSample) try { localStorage.setItem(KEY, JSON.stringify(deck)); } catch(e) {}   // fixes the id of a deck saved before ids existed
+ (async () => { if (!isSample) await libNow(); if (FRESH) return; try { if ((await LIBX.all()).length > 1 && wiz.hidden) openHome(); } catch(e) {} })();
+}
 
 /* ================= export ================= */
 function loadScript(src){ return new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = src; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); }); }

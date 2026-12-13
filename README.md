@@ -71,6 +71,16 @@ event ticket, stacked words, gallery frame, retro sunrise, bento grid, giant wor
 minimal sun layouts. Each takes the current slide's colours; replace the [BRACKETS] with your own details. General templates
 (title, bullets, split, big number, quote, three points, section, photo story, blank) are listed below them.
 
+## Presentations dashboard
+
+Click **Presentations** in the header to see everything you've made: **Recent edits** (which slide of which presentation
+you changed, and when; click one to jump straight back to that slide) and **Your presentations**, newest first, with a
+preview of each. From there you can open, duplicate or delete a presentation, or start a blank one or a new one from a
+passage. When you have more than one presentation, the app opens on this page. A new draft from the **New presentation**
+dialog becomes its own presentation; choose **Add to this one** to add its slides to the open presentation instead.
+Presentations are kept in the browser on that device (in IndexedDB, which has room for photos). Export one to keep a copy
+or to move it to another computer.
+
 ## Photos
 
 The **Photos** tab has free photos from [Openverse](https://openverse.org) (public domain, CC0, CC BY and CC BY-SA),
