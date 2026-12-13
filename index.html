@@ -223,6 +223,8 @@ input[type=color]{width:44px;height:36px;border:1px solid var(--line);border-rad
 .anim.play .mkd path{stroke-dasharray:1.02;animation:mkD .75s cubic-bezier(.4,.2,.3,1) both;animation-delay:calc(var(--i) * 130ms + var(--t0,200ms) + var(--md,700ms) + var(--mi) * 380ms + var(--pd,0ms))}
 @keyframes mkP{from{--p:0%}}
 @keyframes mkC{from{color:inherit}}
+.anim.play .K-circle .mkd path,.anim.play .K-box .mkd path{animation-name:mkL;animation-duration:3.6s;animation-iteration-count:infinite;animation-timing-function:ease-in-out}
+@keyframes mkL{0%{stroke-dashoffset:1.02}28%{stroke-dashoffset:0}78%{stroke-dashoffset:0}100%{stroke-dashoffset:-1.02}}
 @keyframes mkD{from{stroke-dashoffset:1.02}to{stroke-dashoffset:0}}
 .ch{display:inline-block}
 
