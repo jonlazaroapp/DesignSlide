@@ -100,6 +100,7 @@ test('the dashboard is the home screen, and the logo links to it', async () => {
   await p.waitForSelector('#home:not([hidden]) .hmh');
   assert.ok(await p.locator('#wiz').isHidden(), 'no wizard pop-up on a first visit');
   assert.match(await p.textContent('#home'), /No presentations yet/);
+  assert.match(await p.textContent('#home .hab'), /make sharing the gospel easier[\s\S]*Made by Jon Lazaro/);
   for (const h of ['About DesignSlide', 'Credits']) assert.ok(await p.locator('#home .hab h2', { hasText: h }).count(), h);
   for (const t of ['scrollmapper/bible_databases', 'Openverse', 'PptxGenJS', 'Source code on GitHub'])
     assert.equal(await p.getAttribute(`#home .hab a:text-is("${t}")`, 'target'), '_blank', t + ' opens in a new tab');

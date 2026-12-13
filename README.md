@@ -79,7 +79,7 @@ you changed, and when; click one to jump straight back to that slide) and **Your
 preview of each. From there you can open, duplicate or delete a presentation, or start a blank one or a new one from a
 passage. A new draft from the **New presentation**
 dialog becomes its own presentation; choose **Add to this one** to add its slides to the open presentation instead.
-At the bottom of the home screen, **About DesignSlide** explains what the app does and where your work is kept, and
+At the bottom of the home screen, **About DesignSlide** says why the app exists (to make sharing the gospel easier) and who made it (Jon Lazaro), and
 **Credits** lists the Bible texts, Bible services, photo search, fonts and the PowerPoint library the app uses.
 Presentations are kept in the browser on that device (in IndexedDB, which has room for photos). Export one to keep a copy
 or to move it to another computer.
