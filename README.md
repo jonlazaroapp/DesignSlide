@@ -2,6 +2,8 @@
 
 Bible Study Presentation Maker: sermon and Bible study slides with animated transitions and parallax backgrounds.
 
+**Use it online: https://masterjonlazaro.github.io/DesignSlide/**
+
 ## How it works
 
 1. Open the app. The **New sermon or Bible study** dialog opens.
@@ -44,7 +46,7 @@ open it through a web server rather than by double-clicking the file:
 python3 -m http.server 8000
 ```
 
-Then visit http://localhost:8000. To put it online, turn on GitHub Pages for this repository (Settings → Pages → deploy from the `main` branch).
+Then visit http://localhost:8000. The online version at https://masterjonlazaro.github.io/DesignSlide/ is published by GitHub Pages from the `main` branch, so every push to `main` updates it.
 
 Fonts load from Google Fonts and the PowerPoint exporter loads from jsDelivr, so those need an internet connection.
 In PowerPoint, install Cinzel and Lora (free from Google Fonts) to see the slides in the same lettering.
