@@ -867,6 +867,100 @@ const TPLS = [
   tH({text:'God loveth a cheerful giver.', size:96, align:'center', x:200, y:340, w:1200, marks:[{t:'cheerful', k:'circle', c:'ac'}]}),
   tT({text:'2 Corinthians 9:7', size:30, weight:700, align:'center', y:580}),
   tT({text:'Give online at [GIVING LINK]', size:34, align:'center', y:650, op:.85})]})},
+
+ // ---- creative styles ----
+ {n:'Editorial', g:'creative', make: () => ({bg:{scene:'none'}, trans:'fade', els:[
+  tT({text:'01', font:'DM Serif Display', size:340, lh:.9, color:'ac', x:120, y:150, w:520, anim:'blur', depth:.5}),
+  {type:'shape', shape:'rect', fill:'ink', x:144, y:520, w:420, h:3, op:.5, anim:'slide', depth:.2},
+  tL('CHAPTER ONE · GENESIS 1', {x:144, y:560, w:420, color:'ink', size:20}),
+  tT({text:'In the beginning, light.', font:'Playfair Display', weight:700, size:92, lh:1.04, x:720, y:200, w:740, anim:'rise', depth:.4}),
+  tT({text:'Before anything was made, God spoke, and light broke into the dark. Every story we tell starts here.', font:'Lora', size:34, lh:1.55, x:720, y:440, w:700, op:.85})]})},
+ {n:'Swiss poster', g:'creative', make: () => ({bg:{scene:'none'}, trans:'slide', els:[
+  tT({text:'HOPE', font:'Anton', size:330, lh:.9, x:-280, y:300, w:960, rot:-90, anim:'slide', depth:.5}),
+  {type:'shape', shape:'rect', fill:'ac', x:520, y:0, w:26, h:900, anim:'slide', depth:.3},
+  tT({text:'No. 12 · Romans 15:13', size:24, weight:600, x:620, y:120, w:800, op:.7}),
+  tT({text:'The God of hope fill you with all joy and peace in believing.', font:'Archivo Black', size:66, lh:1.08, x:620, y:220, w:840, anim:'rise', depth:.4}),
+  tT({text:'A message about hope that holds when everything else lets go.', size:32, lh:1.45, x:620, y:600, w:700, op:.85})]})},
+ {n:'Bold blocks', g:'creative', make: () => ({bg:{scene:'none'}, trans:'zoom', els:[
+  {type:'shape', shape:'rect', fill:'ac', x:144, y:170, w:930, h:160, anim:'slide', depth:.3},
+  tT({text:'NOT BY MIGHT', font:'Archivo Black', size:96, color:'bg', x:180, y:195, w:880, anim:'slide', depth:.3}),
+  {type:'shape', shape:'rect', fill:'ink', x:250, y:350, w:900, h:160, anim:'slide', depth:.4},
+  tT({text:'NOR BY POWER', font:'Archivo Black', size:96, color:'bg', x:286, y:375, w:860, anim:'slide', depth:.4}),
+  {type:'shape', shape:'rect', fill:'c1', x:356, y:530, w:1100, h:160, anim:'slide', depth:.5},
+  tT({text:'BUT BY MY SPIRIT', font:'Archivo Black', size:96, x:392, y:555, w:1060, anim:'slide', depth:.5}),
+  tT({text:'Zechariah 4:6', size:30, weight:700, align:'right', x:900, y:740, w:556})]})},
+ {n:'Polaroid collage', g:'creative', make: () => ({bg:{scene:'none'}, trans:'parallax', els:[
+  tT({text:'Our week at camp', font:'Caveat', weight:700, size:110, x:144, y:70, w:1000, anim:'rise'}),
+  ...[[180, 250, -6], [650, 230, 3], [1100, 270, -2]].flatMap(([x, y, r], k) => [
+   {type:'shape', shape:'rect', fill:'c3', x, y, w:360, h:440, rot:r, anim:'pop', depth:.3 + k * .15, shadow:true},
+   {type:'shape', shape:'rect', fill:'c1', x:x + 24, y:y + 24, w:312, h:312, rot:r, anim:'pop', depth:.3 + k * .15},
+   tT({text:['Day one','Around the fire','Baptisms'][k], font:'Caveat', weight:700, size:44, color:'bg', align:'center', x:x + 20, y:y + 360, w:320, rot:r, anim:'pop', depth:.3 + k * .15}),
+   {type:'shape', shape:'rect', fill:'ac', op:.7, x:x + 130, y:y - 22, w:110, h:40, rot:r - 8, anim:'pop', depth:.3 + k * .15}]),
+  tT({text:'Drop your photos on the squares', size:24, x:144, y:800, w:800, op:.6, anim:'none'})]})},
+ {n:'Handwritten notes', g:'creative', make: () => ({bg:{scene:'none'}, trans:'fade', els:[
+  ...[0, 1, 2, 3, 4, 5, 6, 7].map(k => ({type:'shape', shape:'rect', fill:'ink', op:.12, x:0, y:200 + k * 80, w:1600, h:2, anim:'none', depth:.05})),
+  {type:'shape', shape:'rect', fill:'ac', op:.6, x:200, y:0, w:3, h:900, anim:'none', depth:.05},
+  tT({text:'Message notes', font:'Caveat', weight:700, size:96, x:250, y:60, w:1100, anim:'rise'}),
+  tT({text:'God is with us in the storm\nHe speaks peace to the waves\nFaith looks up, not around', font:'Caveat', size:58, lh:1.38, x:250, y:208, w:1200, anim:'rise',
+   marks:[{t:'with us', k:'hl', c:'ac'}, {t:'peace', k:'circle', c:'ac'}, {t:'up', k:'under', c:'ac'}]}),
+  tT({text:'Mark 4:35–41', font:'Caveat', weight:700, size:48, color:'ac', x:250, y:700, w:600, rot:-3})]})},
+ {n:'Event ticket', g:'creative', make: () => ({bg:{scene:'none'}, trans:'zoom', els:[
+  {type:'shape', shape:'rounded', fill:'ac', r:40, x:180, y:190, w:1240, h:520, rot:-2, anim:'scale', depth:.4},
+  {type:'shape', shape:'circle', fill:'bg', x:1060, y:160, w:80, h:80, rot:-2, anim:'scale', depth:.4},
+  {type:'shape', shape:'circle', fill:'bg', x:1080, y:660, w:80, h:80, rot:-2, anim:'scale', depth:.4},
+  ...[0, 1, 2, 3, 4, 5, 6, 7].map(k => ({type:'shape', shape:'rect', fill:'bg', x:1104 + k * -1.6, y:262 + k * 52, w:6, h:28, rot:-2, anim:'scale', depth:.4})),
+  tT({text:'YOUTH NIGHT', font:'Bebas Neue', size:200, lh:.9, color:'bg', x:250, y:250, w:800, rot:-2, anim:'scale', depth:.45}),
+  tT({text:'FRIDAY · [TIME] · [PLACE]', font:'Bebas Neue', size:56, color:'bg', x:256, y:500, w:800, rot:-2, op:.9, anim:'scale', depth:.45}),
+  tT({text:'ADMIT\nALL', font:'Bebas Neue', size:84, lh:.95, color:'bg', align:'center', x:1150, y:350, w:240, rot:-2, anim:'scale', depth:.45})]})},
+ {n:'Stacked words', g:'creative', make: () => ({bg:{scene:'none'}, trans:'slide', els:[
+  tT({text:'LOVE', font:'Anton', size:210, lh:.9, x:144, y:90, w:900, anim:'slide', depth:.3}),
+  tT({text:'joy', font:'DM Serif Display', italic:true, size:210, lh:.9, color:'ac', x:430, y:300, w:900, anim:'slide', depth:.45}),
+  tT({text:'PEACE', font:'Bebas Neue', size:230, lh:.9, align:'right', x:556, y:500, w:900, op:.45, anim:'slide', depth:.6}),
+  tT({text:'The fruit of the Spirit · Galatians 5:22', size:26, weight:600, x:144, y:790, w:900, op:.8})]})},
+ {n:'Gallery frame', g:'creative', make: () => ({bg:{scene:'none'}, trans:'curtain', els:[
+  {type:'shape', shape:'rect', fill:'none', stroke:'ink', sw:3, x:80, y:70, w:1440, h:760, op:.6, anim:'scale', depth:.15},
+  {type:'shape', shape:'rect', fill:'none', stroke:'ac', sw:2, x:104, y:94, w:1392, h:712, op:.7, anim:'scale', depth:.2},
+  tL('A WORD FOR TODAY', {y:240, align:'center'}),
+  tT({text:'Be still, and know that I am God.', font:'DM Serif Display', size:104, lh:1.1, align:'center', x:200, y:310, w:1200, anim:'blur', depth:.4}),
+  {type:'shape', shape:'rect', fill:'ac', x:760, y:600, w:80, h:3, anim:'slide', depth:.3},
+  tT({text:'Psalm 46:10', size:30, weight:600, align:'center', y:630})]})},
+ {n:'Retro sunrise', g:'creative', make: () => ({bg:{scene:'none'}, trans:'parallax', els:[
+  ...[['c2', 1300], ['c1', 1040], ['ac', 780], ['c3', 520]].map(([f, d], k) => ({type:'shape', shape:'circle', fill:f, x:800 - d / 2, y:900 - d / 2 + 140, w:d, h:d, anim:'rise', depth:.15 + k * .12})),
+  tT({text:'Rise and shine', font:'DM Serif Display', size:140, lh:1, align:'center', y:110, anim:'rise', depth:.5}),
+  tT({text:'Arise, shine; for thy light is come. · Isaiah 60:1', size:32, align:'center', y:270, op:.85})]})},
+ {n:'Bento grid', g:'creative', make: () => ({bg:{scene:'none'}, trans:'zoom', els:[
+  {type:'shape', shape:'rounded', fill:'ac', r:36, x:144, y:110, w:640, h:600, anim:'pop', depth:.3},
+  {type:'shape', shape:'rounded', fill:'c1', r:36, x:816, y:110, w:640, h:284, anim:'pop', depth:.4},
+  {type:'shape', shape:'rounded', fill:'ink', r:36, x:816, y:426, w:304, h:284, anim:'pop', depth:.5},
+  {type:'shape', shape:'rounded', fill:'c2', r:36, x:1152, y:426, w:304, h:284, anim:'pop', depth:.5},
+  tT({text:'Faith', font:'Syne', weight:800, size:120, color:'bg', x:190, y:560, w:560, anim:'pop', depth:.3}),
+  tT({text:'Hope', font:'Syne', weight:800, size:90, x:860, y:270, w:560, anim:'pop', depth:.4}),
+  tT({text:'Love', font:'Syne', weight:800, size:64, color:'bg', x:850, y:620, w:260, anim:'pop', depth:.5}),
+  tT({text:'the greatest of these', size:28, weight:600, color:'c3', x:1180, y:620, w:260, anim:'pop', depth:.5}),
+  tT({text:'1 Corinthians 13:13', size:26, weight:600, x:144, y:760, w:700, op:.75})]})},
+ {n:'Giant word', g:'creative', make: () => ({bg:{scene:'none'}, trans:'zoom', els:[
+  tT({text:'AMEN', font:'Anton', size:560, lh:.9, align:'center', x:-100, y:150, w:1800, op:.08, anim:'scale', depth:.1}),
+  tL('SAY IT TOGETHER', {y:330, align:'center'}),
+  tT({text:'So let it be.', font:'Syne', weight:800, ls:-.02, size:120, align:'center', y:380, anim:'rise', depth:.45}),
+  tT({text:'A word of agreement, faith and trust.', size:34, align:'center', y:560, op:.85})]})},
+ {n:'Diagonal split', g:'creative', make: () => ({bg:{scene:'none'}, trans:'wipe', els:[
+  {type:'shape', shape:'rect', fill:'ac', x:880, y:-260, w:1300, h:1420, rot:12, anim:'slide', depth:.2},
+  tL('TWO ROADS', {x:144, y:230, w:640}),
+  tT({text:'The wide gate', font:'Syne', weight:800, size:72, lh:1.04, x:144, y:280, w:640, anim:'rise', depth:.4}),
+  tT({text:'Easy, crowded, and going nowhere good.', size:32, lh:1.45, x:144, y:480, w:560, op:.85}),
+  tT({text:'The narrow way', font:'Syne', weight:800, size:72, lh:1.04, color:'bg', align:'right', x:860, y:280, w:600, anim:'rise', depth:.5}),
+  tT({text:'Few find it, and it leads to life.', size:32, lh:1.45, color:'bg', align:'right', x:960, y:545, w:500}),
+  tT({text:'Matthew 7:13–14', size:26, weight:700, x:144, y:780, w:600, op:.75})]})},
+ {n:'Neon night', g:'creative', make: () => ({bg:{scene:'stars'}, trans:'zoom', els:[
+  {type:'shape', shape:'ring', fill:'none', stroke:'ac', sw:6, x:520, y:150, w:560, h:560, anim:'scale', depth:.2},
+  {type:'shape', shape:'ring', fill:'none', stroke:'c3', sw:2, x:470, y:100, w:660, h:660, op:.5, anim:'scale', depth:.15},
+  tT({text:'WORSHIP', font:'Bebas Neue', size:210, lh:.9, color:'ac', align:'center', y:300, shadow:true, anim:'pop', depth:.5}),
+  tT({text:'NIGHT', font:'Bebas Neue', size:110, lh:.9, align:'center', y:480, shadow:true, anim:'pop', depth:.55}),
+  tT({text:'[DATE] · [TIME] · [PLACE]', size:30, weight:600, align:'center', y:790, op:.85})]})},
+ {n:'Minimal sun', g:'creative', make: () => ({bg:{scene:'none'}, trans:'fade', els:[
+  {type:'shape', shape:'circle', fill:'ac', x:1060, y:240, w:240, h:240, anim:'scale', depth:.5},
+  tT({text:'be still.', font:'DM Serif Display', size:130, lh:1, x:200, y:520, w:900, anim:'blur', depth:.35}),
+  tT({text:'psalm 46:10', size:26, weight:500, ls:.2, x:206, y:680, w:600, op:.7})]})},
  {n:'Blank', make: () => ({bg:{scene:'none'}, trans:'fade', els:[]})}
 ];
 function tplSlide(i, theme){
@@ -1053,7 +1147,7 @@ function renderDrawer(){
  if (tab === 'bible') h = bibleDrawer();
  else if (tab === 'tpl'){
   const tb = g => TPLS.map((t, i) => [t, i]).filter(([t]) => (t.g || 'gen') === g).map(([t, i]) => `<button class="tt" data-tpl="${i}"><div class="tv">${slideHTML(tplSlide(i, th), 'static')}</div>${t.n}</button>`).join('');
-  h = `<h4>For church</h4><p class="tip">Adds a new slide after this one, in this slide's colours. Replace the [BRACKETS] with your own details.</p><div class="g2">${tb('church')}</div><h4>General</h4><div class="g2">${tb('gen')}</div>
+  h = `<h4>For church</h4><p class="tip">Adds a new slide after this one, in this slide's colours. Replace the [BRACKETS] with your own details.</p><div class="g2">${tb('church')}</div><h4>Creative styles</h4><div class="g2">${tb('creative')}</div><h4>General</h4><div class="g2">${tb('gen')}</div>
    <h4>Colour theme for the whole deck</h4><div class="sw">${Object.entries(THEMES).map(([k, t]) => `<button class="swb" data-deck-theme="${k}" style="background:${t.bg};color:${t.ink}">${t.name}<i style="background:${t.ac}"></i></button>`).join('')}</div>`;
  } else if (tab === 'text'){
   h = `<h4>Add text</h4>

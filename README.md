@@ -61,7 +61,9 @@ copyright line goes on the closing slide. NIV and NLT text is never sent to Clau
 
 The **Design** tab has templates for church: message title, scripture reading, key verse, main point, message outline,
 fill in the blank, big word, then and now, the story of the Bible, discussion, prayer, welcome, announcements, worship
-lyrics and giving. Each takes the current slide's colours; replace the [BRACKETS] with your own details. General templates
+lyrics and giving. **Creative styles** add editorial, Swiss poster, bold blocks, polaroid collage, handwritten notes,
+event ticket, stacked words, gallery frame, retro sunrise, bento grid, giant word, diagonal split, neon night and
+minimal sun layouts. Each takes the current slide's colours; replace the [BRACKETS] with your own details. General templates
 (title, bullets, split, big number, quote, three points, section, photo story, blank) are listed below them.
 
 ## Emphasis marks
