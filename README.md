@@ -35,7 +35,15 @@ notes, questions and a prayer. On its own, the draft is built from the passage t
 | ABTAG | Ang Biblia 1905 | Tagalog |
 
 All are in the public domain. Text from [scrollmapper/bible_databases](https://github.com/scrollmapper/bible_databases).
-Copyrighted translations (NIV, ESV, NLT, NKJV…) can't be included: choose **Paste my own text** and paste the passage from your Bible app.
+Copyrighted translations (NIV, NLT, NKJV…) can't be included: choose **Paste my own text** and paste the passage from your Bible app.
+
+### ESV with your own key
+
+On the online version (not inside Claude), **ESV · English Standard Version (your ESV key)** is in the translation list.
+Get a free key for non-commercial use at [api.esv.org](https://api.esv.org/), paste it in once, and pick passages as usual;
+the text comes from Crossway's ESV service and the key stays in your browser. Following Crossway's terms, ESV slides are marked
+"ESV", the closing slide carries the ESV copyright notice and a link to www.esv.org, at most 500 verses are fetched at a time,
+and ESV text is never sent to Claude.
 
 ## Running it
 
