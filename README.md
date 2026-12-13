@@ -71,6 +71,15 @@ event ticket, stacked words, gallery frame, retro sunrise, bento grid, giant wor
 minimal sun layouts. Each takes the current slide's colours; replace the [BRACKETS] with your own details. General templates
 (title, bullets, split, big number, quote, three points, section, photo story, blank) are listed below them.
 
+## Photos
+
+The **Photos** tab has free photos from [Openverse](https://openverse.org) (public domain, CC0, CC BY and CC BY-SA),
+plus your own uploads. Pick an idea (**Golden light**, **Dark & moody**, **Quiet details**, **New beginnings**) or search,
+then click a photo to use it as the slide's background or as a picture on it. Backgrounds start darkened so the text stays
+easy to read; on the **Background** tab, **Darken** and **Soften** (a blur) adjust it. Photos marked CC BY get a small credit
+line on the slide, and every photo's source goes in the speaker notes. Photos are saved inside the deck, so exports work
+offline. The search needs an internet connection and is hidden when the app runs inside Claude.
+
 ## Emphasis marks
 
 Select a text box, click **Emphasis** in the toolbar, and pick a style for the words that matter: highlighter, circle,

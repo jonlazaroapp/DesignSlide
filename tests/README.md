@@ -31,6 +31,7 @@ point at it with `CHROMIUM_PATH=/path/to/chromium npm test` and skip the second 
 | `translations.test.js` | NIV, NLT and ESV with keys: bad-key message with no retry loop, previews, a passage across chapters, the copyright notice on the last slide, FUMS reporting; keyed translations hidden inside Claude; a reference typed while a translation loads is kept |
 | `emphasis.test.js` | Marks Claude suggests (underline, highlight, circle); adding and removing marks from the Emphasis popover; PowerPoint and HTML export; circles loop in the exported player; all eight styles render and export |
 | `study.test.js` | Study questions: on by default for Bible study and before the prayer, six slides in Observe, Understand, Apply order with leader hints; off for a Message unless ticked; Spanish labels; Claude's questions sorted and tied to verses |
+| `photos.test.js` | Photos tab: ideas and typed search call Openverse with safe licences, a photo becomes a darkened background with a CC BY credit line and its source in the notes, Soften blurs it, a CC0 photo as a picture has no credit, a busy service shows a message, PowerPoint export works; the search is hidden inside Claude |
 | `look.test.js` | Brand in light and dark mode; every template in the For church, Creative styles and General groups adds a slide without errors in a dark and a light theme; no "sermon" wording on slides |
 
 Screenshots and exported files land in `tests/out/` (not committed), so you can look at them after a run.

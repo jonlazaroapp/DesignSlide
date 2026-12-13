@@ -81,6 +81,9 @@ svg.i,.btn svg,.cb svg,.bar svg,.fbar svg{width:18px;height:18px;fill:none;strok
 .swb i{position:absolute;right:8px;top:8px;width:15px;height:15px;border-radius:50%}
 .swb.on{border-color:var(--ink);box-shadow:0 0 0 2px var(--panel) inset}
 .wide{width:100%;margin-top:10px}
+.ast.wd{aspect-ratio:16/10}
+.ast .lic{position:absolute;left:4px;bottom:4px;padding:1px 6px;border-radius:6px;background:rgb(0 0 0/.6);color:#fff;font-size:10px;font-weight:700;letter-spacing:.02em}
+.phs{display:flex;gap:6px;margin-bottom:8px}.phs .fld{flex:1;min-width:0}
 .drop{border:1.5px dashed var(--line);border-radius:12px;padding:14px;text-align:center;color:var(--mute);font-size:13px;margin-bottom:12px}
 .rowl{display:flex;align-items:center;gap:10px;font-size:14px;margin:10px 0}
 .rowl input[type=range]{flex:1}
@@ -669,7 +672,7 @@ function slideHTML(s, mode){
  const t = THEMES[s.bg.theme] || THEMES.midnight;
  const vars = ['bg','c1','c2','c3','ac','ink'].map(k => `--${k}:${k === 'bg' && s.bg.color ? s.bg.color : t[k]}`).join(';');
  const img = srcOf(s.bg.img);
- const photo = img ? `<div class="layer" style="--d:.12"><div class="inner"><img class="ph" src="${img}" alt=""></div></div><div class="scrim" style="opacity:${s.bg.dim}"></div>` : '';
+ const photo = img ? `<div class="layer" style="--d:.12"><div class="inner"><img class="ph" src="${img}" alt=""${s.bg.blur ? ` style="filter:blur(${(s.bg.blur / 16).toFixed(3)}cqw);transform:scale(1.04)"` : ''}></div></div><div class="scrim" style="opacity:${s.bg.dim}"></div>` : '';
  const layers = (SCENES[s.bg.scene] || SCENES.none)().map(([d, svg, cls]) =>
   `<div class="layer ${cls}" style="--d:${d}"><div class="inner"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${svg}</svg></div></div>`).join('');
  let i = 0;
@@ -695,7 +698,7 @@ function cleanEl(e){
 function cleanSlide(s, assets){
  s = s || {}; const b = s.bg || {};
  return {bg:{theme: has(THEMES, b.theme) ? b.theme : 'midnight', scene: has(SCENES, b.scene) ? b.scene : 'orbs', color: HEX.test(b.color || '') ? b.color : '',
-   img: (IDRE.test(b.img || '') && has(assets, b.img)) ? b.img : '', dim:num(b.dim, .5, 0, .95)},
+   img: (IDRE.test(b.img || '') && has(assets, b.img)) ? b.img : '', dim:num(b.dim, .5, 0, .95), blur:num(b.blur, 0, 0, 20)},
   trans: has(TRANS, s.trans) ? s.trans : 'fade', notes:String(s.notes ?? ''),
   els:(Array.isArray(s.els) ? s.els : []).map(cleanEl).filter(Boolean)};
 }
@@ -1125,7 +1128,7 @@ const IC = {
  x:'<path d="M6 6l12 12M18 6 6 18"/>',
  bible:'<path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5zM5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/><path d="M12 6.5v7M9.5 9h5"/>'
 };
-const TABS = {bible:'Scripture', tpl:'Design', text:'Text', el:'Elements', up:'Uploads', bg:'Background', anim:'Animate'};
+const TABS = {bible:'Scripture', tpl:'Design', text:'Text', el:'Elements', up:'Photos', bg:'Background', anim:'Animate'};
 let tab = 'bible';
 function renderBar(){
  $('#bar').innerHTML = Object.entries(TABS).map(([k, v]) => `<button data-tab="${k}" class="${k === tab && !app.classList.contains('closed') ? 'on' : ''}" aria-pressed="${k === tab}">${ic(IC[k])}${v}</button>`).join('');
@@ -1164,7 +1167,7 @@ function renderDrawer(){
    <p class="tip">Shapes take the slide's theme colours, so they change when the theme does.</p>`;
  } else if (tab === 'up'){
   const ids = Object.keys(deck.assets);
-  h = `<h4>Uploads</h4><button class="btn pri wide" data-upload="lib">Upload images</button>
+  h = `${window.claude ? '' : photosHTML()}<h4>Your uploads</h4><button class="btn pri wide" data-upload="lib">Upload images</button>
    <p class="tip">Or drop images straight onto the slide, or paste one with Ctrl+V.</p>
    ${ids.length ? `<div class="g2">${ids.map(id => `<div class="ast"><button class="ast" style="width:100%" data-asset="${id}" draggable="true" aria-label="Add this image"><img src="${deck.assets[id]}" alt=""></button><button class="x" data-del-asset="${id}" aria-label="Delete upload">×</button></div>`).join('')}</div>` : '<div class="drop">Your uploaded images appear here.</div>'}`;
  } else if (tab === 'bg'){
@@ -1174,7 +1177,8 @@ function renderDrawer(){
    <h4>Parallax scene</h4>${chipRow('data-scene', SCENES_L, s.bg.scene)}
    <h4>Background photo</h4>
    <div class="chips"><button class="chip" data-upload="bg">Upload photo</button>${s.bg.img ? '<button class="chip" data-bgrm>Remove photo</button>' : ''}</div>
-   ${s.bg.img ? `<div class="rowl">Darken <input type="range" min="0" max="0.9" step="0.05" value="${s.bg.dim}" data-dim aria-label="Darken photo"></div>` : ''}
+   ${s.bg.img ? `<div class="rowl">Darken <input type="range" min="0" max="0.9" step="0.05" value="${s.bg.dim}" data-dim aria-label="Darken photo"></div>
+   <div class="rowl">Soften <input type="range" min="0" max="16" step="1" value="${s.bg.blur || 0}" data-blur aria-label="Blur photo"></div>` : ''}
    ${ids.length ? `<p class="tip">Or pick one of your uploads:</p><div class="g3">${ids.map(id => `<button class="ast" data-bgasset="${id}" aria-label="Use as background"><img src="${deck.assets[id]}" alt=""></button>`).join('')}</div>` : ''}
    <button class="btn wide" data-all-bg>Apply this background to all slides</button>`;
  } else {
@@ -1504,6 +1508,65 @@ $('#file').addEventListener('change', async ev => {
 });
 const pickFiles = mode => { fileMode = mode; $('#file').click(); };
 
+
+/* ---- free photos (Openverse), only when running on its own: Claude's sandbox has no outside network ---- */
+const IDEAS = {
+ gold:{n:'Golden light', q:['sunrise horizon', 'misty mountains', 'calm lake', 'wheat field']},
+ dark:{n:'Dark & moody', q:['open book dark', 'candle dark', 'dark wood', 'shadow light']},
+ quiet:{n:'Quiet details', q:['coffee morning', 'candle light', 'linen fabric', 'bokeh lights']},
+ fresh:{n:'New beginnings', q:['sky after rain', 'open road', 'green leaves', 'forest sunlight']}};
+const PH = {idea:'gold', q:'', as:'bg', res:null, busy:false, err:'', seq:0};
+const LICN = {cc0:'CC0', pdm:'Public domain', by:'CC BY', 'by-sa':'CC BY-SA'};
+const licName = x => (LICN[x.lic] || x.lic.toUpperCase()) + (/^by/.test(x.lic) && x.lv ? ' ' + x.lv : '');
+function photosHTML(){
+ const I = IDEAS[PH.idea];
+ return `<h4>Free photos</h4>
+  <form class="phs" data-phform><input class="fld" type="search" data-phq placeholder="Search, e.g. sunrise" value="${esc(PH.q)}" aria-label="Search free photos"><button class="btn" data-phgo>Search</button></form>
+  <div class="chips">${Object.entries(IDEAS).map(([k, v]) => `<button class="chip${k === PH.idea ? ' on' : ''}" data-phidea="${k}">${v.n}</button>`).join('')}</div>
+  <div class="chips">${I.q.map(t => `<button class="chip${t === PH.q ? ' on' : ''}" data-phterm="${esc(t)}">${esc(t)}</button>`).join('')}</div>
+  <p class="tip" style="margin-bottom:4px">Click a photo to use it as:</p>${chipRow('data-phas', {bg:'Background', pic:'Picture'}, PH.as)}
+  ${PH.busy ? '<p class="tip">Searching…</p>' : PH.err ? `<p class="tip">${esc(PH.err)}</p>`
+   : PH.res ? `<div class="g2">${PH.res.map((x, i) => `<button class="ast wd" data-ph="${i}" title="${esc(x.title)}${x.by ? ' · ' + esc(x.by) : ''}" aria-label="Use photo: ${esc(x.title)}"><img src="${esc(x.th)}" data-full="${esc(x.url)}" alt="" loading="lazy">${/^by/.test(x.lic) ? `<span class="lic">${licName(x)}</span>` : ''}</button>`).join('')}</div>`
+   : '<div class="drop">Pick an idea above, or search. Photos with soft light and plain areas keep text easy to read.</div>'}
+  <p class="tip">Free photos from Openverse: public domain, CC0, CC BY and CC BY-SA. Photos marked CC BY get a small credit line on the slide. Needs an internet connection.</p>`;
+}
+async function phSearch(q){
+ q = String(q || '').trim().slice(0, 100); if (!q) return;
+ const n = ++PH.seq; Object.assign(PH, {q, busy:true, err:'', res:null}); if (tab === 'up') renderDrawer();
+ try {
+  const r = await fetch(`https://api.openverse.org/v1/images/?q=${encodeURIComponent(q)}&license=cc0,pdm,by,by-sa&category=photograph&page_size=20${PH.as === 'bg' ? '&aspect_ratio=wide' : ''}`);
+  if (r.status === 429) throw {msg:'The free photo search is busy right now. Try again in a minute.'};
+  if (!r.ok) throw {msg:`The photo search did not answer (error ${r.status}). Try again later.`};
+  const j = await r.json(); if (n !== PH.seq) return;
+  const clean = (v, m) => String(v ?? '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, m);
+  PH.res = (j.results || []).filter(x => /^https:/.test(x.url || '') && /^https:/.test(x.thumbnail || '') && has(LICN, x.license))
+   .map(x => ({url:x.url, th:x.thumbnail, title:clean(x.title, 80).replace(/^File:/, '') || 'Untitled', by:clean(x.creator, 60), lic:x.license, lv:clean(x.license_version, 8), page:/^https:/.test(x.foreign_landing_url || '') ? x.foreign_landing_url : ''}));
+  if (!PH.res.length) PH.err = 'No photos found. Try other words.';
+ } catch(e) { if (n !== PH.seq) return; PH.err = e.msg || 'The photo search needs an internet connection.'; }
+ PH.busy = false; if (tab === 'up') renderDrawer();
+}
+async function phUse(i){
+ const x = PH.res?.[i]; if (!x) return;
+ toast('Adding the photo…');
+ let blob = null;
+ for (const u of [x.url, x.th + (x.th.includes('?') ? '&' : '?') + 'full_size=true', x.th]){
+  try { const r = await fetch(u); if (r.ok){ const b = await r.blob(); if (/^image\//.test(b.type)){ blob = b; break; } } } catch(e) {}
+ }
+ if (!blob){ toast("This photo can't be downloaded. Try another one."); return; }
+ const [id] = await readFiles([new File([blob], 'photo', {type:blob.type})]); if (!id) return;
+ const credit = `Photo: ${x.title}${x.by ? ' by ' + x.by : ''} · ${licName(x)}`;
+ if (PH.as === 'pic') await addImage(id);
+ mark(); const s = S0();
+ if (PH.as === 'bg'){ s.bg.img = id; s.bg.scene = 'none'; s.bg.dim = Math.max(s.bg.dim ?? 0, .55); }
+ s.notes = (s.notes ? s.notes + '\n' : '') + credit + (x.page ? ' (' + x.page + ')' : '');
+ if (/^by/.test(x.lic)) s.els.push(cleanEl({type:'text', text:credit, font:'Inter', size:14, color:'ink', align:'right', x:700, y:862, w:860, lh:1.2, op:.75, anim:'none', depth:0}));
+ commit(); renderDrawer();
+ toast(PH.as === 'bg' ? 'Photo set as the background. Use Darken and Soften on the Background tab to keep text easy to read.' : 'Photo added to the slide.');
+}
+$('#drawer').addEventListener('submit', ev => { if (!ev.target.matches('[data-phform]')) return; ev.preventDefault(); phSearch(ev.target.querySelector('[data-phq]').value); });
+$('#drawer').addEventListener('error', ev => { const im = ev.target; if (!(im instanceof HTMLImageElement) || !im.dataset.full) return;
+ if (im.src !== im.dataset.full) im.src = im.dataset.full; else im.closest('.ast')?.remove(); }, true);
+
 /* ---- drawer events ---- */
 $('#drawer').addEventListener('click', ev => {
  const b = ev.target.closest('button'); if (!b) return;
@@ -1521,6 +1584,11 @@ $('#drawer').addEventListener('click', ev => {
   sel = sel.filter(i => elById(i)); save(); renderAll(); return;
  }
  if (d.upload) return pickFiles(d.upload);
+ if (d.phidea){ PH.idea = d.phidea; return phSearch(IDEAS[d.phidea].q[0]); }
+ if (d.phterm) return phSearch(d.phterm);
+ if (d.phas){ PH.as = d.phas; return renderDrawer(); }
+ if (d.ph !== undefined) return phUse(+d.ph);
+ if (d.phgo !== undefined) return;
  if (d.preview !== undefined) return playSlide();
  mark();
  if (d.theme){ s.bg.theme = d.theme; s.bg.color = ''; }
@@ -1539,6 +1607,7 @@ $('#drawer').addEventListener('input', ev => {
  const t = ev.target, s = S0();
  if (t.dataset.bgcolor !== undefined){ mark('bgc'); s.bg.color = HEX.test(t.value) ? t.value : ''; save(); renderStage(); }
  if (t.dataset.dim !== undefined){ mark('dim'); s.bg.dim = num(t.value, .5, 0, .95); save(); renderStage(); }
+ if (t.dataset.blur !== undefined){ mark('blur'); s.bg.blur = num(t.value, 0, 0, 20); save(); renderStage(); }
 });
 $('#drawer').addEventListener('change', ev => { if (ev.target.dataset.bgcolor !== undefined) { renderDrawer(); renderCtx(); } });
 $('#drawer').addEventListener('dragstart', ev => { const b = ev.target.closest('[data-asset]'); if (b) ev.dataTransfer.setData('text/x-ds-asset', b.dataset.asset); });
@@ -2487,7 +2556,9 @@ async function bgImage(s){
  const img = srcOf(s.bg.img);
  if (img){
   const im = await loadImg(img), k = Math.max(W * 1.14 / im.naturalWidth, H * 1.14 / im.naturalHeight);
+  if (s.bg.blur) g.filter = `blur(${s.bg.blur * 1.2}px)`;
   g.drawImage(im, (W - im.naturalWidth * k) / 2, (H - im.naturalHeight * k) / 2, im.naturalWidth * k, im.naturalHeight * k);
+  g.filter = 'none';
   g.globalAlpha = s.bg.dim; g.fillRect(0, 0, W, H); g.globalAlpha = 1;
  }
  for (const [, svg, cls] of SCENES[s.bg.scene]()){
