@@ -109,7 +109,7 @@ test('all eight mark styles render and export to PowerPoint', async () => {
       marks: ks.map((k, i) => ({ t: ['Faith', 'hope', 'love', 'grace', 'peace', 'joy', 'truth', 'light'][i], k, c: 'ac' })) }];
     localStorage.setItem('designslide.v2', JSON.stringify(d));
   }, ks);
-  await p.reload(); await p.waitForTimeout(800); await p.keyboard.press('Escape');
+  await p.reload(); await p.waitForSelector('#home:not([hidden]) .hmh'); await p.keyboard.press('Escape');
   await p.click('#fthumbs [data-i="0"]'); await p.waitForTimeout(300);
   for (const k of ks) assert.equal(await p.locator(`#cv .K-${k}`).count(), 1, `${k} renders`);
   await p.locator('#cv').screenshot({ path: path.join(OUT, 'emphasis-styles.png') });

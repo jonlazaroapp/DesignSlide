@@ -2,7 +2,7 @@
 const { test, before, after } = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('path');
-const { OUT, serve, launch, localPptx, watchErrors, deck } = require('./helpers');
+const { OUT, serve, launch, localPptx, watchErrors, toEditor, deck } = require('./helpers');
 
 const PHOTO = path.join(__dirname, 'fixtures', 'golden.jpg');
 let srv, browser;
@@ -26,7 +26,7 @@ async function mockOpenverse(c, log) {
 }
 
 async function openPhotos(p) {
-  await p.goto(srv.url); await p.waitForTimeout(800); await p.keyboard.press('Escape');
+  await p.goto(srv.url); await toEditor(p);
   await p.click('#bar button[data-tab="up"]'); await p.waitForTimeout(200);
 }
 

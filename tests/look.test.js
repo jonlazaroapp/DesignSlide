@@ -2,7 +2,7 @@
 const { test, before, after } = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('path');
-const { OUT, serve, launch, watchErrors, wizardReady, deck } = require('./helpers');
+const { OUT, serve, launch, watchErrors, wizardReady, toEditor, deck } = require('./helpers');
 
 let srv, browser;
 before(async () => { srv = await serve(); browser = await launch(); });
@@ -29,7 +29,7 @@ test('every template adds a slide without errors, in a dark and a light theme', 
   for (const th of ['grace', 'paper']) {
     const c = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     const p = await c.newPage(); watchErrors(p, errs);
-    await p.goto(srv.url); await p.waitForTimeout(800); await p.keyboard.press('Escape');
+    await p.goto(srv.url); await toEditor(p);
     await p.click('#bar button[data-tab="bg"]'); await p.click(`[data-theme="${th}"]`); await p.waitForTimeout(200);
     await p.click('#bar button[data-tab="tpl"]'); await p.waitForTimeout(300);
     const groups = await p.$$eval('#drawer h4', hs => hs.map(h => { let n = h.nextElementSibling; while (n && !n.classList.contains('g2') && n.tagName !== 'H4') n = n.nextElementSibling; return [h.textContent, n?.classList.contains('g2') ? [...n.querySelectorAll('[data-tpl]')].map(b => b.dataset.tpl) : []]; }).filter(g => g[1].length));

@@ -1,7 +1,7 @@
 // Remote translations (ESV, NIV, NLT) with mocked APIs: no real keys or network needed.
 const { test, before, after } = require('node:test');
 const assert = require('node:assert/strict');
-const { serve, launch, watchErrors, wizardReady, deck } = require('./helpers');
+const { serve, launch, watchErrors, openWizard, wizardReady, deck } = require('./helpers');
 
 const ESVK = 'abcdef0123456789abcdef0123456789abcdef01', ABSK = '0123456789abcdef0123456789abcdef';
 const NIVID = '78a9f6124f344018-01', NLTID = 'd6e14a625393b4da-01';
@@ -82,7 +82,7 @@ test('NIV, NLT and ESV load with keys, show notices and report FUMS', async () =
 test('inside Claude, keyed translations are hidden', async () => {
   const c = await browser.newContext();
   await c.addInitScript(() => { window.claude = { use: async () => null }; });
-  const p = await c.newPage(); await p.goto(srv.url); await p.waitForSelector('#wiz [data-btr]', { timeout: 20000 });
+  const p = await c.newPage(); await p.goto(srv.url); await openWizard(p);
   const list = await p.$$eval('#wiz [data-btr] option', a => a.map(o => o.value));
   for (const v of ['ESV', 'NIV', 'NLT']) assert.ok(!list.includes(v), `${v} hidden inside Claude`);
   await c.close();
@@ -93,7 +93,7 @@ test('a reference typed while a translation loads is kept', async () => {
   await c.route('**/bible/kjv*.json', async r => { await new Promise(z => setTimeout(z, 2500)); r.continue(); });
   await c.route('https://rest.api.bible/**', r => r.fulfill({ status: 403, body: '{}', headers: H }));
   const p = await c.newPage(); watchErrors(p, errs);
-  await p.goto(srv.url); await p.waitForSelector('#wiz [data-btr]', { timeout: 20000 });
+  await p.goto(srv.url); await openWizard(p);
   await p.selectOption('#wiz [data-btr]', 'NIV'); await p.fill('#wiz [data-bref]', 'John 3:16');
   await p.waitForSelector('#wiz [data-bto]', { timeout: 10000 });
   assert.equal(await p.$eval('#wiz [data-bto]', e => e.value), '3:16');

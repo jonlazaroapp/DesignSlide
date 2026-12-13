@@ -92,3 +92,37 @@ test('a deck saved before the dashboard existed is kept once, not duplicated', a
   assert.equal(names.filter(n => n === 'John 1:1–5').length, 2, 'the original plus the copy kept from the first load, no more');
   await c.close();
 });
+
+test('the dashboard is the home screen, and the logo links to it', async () => {
+  const c = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const errs = []; const p = await c.newPage(); watchErrors(p, errs);
+  await p.goto(srv.url);
+  await p.waitForSelector('#home:not([hidden]) .hmh');
+  assert.ok(await p.locator('#wiz').isHidden(), 'no wizard pop-up on a first visit');
+  assert.match(await p.textContent('#home'), /No presentations yet/);
+  assert.equal(await p.locator('#home [data-hclose]').count(), 0, 'nothing to go back to yet');
+  await p.keyboard.press('Escape'); assert.ok(await p.locator('#home').isVisible(), 'Escape keeps the home screen when there is no presentation');
+
+  // closing the wizard without making anything returns home
+  await p.click('#home [data-hnew="wiz"] >> nth=0'); await p.waitForSelector('#wiz [data-btr]');
+  await p.click('#wiz [data-wclose]'); await p.waitForSelector('#home:not([hidden])');
+
+  await draft(p, 'sermon', 'John 3:16-21');
+  // even with one presentation, a reload starts on the dashboard
+  await p.reload(); await p.waitForSelector('#home:not([hidden]) .dc[data-hopen]');
+  assert.equal(new URL(p.url()).hash, '#presentations');
+  await p.click('#home [data-hclose]'); await p.waitForSelector('#home', { state: 'hidden' });
+  assert.equal(new URL(p.url()).hash, '', 'leaving the dashboard clears the link');
+
+  // the logo is a link to the dashboard, and Back returns to the editor
+  assert.equal(await p.getAttribute('header a.logo', 'href'), '#presentations');
+  await p.click('header a.logo'); await p.waitForSelector('#home:not([hidden]) .dc[data-hopen]');
+  assert.equal(new URL(p.url()).hash, '#presentations');
+  await p.goBack(); await p.waitForSelector('#home', { state: 'hidden' });
+  assert.equal((await deck(p)).name, 'John 3:16–21');
+
+  // opening the link directly shows the dashboard too
+  await p.goto(srv.url + '#presentations'); await p.waitForSelector('#home:not([hidden]) .dc[data-hopen]');
+  assert.deepEqual(errs, []);
+  await c.close();
+});

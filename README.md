@@ -6,7 +6,7 @@ Bible Study Presentation Maker: preaching and Bible study slides with animated t
 
 ## How it works
 
-1. Open the app. The **New message or Bible study** dialog opens.
+1. Open the app. It starts on your **Presentations** dashboard; click **New from a passage**.
 2. Choose a Bible translation.
 3. Choose a passage: type a reference (`John 3:16-21`, `Ps 23`, `1 Cor 13:4-7`) or pick book, chapter and verses.
 4. Add a topic if you like, pick Message or Bible study, colours and lettering, then **Create presentation**.
@@ -73,10 +73,11 @@ minimal sun layouts. Each takes the current slide's colours; replace the [BRACKE
 
 ## Presentations dashboard
 
-Click **Presentations** in the header to see everything you've made: **Recent edits** (which slide of which presentation
+The app opens on this dashboard, its home screen. From the editor, click the **DesignSlide** logo (or **Presentations**) to come
+back; it is a link to `#presentations`, so the browser's Back button returns to the editor. The dashboard shows everything you've made: **Recent edits** (which slide of which presentation
 you changed, and when; click one to jump straight back to that slide) and **Your presentations**, newest first, with a
 preview of each. From there you can open, duplicate or delete a presentation, or start a blank one or a new one from a
-passage. When you have more than one presentation, the app opens on this page. A new draft from the **New presentation**
+passage. A new draft from the **New presentation**
 dialog becomes its own presentation; choose **Add to this one** to add its slides to the open presentation instead.
 Presentations are kept in the browser on that device (in IndexedDB, which has room for photos). Export one to keep a copy
 or to move it to another computer.

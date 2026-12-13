@@ -31,6 +31,8 @@ button{cursor:pointer}
 header{grid-area:top;display:flex;align-items:center;gap:10px;padding:0 14px;background:var(--panel);border-bottom:1px solid var(--line)}
 .logo{display:flex;align-items:center;gap:10px;font:800 20px/1 Syne,sans-serif;letter-spacing:-.01em;white-space:nowrap}
 .logo svg{width:44px;height:22px;flex:none}
+a.logo{color:inherit;text-decoration:none;border-radius:10px;padding:4px 6px;margin:-4px -6px}
+a.logo:hover{background:var(--soft)}a.logo:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .logo .eye{fill:var(--panel)}
 #deckName{border:1px solid transparent;background:none;border-radius:8px;padding:7px 10px;font-weight:500;flex:1 1 120px;max-width:280px;font-size:16px}
 #deckName:hover,#deckName:focus{border-color:var(--line);background:var(--soft)}
@@ -367,7 +369,7 @@ body.wzon{overflow:hidden}
 <body>
 <div class="app" id="app">
  <header>
-  <div class="logo"><svg viewBox="0 0 120 60" aria-hidden="true"><path d="M6 30C30 6 72 6 98 30 72 54 30 54 6 30ZM96 30 116 13V47Z" fill="#f2b33d"/><path class="eye" d="M42 21 58 30 42 39Z"/></svg><span>DesignSlide</span></div>
+  <a class="logo" href="#presentations" id="logoBtn" title="Your presentations" aria-label="DesignSlide: your presentations"><svg viewBox="0 0 120 60" aria-hidden="true"><path d="M6 30C30 6 72 6 98 30 72 54 30 54 6 30ZM96 30 116 13V47Z" fill="#f2b33d"/><path class="eye" d="M42 21 58 30 42 39Z"/></svg><span>DesignSlide</span></a>
   <button class="btn" id="homeBtn" title="Your presentations"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span class="lbl">Presentations</span></button>
   <input id="deckName" aria-label="Deck name" value="Untitled deck">
   <div class="sp"></div>
@@ -1843,7 +1845,7 @@ pres.addEventListener('pointermove', () => { pres.classList.add('cur'); clearTim
 /* ================= keyboard ================= */
 document.addEventListener('keydown', ev => {
  const k = ev.key, mod = ev.metaKey || ev.ctrlKey, lk = k.toLowerCase();
- if (!$('#home').hidden){ if (k === 'Escape') closeHome(); return; }
+ if (!$('#home').hidden){ if (k === 'Escape' && !isSample) closeHome(); return; }
  if (presenting){
   if (['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(k)) { ev.preventDefault(); pGo(1); }
   else if (['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k)) { ev.preventDefault(); pGo(-1); }
@@ -2527,7 +2529,7 @@ function openWiz(){
  wOpts(); refreshPick(); bibleReady();
  setTimeout(() => wiz.querySelector('[data-bref]')?.focus(), 60);
 }
-function closeWiz(){ if (wCtl){ wCtl.abort(); wCtl = null; } wiz.hidden = true; document.body.classList.remove('wzon'); $('#sermon').focus(); }
+function closeWiz(){ if (wCtl){ wCtl.abort(); wCtl = null; } wiz.hidden = true; document.body.classList.remove('wzon'); if (isSample) openHome(); else $('#sermon').focus(); }
 const wStat = (t, busyNow) => { $('#wStat').textContent = t || ''; wiz.querySelector('[data-wgo]').disabled = !!busyNow; wiz.querySelector('[data-wstop]').hidden = !busyNow; };
 wiz.addEventListener('click', ev => {
  if (ev.target === wiz) return closeWiz();
@@ -2569,7 +2571,6 @@ $('#sermon').onclick = openWiz;
 if (!PLAYER){
  (async () => { try { const s = await window.claude?.use?.('sample'); if (s){ SAMPLE = s; if (!wiz.hidden) wOpts(); } } catch(e) {} })();
  loadIndex().then(() => { refreshPick(); if (tab === 'bible' || FRESH) bibleReady(); });
- if (FRESH) setTimeout(openWiz, 300);
 }
 
 
@@ -2635,7 +2636,8 @@ async function renderHome(){
    ${isSample ? '' : '<button class="btn" data-hclose>Back to editing</button>'}</div>
   ${recent.length ? `<h2>Recent edits</h2><div class="rl">${recent.map(r => { const sl = r.m.peeks?.[r.s] || (r.s === 0 ? r.m.first.slide : null);
     return `<button class="re" data-hopen="${r.m.id}" data-hs="${r.s}">${sl ? `<div class="tv">${slideWith(sl, r.s === 0 ? r.m.first.assets : {})}</div>` : ''}<span><b>${esc(r.m.name)}</b><small>Slide ${r.s + 1} · edited ${ago(r.at)}</small></span></button>`; }).join('')}</div>` : ''}
-  <h2>Your presentations<small>${list.length}</small></h2>
+  <h2>Your presentations<small>${list.length || ''}</small></h2>
+  ${list.length ? '' : '<p class="hme" style="padding-top:0">No presentations yet. Make one from a Bible passage, or start with a blank one.</p>'}
   ${list.length > 4 ? `<div class="hmf" style="margin-bottom:14px"><input class="fld" type="search" data-hq placeholder="Find a presentation" value="${esc(HM.q)}" aria-label="Find a presentation"></div>` : ''}
   <div class="hmg">
    ${q ? '' : `<button class="dc new" data-hnew="wiz"><i>+</i>New presentation</button>`}
@@ -2652,12 +2654,15 @@ async function renderHome(){
 }
 async function openHome(){
  if (PLAYER) return;
+ if (location.hash !== '#presentations') try { history.pushState(null, '', '#presentations'); } catch(e) {}
  endEdit(true); stopPlay(true); closePop?.();
  await renderHome();
  $('#home').hidden = false; document.body.classList.add('wzon'); $('#home').scrollTop = 0;
  $('#hmIn [data-hnew="wiz"]')?.focus({preventScroll:true});
 }
-function closeHome(){ $('#home').hidden = true; document.body.classList.remove('wzon'); HM.focus = false; }
+function closeHome(){
+ if (location.hash === '#presentations') try { history.replaceState(null, '', location.pathname + location.search); } catch(e) {}
+ $('#home').hidden = true; document.body.classList.remove('wzon'); HM.focus = false; }
 function useDeck(d, slide = 0){
  deck = d; cur = Math.max(0, Math.min(slide, deck.slides.length - 1)); sel = []; undoS = []; redoS = []; lastGroup = ''; syncUndo();
  try { localStorage.setItem(KEY, JSON.stringify(deck)); } catch(e) {}
@@ -2676,6 +2681,7 @@ async function newDeck(name, slides){
  isSample = false; useDeck(d, 0); await libNow();
 }
 $('#homeBtn').onclick = openHome;
+$('#logoBtn').addEventListener('click', ev => { ev.preventDefault(); openHome(); });
 $('#home').addEventListener('input', ev => { if (ev.target.matches('[data-hq]')){ HM.q = ev.target.value; HM.focus = true; renderHome(); } });
 $('#home').addEventListener('keydown', ev => { const c = ev.target.closest?.('.dc[data-hopen]'); if (c && ev.target === c && (ev.key === 'Enter' || ev.key === ' ')){ ev.preventDefault(); openDeck(c.dataset.hopen); } });
 $('#home').addEventListener('click', async ev => {
@@ -2706,7 +2712,9 @@ if (!PLAYER){
  window.addEventListener('pagehide', () => { if (!isSample) LIBX.put(libMeta(deck), JSON.parse(JSON.stringify(deck))).catch(() => {}); });
  // keep the open presentation in the library, and start on the dashboard when there is more than one
  if (!isSample) try { localStorage.setItem(KEY, JSON.stringify(deck)); } catch(e) {}   // fixes the id of a deck saved before ids existed
- (async () => { if (!isSample) await libNow(); if (FRESH) return; try { if ((await LIBX.all()).length > 1 && wiz.hidden) openHome(); } catch(e) {} })();
+ // the dashboard is the home screen
+ (async () => { if (!isSample) await libNow(); if (wiz.hidden) openHome(); })();
+ window.addEventListener('hashchange', () => { if (location.hash === '#presentations'){ if ($('#home').hidden) openHome(); } else if (!$('#home').hidden && !isSample) closeHome(); });
 }
 
 /* ================= export ================= */

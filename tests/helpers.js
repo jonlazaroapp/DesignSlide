@@ -44,7 +44,20 @@ function watchErrors(page, errs, ignore = /403|Failed to load resource/) {
   return errs;
 }
 
-const wizardReady = p => p.waitForFunction(() => document.querySelector('#wiz .vh'), null, { timeout: 20000 });
+// The app opens on the Presentations dashboard. These helpers leave it the way a person would.
+async function openWizard(p) {
+  await p.waitForSelector('#home:not([hidden]), #wiz:not([hidden])', { timeout: 20000 });
+  if (await p.locator('#wiz').isHidden()) await p.click('#home [data-hnew="wiz"] >> nth=0');
+  await p.waitForSelector('#wiz [data-btr]', { timeout: 20000 });
+}
+const wizardReady = async p => { await openWizard(p); await p.waitForFunction(() => document.querySelector('#wiz .vh'), null, { timeout: 20000 }); };
+// from the dashboard to the editor: back to the open presentation, or a blank one when there is none yet
+async function toEditor(p) {
+  await p.waitForSelector('#home:not([hidden]) .hmh', { timeout: 20000 });
+  const back = p.locator('#home [data-hclose]');
+  if (await back.count()) await back.click(); else await p.click('#home [data-hnew="blank"]');
+  await p.waitForSelector('#home', { state: 'hidden' });
+}
 const deck = p => p.evaluate(() => JSON.parse(localStorage.getItem('designslide.v2')));
 
-module.exports = { ROOT, OUT, serve, launch, localPptx, watchErrors, wizardReady, deck };
+module.exports = { ROOT, OUT, serve, launch, localPptx, watchErrors, openWizard, wizardReady, toEditor, deck };
