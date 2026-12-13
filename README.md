@@ -1,2 +1,50 @@
 # DesignSlide
-Bible Study Presentation Maker
+
+Bible Study Presentation Maker: sermon and Bible study slides with animated transitions and parallax backgrounds.
+
+## How it works
+
+1. Open the app. The **New sermon or Bible study** dialog opens.
+2. Choose a Bible translation.
+3. Choose a passage: type a reference (`John 3:16-21`, `Ps 23`, `1 Cor 13:4-7`) or pick book, chapter and verses.
+4. Add a topic if you like, pick Sermon or Bible study, colours and lettering, then **Create presentation**.
+   The draft has a title, the reading, the scripture split across slides, a key verse, background, points,
+   reflection or discussion questions, application, a prayer and a closing slide. Each slide gets a
+   Bible-themed parallax background (sunrise, cross, dove, harvest, starry night, sea, fire, path,
+   olive branch, clouds, open Bible, mountains) chosen from the words in the passage.
+5. Edit anything: drag, resize and rotate text, shapes and your own photos; change fonts, colours,
+   animations and transitions; add verses from the **Scripture** tab.
+6. Present full screen with speaker notes, or **Export** to PowerPoint (.pptx) or a single .html file that plays anywhere.
+
+When it runs inside Claude, it can also ask Claude to write the message itself: title, big idea, points with speaker
+notes, questions and a prayer. On its own, the draft is built from the passage text.
+
+## Translations included
+
+| ID | Translation | Language |
+| --- | --- | --- |
+| BSB | Berean Standard Bible | English |
+| KJV | King James Version | English |
+| NHEB | New Heart English Bible | English |
+| ASV | American Standard Version | English |
+| BBE | Bible in Basic English | English |
+| DRA | Douay-Rheims (Challoner), with deuterocanonical books | English |
+| RV1909 | Reina-Valera 1909 | Spanish |
+| ABTAG | Ang Biblia 1905 | Tagalog |
+
+All are in the public domain. Text from [scrollmapper/bible_databases](https://github.com/scrollmapper/bible_databases).
+Copyrighted translations (NIV, ESV, NLT, NKJV…) can't be included: choose **Paste my own text** and paste the passage from your Bible app.
+
+## Running it
+
+It is one HTML page plus the `bible/` folder; no build step. Because the page loads the Bible files with `fetch`,
+open it through a web server rather than by double-clicking the file:
+
+```bash
+python3 -m http.server 8000
+```
+
+Then visit http://localhost:8000. To put it online, turn on GitHub Pages for this repository (Settings → Pages → deploy from the `main` branch).
+
+Fonts load from Google Fonts and the PowerPoint exporter loads from jsDelivr, so those need an internet connection.
+In PowerPoint, install Cinzel and Lora (free from Google Fonts) to see the slides in the same lettering.

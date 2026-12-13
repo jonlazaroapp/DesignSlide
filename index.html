@@ -1,0 +1,2131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DesignSlide</title>
+<meta name="claude:search" content="DesignSlide makes sermon and Bible study presentations. Pick a Bible translation and a passage, and it drafts animated slides with the scripture, a key verse, points, questions and a prayer, over Bible-themed parallax backgrounds. Every slide is a free canvas you can edit, then present or export to PowerPoint or HTML.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Syne:wght@600;700;800&family=Montserrat:wght@400;700;800&family=Poppins:wght@400;600;800&family=Outfit:wght@400;600;800&family=Space+Grotesk:wght@400;700&family=Playfair+Display:wght@400;700&family=DM+Serif+Display&family=Fraunces:wght@400;700&family=Lora:wght@400;700&family=Bebas+Neue&family=Anton&family=Archivo+Black&family=Caveat:wght@400;700&family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#e9e9ee,#0e0e12);--panel:light-dark(#ffffff,#18181e);--ink:light-dark(#16161d,#ececf1);
+ --mute:light-dark(#5b5b69,#a0a0ae);--line:light-dark(#dcdce3,#2b2b34);--acc:light-dark(#2433ff,#7f89ff);--soft:light-dark(#f2f2f6,#22222b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+[hidden]{display:none!important}
+
+/* ---------- shell ---------- */
+.app{display:grid;height:100dvh;grid-template-columns:74px 300px minmax(0,1fr);grid-template-rows:58px minmax(0,1fr);grid-template-areas:"top top top" "bar dr main"}
+.app.closed{grid-template-columns:74px 0 minmax(0,1fr)}
+.app.closed .drawer{display:none}
+header{grid-area:top;display:flex;align-items:center;gap:10px;padding:0 14px;background:var(--panel);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font:800 20px/1 Syne,sans-serif;letter-spacing:-.01em;white-space:nowrap}
+.logo svg{width:30px;height:30px}
+#deckName{border:1px solid transparent;background:none;border-radius:8px;padding:7px 10px;font-weight:500;flex:1 1 120px;max-width:280px;font-size:16px}
+#deckName:hover,#deckName:focus{border-color:var(--line);background:var(--soft)}
+.sp{flex:1}
+.btn{height:40px;min-width:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:500;white-space:nowrap}
+.btn:hover{background:var(--soft)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600;padding:0 18px}
+.btn.pri:hover{filter:brightness(1.1)}
+svg.i,.btn svg,.cb svg,.bar svg,.fbar svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+.bar{grid-area:bar;background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:4px;padding:8px 6px}
+.bar button{border:0;background:none;border-radius:12px;padding:9px 0 7px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11.5px;font-weight:500;color:var(--mute)}
+.bar button:hover{background:var(--soft);color:var(--ink)}
+.bar button.on{background:var(--soft);color:var(--acc)}
+.bar svg{width:22px;height:22px}
+
+.drawer{grid-area:dr;background:var(--panel);border-right:1px solid var(--line);overflow:auto;padding:4px 16px 24px}
+.drawer h4{font:600 14px/1.2 Inter,sans-serif;margin:18px 0 10px}
+.tip{font-size:13px;color:var(--mute);margin:6px 0 10px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tt{border:0;background:none;padding:0;text-align:left;font-size:12.5px;color:var(--mute)}
+.tt .tv{margin-bottom:4px}
+.tv{position:relative;aspect-ratio:16/9;border-radius:8px;overflow:hidden;box-shadow:0 1px 3px rgb(0 0 0/.18);transition:transform .2s}
+.tt:hover .tv{transform:translateY(-2px)}
+.tv *{animation:none!important}
+.tadd{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:12px;background:var(--soft);padding:12px 14px;margin-bottom:8px;line-height:1.15}
+.tadd:hover{border-color:var(--acc)}
+.combo{border:1px solid var(--line);border-radius:12px;background:var(--soft);padding:12px;text-align:left;min-height:84px;line-height:1.1}
+.combo:hover{border-color:var(--acc)}
+.combo b{display:block;font-size:22px;margin-bottom:6px;font-weight:inherit}
+.combo span{font-size:12.5px;opacity:.75}
+.shb{aspect-ratio:1;border:1px solid var(--line);border-radius:12px;background:var(--soft);display:grid;place-items:center;padding:16px}
+.shb:hover{border-color:var(--acc)}
+.shb svg,.shb div{width:100%;height:100%;overflow:visible}
+.ast{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;border:0;padding:0;background:var(--soft)}
+.ast img{width:100%;height:100%;object-fit:cover;display:block}
+.ast .x{position:absolute;right:4px;top:4px;width:28px;height:28px;border-radius:50%;background:rgb(0 0 0/.6);color:#fff;display:grid;place-items:center;font-size:16px;line-height:1;opacity:0}
+.ast:hover .x,.ast:focus-within .x{opacity:1}
+@media(pointer:coarse){.ast .x{opacity:1}}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-size:14px}
+.chip:hover{background:var(--soft)}
+.chip.on{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.sw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.swb{height:50px;border-radius:12px;border:2px solid transparent;position:relative;overflow:hidden;font-size:12px;font-weight:600;display:flex;align-items:flex-end;padding:6px 8px}
+.swb i{position:absolute;right:8px;top:8px;width:15px;height:15px;border-radius:50%}
+.swb.on{border-color:var(--ink);box-shadow:0 0 0 2px var(--panel) inset}
+.wide{width:100%;margin-top:10px}
+.drop{border:1.5px dashed var(--line);border-radius:12px;padding:14px;text-align:center;color:var(--mute);font-size:13px;margin-bottom:12px}
+.rowl{display:flex;align-items:center;gap:10px;font-size:14px;margin:10px 0}
+.rowl input[type=range]{flex:1}
+input[type=color]{width:44px;height:36px;border:1px solid var(--line);border-radius:8px;padding:2px;background:var(--panel)}
+
+/* main column */
+.main{grid-area:main;display:flex;flex-direction:column;min-height:0}
+.ctx{display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:8px 12px;background:var(--panel);border-bottom:1px solid var(--line);min-height:56px}
+.ctxl{font-weight:600;margin-right:6px}
+.tip0{font-size:13px;color:var(--mute)}
+.cb{height:38px;min-width:38px;padding:0 9px;border-radius:9px;border:1px solid transparent;background:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:500;font-size:14px;white-space:nowrap}
+.cb:hover{background:var(--soft)}
+.cb.on{background:var(--soft);border-color:var(--line);color:var(--acc)}
+.cs{height:38px;border:1px solid var(--line);border-radius:9px;background:var(--panel);padding:0 8px;font-size:14px;max-width:170px}
+.num{width:60px;height:38px;border:1px solid var(--line);border-radius:9px;text-align:center;font-size:16px;background:var(--panel)}
+.grp{display:inline-flex;align-items:center;gap:2px}
+.sep{width:1px;height:24px;background:var(--line);margin:0 6px}
+.rg{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);padding:0 4px}
+.rg input[type=range]{width:84px}
+.cdot{width:20px;height:20px;border-radius:6px;border:1px solid rgb(127 127 127/.4);flex:none}
+.cdot.ring{background:none;border-width:4px}
+.ca{font-weight:700;border-bottom:4px solid;line-height:1.05;padding:0 2px}
+
+.cvwrap{flex:1;min-height:0;display:grid;place-items:center;padding:28px;overflow:hidden;position:relative}
+.cv{position:relative;touch-action:none;user-select:none;-webkit-user-select:none}
+.vp{position:relative;width:100%;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#000;perspective:1800px;
+ box-shadow:0 24px 50px -18px rgb(10 10 40/.45),0 0 0 1px rgb(0 0 0/.06)}
+.ov{position:absolute;inset:0;pointer-events:none}
+.box,.hov{position:absolute}
+.box{border:2px solid var(--acc);outline:1px solid rgb(255 255 255/.6)}
+.box.multi{border-style:dashed}
+.box.editing{border-style:dotted}
+.hov{border:1.5px solid var(--acc);opacity:.7}
+.h{position:absolute;width:14px;height:14px;background:#fff;border:1.5px solid var(--acc);border-radius:50%;pointer-events:auto;box-shadow:0 1px 3px rgb(0 0 0/.3)}
+.h.nw{left:-8px;top:-8px;cursor:nwse-resize}.h.ne{right:-8px;top:-8px;cursor:nesw-resize}
+.h.sw{left:-8px;bottom:-8px;cursor:nesw-resize}.h.se{right:-8px;bottom:-8px;cursor:nwse-resize}
+.h.n,.h.s{width:24px;height:9px;border-radius:5px;left:calc(50% - 12px);cursor:ns-resize}.h.n{top:-5.5px}.h.s{bottom:-5.5px}
+.h.e,.h.w{width:9px;height:24px;border-radius:5px;top:calc(50% - 12px);cursor:ew-resize}.h.e{right:-5.5px}.h.w{left:-5.5px}
+.h.rot{width:28px;height:28px;left:calc(50% - 14px);bottom:-44px;cursor:grab;display:grid;place-items:center;color:var(--acc)}
+.h.rot svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+@media(pointer:coarse){.h{transform:scale(1.35)}}
+.guide{position:absolute;background:#ff3d8b}
+.guide.v{top:0;bottom:0;width:1px}.guide.h{left:0;right:0;height:1px}
+.marq{position:absolute;border:1px solid var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent)}
+.cv.drag .vp{outline:3px dashed var(--acc);outline-offset:4px}
+.notes{padding:0 16px 10px}
+.notes textarea{width:100%;min-height:80px;border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:10px 12px;font-size:16px;resize:vertical}
+
+.film{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--panel);border-top:1px solid var(--line)}
+.fbar{display:flex;gap:4px;flex:none}
+.fthumbs{display:flex;gap:10px;overflow-x:auto;padding:6px 4px;flex:1;align-items:center}
+.ft{flex:none;width:136px;border:0;background:none;padding:0;position:relative}
+.ft .tv{outline:2px solid transparent;outline-offset:2px}
+.ft.on .tv{outline-color:var(--acc)}
+.ft .n{position:absolute;left:6px;bottom:4px;font-size:11px;font-weight:600;color:#fff;background:rgb(0 0 0/.45);border-radius:6px;padding:0 6px}
+.ft.dropt .tv{outline:2px dashed var(--mute)}
+.ft.add{width:60px;height:77px;border:1.5px dashed var(--line);border-radius:8px;font-size:24px;color:var(--mute)}
+.ft.add:hover{border-color:var(--acc);color:var(--acc)}
+
+#pop{position:fixed;z-index:45;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;width:272px;box-shadow:0 18px 40px -12px rgb(0 0 0/.35)}
+#pop h5{margin:2px 0 8px;font-size:12.5px;font-weight:600;color:var(--mute)}
+.sws{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.sws button{aspect-ratio:1;border-radius:7px;border:1px solid rgb(127 127 127/.35);padding:0}
+.sws button.on{outline:2px solid var(--acc);outline-offset:1px}
+.sws .none{background:linear-gradient(135deg,transparent 45%,#e0245e 45%,#e0245e 55%,transparent 55%),var(--panel)}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.pgrid button{height:38px;border:1px solid var(--line);border-radius:9px;background:var(--soft);font-size:13px}
+.pgrid button:hover{border-color:var(--acc)}
+.menu{position:absolute;right:0;top:48px;z-index:30;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:6px;width:270px;box-shadow:0 18px 40px -12px rgb(0 0 0/.35)}
+.menu button{display:block;width:100%;text-align:left;border:0;background:none;border-radius:10px;padding:10px 12px}
+.menu button:hover{background:var(--soft)}
+.menu small{display:block;color:var(--mute);font-size:13px}
+.expw{position:relative}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);z-index:60;background:#16161d;color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.3s;max-width:calc(100% - 32px)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:820px){
+ .app,.app.closed{height:auto;min-height:100dvh;grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"top" "bar" "dr" "main"}
+ header{position:sticky;top:0;z-index:20;flex-wrap:wrap;padding:8px 10px;row-gap:6px}
+ .bar{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:6px}
+ .bar button{flex:1 0 60px}
+ .drawer{max-height:44vh;border-right:0;border-bottom:1px solid var(--line)}
+ .cvwrap{padding:14px 12px 54px}
+ .film{flex-wrap:wrap}
+ .fthumbs{flex-basis:100%;order:2}
+ .ft{width:112px}
+}
+@media(max-width:560px){#deckName{order:5;max-width:none;flex-basis:100%}.btn .lbl{display:none}.logo span{display:none}}
+
+/* ---------- slides ---------- */
+.slide{position:absolute;inset:0;overflow:hidden;container-type:size;background:var(--bg);color:var(--ink);font-family:Inter,sans-serif;backface-visibility:hidden}
+.bg{position:absolute;inset:0;pointer-events:none}
+.layer{position:absolute;inset:-7%;will-change:transform;
+ transform:translate3d(calc(var(--mx,0) * var(--d) * -3.4cqw),calc(var(--my,0) * var(--d) * -3.4cqh),0)}
+.inner,.inner svg{position:absolute;inset:0;width:100%;height:100%}
+.blur .inner{filter:blur(3.5cqw)}
+.blur2 .inner{filter:blur(1.2cqw)}
+.ph{width:100%;height:100%;object-fit:cover;display:block}
+.scrim{position:absolute;inset:0;background:var(--bg)}
+.tx sup.vn{font-size:.52em;vertical-align:.75em;line-height:0;font-weight:700;opacity:.72;margin-right:.1em;letter-spacing:0}
+.fl{animation:fl 11s ease-in-out infinite alternate}
+.f2{animation-duration:14s;animation-direction:alternate-reverse}
+.spin{transform-origin:1250px 450px;animation:spin 60s linear infinite}
+@keyframes fl{to{transform:translate(24px,-34px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.content{position:absolute;inset:0}
+.el{position:absolute;transform:translate3d(calc(var(--mx,0) * var(--d,0) * -2.6cqw),calc(var(--my,0) * var(--d,0) * -2.6cqh),0) rotate(var(--r,0deg))}
+.eli{width:100%;height:100%}
+.tx{white-space:pre-wrap;overflow-wrap:break-word;outline:none}
+.tx.editing{cursor:text;user-select:text;-webkit-user-select:text;caret-color:currentColor}
+.lst{margin:0;padding:0;list-style:none;display:grid;gap:.45em}
+.lst li{display:flex;gap:.7em;align-items:baseline}
+.lst li::before{content:"";flex:none;width:.42em;height:.42em;border-radius:50%;background:var(--ac);transform:translateY(-.12em)}
+.hl{padding:.06em .28em;border-radius:.18em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.shp{width:100%;height:100%;display:block;overflow:visible}
+.imw{width:100%;height:100%;overflow:hidden}
+.imw img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.miss{width:100%;height:100%;background:repeating-linear-gradient(45deg,rgb(127 127 127/.25) 0 10px,rgb(127 127 127/.12) 10px 20px)}
+.w{display:inline-block;white-space:nowrap}
+.ch{display:inline-block}
+
+/* element animations */
+.anim .an{opacity:0}
+.anim.play .an{animation:var(--k) .95s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i) * 130ms + var(--t0,200ms))}
+.A-rise{--k:aRise}.A-blur{--k:aBlur}.A-scale{--k:aScale}.A-slide{--k:aLeft}.A-pop{--k:aPop}.A-letters{--k:aRise}
+.anim .eli.A-letters{opacity:1!important;animation:none!important}
+.anim .A-letters .ch{opacity:0}
+.anim.play .A-letters .ch{animation:aChar .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i) * 130ms + var(--j) * 30ms + var(--t0,200ms))}
+@keyframes aRise{from{opacity:0;transform:translateY(5cqh)}to{opacity:1;transform:none}}
+@keyframes aBlur{from{opacity:0;filter:blur(1.6cqw);transform:scale(1.05)}to{opacity:1;filter:blur(0);transform:none}}
+@keyframes aScale{from{opacity:0;transform:scale(.72)}to{opacity:1;transform:none}}
+@keyframes aLeft{from{opacity:0;transform:translateX(-7cqw)}to{opacity:1;transform:none}}
+@keyframes aPop{0%{opacity:0;transform:scale(.4)}60%{opacity:1;transform:scale(1.08)}100%{opacity:1;transform:none}}
+@keyframes aChar{from{opacity:0;transform:translateY(.6em) rotate(10deg)}to{opacity:1;transform:none}}
+
+/* slide transitions */
+.in,.out{animation-duration:1s;animation-timing-function:cubic-bezier(.75,0,.2,1);animation-fill-mode:both}
+.in-fade{animation-name:tFadeIn}
+.in-slide{animation-name:tSlideIn}.out-slide{animation-name:tSlideOut}
+.in-zoom{animation-name:tZoomIn}.out-zoom{animation-name:tZoomOut}
+.in-flip{animation-name:tFlipIn}.out-flip{animation-name:tFlipOut}
+.in-curtain{animation-name:tCurtain}.out-curtain{animation-name:tDim}
+.in-wipe{animation-name:tWipe}.out-wipe{animation-name:tDim}
+.in-parallax{animation-name:tSlideIn;animation-duration:1.2s}.out-parallax{animation-name:tParOut;animation-duration:1.2s}
+.in-parallax .inner{animation:pLayerIn 1.2s cubic-bezier(.75,0,.2,1) both}
+.out-parallax .inner{animation:pLayerOut 1.2s cubic-bezier(.75,0,.2,1) both}
+.in-parallax .content{animation:pContentIn 1.2s cubic-bezier(.75,0,.2,1) both}
+.in-parallax .fl,.out-parallax .fl{animation-play-state:paused}
+@keyframes tFadeIn{from{opacity:0}}
+@keyframes tSlideIn{from{transform:translateX(calc(var(--dir) * 100%))}}
+@keyframes tSlideOut{to{transform:translateX(calc(var(--dir) * -35%));filter:brightness(.5)}}
+@keyframes tParOut{to{transform:translateX(calc(var(--dir) * -100%))}}
+@keyframes pLayerIn{from{transform:translateX(calc(var(--dir) * var(--d) * 70%))}}
+@keyframes pLayerOut{to{transform:translateX(calc(var(--dir) * var(--d) * -70%))}}
+@keyframes pContentIn{from{transform:translateX(calc(var(--dir) * 45%))}}
+@keyframes tZoomIn{from{opacity:0;transform:scale(1.35)}}
+@keyframes tZoomOut{to{opacity:0;transform:scale(.8)}}
+@keyframes tFlipIn{from{transform:translateX(calc(var(--dir) * 50%)) rotateY(calc(var(--dir) * -80deg));opacity:0}}
+@keyframes tFlipOut{to{transform:translateX(calc(var(--dir) * -50%)) rotateY(calc(var(--dir) * 80deg));opacity:0}}
+@keyframes tCurtain{from{clip-path:circle(0% at 50% 50%)}to{clip-path:circle(75% at 50% 50%)}}
+@keyframes tWipe{from{clip-path:inset(0 calc(50% - var(--dir) * 50%) 0 calc(50% + var(--dir) * 50%))}to{clip-path:inset(0)}}
+@keyframes tDim{to{filter:brightness(.55);transform:scale(.97)}}
+
+/* ---------- present ---------- */
+#pres{position:fixed;inset:0;z-index:50;background:#000;display:none;cursor:none}
+#pres.on{display:block}
+#pres.cur{cursor:default}
+#pres .pvp{position:absolute;inset:0;perspective:2000px}
+.pbar{position:absolute;left:0;top:0;height:4px;background:#fff;opacity:.85;z-index:3;transition:width .8s cubic-bezier(.75,0,.2,1)}
+.pctl{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);display:flex;gap:6px;align-items:center;z-index:3;
+ background:rgb(10 10 16/.55);backdrop-filter:blur(12px);color:#fff;border-radius:999px;padding:6px;opacity:0;transition:opacity .3s}
+#pres.cur .pctl{opacity:1}
+.pctl button{width:44px;height:44px;border-radius:50%;border:0;background:none;color:#fff;display:grid;place-items:center}
+.pctl button:hover{background:rgb(255 255 255/.15)}
+.pctl button.on{background:rgb(255 255 255/.22)}
+.pctl svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pctl span{font-size:14px;padding:0 8px;font-variant-numeric:tabular-nums}
+.pnotes{position:absolute;left:20px;right:20px;bottom:86px;max-width:760px;margin:auto;z-index:3;display:none;white-space:pre-wrap;
+ background:rgb(10 10 16/.8);backdrop-filter:blur(12px);color:#fff;border-radius:16px;padding:16px 20px;font-size:18px;line-height:1.5;max-height:40vh;overflow:auto;cursor:default}
+#pres.notes .pnotes{display:block}
+.player .app{display:none}.player #pexit{display:none}
+
+/* ---------- scripture + sermon dialog ---------- */
+.fld{width:100%;border:1px solid var(--line);background:var(--soft);border-radius:10px;padding:9px 11px;font-size:14.5px}
+select.fld{padding:8px 8px}
+textarea.fld{resize:vertical;line-height:1.45}
+.fld:focus{border-color:var(--acc);outline:none}
+.bsel{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-top:8px}
+.bsel label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--mute);font-weight:500}
+.bsel label:first-child{grid-column:1/-1}
+.bsel{grid-template-columns:repeat(3,minmax(0,1fr))}
+.bnote{font-size:12.5px;color:var(--mute);min-height:2px}
+.bnote span{display:block;margin-top:5px}
+.vprev{margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;max-height:240px;overflow:auto;font:14px/1.55 Lora,Georgia,serif;background:var(--panel)}
+.vprev:empty{display:none}
+.vprev p{margin:0 0 6px}
+.vprev sup{font:700 10px Inter,sans-serif;color:var(--acc);margin-right:3px}
+.vh{font:13px Inter,sans-serif;margin-bottom:6px;position:sticky;top:-10px;background:var(--panel);padding:4px 0}
+.vh span{color:var(--mute);float:right}
+.ck{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:14px 0 4px}
+.ck input{margin-top:3px;width:17px;height:17px;accent-color:var(--acc);flex:none}
+.swb.auto{background:conic-gradient(from 200deg,#24123f,#f3d9b1,#2e3a20,#0e6b70,#3b1f2b,#24123f);color:#fff;text-shadow:0 1px 3px rgb(0 0 0/.6);grid-column:span 3;height:42px}
+#wiz{position:fixed;inset:0;z-index:60;background:rgb(10 10 16/.55);backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px}
+.wz{background:var(--panel);border-radius:20px;width:min(1040px,100%);max-height:calc(100dvh - 40px);display:flex;flex-direction:column;box-shadow:0 30px 80px -20px rgb(0 0 0/.5);overflow:hidden}
+.wzh{display:flex;gap:16px;align-items:flex-start;padding:22px 24px 6px}
+.wzh>div{flex:1}
+.wzh h2{margin:0;font:800 26px/1.15 Syne,sans-serif;letter-spacing:-.01em}
+.wzh p{margin:6px 0 0;color:var(--mute);font-size:14.5px}
+.wzb{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;padding:0 24px 16px;overflow:auto}
+.wzb h4{font:600 14px/1.2 Inter,sans-serif;margin:18px 0 9px;display:flex;align-items:center;gap:8px}
+.wzb h4 b{width:22px;height:22px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:12px}
+.wzb h4 small{color:var(--mute);font-weight:400}
+.wzf{display:flex;gap:10px;align-items:center;justify-content:flex-end;padding:14px 24px;border-top:1px solid var(--line)}
+.wzf .tip0{flex:1}
+.wz .vprev{max-height:300px}
+body.wzon{overflow:hidden}
+@media(max-width:760px){.wzb{grid-template-columns:1fr;gap:0}#wiz{padding:0}.wz{max-height:100dvh;height:100dvh;border-radius:0}}
+@media(prefers-reduced-motion:reduce){
+ .fl,.spin,.anim.play .an,.anim.play .A-letters .ch{animation:none!important;opacity:1!important}
+ .in,.out,.in .inner,.out .inner,.in .content{animation-duration:1ms!important}
+}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+ <header>
+  <div class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="9" width="20" height="14" rx="3" fill="#ff6a55"/><rect x="7" y="6" width="20" height="14" rx="3" fill="#2433ff" opacity=".9"/><rect x="11" y="12" width="19" height="14" rx="3" fill="#f7c948" opacity=".92"/></svg><span>DesignSlide</span></div>
+  <input id="deckName" aria-label="Deck name" value="Untitled deck">
+  <div class="sp"></div>
+  <button class="btn" id="undo" title="Undo (Ctrl+Z)" aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></button>
+  <button class="btn" id="redo" title="Redo (Ctrl+Shift+Z)" aria-label="Redo"><svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/></svg></button>
+  <button class="btn" id="sermon" title="Make a sermon or Bible study from a passage"><svg viewBox="0 0 24 24"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5zM5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/><path d="M12 6.5v7M9.5 9h5"/></svg><span class="lbl">New sermon</span></button>
+  <div class="expw" id="expw" hidden>
+   <button class="btn" id="exp" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span class="lbl">Export</span></button>
+   <div class="menu" id="menu" hidden>
+    <button id="xPptx">PowerPoint (.pptx)<small>Editable text, opens in Keynote and Google Slides</small></button>
+    <button id="xHtml">Presentation file (.html)<small>Plays with every animation in any browser</small></button>
+   </div>
+  </div>
+  <button class="btn pri" id="present"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="currentColor"/></svg><span class="lbl">Present</span></button>
+ </header>
+
+ <nav class="bar" id="bar" aria-label="Tools"></nav>
+ <aside class="drawer" id="drawer"></aside>
+
+ <main class="main">
+  <div class="ctx" id="ctx"></div>
+  <div class="cvwrap" id="cvwrap">
+   <div class="cv" id="cv">
+    <div class="vp" id="stage"></div>
+    <div class="ov" id="ov"></div>
+   </div>
+  </div>
+  <div class="notes" id="notesP" hidden><textarea id="f-notes" aria-label="Speaker notes" placeholder="Speaker notes. Only you see these; press N while presenting."></textarea></div>
+  <div class="film">
+   <div class="fbar">
+    <button class="cb" id="notesBtn" title="Speaker notes"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"/></svg><span>Notes</span></button>
+    <button class="cb" id="fdup" title="Duplicate slide" aria-label="Duplicate slide"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button>
+    <button class="cb" id="fdel" title="Delete slide" aria-label="Delete slide"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>
+   </div>
+   <div class="fthumbs" id="fthumbs"></div>
+  </div>
+ </main>
+</div>
+<input type="file" id="file" accept="image/*" multiple hidden>
+<div id="pop" hidden></div>
+
+<div id="pres" role="dialog" aria-label="Presentation">
+ <div class="pbar" id="pbar"></div>
+ <div class="pvp" id="pvp"></div>
+ <div class="pnotes" id="pnotes"></div>
+ <div class="pctl">
+  <button id="pprev" aria-label="Previous slide"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
+  <span id="pcount">1 / 1</span>
+  <button id="pnext" aria-label="Next slide"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+  <button id="pnote" aria-label="Speaker notes (N)" title="Speaker notes (N)"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"/></svg></button>
+  <button id="pfs" aria-label="Full screen (F)" title="Full screen (F)"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  <button id="pexit" aria-label="Exit presentation"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+ </div>
+</div>
+<div id="wiz" hidden>
+ <div class="wz" role="dialog" aria-modal="true" aria-labelledby="wzT">
+  <div class="wzh"><div><h2 id="wzT">New sermon or Bible study</h2><p>Choose a translation and a passage. DesignSlide drafts the slides, and you can change everything afterwards.</p></div>
+   <button class="cb" data-wclose aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="wzb">
+   <section data-broot>
+    <h4><b>1</b>Bible translation</h4><div data-bx="tr"></div>
+    <h4><b>2</b>Passage</h4><input class="fld" data-bref aria-label="Bible reference">
+    <div class="bnote" data-bx="note"></div><div data-bx="sel"></div><div data-bx="paste"></div>
+    <div class="vprev" data-bx="prev"></div>
+   </section>
+   <section>
+    <h4><b>3</b>Topic or title <small>optional</small></h4><input class="fld" id="wTopic" maxlength="160" placeholder="e.g. Love that gives everything">
+    <div id="wOpts"></div>
+   </section>
+  </div>
+  <div class="wzf"><span id="wStat" class="tip0" role="status"></span><button class="btn" data-wstop hidden>Stop</button><button class="btn pri" data-wgo>Create presentation</button></div>
+ </div>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const HEAD0 = document.head.innerHTML, BODY0 = document.body.innerHTML;
+const PLAYER = !!window.DS_DECK;
+let toastT;
+function toast(msg, ms = 3200){ const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastT); if (ms) toastT = setTimeout(() => t.classList.remove('on'), ms); }
+const uid = () => Math.random().toString(36).slice(2, 10);
+const IDRE = /^[a-z0-9]{1,16}$/;
+const IMGRE = /^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$/;
+const HEX = /^#[0-9a-fA-F]{6}$/;
+const has = (o, k) => typeof k === 'string' && Object.hasOwn(o, k);
+const num = (v, d, lo = -1e6, hi = 1e6) => { v = Number(v); return Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : d; };
+const r1 = v => Math.round(v * 10) / 10;
+
+/* ================= design data ================= */
+const THEMES = {
+ midnight:{name:'Midnight',bg:'#0d1030',c1:'#262e86',c2:'#070920',c3:'#ffd9c9',ac:'#ff6a55',ink:'#f4f3ff'},
+ ultra:{name:'Ultramarine',bg:'#2433ff',c1:'#4b58ff',c2:'#1520b8',c3:'#ffd1c7',ac:'#ffd1c7',ink:'#ffffff'},
+ coral:{name:'Coral',bg:'#ff6b57',c1:'#ff8d7c',c2:'#d9412f',c3:'#fff1ec',ac:'#1b1fa8',ink:'#1a0b08'},
+ paper:{name:'Paper',bg:'#f5f4f0',c1:'#e3e1d9',c2:'#cfccc0',c3:'#2433ff',ac:'#2433ff',ink:'#15151a'},
+ lagoon:{name:'Lagoon',bg:'#0e6b70',c1:'#17888d',c2:'#084549',c3:'#bdeae6',ac:'#f7c948',ink:'#ffffff'},
+ blush:{name:'Blush',bg:'#f8d9d2',c1:'#f2bdb1',c2:'#e39b8c',c3:'#ffffff',ac:'#7a1f3d',ink:'#3a0d1d'},
+ forest:{name:'Pine',bg:'#14342b',c1:'#1f4d3f',c2:'#0b211b',c3:'#e9f0d8',ac:'#ffb347',ink:'#f3f6ec'},
+ sun:{name:'Sunbeam',bg:'#ffd23f',c1:'#ffe27a',c2:'#f5b700',c3:'#ffffff',ac:'#d7263d',ink:'#1d1a12'},
+ ink:{name:'Ink',bg:'#121214',c1:'#26262b',c2:'#060607',c3:'#e9e9ee',ac:'#ff4f79',ink:'#f5f5f7'},
+ royal:{name:'Royal',bg:'#24123f',c1:'#3d2266',c2:'#12081f',c3:'#f6dfa4',ac:'#e8b64c',ink:'#fbf5ea'},
+ dawn:{name:'Dawn',bg:'#f3d9b1',c1:'#ebc189',c2:'#b9773c',c3:'#fffaf0',ac:'#8f2f14',ink:'#2b1a10'},
+ parch:{name:'Parchment',bg:'#efe4cf',c1:'#e2d3b4',c2:'#bfa47a',c3:'#6b4320',ac:'#8c2f1b',ink:'#2a1d12'},
+ olive:{name:'Olive',bg:'#2e3a20',c1:'#46582f',c2:'#18200f',c3:'#efe6c8',ac:'#d9a441',ink:'#f6f2e4'},
+ dusk:{name:'Dusk',bg:'#3b1f2b',c1:'#5e2f40',c2:'#1f0f17',c3:'#ffc9a3',ac:'#ff8a5c',ink:'#fff2ea'}
+};
+const TOKENS = {ink:'Text',ac:'Accent',c1:'Soft',c2:'Deep',c3:'Light',bg:'Background'};
+const PALETTE = ['#ffffff','#d9d9de','#8a8a96','#16161d','#000000','#ff5a4e','#ff8a3d','#f7c948','#3ec28f','#0e8a6a','#17a2b8','#2433ff','#7a5cff','#e84393','#7a1f3d','#5c3b1e'];
+const FONTS = ['Cinzel','Syne','Inter','Montserrat','Poppins','Outfit','Space Grotesk','Playfair Display','DM Serif Display','Fraunces','Lora','Bebas Neue','Anton','Archivo Black','Caveat'];
+const ANIMS = {none:'None',rise:'Rise',blur:'Blur in',scale:'Scale',pop:'Pop',slide:'Slide in',letters:'Letters'};
+const TRANS = {parallax:'Parallax',slide:'Slide',zoom:'Zoom',flip:'Flip',curtain:'Curtain',wipe:'Wipe',fade:'Fade',none:'None'};
+const FILTERS = {none:'none',mono:'grayscale(1) contrast(1.1)',warm:'sepia(.35) saturate(1.3)',cool:'hue-rotate(-12deg) saturate(1.1) brightness(1.05)',vivid:'saturate(1.6) contrast(1.1)',fade:'contrast(.85) brightness(1.1) saturate(.75)'};
+const FILTERS_L = {none:'Original',mono:'Mono',warm:'Warm',cool:'Cool',vivid:'Vivid',fade:'Faded'};
+const SCENES_L = {rays:'Sunrise',cross:'Cross',dove:'Dove',wheat:'Harvest',stars:'Starry night',sea:'Sea',fire:'Fire',path:'Path',olive:'Olive branch',clouds:'Clouds',book:'Open Bible',peaks:'Mountains',waves:'Waves',orbs:'Orbs',rings:'Rings',grid:'Grid',none:'None'};
+function starPath(){ let d = ''; for (let k = 0; k < 10; k++){ const r = k % 2 ? 21 : 50, a = -Math.PI / 2 + k * Math.PI / 5; d += (k ? 'L' : 'M') + (50 + r * Math.cos(a)).toFixed(1) + ' ' + (50 + r * Math.sin(a)).toFixed(1); } return d + 'Z'; }
+const SHAPES = {
+ rect:{n:'Square',box:1}, rounded:{n:'Rounded',box:1,r:48}, circle:{n:'Circle',box:1,round:1}, ring:{n:'Ring',box:1,round:1,ring:1},
+ triangle:{n:'Triangle',d:'M50 0L100 100H0Z'}, diamond:{n:'Diamond',d:'M50 0L100 50L50 100L0 50Z'}, star:{n:'Star',d:starPath()},
+ hexagon:{n:'Hexagon',d:'M25 0H75L100 50L75 100H25L0 50Z'}, arrow:{n:'Arrow',d:'M0 35H62V8L100 50L62 92V65H0Z',ar:2},
+ heart:{n:'Heart',d:'M50 92C20 70 0 52 0 30C0 12 14 2 28 2C40 2 47 9 50 16C53 9 60 2 72 2C86 2 100 12 100 30C100 52 80 70 50 92Z'},
+ blob:{n:'Blob',d:'M50 2C75 2 98 20 96 50C94 80 74 98 48 97C22 96 3 78 4 50C5 22 25 2 50 2Z'},
+ speech:{n:'Speech',d:'M8 4H92Q98 4 98 10V64Q98 70 92 70H40L20 94L24 70H8Q2 70 2 64V10Q2 4 8 4Z',ar:1.3},
+ line:{n:'Line',d:'M0 50H100',line:1}
+};
+const col = (c, d = 'var(--ink)') => has(TOKENS, c) ? `var(--${c})` : HEX.test(c || '') ? c : c === 'none' ? 'transparent' : d;
+const hexOf = (c, t, d = '#000000') => has(TOKENS, c) ? t[c] : HEX.test(c || '') ? c : d;
+const cc = (c, d) => (has(TOKENS, c) || HEX.test(c || '') || c === 'none') ? c : d;
+
+/* ---- parallax scenes: [depth, svg, class] ---- */
+const rnd = seed => () => (seed = seed * 16807 % 2147483647) / 2147483647;
+const F = (c, o = 1) => `style="fill:var(--${c});opacity:${o}"`;
+const S = (c, w, o = 1) => `style="fill:none;stroke:var(--${c});stroke-width:${w};opacity:${o}"`;
+function ridge(y, amp, seed, step){
+ const r = rnd(seed); let d = `M-200 1000 L-200 ${y}`, k = 0;
+ for (let x = -200; x <= 1800; x += step) d += ` L${x} ${Math.round(y - (k++ % 2 ? r() * amp : r() * amp * .3))}`;
+ return d + ' L1800 1000Z';
+}
+function wave(y, amp, n){
+ const w = 2000 / n; let d = `M-200 ${y}`;
+ for (let k = 0; k < n; k++){ const x = -200 + k * w; d += ` C${x + w * .33} ${y - amp} ${x + w * .66} ${y + amp} ${x + w} ${y}`; }
+ return d + ' L1800 1000 L-200 1000Z';
+}
+const dots = (pts, c, o) => pts.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" ${F(c, o)}/>`).join('');
+const SCENES = {
+ none: () => [],
+ peaks: () => [
+  [.15, `<circle class="fl" cx="1160" cy="250" r="105" ${F('c3', .9)}/>` + dots([[300,140,3],[520,90,2],[760,200,3],[1420,120,2],[960,80,2]], 'c3', .8), ''],
+  [.35, `<path d="${ridge(600, 210, 7, 90)}" ${F('c1', .6)}/>`, ''],
+  [.65, `<path d="${ridge(730, 170, 21, 120)}" ${F('c1', 1)}/>`, ''],
+  [1, `<path d="${ridge(880, 110, 5, 160)}" ${F('c2', .95)}/>`, '']],
+ waves: () => [
+  [.15, `<circle class="fl" cx="400" cy="300" r="170" ${F('c3', .45)}/>`, 'blur2'],
+  [.4, `<path d="${wave(600, 40, 4)}" ${F('c1', .55)}/>`, ''],
+  [.7, `<path d="${wave(710, 55, 5)}" ${F('c1', 1)}/>`, ''],
+  [1, `<path d="${wave(820, 45, 6)}" ${F('c2', .9)}/>`, '']],
+ orbs: () => [
+  [.2, `<circle class="fl" cx="1200" cy="220" r="390" ${F('c1', 1)}/>`, 'blur'],
+  [.55, `<circle class="fl f2" cx="260" cy="740" r="240" ${F('ac', .5)}/><circle class="fl" cx="1470" cy="800" r="130" ${F('c3', .35)}/>`, 'blur2'],
+  [1, dots([[180,160,14],[1340,520,22],[820,820,10],[600,120,8],[1520,260,12]], 'c3', .75), '']],
+ rings: () => [
+  [.2, [1,2,3,4,5,6].map(k => `<circle cx="1250" cy="450" r="${k * 115}" ${S('c1', 3, .9)}/>`).join(''), ''],
+  [.55, `<g class="spin"><circle cx="1250" cy="450" r="345" ${S('ac', 14, .85)} stroke-dasharray="380 1800" stroke-linecap="round"/></g>`, ''],
+  [1, dots([[1250,450,26],[880,180,10],[1560,760,14],[300,780,9]], 'c3', .85), '']],
+ grid: () => {
+  let g = ''; for (let x = -200; x <= 1800; x += 100) g += `<path d="M${x} -100V1000" ${S('c1', 2, .7)}/>`;
+  for (let y = -100; y <= 1000; y += 100) g += `<path d="M-200 ${y}H1800" ${S('c1', 2, .7)}/>`;
+  return [[.2, g, ''],
+   [.55, `<rect class="fl" x="1080" y="160" width="300" height="300" ${S('ac', 8, .8)} transform="rotate(12 1230 310)"/><rect class="fl f2" x="180" y="600" width="180" height="180" ${S('ac', 6, .6)} transform="rotate(-10 270 690)"/>`, ''],
+   [1, `<rect x="1400" y="620" width="70" height="70" ${F('c3', .85)}/><rect x="300" y="200" width="44" height="44" ${F('c3', .85)}/><rect x="880" y="800" width="30" height="30" ${F('ac', .9)}/>`, '']];
+ }
+ ,
+ /* ---- Bible scenes ---- */
+ rays: () => {
+  let r = ''; for (let k = 0; k < 18; k++){ const a = Math.PI * (k / 17), a2 = a + .06;
+   r += `<path d="M800 740 L${800 - Math.cos(a) * 1500} ${740 - Math.sin(a) * 1500} L${800 - Math.cos(a2) * 1500} ${740 - Math.sin(a2) * 1500}Z" ${F('c3', .1)}/>`; }
+  return [[.1, r, ''], [.2, `<circle cx="800" cy="745" r="190" ${F('c3', .85)}/>`, 'blur2'],
+   [.55, `<path d="${wave(690, 26, 2)}" ${F('c1', .95)}/>`, ''], [1, `<path d="${wave(800, 38, 3)}" ${F('c2', 1)}/>`, '']];
+ },
+ cross: () => {
+  const X = (x, y, s, o) => `<rect x="${x - 12 * s}" y="${y}" width="${24 * s}" height="${300 * s}" ${F('c2', o)}/><rect x="${x - 85 * s}" y="${y + 70 * s}" width="${170 * s}" height="${22 * s}" ${F('c2', o)}/>`;
+  return [[.12, `<circle class="fl" cx="1150" cy="330" r="260" ${F('c3', .4)}/>`, 'blur2'],
+   [.25, dots([[240,120,3],[460,210,2],[700,90,2],[1500,140,3],[1380,300,2],[160,330,2]], 'c3', .8), ''],
+   [.5, `<path d="M-200 1000 L-200 780 Q500 650 1150 585 Q1500 620 1800 720 L1800 1000Z" ${F('c1', 1)}/>` + X(1150, 300, 1, 1) + X(975, 455, .55, .85) + X(1325, 462, .55, .85), ''],
+   [1, `<path d="${wave(870, 26, 3)}" ${F('c2', .95)}/>`, '']];
+ },
+ dove: () => {
+  const cl = (x, y, s, o) => `<g ${F('c3', o)}><circle cx="${x}" cy="${y}" r="${60 * s}"/><circle cx="${x + 70 * s}" cy="${y - 30 * s}" r="${80 * s}"/><circle cx="${x + 160 * s}" cy="${y}" r="${62 * s}"/><rect x="${x}" y="${y}" width="${160 * s}" height="${60 * s}"/></g>`;
+  let fan = ''; for (let k = -3; k <= 3; k++) fan += `<path d="M1270 230 L${1270 + k * 260 - 80} 1000 L${1270 + k * 260 + 80} 1000Z" ${F('c3', .06)}/>`;
+  return [[.12, cl(200, 260, 1.2, .25) + cl(1250, 720, 1.5, .2), 'blur2'], [.4, fan, ''],
+   [.7, `<g class="fl"><path transform="translate(1150 95) scale(1.25)" d="M20 110 C60 100 90 95 110 80 C120 40 150 10 200 0 C175 30 162 60 152 86 C172 86 190 96 200 110 C172 112 150 118 130 130 C110 150 80 160 40 150 L0 165 L14 140 C4 130 9 118 20 110Z" ${F('c3', .95)}/></g>`, ''],
+   [1, dots([[300,700,6],[620,180,4],[1500,560,5],[880,800,4]], 'c3', .6), '']];
+ },
+ wheat: () => {
+  const r = rnd(41); let st = '';
+  for (let x = -160; x < 1760; x += 34 + r() * 30){
+   const top = 560 + r() * 180, lean = (r() - .5) * 60, c = r() > .7 ? 'c2' : 'c1';
+   st += `<path d="M${x} 1000 Q${x + lean * .3} ${top + 200} ${x + lean} ${top}" ${S(c, 4)}/>`;
+   for (let k = 0; k < 6; k++){ const yy = top + k * 22, xx = x + lean * (1 - k * .05);
+    st += `<ellipse cx="${xx - 9}" cy="${yy + 6}" rx="7" ry="17" transform="rotate(-28 ${xx - 9} ${yy + 6})" ${F(c, 1)}/><ellipse cx="${xx + 9}" cy="${yy + 6}" rx="7" ry="17" transform="rotate(28 ${xx + 9} ${yy + 6})" ${F(c, 1)}/>`; }
+  }
+  return [[.12, `<circle class="fl" cx="1230" cy="270" r="125" ${F('c3', .9)}/>`, ''], [.35, `<path d="${wave(700, 18, 3)}" ${F('c1', .55)}/>`, ''], [1, st, '']];
+ },
+ stars: () => {
+  const r = rnd(9); let s1 = '', s2 = '';
+  for (let k = 0; k < 110; k++) s1 += `<circle cx="${Math.round(r() * 1800 - 100)}" cy="${Math.round(r() * 780)}" r="${(r() * 2.4 + .6).toFixed(1)}" ${F('c3', (.35 + r() * .6).toFixed(2))}/>`;
+  for (const [x, y, z] of [[1180,210,1.2],[420,160,.8],[860,330,.6],[1450,420,.7],[250,480,.5]])
+   s2 += `<path d="M${x} ${y - 40 * z} Q${x + 6 * z} ${y - 6 * z} ${x + 40 * z} ${y} Q${x + 6 * z} ${y + 6 * z} ${x} ${y + 40 * z} Q${x - 6 * z} ${y + 6 * z} ${x - 40 * z} ${y} Q${x - 6 * z} ${y - 6 * z} ${x} ${y - 40 * z}Z" ${F('c3', .95)}/>`;
+  return [[.1, s1, ''], [.25, `<ellipse cx="800" cy="300" rx="900" ry="140" transform="rotate(-14 800 300)" ${F('c1', .55)}/>`, 'blur'], [.45, `<g class="fl">${s2}</g>`, ''],
+   [1, `<path d="${ridge(830, 70, 3, 150)}" ${F('c2', 1)}/>`, '']];
+ },
+ sea: () => [
+  [.12, `<circle cx="1180" cy="300" r="120" ${F('c3', .85)}/><rect x="1120" y="470" width="120" height="8" rx="4" ${F('c3', .4)}/><rect x="1150" y="500" width="60" height="6" rx="3" ${F('c3', .3)}/>`, ''],
+  [.35, `<path d="${wave(560, 22, 5)}" ${F('c1', .5)}/>`, ''],
+  [.55, `<g class="fl"><path d="M960 580 L1180 580 L1145 625 L1000 625Z" ${F('c2', 1)}/><rect x="1066" y="380" width="6" height="200" ${F('c2', 1)}/><path d="M1076 392 L1076 570 L1160 570Z" ${F('c3', .9)}/><path d="M1062 410 L1062 570 L995 570Z" ${F('c3', .7)}/></g>`, ''],
+  [.75, `<path d="${wave(680, 40, 5)}" ${F('c1', 1)}/>`, ''],
+  [1, `<path d="${wave(800, 50, 6)}" ${F('c2', .95)}/>`, '']],
+ fire: () => {
+  const fl = (x, y, s, c, o) => `<path d="M${x} ${y} C${x - 55 * s} ${y - 40 * s} ${x - 30 * s} ${y - 110 * s} ${x + 5 * s} ${y - 185 * s} C${x + 15 * s} ${y - 120 * s} ${x + 65 * s} ${y - 95 * s} ${x + 50 * s} ${y - 30 * s} C${x + 42 * s} ${y - 5 * s} ${x + 18 * s} ${y + 6 * s} ${x} ${y}Z" ${F(c, o)}/>`;
+  return [[.12, `<circle cx="800" cy="560" r="330" ${F('ac', .4)}/>`, 'blur'],
+   [.4, '<g class="fl">' + fl(330, 360, .55, 'c3', .7) + fl(560, 250, .45, 'c3', .6) + fl(1050, 270, .5, 'c3', .65) + fl(1300, 380, .6, 'c3', .7) + fl(820, 200, .4, 'c3', .55) + '</g>', ''],
+   [.75, fl(780, 900, 2.4, 'ac', .9) + fl(800, 900, 1.5, 'c3', .9), ''],
+   [1, dots([[640,520,5],[960,460,4],[880,380,3],[720,330,4],[1020,600,5]], 'c3', .8), '']];
+ },
+ path: () => [
+  [.12, `<circle cx="1180" cy="420" r="120" ${F('c3', .9)}/>`, 'blur2'],
+  [.35, `<path d="${ridge(540, 70, 11, 200)}" ${F('c1', .6)}/>`, ''],
+  [.7, `<path d="${wave(600, 14, 3)}" ${F('c1', 1)}/><path d="M470 1000 C700 830 930 740 790 620 C775 606 790 598 812 598 C845 612 870 640 862 680 C850 780 1000 880 1230 1000Z" ${F('c3', .55)}/>`, ''],
+  [1, `<path d="${ridge(930, 40, 17, 60)}" ${F('c2', 1)}/>`, '']],
+ olive: () => {
+  const br = (x0, y0, cx, cy, x1, y1, n, s) => { let g = `<path d="M${x0} ${y0} Q${cx} ${cy} ${x1} ${y1}" ${S('c3', 6 * s, .9)}/>`;
+   for (let k = 1; k <= n; k++){ const t = k / (n + 1), x = (1 - t) ** 2 * x0 + 2 * (1 - t) * t * cx + t * t * x1, y = (1 - t) ** 2 * y0 + 2 * (1 - t) * t * cy + t * t * y1;
+    const a = Math.atan2(2 * (1 - t) * (cy - y0) + 2 * t * (y1 - cy), 2 * (1 - t) * (cx - x0) + 2 * t * (x1 - cx)) * 180 / Math.PI, side = k % 2 ? 1 : -1;
+    g += `<ellipse cx="${x}" cy="${y}" rx="${58 * s}" ry="${17 * s}" transform="rotate(${a + side * 38} ${x} ${y}) translate(${50 * s} 0)" ${F('c3', .85)}/>`;
+    if (k % 3 === 0) g += `<circle cx="${x + side * 22 * s}" cy="${y + 26 * s}" r="${15 * s}" ${F('ac', .95)}/>`; }
+   return g; };
+  return [[.15, `<circle class="fl" cx="1250" cy="380" r="360" ${F('c1', 1)}/>`, 'blur'],
+   [.6, `<g class="fl">${br(980, 900, 1200, 520, 1560, 160, 11, 1)}</g>`, ''],
+   [1, br(-40, 860, 150, 760, 380, 720, 6, .7), '']];
+ },
+ clouds: () => {
+  const cl = (x, y, s, o) => `<g ${F('c3', o)}><circle cx="${x}" cy="${y}" r="${70 * s}"/><circle cx="${x + 90 * s}" cy="${y - 40 * s}" r="${95 * s}"/><circle cx="${x + 200 * s}" cy="${y - 10 * s}" r="${80 * s}"/><circle cx="${x + 290 * s}" cy="${y + 15 * s}" r="${55 * s}"/><rect x="${x}" y="${y}" width="${290 * s}" height="${70 * s}"/></g>`;
+  return [[.12, `<circle cx="800" cy="120" r="380" ${F('c3', .45)}/>`, 'blur'], [.35, `<g class="fl">${cl(160, 300, .8, .3) + cl(1180, 220, .7, .3)}</g>`, 'blur2'],
+   [.65, cl(-80, 830, 1.4, .5) + cl(1080, 860, 1.5, .5), ''], [1, cl(320, 975, 1.6, .85) + cl(-200, 1010, 1.4, .85) + cl(1100, 1000, 1.7, .85), '']];
+ },
+ book: () => {
+  let fan = ''; for (let k = 0; k < 13; k++){ const a = Math.PI * (.1 + .8 * k / 12), a2 = a + .05;
+   fan += `<path d="M800 700 L${800 - Math.cos(a) * 1300} ${700 - Math.sin(a) * 1300} L${800 - Math.cos(a2) * 1300} ${700 - Math.sin(a2) * 1300}Z" ${F('c3', .09)}/>`; }
+  let ln = ''; for (let k = 0; k < 5; k++){ ln += `<path d="M${500 + k * 4} ${735 + k * 18} C600 ${722 + k * 18} 700 ${725 + k * 18} 770 ${745 + k * 18}" ${S('c2', 3, .3)}/><path d="M${1100 - k * 4} ${735 + k * 18} C1000 ${722 + k * 18} 900 ${725 + k * 18} 830 ${745 + k * 18}" ${S('c2', 3, .3)}/>`; }
+  return [[.12, fan, ''], [.3, `<circle cx="800" cy="680" r="220" ${F('c3', .5)}/>`, 'blur'],
+   [.8, `<path d="M800 730 C690 680 560 680 430 705 L430 860 C560 838 690 840 800 885Z" ${F('c3', .95)}/><path d="M800 730 C910 680 1040 680 1170 705 L1170 860 C1040 838 910 840 800 885Z" ${F('c3', .9)}/><path d="M800 730 L800 885" ${S('c2', 3, .5)}/>` + ln, ''],
+   [1, dots([[300,300,5],[1320,240,6],[1100,520,4],[480,560,4]], 'c3', .7), '']];
+ }
+};
+
+/* ================= rendering ================= */
+let deck;
+const srcOf = id => (deck && deck.assets && has(deck.assets, id)) ? deck.assets[id] : '';
+function chars(text, i){
+ let j = 0;
+ return String(text).split(' ').map(w => `<span class="w">${[...w].map(c => `<span class="ch" style="--j:${j++}">${esc(c)}</span>`).join('')}</span>`).join(' ');
+}
+function shapeSVG(S0, fill, stroke, swCss, lineW){
+ return `<svg class="shp" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="${S0.d}" vector-effect="non-scaling-stroke" style="fill:${S0.line ? 'none' : fill};stroke:${S0.line ? fill : stroke};stroke-width:${S0.line ? lineW : swCss};stroke-linejoin:round;stroke-linecap:round"/></svg>`;
+}
+// verse numbers are stored as superscript digits; draw them as real superscripts in the slide's own font
+const SUPD = '⁰¹²³⁴⁵⁶⁷⁸⁹', SUPRE = /[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g;
+const supDigits = m => [...m].map(ch => SUPD.indexOf(ch)).join('');
+const supify = h => h.replace(SUPRE, m => `<sup class="vn">${supDigits(m)}</sup>`);
+function elHTML(e, i, mode){
+ let st = `left:${e.x / 16}%;top:${e.y / 9}%;width:${e.w / 16}%;--r:${e.rot}deg;--d:${e.depth};opacity:${e.op}`;
+ if (e.type !== 'text') st += `;height:${e.h / 9}%`;
+ let inner;
+ if (e.type === 'text'){
+  const ts = `font-family:'${e.font}',sans-serif;font-size:${e.size / 16}cqw;font-weight:${e.weight};font-style:${e.italic ? 'italic' : 'normal'};color:${col(e.color)};text-align:${e.align};line-height:${e.lh};letter-spacing:${e.ls}em;text-transform:${e.upper ? 'uppercase' : 'none'}${e.shadow ? ';text-shadow:0 .06em .35em rgb(0 0 0/.45)' : ''}`;
+  let c = e.list ? `<ul class="lst">${e.text.split('\n').filter(l => l.trim()).map(l => `<li>${supify(esc(l))}</li>`).join('')}</ul>`
+   : (mode === 'anim' && e.anim === 'letters') ? chars(e.text) : supify(esc(e.text));
+  if (e.hl !== 'none' && !e.list) c = `<span class="hl" style="background:${col(e.hl, 'transparent')}">${c}</span>`;
+  inner = `<div class="tx" style="${ts}">${c}</div>`;
+ } else if (e.type === 'shape'){
+  const S0 = SHAPES[e.shape], fill = col(e.fill, 'transparent'), stroke = col(e.stroke, 'transparent'), noB = e.stroke === 'none' || !e.sw;
+  inner = S0.box ? `<div class="shp" style="background:${fill};border:${noB ? 0 : `${e.sw / 16}cqw solid ${stroke}`};border-radius:${S0.round ? '50%' : e.r / 16 + 'cqw'}"></div>`
+   : shapeSVG(S0, fill, stroke, noB ? 0 : `${e.sw / 16}cqw`, `${Math.max(e.sw, 2) / 16}cqw`);
+ } else {
+  const src = srcOf(e.src);
+  inner = `<div class="imw" style="border-radius:${e.r / 16}cqw${e.shadow ? ';box-shadow:0 2cqh 5cqh -1cqh rgb(0 0 0/.5)' : ''}">${src ? `<img src="${src}" alt="" draggable="false" style="filter:${FILTERS[e.filter]};transform:${e.flip ? 'scaleX(-1)' : 'none'}">` : '<div class="miss"></div>'}</div>`;
+ }
+ const an = e.anim === 'none' ? '' : ` an A-${e.anim}`;
+ return `<div class="el" data-id="${e.id}" style="${st}"><div class="eli${an}" style="--i:${i}">${inner}</div></div>`;
+}
+// mode: 'static' (thumbnails, editor) or 'anim' (play)
+function slideHTML(s, mode){
+ const t = THEMES[s.bg.theme] || THEMES.midnight;
+ const vars = ['bg','c1','c2','c3','ac','ink'].map(k => `--${k}:${k === 'bg' && s.bg.color ? s.bg.color : t[k]}`).join(';');
+ const img = srcOf(s.bg.img);
+ const photo = img ? `<div class="layer" style="--d:.12"><div class="inner"><img class="ph" src="${img}" alt=""></div></div><div class="scrim" style="opacity:${s.bg.dim}"></div>` : '';
+ const layers = (SCENES[s.bg.scene] || SCENES.none)().map(([d, svg, cls]) =>
+  `<div class="layer ${cls}" style="--d:${d}"><div class="inner"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${svg}</svg></div></div>`).join('');
+ let i = 0;
+ const els = s.els.map(e => elHTML(e, e.anim === 'none' ? 0 : i++, mode)).join('');
+ return `<div class="slide${mode === 'anim' ? ' anim' : ''}" style="${vars}"><div class="bg">${photo}${layers}</div><div class="content">${els}</div></div>`;
+}
+
+/* ================= model: cleaning, migration, templates ================= */
+function cleanEl(e){
+ if (!e || !['text','shape','image'].includes(e.type)) return null;
+ const o = {id: (typeof e.id === 'string' && IDRE.test(e.id)) ? e.id : uid(), type:e.type, x:num(e.x, 100), y:num(e.y, 100), w:num(e.w, 400, 4, 20000), h:num(e.h, 100, 4, 20000),
+  rot:num(e.rot, 0, -360, 360), op:num(e.op, 1, 0, 1), depth:num(e.depth, .3, -1, 1), anim: has(ANIMS, e.anim) ? e.anim : 'none'};
+ if (e.type === 'text') Object.assign(o, {text:String(e.text ?? ''), font: FONTS.includes(e.font) ? e.font : 'Inter', size:num(e.size, 40, 4, 1200), weight:num(e.weight, 400, 100, 900),
+  italic:!!e.italic, upper:!!e.upper, list:!!e.list, shadow:!!e.shadow, align:['left','center','right'].includes(e.align) ? e.align : 'left',
+  lh:num(e.lh, 1.25, .6, 3), ls:num(e.ls, 0, -.2, 1), color:cc(e.color, 'ink'), hl:cc(e.hl, 'none')});
+ else if (e.type === 'shape') Object.assign(o, {shape: has(SHAPES, e.shape) ? e.shape : 'rect', fill:cc(e.fill, 'ac'), stroke:cc(e.stroke, 'none'), sw:num(e.sw, 0, 0, 200), r:num(e.r, 0, 0, 2000)});
+ else Object.assign(o, {src: IDRE.test(e.src || '') ? e.src : '', r:num(e.r, 0, 0, 2000), filter: has(FILTERS, e.filter) ? e.filter : 'none', flip:!!e.flip, shadow:!!e.shadow});
+ if (o.anim === 'letters' && o.type !== 'text') o.anim = 'rise';
+ return o;
+}
+function cleanSlide(s, assets){
+ s = s || {}; const b = s.bg || {};
+ return {bg:{theme: has(THEMES, b.theme) ? b.theme : 'midnight', scene: has(SCENES, b.scene) ? b.scene : 'orbs', color: HEX.test(b.color || '') ? b.color : '',
+   img: (IDRE.test(b.img || '') && has(assets, b.img)) ? b.img : '', dim:num(b.dim, .5, 0, .95)},
+  trans: has(TRANS, s.trans) ? s.trans : 'fade', notes:String(s.notes ?? ''),
+  els:(Array.isArray(s.els) ? s.els : []).map(cleanEl).filter(Boolean)};
+}
+function cleanDeck(d){
+ if (d && d.version !== 2 && Array.isArray(d.slides)) d = migrateV1(d);
+ if (!d || !Array.isArray(d.slides) || !d.slides.length) return null;
+ const assets = {};
+ for (const [k, v] of Object.entries(d.assets || {})) if (IDRE.test(k) && typeof v === 'string' && IMGRE.test(v)) assets[k] = v;
+ return {version:2, name:String(d.name ?? 'Untitled deck'), assets, slides:d.slides.map(s => cleanSlide(s, assets))};
+}
+// version 1 decks were fixed layouts; turn each into free elements
+function fromV1(s, assets){
+ const img = IMGRE.test(s.img || '') ? s.img : '', mode = img ? (s.imgMode === 'frame' ? 'frame' : 'bg') : '';
+ let aid = ''; if (img){ aid = uid(); assets[aid] = img; }
+ const a = has(ANIMS, s.anim) ? s.anim : 'rise';
+ const lines = String(s.body || '').split('\n').map(x => x.trim()).filter(Boolean);
+ const T = o => ({type:'text', font:'Inter', weight:400, color:'ink', align:'left', lh:1.3, ls:0, anim: a === 'letters' ? 'rise' : a, depth:.3, ...o});
+ const head = o => T({font:'Syne', weight:800, lh:1.02, ls:-.02, anim:a, depth:.45, ...o});
+ const side = mode === 'frame' && s.layout !== 'split', W1 = side ? 780 : 1312;
+ const els = [];
+ switch (s.layout){
+  case 'bullets':
+   els.push(head({text:s.title, x:144, y:140, w:W1, size:96}));
+   lines.length && els.push(T({text:lines.join('\n'), list:true, x:144, y:440, w:W1, size:44, weight:500}));
+   break;
+  case 'stat':
+   els.push(head({text:s.title, x:144, y:150, w:W1, size:300, color:'ac', lh:.95}));
+   s.sub && els.push(T({text:s.sub, x:144, y:480, w:W1, size:52, weight:500}));
+   lines.length && els.push(T({text:lines.join('\n'), x:144, y:570, w:W1, size:34, op:.9}));
+   break;
+  case 'quote':
+   els.push(head({text:'“', x:136, y:100, w:220, size:260, color:'ac', lh:1, anim:'pop'}));
+   els.push(head({text:s.title, x:144, y:300, w: side ? 780 : 1100, size:98, lh:1.1}));
+   s.sub && els.push(T({text:'— ' + s.sub, x:144, y:650, w:900, size:36, op:.86}));
+   break;
+  case 'split':
+   els.push(head({text:s.title, x:144, y:160, w:780, size:96}));
+   lines.length && els.push(T({text:lines.join('\n'), x:144, y:500, w:760, size:34, lh:1.45, op:.9}));
+   if (mode === 'frame') els.push({type:'image', src:aid, x:1010, y:150, w:450, h:580, rot:2, r:40, shadow:true, depth:.6, anim:'scale'});
+   else els.push({type:'shape', shape:'rounded', fill:'c1', x:1010, y:150, w:450, h:580, rot:2, r:48, depth:.6, anim:'scale'});
+   s.sub && els.push(head({text:s.sub, x:1050, y:520, w:370, size:56, weight:700, lh:1.1, rot:2, depth:.6, anim:'rise', color: mode === 'frame' ? '#ffffff' : 'ink', shadow: mode === 'frame'}));
+   break;
+  default: {
+   const al = side ? 'left' : 'center';
+   els.push(head({text:s.title, x:144, y:140, w:W1, size: side ? 112 : 134, align:al}));
+   s.sub && els.push(T({text:s.sub, x:144, y:600, w:W1, size:40, align:al, op:.86}));
+   lines.length && els.push(T({text:lines.join('\n'), x:144, y:680, w:W1, size:30, align:al, op:.86}));
+  }
+ }
+ if (side) els.push({type:'image', src:aid, x:1000, y:160, w:470, h:590, rot:3, r:24, shadow:true, depth:.7, anim:'rise'});
+ return {bg:{theme:s.theme, scene:s.scene, img: mode === 'bg' ? aid : '', dim:.58}, trans:s.trans, notes:s.notes || '', els};
+}
+function migrateV1(d){ const assets = {}; return {version:2, name:d.name, assets, slides:d.slides.map(s => fromV1(s || {}, assets))}; }
+
+const SAMPLE_V1 = {name:'Chasing northern light', slides:[
+ {title:'Chasing northern light', sub:'A winter field journal, January 2026', layout:'title', theme:'midnight', scene:'peaks', trans:'parallax', anim:'letters', notes:'Welcome everyone. Ten days, one rental car, about four thousand frames.'},
+ {title:'Why go in January', body:'Six hours of blue hour every day\nEmpty black-sand beaches\nAurora on three nights out of five', layout:'bullets', theme:'ultra', scene:'waves', trans:'parallax', anim:'slide'},
+ {title:'−14°C', sub:'Coldest morning, at the glacier lagoon', body:'Batteries lasted 40 minutes. Bring four.', layout:'stat', theme:'lagoon', scene:'orbs', trans:'zoom', anim:'scale', notes:'Pause here. Mention keeping spare batteries in an inside pocket.'},
+ {title:'The light here doesn’t fall. It hangs.', sub:'Trip note, day four', layout:'quote', theme:'paper', scene:'rings', trans:'curtain', anim:'blur'},
+ {title:'Gear that survived', sub:'One body, two primes, zero regrets', body:'A weather-sealed body and a 35mm do most of the work.\nThe tripod stays in the car until dusk.', layout:'split', theme:'coral', scene:'grid', trans:'flip', anim:'rise'},
+ {title:'Thank you', sub:'Questions welcome', layout:'title', theme:'blush', scene:'orbs', trans:'wipe', anim:'letters'}
+]};
+
+const TPLS = [
+ {n:'Title', v1:{title:'Your big idea', sub:'A line that sets the scene', layout:'title', scene:'orbs', trans:'parallax', anim:'letters'}},
+ {n:'Bullets', v1:{title:'Three things to know', body:'The first point\nThe second point\nThe third point', layout:'bullets', scene:'waves', trans:'parallax', anim:'slide'}},
+ {n:'Split', v1:{title:'Tell the story', sub:'A short highlight', body:'Two or three sentences that explain the idea in plain words.', layout:'split', scene:'grid', trans:'flip', anim:'rise'}},
+ {n:'Big number', v1:{title:'87%', sub:'What the number means', body:'Where it comes from', layout:'stat', scene:'orbs', trans:'zoom', anim:'scale'}},
+ {n:'Quote', v1:{title:'A sentence worth remembering.', sub:'Who said it', layout:'quote', scene:'rings', trans:'curtain', anim:'blur'}},
+ {n:'Three points', make: () => {
+  const els = [{type:'text', text:'How it works', font:'Syne', weight:800, size:80, x:144, y:110, w:1312, lh:1.05, ls:-.02, anim:'rise', depth:.4}];
+  ['Plan','Shoot','Share'].forEach((t, k) => {
+   const x = 144 + k * 450;
+   els.push({type:'shape', shape:'circle', fill:'ac', x, y:330, w:96, h:96, anim:'pop', depth:.6});
+   els.push({type:'text', text:String(k + 1), font:'Syne', weight:800, size:48, color:'bg', align:'center', x, y:348, w:96, anim:'pop', depth:.6});
+   els.push({type:'text', text:t, font:'Syne', weight:700, size:48, x, y:470, w:400, anim:'rise'});
+   els.push({type:'text', text:'One or two lines that describe this step.', size:30, lh:1.4, x, y:545, w:380, op:.86, anim:'rise'});
+  });
+  return {bg:{scene:'none'}, trans:'slide', els};
+ }},
+ {n:'Section', make: () => ({bg:{scene:'none'}, trans:'wipe', els:[
+  {type:'shape', shape:'rect', fill:'ac', x:0, y:0, w:600, h:900, anim:'slide', depth:.15},
+  {type:'shape', shape:'circle', fill:'bg', stroke:'none', x:200, y:250, w:200, h:200, anim:'pop', depth:.7, op:.9},
+  {type:'text', text:'Part two', size:40, weight:600, x:700, y:300, w:800, op:.8, anim:'rise'},
+  {type:'text', text:'What we found', font:'Syne', weight:800, size:120, lh:1.02, ls:-.02, x:700, y:360, w:800, anim:'letters', depth:.45}]})},
+ {n:'Photo story', make: () => ({bg:{scene:'none'}, trans:'parallax', els:[
+  {type:'shape', shape:'rounded', fill:'c1', r:30, x:860, y:110, w:600, h:680, rot:-3, anim:'scale', depth:.5},
+  {type:'text', text:'Drop a photo on the card', size:30, align:'center', x:900, y:420, w:520, rot:-3, op:.7, depth:.5},
+  {type:'text', text:'A place worth the trip', font:'Playfair Display', weight:700, size:96, lh:1.05, x:144, y:220, w:640, anim:'blur', depth:.35},
+  {type:'text', text:'Write a short caption about where and when this was.', size:32, lh:1.45, x:144, y:560, w:600, op:.86, anim:'rise'}]})},
+ {n:'Blank', make: () => ({bg:{scene:'none'}, trans:'fade', els:[]})}
+];
+function tplSlide(i, theme){
+ const T = TPLS[i], s = T.make ? T.make() : fromV1({...T.v1, theme}, {});
+ s.bg = {...s.bg, theme};
+ return cleanSlide(s, deck.assets);
+}
+
+/* ================= state ================= */
+const KEY = 'designslide.v2', KEY1 = 'designslide.v1';
+let cur = 0, sel = [], hovId = null, editingId = null, playing = false, clip = null, guides = [], marq = null;
+if (PLAYER) deck = cleanDeck(window.DS_DECK);
+else {
+ try { deck = cleanDeck(JSON.parse(localStorage.getItem(KEY))); } catch(e) {}
+ if (!deck) try { deck = cleanDeck(JSON.parse(localStorage.getItem(KEY1))); } catch(e) {}
+}
+const FRESH = !deck && !PLAYER;
+if (!deck) deck = cleanDeck(SAMPLE_V1);
+let warned = false;
+function save(){
+ if (PLAYER) return;
+ try { localStorage.setItem(KEY, JSON.stringify(deck)); warned = false; }
+ catch(e) { if (!warned) { warned = true; toast('Browser storage is full, so recent changes last only until you close this tab. Remove some uploads or export the deck to keep them.', 7000); } }
+}
+const S0 = () => deck.slides[cur];
+const elById = id => S0().els.find(e => e.id === id);
+const selEls = () => sel.map(elById).filter(Boolean);
+
+let undoS = [], redoS = [], lastMark = 0, lastGroup = '';
+const snap = () => JSON.stringify({name:deck.name, slides:deck.slides, cur});
+function mark(group){
+ const now = Date.now();
+ if (group && group === lastGroup && now - lastMark < 1200) { lastMark = now; return; }
+ undoS.push(snap()); if (undoS.length > 120) undoS.shift();
+ redoS = []; lastMark = now; lastGroup = group || ''; syncUndo();
+}
+function restore(from, to){
+ if (!from.length) return;
+ endEdit(true); to.push(snap());
+ const st = JSON.parse(from.pop());
+ deck.name = st.name; deck.slides = st.slides; cur = Math.min(st.cur, deck.slides.length - 1);
+ sel = sel.filter(id => elById(id)); lastGroup = '';
+ save(); renderAll();
+}
+function syncUndo(){ $('#undo').disabled = !undoS.length; $('#redo').disabled = !redoS.length; }
+
+/* ================= transitions ================= */
+const vpTimers = new WeakMap();
+function show(vp, s, dir, trans){
+ const olds = [...vp.querySelectorAll(':scope > .slide')];
+ olds.slice(0, -1).forEach(e => e.remove());
+ const prev = olds[olds.length - 1];
+ vp.insertAdjacentHTML('beforeend', slideHTML(s, 'anim'));
+ const el = vp.lastElementChild;
+ vp.style.setProperty('--dir', dir);
+ clearTimeout(vpTimers.get(vp));
+ if (prev && trans && trans !== 'none'){
+  [...prev.classList].filter(c => c === 'in' || c.startsWith('in-')).forEach(c => prev.classList.remove(c));
+  prev.classList.add('out', 'out-' + trans);
+  el.classList.add('in', 'in-' + trans);
+  el.style.setProperty('--t0', '520ms');
+  vpTimers.set(vp, setTimeout(() => { prev.remove(); el.classList.remove('in', 'in-' + trans); }, 1250));
+ } else if (prev) prev.remove();
+ requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('play')));
+}
+
+/* ================= editor rendering ================= */
+const vp = $('#stage'), ov = $('#ov'), cv = $('#cv'), app = $('#app');
+const kf = () => vp.clientWidth / 1600;
+const nodeOf = id => vp.querySelector(`.el[data-id="${id}"]`);
+function measureText(){
+ const k = kf(); if (!k) return;
+ for (const e of S0().els) if (e.type === 'text'){ const n = nodeOf(e.id); if (n) e.h = r1(n.offsetHeight / k); }
+}
+function renderStage(){
+ if (playing) return;
+ vp.innerHTML = slideHTML(S0(), 'static');
+ measureText(); drawOv(); renderThumb();
+}
+function placeEl(e){
+ const n = nodeOf(e.id); if (!n) return;
+ n.style.left = e.x / 16 + '%'; n.style.top = e.y / 9 + '%'; n.style.width = e.w / 16 + '%'; n.style.setProperty('--r', e.rot + 'deg');
+ if (e.type === 'text'){ n.querySelector('.tx').style.fontSize = e.size / 16 + 'cqw'; e.h = r1(n.offsetHeight / kf()); }
+ else n.style.height = e.h / 9 + '%';
+}
+function bbox(list){
+ const x = Math.min(...list.map(e => e.x)), y = Math.min(...list.map(e => e.y));
+ return {x, y, w:Math.max(...list.map(e => e.x + e.w)) - x, h:Math.max(...list.map(e => e.y + e.h)) - y};
+}
+const ROT = '<svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg>';
+function drawOv(){
+ const k = kf();
+ if (playing || !k) { ov.innerHTML = ''; return; }
+ const box = (e, cls, inner = '') => `<div class="${cls}" style="left:${e.x * k}px;top:${e.y * k}px;width:${e.w * k}px;height:${e.h * k}px;transform:rotate(${e.rot || 0}deg)">${inner}</div>`;
+ let h = '';
+ if (hovId && !sel.includes(hovId)) { const e = elById(hovId); if (e) h += box(e, 'hov'); }
+ const ss = selEls();
+ if (ss.length === 1){
+  const e = ss[0];
+  const hs = e.type === 'text' ? ['nw','ne','sw','se','e','w'] : (e.type === 'shape' && e.shape === 'line') ? ['e','w'] : ['nw','n','ne','e','se','s','sw','w'];
+  h += box(e, 'box' + (editingId ? ' editing' : ''), editingId ? '' : hs.map(x => `<div class="h ${x}" data-h="${x}"></div>`).join('') + `<div class="h rot" data-h="rot" title="Rotate">${ROT}</div>`);
+ } else if (ss.length > 1){
+  ss.forEach(e => h += box(e, 'hov'));
+  h += box({...bbox(ss), rot:0}, 'box multi');
+ }
+ for (const g of guides) h += g.x !== undefined ? `<div class="guide v" style="left:${g.x * k}px"></div>` : `<div class="guide h" style="top:${g.y * k}px"></div>`;
+ if (marq) h += `<div class="marq" style="left:${marq.x * k}px;top:${marq.y * k}px;width:${marq.w * k}px;height:${marq.h * k}px"></div>`;
+ ov.innerHTML = h;
+}
+function fit(){
+ const wrap = $('#cvwrap'), mob = innerWidth <= 820;
+ const cw = wrap.clientWidth - (mob ? 24 : 56), ch = wrap.clientHeight - 56 - 30;
+ const w = mob ? cw : Math.max(240, Math.min(cw, ch * 16 / 9));
+ cv.style.width = Math.floor(w) + 'px';
+ measureText(); drawOv();
+}
+new ResizeObserver(fit).observe($('#cvwrap'));
+
+/* ---- filmstrip ---- */
+const fthumbs = $('#fthumbs');
+function renderFilm(){
+ fthumbs.innerHTML = deck.slides.map((s, i) => `<button class="ft${i === cur ? ' on' : ''}" data-i="${i}" draggable="true" aria-label="Slide ${i + 1}"><div class="tv">${slideHTML(s, 'static')}</div><span class="n">${i + 1}</span></button>`).join('')
+  + `<button class="ft add" id="fadd" title="Add a blank slide" aria-label="Add a blank slide">+</button>`;
+ fthumbs.querySelector('.on')?.scrollIntoView({block:'nearest', inline:'nearest'});
+ $('#fdel').disabled = deck.slides.length < 2;
+}
+function renderThumb(){ const t = fthumbs.querySelector(`[data-i="${cur}"] .tv`); if (t) t.innerHTML = slideHTML(S0(), 'static'); }
+function renderAll(){
+ $('#deckName').value = deck.name;
+ $('#f-notes').value = S0().notes;
+ renderFilm(); renderStage(); renderCtx(); renderBar(); renderDrawer(); syncUndo();
+}
+function selectSlide(i){
+ if (i < 0 || i >= deck.slides.length) return;
+ endEdit(true); stopPlay(true);
+ cur = i; sel = []; hovId = null;
+ renderAll();
+}
+
+/* ---- icons ---- */
+const ic = p => `<svg viewBox="0 0 24 24">${p}</svg>`;
+const IC = {
+ tpl:'<rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/>',
+ text:'<path d="M5 6V4h14v2M12 4v16M9 20h6"/>',
+ el:'<circle cx="7.5" cy="7.5" r="4"/><path d="M14 3h7v7h-7zM7.5 13l4.5 8H3z"/><path d="m17.5 13 4 4-4 4-4-4z"/>',
+ up:'<path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/>',
+ bg:'<path d="M4 20 20 4M4 13l9-9M11 20l9-9"/><rect x="3" y="3" width="18" height="18" rx="3"/>',
+ anim:'<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>',
+ play:'<path d="M7 4v16l13-8z"/>',
+ dup:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
+ del:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
+ left:'<path d="M4 6h16M4 10h10M4 14h16M4 18h10"/>', center:'<path d="M4 6h16M7 10h10M4 14h16M7 18h10"/>', right:'<path d="M4 6h16M10 10h10M4 14h16M10 18h10"/>',
+ list:'<circle cx="5" cy="7" r="1.2"/><circle cx="5" cy="12" r="1.2"/><circle cx="5" cy="17" r="1.2"/><path d="M9 7h11M9 12h11M9 17h11"/>',
+ spacing:'<path d="M4 4v16M20 4v16M8 12h8M10 9l-2 3 2 3M14 9l2 3-2 3"/>',
+ hl:'<path d="m9 15 6-6 3 3-6 6H9zM4 20h16"/>',
+ shadow:'<path d="M7 17V6h7a4 4 0 0 1 0 8H7"/><path d="M10 20h9" opacity=".5"/>',
+ flip:'<path d="M12 3v18M8 7 3 12l5 5V7zM16 7l5 5-5 5V7z"/>',
+ pos:'<path d="M12 3v18M3 12h18M8 8l-3 4 3 4M16 8l3 4-3 4"/>',
+ x:'<path d="M6 6l12 12M18 6 6 18"/>',
+ bible:'<path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5zM5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/><path d="M12 6.5v7M9.5 9h5"/>'
+};
+const TABS = {bible:'Scripture', tpl:'Design', text:'Text', el:'Elements', up:'Uploads', bg:'Background', anim:'Animate'};
+let tab = 'bible';
+function renderBar(){
+ $('#bar').innerHTML = Object.entries(TABS).map(([k, v]) => `<button data-tab="${k}" class="${k === tab && !app.classList.contains('closed') ? 'on' : ''}" aria-pressed="${k === tab}">${ic(IC[k])}${v}</button>`).join('');
+}
+$('#bar').addEventListener('click', e => {
+ const b = e.target.closest('[data-tab]'); if (!b) return;
+ const k = b.dataset.tab;
+ if (k === tab && !app.classList.contains('closed')) app.classList.add('closed');
+ else { tab = k; app.classList.remove('closed'); renderDrawer(); }
+ renderBar();
+});
+const opts = (map, v) => Object.entries(map).map(([k, l]) => `<option value="${k}"${k === v ? ' selected' : ''}>${l}</option>`).join('');
+const chipRow = (attr, map, v) => `<div class="chips">${Object.entries(map).map(([k, l]) => `<button class="chip${k === v ? ' on' : ''}" ${attr}="${k}">${l}</button>`).join('')}</div>`;
+const shapeIcon = k => { const S1 = SHAPES[k];
+ return S1.box ? `<div style="border-radius:${S1.round ? '50%' : S1.r ? '22%' : '2px'};${S1.ring ? 'border:5px solid var(--ink)' : 'background:var(--ink)'};aspect-ratio:1;height:auto"></div>`
+  : `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="${S1.d}" style="fill:${S1.line ? 'none' : 'var(--ink)'};stroke:var(--ink);stroke-width:${S1.line ? 8 : 0};stroke-linejoin:round"/></svg>`; };
+const COMBOS = [['Syne','Inter','Bold and modern'],['Playfair Display','Inter','Classic editorial'],['Bebas Neue','Space Grotesk','Loud headline'],['DM Serif Display','Outfit','Warm and elegant'],['Archivo Black','Inter','Heavy and clean'],['Caveat','Outfit','Handwritten note'],['Montserrat','Lora','Friendly report'],['Anton','Poppins','Poster style']];
+function renderDrawer(){
+ const d = $('#drawer'), s = S0(), th = s.bg.theme;
+ let h = '';
+ if (tab === 'bible') h = bibleDrawer();
+ else if (tab === 'tpl'){
+  h = `<h4>Slide templates</h4><p class="tip">Adds a new slide after this one, in this slide's colours.</p><div class="g2">${TPLS.map((t, i) => `<button class="tt" data-tpl="${i}"><div class="tv">${slideHTML(tplSlide(i, th), 'static')}</div>${t.n}</button>`).join('')}</div>
+   <h4>Colour theme for the whole deck</h4><div class="sw">${Object.entries(THEMES).map(([k, t]) => `<button class="swb" data-deck-theme="${k}" style="background:${t.bg};color:${t.ink}">${t.name}<i style="background:${t.ac}"></i></button>`).join('')}</div>`;
+ } else if (tab === 'text'){
+  h = `<h4>Add text</h4>
+   <button class="tadd" data-add="h" style="font:800 26px/1.1 Syne,sans-serif">Add a heading</button>
+   <button class="tadd" data-add="s" style="font:600 18px Inter,sans-serif">Add a subheading</button>
+   <button class="tadd" data-add="b" style="font:400 14px Inter,sans-serif">Add a little bit of body text</button>
+   <button class="tadd" data-add="l" style="font:500 14px Inter,sans-serif">• Add a bulleted list</button>
+   <h4>Font pairings</h4><div class="g2">${COMBOS.map(([a, b, n], i) => `<button class="combo" data-combo="${i}" style="font-family:'${b}'"><b style="font-family:'${a}'">${n.split(' ')[0]}</b><span>${n}</span></button>`).join('')}</div>
+   <p class="tip">Select text on the slide to change its font, size and colour from the toolbar.</p>`;
+ } else if (tab === 'el'){
+  h = `<h4>Shapes</h4><div class="g3">${Object.keys(SHAPES).map(k => `<button class="shb" data-shape="${k}" title="${SHAPES[k].n}" aria-label="${SHAPES[k].n}">${shapeIcon(k)}</button>`).join('')}</div>
+   <p class="tip">Shapes take the slide's theme colours, so they change when the theme does.</p>`;
+ } else if (tab === 'up'){
+  const ids = Object.keys(deck.assets);
+  h = `<h4>Uploads</h4><button class="btn pri wide" data-upload="lib">Upload images</button>
+   <p class="tip">Or drop images straight onto the slide, or paste one with Ctrl+V.</p>
+   ${ids.length ? `<div class="g2">${ids.map(id => `<div class="ast"><button class="ast" style="width:100%" data-asset="${id}" draggable="true" aria-label="Add this image"><img src="${deck.assets[id]}" alt=""></button><button class="x" data-del-asset="${id}" aria-label="Delete upload">×</button></div>`).join('')}</div>` : '<div class="drop">Your uploaded images appear here.</div>'}`;
+ } else if (tab === 'bg'){
+  const ids = Object.keys(deck.assets);
+  h = `<h4>Theme</h4><div class="sw">${Object.entries(THEMES).map(([k, t]) => `<button class="swb${th === k ? ' on' : ''}" data-theme="${k}" style="background:${t.bg};color:${t.ink}">${t.name}<i style="background:${t.ac}"></i></button>`).join('')}</div>
+   <div class="rowl">Background colour <input type="color" data-bgcolor value="${s.bg.color || THEMES[th].bg}" aria-label="Background colour">${s.bg.color ? '<button class="chip" data-bgreset>Use theme</button>' : ''}</div>
+   <h4>Parallax scene</h4>${chipRow('data-scene', SCENES_L, s.bg.scene)}
+   <h4>Background photo</h4>
+   <div class="chips"><button class="chip" data-upload="bg">Upload photo</button>${s.bg.img ? '<button class="chip" data-bgrm>Remove photo</button>' : ''}</div>
+   ${s.bg.img ? `<div class="rowl">Darken <input type="range" min="0" max="0.9" step="0.05" value="${s.bg.dim}" data-dim aria-label="Darken photo"></div>` : ''}
+   ${ids.length ? `<p class="tip">Or pick one of your uploads:</p><div class="g3">${ids.map(id => `<button class="ast" data-bgasset="${id}" aria-label="Use as background"><img src="${deck.assets[id]}" alt=""></button>`).join('')}</div>` : ''}
+   <button class="btn wide" data-all-bg>Apply this background to all slides</button>`;
+ } else {
+  h = `<h4>Slide transition</h4>${chipRow('data-trans', TRANS, s.trans)}
+   <button class="btn wide" data-all-trans>Use this transition on every slide</button>
+   <h4>Animate everything on this slide</h4>${chipRow('data-animall', ANIMS, '')}
+   <p class="tip">Elements appear one after another, in layer order. Set one element's animation and parallax depth from the toolbar when it is selected.</p>
+   <button class="btn pri wide" data-preview>${ic(IC.play)}Preview this slide</button>`;
+ }
+ d.innerHTML = h;
+ if (tab === 'bible'){ refreshPick(); if (!wiz.hidden || B.list === null || (B.id !== 'PASTE' && !B.tr[B.id])) bibleReady(); }
+}
+
+/* ---- context toolbar ---- */
+const dotCol = c => c === 'none' ? 'transparent' : hexOf(c, THEMES[S0().bg.theme], '#000000');
+function renderCtx(){
+ const c = $('#ctx');
+ if (playing){ c.innerHTML = `<span class="tip0">Previewing. Click the slide to keep editing.</span>`; return; }
+ const ss = selEls();
+ if (!ss.length){
+  const s = S0();
+  c.innerHTML = `<span class="ctxl">Slide ${cur + 1}</span>
+   <button class="cb" data-act="tab-bg"><span class="cdot" style="background:${s.bg.color || THEMES[s.bg.theme].bg}"></span>Background</button>
+   <label class="rg">Transition <select class="cs" data-sp="trans">${opts(TRANS, s.trans)}</select></label>
+   <button class="cb" data-act="preview">${ic(IC.play)}Preview</button>
+   <span class="sep"></span><span class="tip0">Click anything to edit it. Drag to move, double-click text to type.</span>`;
+  return;
+ }
+ const types = new Set(ss.map(e => e.type)), one = types.size === 1 ? ss[0].type : '', f = ss[0];
+ let h = '';
+ if (one === 'text') h += `<select class="cs" data-p="font" aria-label="Font" style="width:150px">${FONTS.map(x => `<option${x === f.font ? ' selected' : ''}>${x}</option>`).join('')}</select>
+  <span class="grp"><button class="cb" data-act="sz-" aria-label="Smaller text">−</button><input class="num" type="number" data-p="size" value="${Math.round(f.size)}" min="6" max="1200" aria-label="Font size"><button class="cb" data-act="sz+" aria-label="Larger text">+</button></span>
+  <button class="cb" data-color="color" title="Text colour" aria-label="Text colour"><span class="ca" style="border-color:${dotCol(f.color)}">A</span></button>
+  <button class="cb${f.weight >= 600 ? ' on' : ''}" data-t="bold" title="Bold (Ctrl+B)" aria-label="Bold"><b>B</b></button>
+  <button class="cb${f.italic ? ' on' : ''}" data-t="italic" title="Italic (Ctrl+I)" aria-label="Italic"><i style="font-family:Georgia,serif">I</i></button>
+  <button class="cb${f.upper ? ' on' : ''}" data-t="upper" title="Uppercase" aria-label="Uppercase">aA</button>
+  <button class="cb" data-act="align" title="Alignment: ${f.align}" aria-label="Alignment">${ic(IC[f.align])}</button>
+  <button class="cb${f.list ? ' on' : ''}" data-t="list" title="Bulleted list" aria-label="Bulleted list">${ic(IC.list)}</button>
+  <button class="cb" data-act="spacing" title="Letter and line spacing" aria-label="Spacing">${ic(IC.spacing)}</button>
+  <button class="cb${f.hl !== 'none' ? ' on' : ''}" data-color="hl" title="Highlight" aria-label="Highlight">${ic(IC.hl)}</button>
+  <button class="cb${f.shadow ? ' on' : ''}" data-t="shadow" title="Text shadow" aria-label="Text shadow">${ic(IC.shadow)}</button>`;
+ if (one === 'shape'){
+  const line = ss.every(e => e.shape === 'line');
+  h += `<button class="cb" data-color="fill"><span class="cdot" style="background:${dotCol(f.fill)}"></span>${line ? 'Colour' : 'Fill'}</button>`;
+  if (!line) h += `<button class="cb" data-color="stroke"><span class="cdot ring" style="border-color:${dotCol(f.stroke)}"></span>Border</button>`;
+  h += `<label class="rg">${line ? 'Weight' : 'Border'}<input class="num" type="number" data-p="sw" value="${f.sw}" min="0" max="200"></label>`;
+  if (ss.every(e => e.shape === 'rect' || e.shape === 'rounded')) h += `<label class="rg">Corners<input type="range" data-p="r" min="0" max="300" value="${f.r}"></label>`;
+ }
+ if (one === 'image') h += `<label class="rg">Filter <select class="cs" data-p="filter">${opts(FILTERS_L, f.filter)}</select></label>
+  <label class="rg">Corners<input type="range" data-p="r" min="0" max="500" value="${f.r}"></label>
+  <button class="cb${f.flip ? ' on' : ''}" data-t="flip">${ic(IC.flip)}Flip</button>
+  <button class="cb${f.shadow ? ' on' : ''}" data-t="shadow">Shadow</button>
+  ${ss.length === 1 ? '<button class="cb" data-act="asbg">Set as background</button><button class="cb" data-act="replace">Replace</button>' : ''}`;
+ const animMap = one === 'text' ? ANIMS : Object.fromEntries(Object.entries(ANIMS).filter(([k]) => k !== 'letters'));
+ h += `${h ? '<span class="sep"></span>' : ''}
+  <label class="rg">Animate <select class="cs" data-p="anim">${opts(animMap, f.anim)}</select></label>
+  <label class="rg" title="How far it drifts with the parallax. Negative drifts the other way.">Depth<input type="range" data-p="depth" min="-1" max="1" step="0.05" value="${f.depth}"></label>
+  <label class="rg">Opacity<input type="range" data-p="op" min="0.05" max="1" step="0.05" value="${f.op}"></label>
+  <button class="cb" data-act="pos">${ic(IC.pos)}Position</button>
+  <button class="cb" data-act="dup" title="Duplicate (Ctrl+D)" aria-label="Duplicate">${ic(IC.dup)}</button>
+  <button class="cb" data-act="del" title="Delete" aria-label="Delete">${ic(IC.del)}</button>`;
+ c.innerHTML = h;
+}
+
+/* ================= element operations ================= */
+function commit(opts = {}){ save(); renderStage(); if (opts.ctx !== false) renderCtx(); }
+function addEls(list){
+ mark(); const cl = list.map(cleanEl).filter(Boolean);
+ S0().els.push(...cl); sel = cl.map(e => e.id); stopPlay(true);
+ commit();
+ if (innerWidth <= 820) $('#cvwrap').scrollIntoView({block:'nearest', behavior:'smooth'});
+}
+const TXT = {
+ h:{text:'Add a heading', font:'Syne', weight:800, size:110, lh:1.05, ls:-.02, w:1000},
+ s:{text:'Add a subheading', font:'Inter', weight:600, size:52, lh:1.2, w:900},
+ b:{text:'Add a little bit of body text', font:'Inter', weight:400, size:32, lh:1.45, w:760},
+ l:{text:'First point\nSecond point\nThird point', font:'Inter', weight:500, size:40, lh:1.3, w:760, list:true}
+};
+function addText(kind){
+ const p = TXT[kind];
+ addEls([{type:'text', ...p, x:(1600 - p.w) / 2, y: kind === 'h' ? 360 : 400, align: kind === 'l' ? 'left' : 'center', anim:'rise', depth:.35}]);
+}
+function addCombo(i){
+ const [a, b] = COMBOS[i];
+ addEls([{type:'text', text:'Make it memorable', font:a, weight: ['Syne','Montserrat','Poppins','Outfit'].includes(a) ? 800 : 400, size:104, lh:1.05, w:1100, x:250, y:290, align:'center', anim:'rise', depth:.4},
+  {type:'text', text:'A supporting line in a calmer typeface', font:b, weight:400, size:38, lh:1.35, w:1000, x:300, y:520, align:'center', op:.86, anim:'rise', depth:.3}]);
+}
+function addShape(k){
+ const S1 = SHAPES[k], w = S1.line ? 520 : 320, h = S1.line ? 24 : Math.round(320 / (S1.ar || 1));
+ addEls([{type:'shape', shape:k, x:(1600 - w) / 2, y:(900 - h) / 2, w, h, fill: S1.ring ? 'none' : S1.line ? 'ink' : 'ac', stroke: S1.ring ? 'ac' : 'none', sw: S1.ring ? 18 : S1.line ? 8 : 0, r:S1.r || 0, anim:'pop', depth:.5}]);
+}
+async function addImage(id, at){
+ const src = srcOf(id); if (!src) return;
+ const im = await loadImg(src), k = Math.min(720 / im.naturalWidth, 540 / im.naturalHeight);
+ const w = Math.round(im.naturalWidth * k), h = Math.round(im.naturalHeight * k);
+ const c = at || {x:800, y:450};
+ addEls([{type:'image', src:id, x:Math.round(c.x - w / 2), y:Math.round(c.y - h / 2), w, h, r:0, anim:'scale', depth:.55}]);
+}
+function delSel(){
+ if (!sel.length) return;
+ mark(); S0().els = S0().els.filter(e => !sel.includes(e.id)); sel = []; commit();
+}
+function dupSel(){
+ const ss = selEls(); if (!ss.length) return;
+ addEls(ss.map(e => ({...e, id:uid(), x:e.x + 30, y:e.y + 30})));
+}
+function copySel(cut){
+ const ss = selEls(); if (!ss.length) return;
+ clip = {slide:cur, els:JSON.parse(JSON.stringify(ss))};
+ if (cut) delSel(); else toast(ss.length > 1 ? `Copied ${ss.length} elements` : 'Copied', 1400);
+}
+function pasteClip(){
+ if (!clip) return;
+ const off = clip.slide === cur ? 30 : 0;
+ addEls(clip.els.map(e => ({...e, id:uid(), x:e.x + off, y:e.y + off})));
+ if (clip.slide === cur) clip.els.forEach(e => { e.x += 30; e.y += 30; });
+}
+function layer(how){
+ const els = S0().els, on = e => sel.includes(e.id);
+ mark();
+ if (how === 'front') S0().els = [...els.filter(e => !on(e)), ...els.filter(on)];
+ else if (how === 'back') S0().els = [...els.filter(on), ...els.filter(e => !on(e))];
+ else if (how === 'fwd'){ for (let i = els.length - 2; i >= 0; i--) if (on(els[i]) && !on(els[i + 1])) [els[i], els[i + 1]] = [els[i + 1], els[i]]; }
+ else { for (let i = 1; i < els.length; i++) if (on(els[i]) && !on(els[i - 1])) [els[i], els[i - 1]] = [els[i - 1], els[i]]; }
+ commit();
+}
+function align(how){
+ const ss = selEls(); if (!ss.length) return;
+ const b = ss.length > 1 ? bbox(ss) : {x:0, y:0, w:1600, h:900};
+ mark();
+ for (const e of ss){
+  if (how === 'left') e.x = b.x; if (how === 'hc') e.x = r1(b.x + (b.w - e.w) / 2); if (how === 'right') e.x = b.x + b.w - e.w;
+  if (how === 'top') e.y = b.y; if (how === 'vc') e.y = r1(b.y + (b.h - e.h) / 2); if (how === 'bottom') e.y = b.y + b.h - e.h;
+ }
+ commit();
+}
+function setProp(p, v){
+ if (p === 'size') v = num(v, 40, 6, 1200);
+ if (p === 'sw') v = num(v, 0, 0, 200);
+ mark('p' + p + sel.join());
+ for (const e of selEls()) if (p in e && !(p === 'anim' && v === 'letters' && e.type !== 'text')) e[p] = v;
+ save(); renderStage();
+}
+
+/* ---- text editing ---- */
+function startEdit(id){
+ const e = elById(id); if (!e || e.type !== 'text' || playing) return;
+ renderStage();
+ const n = nodeOf(id), tx = n && n.querySelector('.tx'); if (!tx) return;
+ editingId = id; sel = [id];
+ tx.textContent = e.text;
+ tx.setAttribute('contenteditable', 'plaintext-only');
+ if (tx.contentEditable !== 'plaintext-only') tx.setAttribute('contenteditable', 'true');
+ tx.classList.add('editing'); tx.spellcheck = true;
+ tx.focus();
+ const r = document.createRange(); r.selectNodeContents(tx); const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+ tx.addEventListener('input', () => { mark('edit' + id); e.text = tx.innerText.replace(/\n$/, ''); e.h = r1(n.offsetHeight / kf()); drawOv(); });
+ tx.addEventListener('paste', ev => { ev.preventDefault(); document.execCommand('insertText', false, ev.clipboardData.getData('text/plain')); });
+ tx.addEventListener('blur', () => endEdit());
+ drawOv(); renderCtx();
+}
+function endEdit(quiet){
+ if (!editingId) return;
+ const id = editingId; editingId = null;
+ const e = elById(id);
+ if (e && !e.text.trim()){ S0().els = S0().els.filter(x => x.id !== id); sel = sel.filter(x => x !== id); }
+ save();
+ if (!quiet){ renderStage(); renderCtx(); }
+}
+
+/* ---- canvas pointer handling ---- */
+const DIRS = {nw:[-1,-1], n:[0,-1], ne:[1,-1], e:[1,0], se:[1,1], s:[0,1], sw:[-1,1], w:[-1,0]};
+let drag = null;
+const toUnits = ev => { const r = vp.getBoundingClientRect(); return {x:(ev.clientX - r.left) / r.width * 1600, y:(ev.clientY - r.top) / r.height * 900}; };
+cv.addEventListener('pointerdown', ev => {
+ closePop();
+ if (playing){ stopPlay(); return; }
+ if (ev.button !== 0) return;
+ if (ev.target.closest('.tx.editing')) return;
+ const p = toUnits(ev), hd = ev.target.closest('.h');
+ if (editingId) endEdit();
+ if (hd && sel.length === 1){
+  const el = selEls()[0];
+  drag = {kind:hd.dataset.h, p0:p, e0:{...el}, el, moved:false};
+ } else {
+  const node = ev.target.closest('.el'), id = node && node.dataset.id;
+  if (id){
+   const was = sel.length === 1 && sel[0] === id;
+   if (ev.shiftKey) sel = sel.includes(id) ? sel.filter(x => x !== id) : [...sel, id];
+   else if (!sel.includes(id)) sel = [id];
+   drag = {kind:'move', p0:p, starts:selEls().map(x => ({el:x, x:x.x, y:x.y})), moved:false, clickId:id, was};
+  } else {
+   if (!ev.shiftKey) sel = [];
+   drag = {kind:'marq', p0:p, base:[...sel], moved:false};
+  }
+  renderCtx();
+ }
+ cv.setPointerCapture(ev.pointerId);
+ drawOv();
+});
+cv.addEventListener('pointermove', ev => {
+ if (!drag){
+  if (ev.pointerType === 'mouse' && !playing){ const n = ev.target.closest('.el'), id = n ? n.dataset.id : null; if (id !== hovId){ hovId = id; drawOv(); } }
+  return;
+ }
+ const p = toUnits(ev), dx = p.x - drag.p0.x, dy = p.y - drag.p0.y;
+ if (!drag.moved){ if (Math.hypot(dx, dy) * kf() < 3) return; drag.moved = true; if (drag.kind !== 'marq') mark(); }
+ if (drag.kind === 'move') doMove(dx, dy, ev.altKey);
+ else if (drag.kind === 'marq') doMarq(p);
+ else if (drag.kind === 'rot') doRot(p, ev.shiftKey);
+ else doResize(dx, dy, ev.shiftKey);
+ drawOv();
+});
+function endDrag(ev){
+ if (!drag) return;
+ const d = drag; drag = null; guides = []; marq = null;
+ if (d.moved){ save(); renderStage(); renderCtx(); }
+ else if (d.kind === 'move'){
+  if (!ev.shiftKey && sel.length > 1) { sel = [d.clickId]; renderCtx(); }
+  else if (d.was && elById(d.clickId)?.type === 'text') { startEdit(d.clickId); return; }
+ }
+ drawOv();
+}
+cv.addEventListener('pointerup', endDrag);
+cv.addEventListener('pointercancel', endDrag);
+cv.addEventListener('dblclick', ev => { const n = ev.target.closest('.el'); if (n && !editingId && elById(n.dataset.id)?.type === 'text') startEdit(n.dataset.id); });
+cv.addEventListener('pointerleave', () => { if (hovId){ hovId = null; drawOv(); } });
+
+function doMove(dx, dy, noSnap){
+ const st = drag.starts, th = 7 / kf();
+ const b0 = bbox(st.map(s => ({x:s.x, y:s.y, w:s.el.w, h:s.el.h})));
+ let ox = dx, oy = dy; guides = [];
+ if (!noSnap){
+  const others = S0().els.filter(e => !sel.includes(e.id));
+  const xs = [0, 800, 1600, ...others.flatMap(o => [o.x, o.x + o.w / 2, o.x + o.w])];
+  const ys = [0, 450, 900, ...others.flatMap(o => [o.y, o.y + o.h / 2, o.y + o.h])];
+  const snap1 = (targets, vals) => { let best = null; for (const t of targets) for (const v of vals){ const d = t - v; if (Math.abs(d) < th && (!best || Math.abs(d) < Math.abs(best.d))) best = {d, t}; } return best; };
+  const bx = snap1(xs, [b0.x + dx, b0.x + dx + b0.w / 2, b0.x + dx + b0.w]);
+  const by = snap1(ys, [b0.y + dy, b0.y + dy + b0.h / 2, b0.y + dy + b0.h]);
+  if (bx){ ox += bx.d; guides.push({x:bx.t}); }
+  if (by){ oy += by.d; guides.push({y:by.t}); }
+ }
+ for (const s of st){ s.el.x = r1(s.x + ox); s.el.y = r1(s.y + oy); placeEl(s.el); }
+}
+function doResize(dx, dy, shift){
+ const {e0, el, kind} = drag, [sx, sy] = DIRS[kind];
+ const a = e0.rot * Math.PI / 180, cos = Math.cos(a), sin = Math.sin(a);
+ const lx = dx * cos + dy * sin, ly = -dx * sin + dy * cos;
+ const corner = sx && sy;
+ let w, h, s = 1;
+ if (corner && (el.type !== 'shape' || shift)){
+  s = Math.max(.05, ((e0.w + sx * lx) / e0.w + (e0.h + sy * ly) / e0.h) / 2);
+  w = e0.w * s; h = e0.h * s;
+ } else {
+  w = sx ? Math.max(16, e0.w + sx * lx) : e0.w;
+  h = sy ? Math.max(16, e0.h + sy * ly) : e0.h;
+ }
+ const c0 = {x:e0.x + e0.w / 2, y:e0.y + e0.h / 2};
+ const ax = -sx * e0.w / 2, ay = -sy * e0.h / 2;
+ const aw = {x:c0.x + ax * cos - ay * sin, y:c0.y + ax * sin + ay * cos};
+ const nx = -sx * w / 2, ny = -sy * h / 2;
+ const c = {x:aw.x - (nx * cos - ny * sin), y:aw.y - (nx * sin + ny * cos)};
+ el.w = r1(w); el.x = r1(c.x - w / 2); el.y = r1(c.y - h / 2);
+ if (el.type === 'text'){ if (corner) el.size = r1(Math.max(6, e0.size * s)); }
+ else el.h = r1(h);
+ placeEl(el);
+}
+function doRot(p, shift){
+ const el = drag.el, c = {x:drag.e0.x + drag.e0.w / 2, y:drag.e0.y + drag.e0.h / 2};
+ let r = Math.atan2(p.y - c.y, p.x - c.x) * 180 / Math.PI - 90;
+ r = ((r + 540) % 360) - 180;
+ if (shift) r = Math.round(r / 15) * 15;
+ else for (let m = -180; m <= 180; m += 45) if (Math.abs(r - m) < 4) r = m;
+ el.rot = Math.round(r); placeEl(el);
+}
+function doMarq(p){
+ const p0 = drag.p0;
+ marq = {x:Math.min(p0.x, p.x), y:Math.min(p0.y, p.y), w:Math.abs(p.x - p0.x), h:Math.abs(p.y - p0.y)};
+ const hit = S0().els.filter(e => e.x < marq.x + marq.w && e.x + e.w > marq.x && e.y < marq.y + marq.h && e.y + e.h > marq.y).map(e => e.id);
+ sel = [...new Set([...drag.base, ...hit])];
+}
+
+/* ---- drop & paste images ---- */
+cv.addEventListener('dragover', ev => { const t = [...ev.dataTransfer.types]; if (t.includes('Files') || t.includes('text/x-ds-asset')) { ev.preventDefault(); cv.classList.add('drag'); } });
+cv.addEventListener('dragleave', () => cv.classList.remove('drag'));
+cv.addEventListener('drop', async ev => {
+ ev.preventDefault(); cv.classList.remove('drag'); if (playing) stopPlay();
+ const at = toUnits(ev), aid = ev.dataTransfer.getData('text/x-ds-asset');
+ if (aid) { addImage(aid, at); return; }
+ const ids = await readFiles(ev.dataTransfer.files);
+ for (const [k, id] of ids.entries()) await addImage(id, {x:at.x + k * 40, y:at.y + k * 40});
+});
+document.addEventListener('paste', async ev => {
+ if (presenting || PLAYER || ev.target.closest?.('input,textarea,[contenteditable]')) return;
+ const files = [...(ev.clipboardData?.files || [])].filter(f => /^image\//.test(f.type));
+ if (files.length){ ev.preventDefault(); const ids = await readFiles(files); for (const id of ids) await addImage(id); return; }
+ if (clip){ ev.preventDefault(); pasteClip(); }
+});
+
+/* ---- uploads ---- */
+function loadImg(src){ return new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = src; }); }
+async function readFiles(files){
+ const ids = [];
+ for (const f of files){
+  if (!/^image\//.test(f.type)) continue;
+  const url = URL.createObjectURL(f);
+  try {
+   const im = await loadImg(url), k = Math.min(1, 1800 / Math.max(im.naturalWidth, im.naturalHeight));
+   const c = document.createElement('canvas'); c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
+   c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+   let d = c.toDataURL('image/webp', .86); if (!IMGRE.test(d)) d = c.toDataURL('image/jpeg', .86);
+   const id = uid(); deck.assets[id] = d; ids.push(id);
+  } catch(e) { toast(`${f.name} could not be read.`); }
+  finally { URL.revokeObjectURL(url); }
+ }
+ if (ids.length){ save(); if (tab === 'up' || tab === 'bg') renderDrawer(); }
+ return ids;
+}
+let fileMode = 'lib';
+$('#file').addEventListener('change', async ev => {
+ const ids = await readFiles(ev.target.files); ev.target.value = '';
+ if (!ids.length) return;
+ if (fileMode === 'bg'){ mark(); S0().bg.img = ids[0]; commit(); renderDrawer(); }
+ else if (fileMode === 'replace'){ const e = selEls()[0]; if (e && e.type === 'image'){ mark(); e.src = ids[0]; commit(); } }
+ else toast(ids.length > 1 ? `${ids.length} images added to Uploads. Click one to place it.` : 'Added to Uploads. Click it to place it on the slide.');
+});
+const pickFiles = mode => { fileMode = mode; $('#file').click(); };
+
+/* ---- drawer events ---- */
+$('#drawer').addEventListener('click', ev => {
+ const b = ev.target.closest('button'); if (!b) return;
+ if (b.closest('[data-bside]')) return;
+ const d = b.dataset, s = S0();
+ if (d.tpl !== undefined){ mark(); deck.slides.splice(cur + 1, 0, tplSlide(+d.tpl, s.bg.theme)); save(); selectSlide(cur + 1); return; }
+ if (d.deckTheme){ mark(); deck.slides.forEach(x => { x.bg.theme = d.deckTheme; x.bg.color = ''; }); save(); renderAll(); toast(`${THEMES[d.deckTheme].name} applied to every slide`); return; }
+ if (d.add) return addText(d.add);
+ if (d.combo !== undefined) return addCombo(+d.combo);
+ if (d.shape) return addShape(d.shape);
+ if (d.asset) return addImage(d.asset);
+ if (d.delAsset){
+  const id = d.delAsset; mark(); delete deck.assets[id];
+  deck.slides.forEach(x => { x.els = x.els.filter(e => e.src !== id); if (x.bg.img === id) x.bg.img = ''; });
+  sel = sel.filter(i => elById(i)); save(); renderAll(); return;
+ }
+ if (d.upload) return pickFiles(d.upload);
+ if (d.preview !== undefined) return playSlide();
+ mark();
+ if (d.theme){ s.bg.theme = d.theme; s.bg.color = ''; }
+ else if (d.scene) s.bg.scene = d.scene;
+ else if (d.bgasset) s.bg.img = d.bgasset;
+ else if (d.bgrm !== undefined) s.bg.img = '';
+ else if (d.bgreset !== undefined) s.bg.color = '';
+ else if (d.allBg !== undefined){ deck.slides.forEach(x => x.bg = {...s.bg}); save(); renderFilm(); toast('Background applied to every slide'); return; }
+ else if (d.trans){ s.trans = d.trans; save(); renderDrawer(); renderCtx(); playSlide(); return; }
+ else if (d.allTrans !== undefined){ deck.slides.forEach(x => x.trans = s.trans); save(); toast(`${TRANS[s.trans]} transition on every slide`); return; }
+ else if (d.animall){ s.els.forEach(e => e.anim = d.animall === 'letters' && e.type !== 'text' ? 'rise' : d.animall); save(); playSlide(); return; }
+ else return;
+ commit(); renderDrawer();
+});
+$('#drawer').addEventListener('input', ev => {
+ const t = ev.target, s = S0();
+ if (t.dataset.bgcolor !== undefined){ mark('bgc'); s.bg.color = HEX.test(t.value) ? t.value : ''; save(); renderStage(); }
+ if (t.dataset.dim !== undefined){ mark('dim'); s.bg.dim = num(t.value, .5, 0, .95); save(); renderStage(); }
+});
+$('#drawer').addEventListener('change', ev => { if (ev.target.dataset.bgcolor !== undefined) { renderDrawer(); renderCtx(); } });
+$('#drawer').addEventListener('dragstart', ev => { const b = ev.target.closest('[data-asset]'); if (b) ev.dataTransfer.setData('text/x-ds-asset', b.dataset.asset); });
+
+/* ---- toolbar events ---- */
+$('#ctx').addEventListener('input', ev => {
+ const t = ev.target;
+ if (t.dataset.sp){ mark(); S0()[t.dataset.sp] = t.value; save(); renderThumb(); playSlide(); return; }
+ const p = t.dataset.p; if (!p) return;
+ let v = t.value;
+ if (t.type === 'range' || t.type === 'number'){ v = +v; if (!Number.isFinite(v) || (t.type === 'number' && t.value === '')) return; }
+ setProp(p, v);
+ if (t.tagName === 'SELECT') renderCtx();
+});
+$('#ctx').addEventListener('click', ev => {
+ const b = ev.target.closest('button'); if (!b) return;
+ const ss = selEls(), f = ss[0];
+ if (b.dataset.t){
+  const p = b.dataset.t; mark();
+  if (p === 'bold'){ const on = f.weight >= 600; ss.forEach(x => x.type === 'text' && (x.weight = on ? 400 : 700)); }
+  else { const v = !f[p]; ss.forEach(x => { if (p in x) x[p] = v; }); }
+  return commit();
+ }
+ if (b.dataset.color) return openColor(b, b.dataset.color);
+ const a = b.dataset.act;
+ if (a === 'sz-' || a === 'sz+'){
+  mark('size'); ss.forEach(x => { if (x.type === 'text'){ const st = x.size < 40 ? 2 : x.size < 120 ? 4 : 10; x.size = Math.max(6, Math.round(x.size + (a === 'sz+' ? st : -st))); } });
+  return commit();
+ }
+ if (a === 'align'){ const nx = {left:'center', center:'right', right:'left'}[f.align]; mark(); ss.forEach(x => { if (x.type === 'text') x.align = nx; }); return commit(); }
+ if (a === 'spacing') return openPop(b, `<h5>Letter spacing</h5><input type="range" data-pp="ls" min="-0.1" max="0.5" step="0.01" value="${f.ls}" style="width:100%" aria-label="Letter spacing"><h5 style="margin-top:12px">Line spacing</h5><input type="range" data-pp="lh" min="0.8" max="2.2" step="0.05" value="${f.lh}" style="width:100%" aria-label="Line spacing">`);
+ if (a === 'pos') return openPop(b, `<h5>Align ${ss.length > 1 ? 'to each other' : 'to the slide'}</h5><div class="pgrid">${[['left','Left'],['hc','Centre'],['right','Right'],['top','Top'],['vc','Middle'],['bottom','Bottom']].map(([k, l]) => `<button data-al="${k}">${l}</button>`).join('')}</div>
+   <h5>Layer</h5><div class="pgrid" style="grid-template-columns:repeat(2,minmax(0,1fr))">${[['front','Bring to front'],['fwd','Forward'],['bwd','Backward'],['back','Send to back']].map(([k, l]) => `<button data-ly="${k}">${l}</button>`).join('')}</div>`);
+ if (a === 'dup') return dupSel();
+ if (a === 'del') return delSel();
+ if (a === 'asbg'){ mark(); S0().bg.img = f.src; S0().els = S0().els.filter(e => e.id !== f.id); sel = []; commit(); renderDrawer(); return; }
+ if (a === 'replace') return pickFiles('replace');
+ if (a === 'tab-bg'){ tab = 'bg'; app.classList.remove('closed'); renderBar(); renderDrawer(); return; }
+ if (a === 'preview') return playSlide();
+});
+
+/* ---- popovers ---- */
+const pop = $('#pop'); let popAnchor = null, popColor = null;
+function openPop(anchor, html){
+ if (popAnchor === anchor && !pop.hidden){ closePop(); return; }
+ pop.innerHTML = html; pop.hidden = false; popAnchor = anchor;
+ const r = anchor.getBoundingClientRect(), w = pop.offsetWidth;
+ pop.style.left = Math.max(8, Math.min(r.left, innerWidth - w - 8)) + 'px';
+ pop.style.top = Math.min(r.bottom + 6, innerHeight - pop.offsetHeight - 8) + 'px';
+}
+function closePop(){ pop.hidden = true; popAnchor = null; popColor = null; }
+function openColor(anchor, prop){
+ const f = selEls()[0]; if (!f) return;
+ const curv = f[prop], t = THEMES[S0().bg.theme], none = prop !== 'color';
+ openPop(anchor, `<h5>Theme colours</h5><div class="sws">${Object.entries(TOKENS).map(([k, l]) => `<button data-cv="${k}" title="${l}" aria-label="${l}"${curv === k ? ' class="on"' : ''} style="background:${t[k]}"></button>`).join('')}${none ? `<button data-cv="none" class="none${curv === 'none' ? ' on' : ''}" title="None" aria-label="None"></button>` : ''}</div>
+  <h5>Colours</h5><div class="sws">${PALETTE.map(c => `<button data-cv="${c}"${curv === c ? ' class="on"' : ''} style="background:${c}" aria-label="${c}"></button>`).join('')}</div>
+  <label class="rowl" style="margin:0">Custom colour <input type="color" data-cc value="${hexOf(curv, t, '#2433ff')}"></label>`);
+ popColor = prop;
+}
+pop.addEventListener('click', ev => {
+ const b = ev.target.closest('button'); if (!b) return;
+ if (b.dataset.cv && popColor){ setProp(popColor, b.dataset.cv); renderCtx(); pop.querySelectorAll('.sws .on').forEach(x => x.classList.remove('on')); b.classList.add('on'); }
+ if (b.dataset.al) align(b.dataset.al);
+ if (b.dataset.ly) layer(b.dataset.ly);
+});
+pop.addEventListener('input', ev => {
+ const t = ev.target;
+ if (t.dataset.cc !== undefined && popColor) setProp(popColor, t.value);
+ if (t.dataset.pp) setProp(t.dataset.pp, +t.value);
+});
+pop.addEventListener('change', ev => { if (ev.target.dataset.cc !== undefined) renderCtx(); });
+document.addEventListener('pointerdown', ev => {
+ if (!pop.hidden && !ev.target.closest('#pop') && !(popAnchor && popAnchor.contains(ev.target))) closePop();
+ if (!ev.target.closest('#expw')) $('#menu').hidden = true;
+});
+
+/* ---- filmstrip & slides ---- */
+fthumbs.addEventListener('click', ev => {
+ if (ev.target.closest('#fadd')){ mark(); deck.slides.splice(cur + 1, 0, tplSlide(TPLS.length - 1, S0().bg.theme)); deck.slides[cur + 1].bg.scene = S0().bg.scene; save(); selectSlide(cur + 1); return; }
+ const b = ev.target.closest('.ft[data-i]'); if (b) selectSlide(+b.dataset.i);
+});
+let dragFrom = -1;
+fthumbs.addEventListener('dragstart', ev => { const b = ev.target.closest('.ft[data-i]'); if (b){ dragFrom = +b.dataset.i; ev.dataTransfer.effectAllowed = 'move'; ev.dataTransfer.setData('text/plain', ''); } });
+fthumbs.addEventListener('dragover', ev => { const b = ev.target.closest('.ft[data-i]'); if (b && dragFrom > -1){ ev.preventDefault(); fthumbs.querySelectorAll('.dropt').forEach(x => x.classList.remove('dropt')); b.classList.add('dropt'); } });
+fthumbs.addEventListener('drop', ev => {
+ ev.preventDefault(); const b = ev.target.closest('.ft[data-i]'); if (!b || dragFrom < 0) return;
+ const to = +b.dataset.i;
+ if (to !== dragFrom){ mark(); const [m] = deck.slides.splice(dragFrom, 1); deck.slides.splice(to, 0, m); save(); dragFrom = -1; selectSlide(to); }
+ dragFrom = -1;
+});
+fthumbs.addEventListener('dragend', () => { dragFrom = -1; fthumbs.querySelectorAll('.dropt').forEach(x => x.classList.remove('dropt')); });
+$('#fdup').onclick = () => { mark(); const c = JSON.parse(JSON.stringify(S0())); c.els.forEach(e => e.id = uid()); deck.slides.splice(cur + 1, 0, c); save(); selectSlide(cur + 1); };
+$('#fdel').onclick = () => { if (deck.slides.length < 2) return; mark(); deck.slides.splice(cur, 1); save(); selectSlide(Math.min(cur, deck.slides.length - 1)); };
+$('#notesBtn').onclick = () => { const n = $('#notesP'); n.hidden = !n.hidden; $('#notesBtn').classList.toggle('on', !n.hidden); if (!n.hidden) $('#f-notes').focus(); };
+$('#f-notes').addEventListener('input', ev => { mark('notes' + cur); S0().notes = ev.target.value; save(); });
+$('#deckName').addEventListener('input', ev => { mark('name'); deck.name = ev.target.value; save(); });
+$('#undo').onclick = () => restore(undoS, redoS);
+$('#redo').onclick = () => restore(redoS, undoS);
+
+/* ---- slide preview inside the editor ---- */
+function playSlide(){
+ endEdit(true); playing = true; sel = []; hovId = null; closePop();
+ drawOv(); renderCtx();
+ const prev = deck.slides[cur - 1];
+ vp.innerHTML = prev ? slideHTML(prev, 'static') : '';
+ requestAnimationFrame(() => show(vp, S0(), 1, prev ? S0().trans : null));
+}
+function stopPlay(quiet){
+ if (!playing) return;
+ playing = false; vp.style.setProperty('--mx', 0); vp.style.setProperty('--my', 0);
+ if (!quiet){ renderStage(); renderCtx(); }
+}
+
+/* ================= present mode ================= */
+const pres = $('#pres'), pvp = $('#pvp');
+let presenting = false, pi = 0, fsOn = false, fsKeep = false, idleT;
+function pShow(i, dir, trans){
+ pi = i; show(pvp, deck.slides[i], dir, trans);
+ $('#pcount').textContent = `${i + 1} / ${deck.slides.length}`;
+ $('#pbar').style.width = `${(i + 1) / deck.slides.length * 100}%`;
+ $('#pnotes').textContent = deck.slides[i].notes || 'No notes for this slide.';
+}
+function pGo(d){ const j = pi + d; if (j < 0 || j >= deck.slides.length) return; pShow(j, d, deck.slides[j].trans); }
+function startPresent(){
+ endEdit(true); stopPlay(true); closePop();
+ presenting = true; pres.classList.add('on'); pvp.innerHTML = ''; pShow(PLAYER ? 0 : cur, 1, null);
+ if (!PLAYER) try { const r = pres.requestFullscreen?.(); r?.catch?.(() => {}); } catch(e) {}
+}
+function stopPresent(){
+ if (!presenting || PLAYER) return;
+ presenting = false; pres.classList.remove('on'); pvp.innerHTML = '';
+ if (document.fullscreenElement) document.exitFullscreen?.().catch?.(() => {});
+ cur = pi; sel = []; renderAll();
+}
+const toggleNotes = () => { pres.classList.toggle('notes'); $('#pnote').classList.toggle('on', pres.classList.contains('notes')); };
+function toggleFs(){
+ if (document.fullscreenElement){ fsKeep = true; document.exitFullscreen?.().catch?.(() => {}); }
+ else try { const r = pres.requestFullscreen?.(); r?.catch?.(() => toast('Full screen is not available here.')); } catch(e) {}
+}
+document.addEventListener('fullscreenchange', () => {
+ if (document.fullscreenElement) fsOn = true;
+ else if (fsOn){ fsOn = false; if (!fsKeep) stopPresent(); fsKeep = false; }
+});
+$('#present').onclick = startPresent;
+$('#pnext').onclick = ev => { ev.stopPropagation(); pGo(1); };
+$('#pprev').onclick = ev => { ev.stopPropagation(); pGo(-1); };
+$('#pexit').onclick = ev => { ev.stopPropagation(); stopPresent(); };
+$('#pnote').onclick = ev => { ev.stopPropagation(); toggleNotes(); };
+$('#pfs').onclick = ev => { ev.stopPropagation(); toggleFs(); };
+let downX = null;
+pres.addEventListener('pointerdown', ev => { if (!ev.target.closest('.pctl,.pnotes')) downX = ev.clientX; });
+pres.addEventListener('pointerup', ev => {
+ if (downX === null) return; const dx = ev.clientX - downX; downX = null;
+ if (Math.abs(dx) > 50) pGo(dx < 0 ? 1 : -1);
+ else pGo(ev.clientX < innerWidth / 3 ? -1 : 1);
+});
+pres.addEventListener('pointermove', () => { pres.classList.add('cur'); clearTimeout(idleT); idleT = setTimeout(() => pres.classList.remove('cur'), 1800); });
+
+/* ================= keyboard ================= */
+document.addEventListener('keydown', ev => {
+ const k = ev.key, mod = ev.metaKey || ev.ctrlKey, lk = k.toLowerCase();
+ if (presenting){
+  if (['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(k)) { ev.preventDefault(); pGo(1); }
+  else if (['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k)) { ev.preventDefault(); pGo(-1); }
+  else if (k === 'Home') pShow(0, -1, deck.slides[0].trans);
+  else if (k === 'End') pShow(deck.slides.length - 1, 1, deck.slides.at(-1).trans);
+  else if (k === 'Escape') stopPresent();
+  else if (lk === 'n') toggleNotes();
+  else if (lk === 'f') toggleFs();
+  return;
+ }
+ if (!wiz.hidden){ if (k === 'Escape') closeWiz(); return; }
+ if (editingId){ if (k === 'Escape') ev.target.blur?.(); return; }
+ if (ev.target.closest?.('input,textarea,select,[contenteditable]')) return;
+ if (k === 'Escape'){ if (!pop.hidden) closePop(); else if (playing) stopPlay(); else { sel = []; renderCtx(); drawOv(); } return; }
+ if (mod && lk === 'z'){ ev.preventDefault(); ev.shiftKey ? restore(redoS, undoS) : restore(undoS, redoS); return; }
+ if (mod && lk === 'y'){ ev.preventDefault(); restore(redoS, undoS); return; }
+ if (mod && lk === 'a'){ ev.preventDefault(); stopPlay(true); sel = S0().els.map(e => e.id); renderCtx(); drawOv(); return; }
+ if (mod && lk === 'c'){ copySel(false); return; }
+ if (mod && lk === 'x'){ copySel(true); return; }
+ if (mod && lk === 'd'){ ev.preventDefault(); dupSel(); return; }
+ if (mod && (k === ']' || k === '[')){ ev.preventDefault(); if (sel.length) layer(k === ']' ? (ev.shiftKey ? 'front' : 'fwd') : (ev.shiftKey ? 'back' : 'bwd')); return; }
+ if (mod && (lk === 'b' || lk === 'i') && selEls().some(e => e.type === 'text')){ ev.preventDefault(); $(`#ctx [data-t="${lk === 'b' ? 'bold' : 'italic'}"]`)?.click(); return; }
+ if (mod) return;
+ if ((k === 'Delete' || k === 'Backspace') && sel.length){ ev.preventDefault(); delSel(); return; }
+ if (k === 'Enter' && sel.length === 1 && selEls()[0]?.type === 'text'){ ev.preventDefault(); startEdit(sel[0]); return; }
+ if (k.startsWith('Arrow')){
+  ev.preventDefault();
+  if (sel.length){
+   const st = ev.shiftKey ? 10 : 1, dx = k === 'ArrowLeft' ? -st : k === 'ArrowRight' ? st : 0, dy = k === 'ArrowUp' ? -st : k === 'ArrowDown' ? st : 0;
+   mark('nudge'); selEls().forEach(e => { e.x += dx; e.y += dy; placeEl(e); }); save(); drawOv(); renderThumb();
+  } else selectSlide(cur + (k === 'ArrowDown' || k === 'ArrowRight' ? 1 : -1));
+  return;
+ }
+ if (k === 'PageDown') selectSlide(cur + 1);
+ if (k === 'PageUp') selectSlide(cur - 1);
+ if (lk === 'p') startPresent();
+});
+
+/* ================= pointer parallax ================= */
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+let tx = 0, ty = 0, mx = 0, my = 0, lastMove = -1e9;
+addEventListener('pointermove', ev => {
+ const r = presenting ? {left:0, top:0, width:innerWidth, height:innerHeight} : vp.getBoundingClientRect();
+ const cl = v => Math.max(-1.3, Math.min(1.3, v));
+ tx = cl(((ev.clientX - r.left) / r.width - .5) * 2); ty = cl(((ev.clientY - r.top) / r.height - .5) * 2);
+ lastMove = performance.now();
+});
+function loop(now){
+ const el = presenting ? pvp : playing ? vp : null;
+ if (el && !still.matches){
+  let gx = tx, gy = ty;
+  if (now - lastMove > 2600) { gx = Math.sin(now / 3200) * .45; gy = Math.cos(now / 4100) * .3; }
+  mx += (gx - mx) * .06; my += (gy - my) * .06;
+  el.style.setProperty('--mx', mx.toFixed(4)); el.style.setProperty('--my', my.toFixed(4));
+ }
+ requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+/* ================= Scripture: translations, passages, sermon drafts ================= */
+const CANON = ['Genesis','Exodus','Leviticus','Numbers','Deuteronomy','Joshua','Judges','Ruth','I Samuel','II Samuel','I Kings','II Kings','I Chronicles','II Chronicles','Ezra','Nehemiah','Esther','Job','Psalms','Proverbs','Ecclesiastes','Song of Solomon','Isaiah','Jeremiah','Lamentations','Ezekiel','Daniel','Hosea','Joel','Amos','Obadiah','Jonah','Micah','Nahum','Habakkuk','Zephaniah','Haggai','Zechariah','Malachi','Matthew','Mark','Luke','John','Acts','Romans','I Corinthians','II Corinthians','Galatians','Ephesians','Philippians','Colossians','I Thessalonians','II Thessalonians','I Timothy','II Timothy','Titus','Philemon','Hebrews','James','I Peter','II Peter','I John','II John','III John','Jude','Revelation of John'];
+const BK_ES = ['Génesis','Éxodo','Levítico','Números','Deuteronomio','Josué','Jueces','Rut','1 Samuel','2 Samuel','1 Reyes','2 Reyes','1 Crónicas','2 Crónicas','Esdras','Nehemías','Ester','Job','Salmos','Proverbios','Eclesiastés','Cantares','Isaías','Jeremías','Lamentaciones','Ezequiel','Daniel','Oseas','Joel','Amós','Abdías','Jonás','Miqueas','Nahúm','Habacuc','Sofonías','Hageo','Zacarías','Malaquías','Mateo','Marcos','Lucas','Juan','Hechos','Romanos','1 Corintios','2 Corintios','Gálatas','Efesios','Filipenses','Colosenses','1 Tesalonicenses','2 Tesalonicenses','1 Timoteo','2 Timoteo','Tito','Filemón','Hebreos','Santiago','1 Pedro','2 Pedro','1 Juan','2 Juan','3 Juan','Judas','Apocalipsis'];
+const BK_TL = ['Genesis','Exodo','Levitico','Mga Bilang','Deuteronomio','Josue','Mga Hukom','Ruth','1 Samuel','2 Samuel','1 Mga Hari','2 Mga Hari','1 Cronica','2 Cronica','Ezra','Nehemias','Ester','Job','Mga Awit','Mga Kawikaan','Eclesiastes','Awit ng mga Awit','Isaias','Jeremias','Panaghoy','Ezekiel','Daniel','Oseas','Joel','Amos','Obadias','Jonas','Mikas','Nahum','Habacuc','Sofonias','Hageo','Zacarias','Malakias','Mateo','Marcos','Lucas','Juan','Mga Gawa','Roma','1 Corinto','2 Corinto','Galacia','Efeso','Filipos','Colosas','1 Tesalonica','2 Tesalonica','1 Timoteo','2 Timoteo','Tito','Filemon','Hebreo','Santiago','1 Pedro','2 Pedro','1 Juan','2 Juan','3 Juan','Judas','Pahayag'];
+const ABBR = {gen:0,ge:0,gn:0,ex:1,exo:1,exod:1,lev:2,lv:2,num:3,nm:3,deut:4,dt:4,josh:5,jos:5,judg:6,jdg:6,ru:7,rth:7,'1sam':8,'1sa':8,'2sam':9,'2sa':9,'1kgs':10,'1ki':10,'2kgs':11,'2ki':11,
+ '1chr':12,'1ch':12,'2chr':13,'2ch':13,ezr:14,neh:15,est:16,esth:16,jb:17,ps:18,psa:18,psalm:18,pss:18,salmo:18,awit:18,prov:19,pr:19,prv:19,eccl:20,ecc:20,qoh:20,song:21,sos:21,songofsongs:21,canticles:21,cant:21,
+ isa:22,is:22,jer:23,lam:24,ezek:25,eze:25,ezk:25,dan:26,dn:26,hos:27,jl:28,am:29,obad:30,ob:30,jon:31,jnh:31,mic:32,nah:33,hab:34,zeph:35,zep:35,hag:36,zech:37,zec:37,mal:38,
+ mt:39,matt:39,mat:39,mk:40,mrk:40,mar:40,lk:41,luk:41,jn:42,jhn:42,joh:42,ac:43,act:43,hch:43,hech:43,rom:44,ro:44,'1cor':45,'1co':45,'2cor':46,'2co':46,gal:47,eph:48,phil:49,php:49,col:50,
+ '1thess':51,'1th':51,'2thess':52,'2th':52,'1tim':53,'1ti':53,'2tim':54,'2ti':54,tit:55,phlm:56,philem:56,phm:56,heb:57,jas:58,jm:58,stg:58,'1pet':59,'1pe':59,'1pt':59,'2pet':60,'2pe':60,'2pt':60,
+ '1jn':61,'1jo':61,'2jn':62,'2jo':62,'3jn':63,'3jo':63,jude:64,jud:64,rev:65,re:65,apoc:65,ap:65,revelation:65,apocalipsis:65,pahayag:65};
+const DIVN = {en:['Law','History','Poetry and wisdom','Major prophets','Minor prophets','Gospels','History','Letters of Paul','General letters','Prophecy'],
+ es:['Ley','Historia','Poesía y sabiduría','Profetas mayores','Profetas menores','Evangelios','Historia','Cartas de Pablo','Cartas generales','Profecía'],
+ tl:['Kautusan','Kasaysayan','Tula at karunungan','Mga pangunahing propeta','Mga minor na propeta','Mga Ebanghelyo','Kasaysayan','Mga sulat ni Pablo','Mga pangkalahatang sulat','Propesiya']};
+const DIVS = [0, 5, 17, 22, 27, 39, 43, 44, 57, 65];
+const LX = {
+ en:{sermon:'Sermon', study:'Bible study', read:'Read with me', key:'Key verse', ctx:'Setting the scene', msg:'The big idea', disc:"Let's discuss", reflect:'Reflect', apply:'Live it out', pray:"Let's pray", peace:'Go in peace',
+  ot:'Old Testament', nt:'New Testament', dc:'Deuterocanon', chap:(c, n) => `Chapter ${c} of ${n}`, addCtx:'Add who wrote it, to whom, and why',
+  q:['What does this passage show us about God?','Which words or ideas repeat, and why might that matter?','Is there a promise to hold on to, a command to obey or a warning to heed?','What would change this week if we took this passage seriously?'],
+  app:r => [`Read ${r} again each morning this week`, 'Share one verse with someone who needs it', 'Pray the passage back to God in your own words'],
+  prayer:r => `Father, thank you for your Word. Open our hearts to what you have shown us in ${r}, and help us live it out this week. In Jesus' name, amen.`},
+ es:{sermon:'Sermón', study:'Estudio bíblico', read:'Leamos juntos', key:'Versículo clave', ctx:'El contexto', msg:'La idea central', disc:'Conversemos', reflect:'Reflexionemos', apply:'Para vivirlo', pray:'Oremos', peace:'Vayan en paz',
+  ot:'Antiguo Testamento', nt:'Nuevo Testamento', dc:'Deuterocanónicos', chap:(c, n) => `Capítulo ${c} de ${n}`, addCtx:'Agrega quién lo escribió, a quién y por qué',
+  q:['¿Qué nos muestra este pasaje acerca de Dios?','¿Qué palabras o ideas se repiten y por qué importan?','¿Hay aquí una promesa que creer, un mandato que obedecer o una advertencia que atender?','¿Qué cambiaría esta semana si tomáramos en serio este pasaje?'],
+  app:r => [`Lee ${r} cada mañana esta semana`, 'Comparte un versículo con alguien que lo necesite', 'Ora el pasaje a Dios con tus propias palabras'],
+  prayer:r => `Padre, gracias por tu Palabra. Abre nuestro corazón a lo que nos has mostrado en ${r} y ayúdanos a vivirlo esta semana. En el nombre de Jesús, amén.`},
+ tl:{sermon:'Sermon', study:'Pag-aaral ng Biblia', read:'Sabay nating basahin', key:'Susing talata', ctx:'Ang konteksto', msg:'Ang pangunahing aral', disc:'Pag-usapan natin', reflect:'Pagnilayan', apply:'Isabuhay natin', pray:'Manalangin tayo', peace:'Humayo kayo nang may kapayapaan',
+  ot:'Lumang Tipan', nt:'Bagong Tipan', dc:'Deuterokanoniko', chap:(c, n) => `Kabanata ${c} sa ${n}`, addCtx:'Idagdag kung sino ang sumulat, para kanino, at bakit',
+  q:['Ano ang ipinapakita ng talatang ito tungkol sa Diyos?','Anong mga salita o ideya ang inuulit, at bakit ito mahalaga?','May pangako bang panghahawakan, utos na susundin, o babalang dapat pakinggan?','Ano ang magbabago ngayong linggo kung seseryosohin natin ang talatang ito?'],
+  app:r => [`Basahin muli ang ${r} tuwing umaga ngayong linggo`, 'Ibahagi ang isang talata sa taong nangangailangan nito', 'Ipanalangin ang talata sa Diyos sa sarili mong salita'],
+  prayer:r => `Ama, salamat po sa Iyong Salita. Buksan Mo ang aming puso sa ipinakita Mo sa amin sa ${r}, at tulungan Mo kaming isabuhay ito ngayong linggo. Sa pangalan ni Hesus, amen.`}
+};
+const LANGN = {en:'English', es:'Spanish', tl:'Tagalog (Filipino)'};
+// visual moods: words in the passage pick a background scene ('=' means the whole word)
+const MOODS = {
+ rays:['light','shine','shone','sun','morning','dawn','bright','=day','luz','resplandec','sol','manana','liwanag','araw','umaga'],
+ cross:['cross','crucif','blood','=die','died','death','sacrific','lamb','=sin','sins','forgive','cruz','sangre','muerte','cordero','pecado','perdon','krus','dugo','kamatayan','kordero','kasalanan','patawad'],
+ dove:['spirit','dove','baptiz','=peace','espiritu','paloma','bautiz','=paz','kalapati','bautis','kapayapaan'],
+ wheat:['harvest','seed','=sow','sower','wheat','bread','grain','reap','field','=pan','semilla','cosecha','trigo','siembra','tinapay','binhi','trigo','ani'],
+ stars:['star','night','abraham','descendant','=sky','estrella','noche','bituin','gabi'],
+ sea:['=sea','water','storm','boat','fish','river','wave','=wind','=mar','agua','barca','tempestad','pesca','=rio','dagat','tubig','bangka','bagyo','isda','ilog'],
+ fire:['fire','flame','burn','tongues','pentecost','fuego','llama','lengua','apoy','dila','ningas'],
+ path:['=way','path','walk','lamp','feet','=road','follow','camino','senda','sendero','lampara','=pies','sigue','daan','landas','lakad','ilawan','paa','sumunod'],
+ olive:['olive','tree','branch','garden','vine','root','fruit','olivo','arbol','rama','=vid','huerto','fruto','olibo','punong','sanga','ubas','halamanan','bunga'],
+ clouds:['cloud','rain','glory','throne','heaven','nube','lluvia','gloria','trono','cielo','ulap','ulan','kaluwalhatian','trono','langit'],
+ book:['word','=law','scripture','written','command','teach','palabra','=ley','escrit','mandamiento','ensen','salita','kautusan','nasusulat','utos','aral'],
+ peaks:['mountain','=hill','rock','shepherd','sheep','monte','roca','pastor','oveja','bundok','bato','pastol','tupa']
+};
+const MOOD_AI = {light:'rays', mountains:'peaks'};
+const MOOD_THEME = {rays:'dawn', cross:'royal', dove:'ultra', wheat:'dawn', stars:'midnight', sea:'lagoon', fire:'dusk', path:'forest', olive:'olive', clouds:'ultra', book:'parch', peaks:'forest'};
+const STY = {classic:{n:'Classic', h:'Cinzel', hw:700, b:'Lora', ls:.02}, elegant:{n:'Elegant', h:'Playfair Display', hw:700, b:'Lora', ls:0},
+ modern:{n:'Modern', h:'Montserrat', hw:800, b:'Inter', ls:-.01}, bold:{n:'Bold', h:'Anton', hw:400, b:'Outfit', ls:.01}};
+const CW = {Cinzel:.72, Montserrat:.62, 'Playfair Display':.54, Anton:.46, Lora:.53, Inter:.53, Outfit:.5};
+const SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹', sup = n => String(n).split('').map(d => SUP[d]).join('');
+const nk = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/^iii\s+/, '3').replace(/^ii\s+/, '2').replace(/^i\s+/, '1').replace(/[^a-z0-9]/g, '');
+const deacc = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+
+const BKEY = 'designslide.bible';
+const B = {list:null, tr:{}, id:'KJV', b:42, c:3, v1:16, c2:3, v2:21, paste:'', pasteAbbr:'NIV', pasteRef:'', loading:'', err:'', note:''};
+try { const s = JSON.parse(localStorage.getItem(BKEY) || 'null');
+ if (s && typeof s === 'object'){ for (const k of ['b','c','v1','c2','v2']) if (Number.isInteger(s[k]) && s[k] >= 0 && s[k] < 200) B[k] = s[k];
+  if (typeof s.id === 'string' && /^[A-Z0-9]{2,8}$/.test(s.id)) B.id = s.id;
+  if (typeof s.pasteAbbr === 'string') B.pasteAbbr = s.pasteAbbr.slice(0, 12); if (typeof s.pasteRef === 'string') B.pasteRef = s.pasteRef.slice(0, 60); } } catch(e) {}
+const bSave = () => { try { localStorage.setItem(BKEY, JSON.stringify({id:B.id, b:B.b, c:B.c, v1:B.v1, c2:B.c2, v2:B.v2, pasteAbbr:B.pasteAbbr, pasteRef:B.pasteRef})); } catch(e) {} };
+
+let idxP = null;
+function loadIndex(){
+ if (!idxP) idxP = fetch('bible/index.json').then(r => { if (!r.ok) throw 0; return r.json(); }).then(a => {
+  B.list = (Array.isArray(a) ? a : []).filter(t => t && /^[A-Z0-9]{2,8}$/.test(t.id) && /^bible\/[a-z0-9]+\.json$/.test(t.file))
+   .map(t => ({id:t.id, name:String(t.name || t.id).slice(0, 60), lang: has(LX, t.lang) ? t.lang : 'en', file:t.file}));
+  if (B.id !== 'PASTE' && !B.list.some(t => t.id === B.id)) B.id = B.list[0]?.id || 'PASTE';
+ }).catch(() => { B.list = []; B.id = 'PASTE'; B.err = 'The Bible files could not be loaded here, so paste the passage text instead.'; });
+ return idxP;
+}
+const trP = {};
+function loadTr(id){
+ const meta = (B.list || []).find(t => t.id === id); if (!meta) return Promise.resolve(null);
+ if (!trP[id]){ B.loading = id; refreshPick();
+  trP[id] = fetch(meta.file).then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => {
+   const books = (Array.isArray(d.books) ? d.books : []).filter(b => Array.isArray(b) && typeof b[0] === 'string' && Array.isArray(b[1]))
+    .map(([n, ch]) => [n, ch.map(c => Array.isArray(c) ? c.map(v => String(v ?? '')) : [])]);
+   const tr = {...meta, books, canon:books.map(b => CANON.indexOf(b[0]))};
+   B.tr[id] = tr; return tr;
+  }).catch(() => { delete trP[id]; toast(`Could not load ${meta.name}. Check your connection and try again.`); return null; })
+   .finally(() => { if (B.loading === id) B.loading = ''; refreshPick(); });
+ }
+ return trP[id];
+}
+const curTr = () => B.id === 'PASTE' ? null : B.tr[B.id] || null;
+const langOf = () => B.id === 'PASTE' ? 'en' : ((B.list || []).find(t => t.id === B.id)?.lang || 'en');
+function bookName(tr, i, single){
+ const ci = tr.canon[i];
+ if (ci >= 0 && tr.lang === 'es') return BK_ES[ci];
+ if (ci >= 0 && tr.lang === 'tl') return BK_TL[ci];
+ let n = tr.books[i][0].replace(/^III /, '3 ').replace(/^II /, '2 ').replace(/^I /, '1 ').replace(/^Revelation of John$/, 'Revelation');
+ if (single && n === 'Psalms') n = 'Psalm';
+ return n;
+}
+function findBook(tr, s){
+ const k = nk(s); if (!k) return -1;
+ const keys = tr.books.map((b, i) => [nk(b[0]), nk(bookName(tr, i)), tr.canon[i] >= 0 ? nk(BK_ES[tr.canon[i]]) : '', tr.canon[i] >= 0 ? nk(BK_TL[tr.canon[i]]).replace('mga', '') : '']);
+ for (let i = 0; i < keys.length; i++) if (keys[i].some(x => x === k)) return i;
+ if (has(ABBR, k)){ const i = tr.canon.indexOf(ABBR[k]); if (i >= 0) return i; }
+ for (let i = 0; i < keys.length; i++) if (keys[i].some(x => x && x.startsWith(k))) return i;
+ return -1;
+}
+// "John 3:16-18", "Ps 23", "1 Cor 13:4-7", "Rom 8:28-9:2"
+function parseRef(str, tr){
+ const m = String(str).trim().match(/^((?:[1-3]|i{1,3})\s*[^\d:]+?|[^\d:]+?)\s*(\d{1,3})(?:\s*[:.,]\s*(\d{1,3}))?(?:\s*[-–—]\s*(\d{1,3})(?:\s*[:.,]\s*(\d{1,3}))?)?\s*$/i);
+ if (!m || !tr) return null;
+ const b = findBook(tr, m[1]); if (b < 0) return null;
+ const chs = tr.books[b][1], c = +m[2]; if (!chs[c - 1]) return null;
+ let v1 = m[3] ? +m[3] : 1, c2 = c, v2;
+ if (m[4] && m[5]){ c2 = +m[4]; v2 = +m[5]; }
+ else if (m[4]){ if (m[3]) v2 = +m[4]; else { c2 = +m[4]; v2 = chs[c2 - 1]?.length; } }
+ else v2 = m[3] ? v1 : chs[c - 1].length;
+ if (!chs[c2 - 1] || c2 < c) return null;
+ v1 = Math.min(Math.max(1, v1), chs[c - 1].length); v2 = Math.min(Math.max(1, v2 || 1), chs[c2 - 1].length);
+ if (c2 === c && v2 < v1) v2 = v1;
+ return {b, c, v1, c2, v2};
+}
+function clampRef(tr){
+ const bs = tr.books; if (B.b >= bs.length) B.b = 0;
+ const chs = bs[B.b][1]; B.c = Math.min(Math.max(1, B.c), chs.length); B.c2 = Math.min(Math.max(B.c, B.c2), chs.length);
+ B.v1 = Math.min(Math.max(1, B.v1), chs[B.c - 1].length); B.v2 = Math.min(Math.max(1, B.v2), chs[B.c2 - 1].length);
+ if (B.c2 === B.c && B.v2 < B.v1) B.v2 = B.v1;
+}
+const MAXV = 80;
+function passage(){
+ if (B.id === 'PASTE'){
+  const txt = B.paste.trim(); if (!txt) return null;
+  const parts = txt.replace(/\s+/g, ' ').split(/(?:^|\s)\[?(\d{1,3})\]?(?=\s+["“‘'(¿¡]?[A-ZÁÉÍÓÚÑ])/);
+  let verses = [];
+  for (let k = 1; k < parts.length; k += 2) if (parts[k + 1]?.trim()) verses.push({c:0, v:+parts[k], t:parts[k + 1].trim()});
+  if (!verses.length || parts[0].trim().length > 40) verses = txt.split(/\n\s*\n|\n/).map(t => t.trim()).filter(Boolean).map(t => ({c:0, v:0, t}));
+  const label = B.pasteRef.trim() || 'Scripture';
+  return {label, trId:B.pasteAbbr.trim(), trName:B.pasteAbbr.trim(), lang:'en', verses:verses.slice(0, MAXV), book:label, canon:-1, nchap:0, c:0, cut:verses.length > MAXV};
+ }
+ const tr = curTr(); if (!tr) return null; clampRef(tr);
+ const chs = tr.books[B.b][1], verses = [];
+ for (let c = B.c; c <= B.c2; c++){
+  const vs = chs[c - 1] || [], a = c === B.c ? B.v1 : 1, z = c === B.c2 ? B.v2 : vs.length;
+  for (let v = a; v <= z; v++) if (vs[v - 1]) verses.push({c, v, t:vs[v - 1]});
+ }
+ const whole = B.c === B.c2 && B.v1 === 1 && B.v2 === chs[B.c - 1].length;
+ const bn = bookName(tr, B.b, whole || B.c === B.c2);
+ const label = whole ? `${bn} ${B.c}` : `${bn} ${B.c}:${B.v1}` + (B.c2 !== B.c ? `–${B.c2}:${B.v2}` : B.v2 !== B.v1 ? `–${B.v2}` : '');
+ return {label, trId:tr.id, trName:tr.name, lang:tr.lang, verses:verses.slice(0, MAXV), book:bookName(tr, B.b), book1:bookName(tr, B.b, true), canon:tr.canon[B.b], nchap:chs.length, c:B.c, cut:verses.length > MAXV};
+}
+const vText = (vs, nums) => vs.map(x => (nums && x.v ? sup(x.v) + ' ' : '') + x.t).join(' ');
+function vRange(p, vs){
+ if (!vs.length || !vs[0].v) return p.label;
+ const a = vs[0], z = vs.at(-1), bn = p.book1 || p.book;
+ return a.c === z.c ? `${bn} ${a.c}:${a.v}${z.v !== a.v ? '–' + z.v : ''}` : `${bn} ${a.c}:${a.v}–${z.c}:${z.v}`;
+}
+function moodRank(text){
+ const words = deacc(text).split(/[^a-z]+/).filter(Boolean), sc = {};
+ for (const [m, stems] of Object.entries(MOODS)){ let n = 0;
+  for (const w of words) for (const s of stems) if (s[0] === '=' ? w === s.slice(1) : w.startsWith(s)) n++;
+  sc[m] = n; }
+ const order = Object.keys(MOODS).filter(m => sc[m] > 0).sort((a, b) => sc[b] - sc[a]);
+ for (const m of ['rays','clouds','book','path','stars','olive']) if (!order.includes(m)) order.push(m);
+ return order;
+}
+
+/* ---- slide builders (1600×900 units) ---- */
+function estH(text, size, w, lh, font){
+ const cw = CW[font] || .53;
+ return String(text).split('\n').reduce((n, p) => n + Math.max(1, Math.ceil(p.length * size * cw / w)), 0) * size * lh;
+}
+function fitSize(text, w, maxH, hi, lo, lh, font){ let s = hi; while (s > lo && estH(text, s, w, lh, font) > maxH) s -= 2; return s; }
+function stackY(items, cy = 450){ // items: [el, h, gapAfter]
+ const total = items.reduce((t, [, h, g = 0]) => t + h + g, 0) - (items.at(-1)?.[2] || 0);
+ let y = cy - total / 2; for (const [e, h, g = 0] of items){ e.y = Math.round(y); y += h + g; }
+ return items.map(x => x[0]);
+}
+function mkDeck(p, o, ai){
+ const L = LX[p.lang] || LX.en, st = STY[o.sty] || STY.classic, ranks = moodRank(p.verses.map(v => v.t).join(' '));
+ const theme = o.theme === 'auto' ? (MOOD_THEME[ai?.mood] || MOOD_THEME[ranks[0]] || 'midnight') : o.theme;
+ const bgh = THEMES[theme].bg, dark = (parseInt(bgh.slice(1, 3), 16) * .299 + parseInt(bgh.slice(3, 5), 16) * .587 + parseInt(bgh.slice(5, 7), 16) * .114) < 128;
+ const H = x => ({type:'text', font:st.h, weight:st.hw, ls:st.ls, lh:1.1, color:'ink', align:'center', anim:'rise', depth:.4, x:144, w:1312, shadow:dark, ...x});
+ const Tx = x => ({type:'text', font:st.b, weight:400, lh:1.42, color:'ink', align:'center', anim:'rise', depth:.25, x:144, w:1312, shadow:dark, ...x});
+ const Lab = (text, x) => ({type:'text', font:'Inter', weight:700, upper:true, ls:.2, size:24, lh:1.2, color:'ac', align:'center', anim:'rise', depth:.3, x:144, w:1312, text, ...x});
+ const slide = (scene, trans, els, notes = '') => ({bg:{theme, scene}, trans, notes, els});
+ const scene = k => ranks[k % ranks.length];
+ const ref = `${p.label}${p.trId ? ' · ' + p.trId : ''}`;
+ const out = [];
+ // title
+ const title = ai?.title || o.topic || p.label;
+ const sub = ai?.subtitle || (title !== p.label ? p.label : '');
+ const ts = fitSize(title, 1312, 360, 140, 60, 1.08, st.h);
+ const tEl = H({text:title, size:ts, lh:1.08, anim: title.length < 34 ? 'letters' : 'blur', depth:.45});
+ const items = [[Lab(o.kind === 'study' ? L.study : L.sermon), 30, 34], [tEl, estH(title, ts, 1312, 1.08, st.h), 36]];
+ if (sub) items.push([Tx({text:sub, size:40, weight:700, op:.92}), 58, 18]);
+ items.push([Tx({text: sub === p.label ? p.trName : ref, size:26, op:.75, font:'Inter'}), 36]);
+ out.push(slide(ai?.mood ? (MOOD_AI[ai.mood] || ai.mood) : scene(0), 'parallax', stackY(items), `${p.label}${p.trName ? ' (' + p.trName + ')' : ''}`));
+ // big idea (sermon with Claude)
+ if (ai?.bigIdea && o.kind !== 'study'){
+  const s = fitSize(ai.bigIdea, 1200, 420, 84, 44, 1.15, st.h);
+  out.push(slide(scene(1), 'fade', stackY([[Lab(L.msg), 30, 40], [H({text:ai.bigIdea, size:s, lh:1.15, x:200, w:1200, anim:'blur'}), estH(ai.bigIdea, s, 1200, 1.15, st.h)]]), ai.bigIdea));
+ }
+ // context
+ const ctxSlide = () => {
+  let lines = ai?.context?.length ? ai.context : null;
+  if (!lines){ const ci = p.canon, dv = ci >= 0 ? DIVN[p.lang][DIVS.filter(d => d <= ci).length - 1] : '';
+   lines = p.canon === -1 && !p.nchap ? [L.addCtx] : [`${p.book} · ${ci < 0 ? L.dc : ci < 39 ? L.ot : L.nt}${dv ? ' · ' + dv : ''}`, L.chap(p.c, p.nchap), L.addCtx]; }
+  const body = lines.join('\n'), bs = fitSize(body, 1240, 430, 40, 26, 1.45, st.b);
+  out.push(slide('book', 'slide', [H({text:L.ctx, size:84, align:'left', y:150, w:1312}),
+   {type:'shape', shape:'rect', fill:'ac', x:144, y:270, w:120, h:8, anim:'slide', depth:.4},
+   Tx({text:body, list:true, size:bs, align:'left', y:330, w:1240, lh:1.45, weight:500})], ai ? '' : 'Draft: add the background for this passage.'));
+ };
+ if (o.kind === 'study') ctxSlide();
+ // reading
+ out.push(slide(scene(0), 'zoom', stackY([[Lab(L.read), 30, 30], [H({text:p.label, size:fitSize(p.label, 1312, 300, 130, 64, 1.05, st.h), lh:1.05, anim:'scale', depth:.5}), 150, 30],
+  [Tx({text:p.trName, size:30, op:.8, font:'Inter'}), 40]])));
+ // scripture chunks
+ const chunks = []; let curC = [];
+ for (const v of p.verses){ const len = curC.reduce((n, x) => n + x.t.length, 0);
+  if (curC.length && len + v.t.length > 330){ chunks.push(curC); curC = []; } curC.push(v); }
+ if (curC.length) chunks.push(curC);
+ chunks.forEach((vs, k) => {
+  const text = vText(vs, o.nums), s = fitSize(text, 1240, 480, 58, 30, 1.42, st.b), h = estH(text, s, 1240, 1.42, st.b);
+  const y = Math.round(430 - h / 2);
+  out.push(slide(moodRank(vs.map(v => v.t).join(' '))[0], k ? 'fade' : 'parallax', [
+   {type:'shape', shape:'rounded', fill:'bg', r:40, op:.62, x:110, y:y - 60, w:1380, h:Math.round(h + 120), anim:'scale', depth:.15},
+   Tx({text, size:s, lh:1.42, x:180, w:1240, y, anim:'blur', depth:.25, weight:500}),
+   Lab(vRange(p, vs) + (p.trId ? ' · ' + p.trId : ''), {y:Math.min(830, y + h + 110), size:22, depth:.2})], vs.map(v => (v.v ? v.v + ' ' : '') + v.t).join('\n')));
+ });
+ // key verse
+ const keyV = (() => {
+  if (ai?.keyVerse){ const v = p.verses.find(x => x.v === ai.keyVerse); if (v) return v; }
+  if (p.verses.length < 3) return null;
+  const sc = v => moodRank(v.t).length - (v.t.length > 220 ? 50 : 0) + (/(god|lord|jesus|christ|dios|senor|jesus|diyos|panginoon|hesus|cristo)/.test(deacc(v.t)) ? 3 : 0);
+  return p.verses.slice().sort((a, b) => sc(b) - sc(a))[0];
+ })();
+ if (keyV){
+  const s = fitSize(keyV.t, 1180, 400, 76, 40, 1.25, st.b);
+  out.push(slide(scene(1), 'curtain', [
+   H({text:'“', size:240, color:'ac', lh:1, y:70, x:110, w:240, align:'left', anim:'pop', depth:.6, font:'Playfair Display', weight:700}),
+   Lab(L.key, {y:190, align:'left', x:210, w:1180}),
+   Tx({text:keyV.t, size:s, lh:1.25, x:210, w:1180, y:260, align:'left', italic:true, anim:'blur', depth:.35, weight:500}),
+   Tx({text:'— ' + vRange(p, [keyV]), size:30, x:210, w:1180, y:Math.min(800, 290 + estH(keyV.t, s, 1180, 1.25, st.b)), align:'left', weight:700, font:'Inter'})], keyV.t));
+ }
+ if (o.kind !== 'study') ctxSlide();
+ // points
+ let pts = ai?.points?.length ? ai.points : null;
+ if (!pts){
+  const n = Math.min(3, chunks.length > 1 ? chunks.length : Math.min(3, Math.ceil(p.verses.length / 2))), per = Math.ceil(p.verses.length / Math.max(1, n));
+  pts = [];
+  for (let k = 0; k < n; k++){ const vs = p.verses.slice(k * per, (k + 1) * per); if (!vs.length) continue;
+   const first = vs[0].t, clause = (first.split(/[,;:.!?]/)[0] || first).split(' ').slice(0, 8).join(' ');
+   pts.push({heading:clause + (clause.length < first.length ? '…' : ''), text:vs.map(v => v.t).join(' ').slice(0, 170).replace(/\s+\S*$/, '') + '…', range:vRange(p, vs), quote:true,
+    notes:'Draft: explain what these verses teach, then give an example from everyday life.'}); }
+ }
+ pts.forEach((pt, k) => {
+  const hs = fitSize(pt.heading, 1180, 220, 84, 44, 1.08, st.h), hh = estH(pt.heading, hs, 1180, 1.08, st.h);
+  const bs = fitSize(pt.text, 1180, 300, 40, 26, 1.42, st.b);
+  const els = [{type:'shape', shape:'circle', fill:'ac', x:144, y:120, w:110, h:110, anim:'pop', depth:.6},
+   {type:'text', text:String(k + 1), font:st.h, weight:st.hw, size:58, color:'bg', align:'center', x:144, y:143, w:110, lh:1.1, anim:'pop', depth:.6},
+   H({text:pt.heading, size:hs, lh:1.08, align:'left', y:280, w:1180, anim:'slide'})];
+  if (pt.text) els.push(Tx({text:pt.text, size:bs, align:'left', y:Math.round(335 + hh), w:1180, italic:!!pt.quote, op:.92}));
+  if (pt.range) els.push(Lab(pt.range, {align:'left', y:800, size:22}));
+  out.push(slide(pt.mood ? (MOOD_AI[pt.mood] || pt.mood) : scene(k + 2), 'slide', els, pt.notes || ''));
+ });
+ // questions
+ const qs = ai?.questions?.length ? ai.questions : (o.kind === 'study' ? L.q : L.q.slice(0, 2).concat(L.q[3]));
+ const qb = qs.join('\n'), qsz = fitSize(qb, 1240, 520, 42, 26, 1.4, st.b);
+ out.push(slide(scene(2), 'fade', [H({text: o.kind === 'study' ? L.disc : L.reflect, size:84, align:'left', y:120}),
+  {type:'shape', shape:'rect', fill:'ac', x:144, y:240, w:120, h:8, anim:'slide', depth:.4},
+  Tx({text:qb, list:true, size:qsz, align:'left', y:300, w:1240, lh:1.4, weight:500})]));
+ // application
+ const ap = ai?.application?.length ? ai.application : L.app(p.label), ab = ap.join('\n'), asz = fitSize(ab, 1240, 480, 46, 28, 1.4, st.b);
+ out.push(slide(scene(3), 'parallax', [H({text:L.apply, size:84, align:'left', y:120}),
+  {type:'shape', shape:'rect', fill:'ac', x:144, y:240, w:120, h:8, anim:'slide', depth:.4},
+  Tx({text:ab, list:true, size:asz, align:'left', y:300, w:1240, lh:1.4, weight:500})]));
+ // prayer
+ const pr = ai?.prayer || L.prayer(p.label), ps = fitSize(pr, 1200, 420, 48, 28, 1.45, st.b);
+ out.push(slide('dove', 'fade', stackY([[Lab(L.pray), 30, 40], [Tx({text:pr, size:ps, lh:1.45, italic:true, x:200, w:1200, anim:'blur'}), estH(pr, ps, 1200, 1.45, st.b)]]), pr));
+ // closing
+ const cl = ai?.closing || L.peace;
+ out.push(slide(scene(0), 'parallax', stackY([[H({text:cl, size:fitSize(cl, 1312, 300, 120, 56, 1.08, st.h), lh:1.08, anim: cl.length < 34 ? 'letters' : 'blur'}), estH(cl, fitSize(cl, 1312, 300, 120, 56, 1.08, st.h), 1312, 1.08, st.h), 40],
+  [Tx({text:ref, size:30, op:.8, font:'Inter'}), 40]])));
+ return {name:title, slides:out.map(s => cleanSlide(s, deck.assets))};
+}
+// just the scripture, for the Scripture tab
+function verseSlides(p, theme, nums){
+ const d = mkDeck(p, {kind:'sermon', theme, sty:'classic', nums}, null);
+ return d.slides.filter(s => s.els.some(e => e.type === 'shape' && e.shape === 'rounded' && e.op < .7));
+}
+
+/* ---- Claude writes the message ---- */
+let SAMPLE = null;
+const AIMOODS = 'light, cross, dove, wheat, stars, sea, fire, path, olive, clouds, book, mountains';
+function aiPrompt(p, o){
+ const lang = LANGN[p.lang] || 'English', kind = o.kind === 'study' ? 'a small-group Bible study' : 'a sermon';
+ return `You are helping a preacher prepare slides for ${kind} on ${p.label}${p.trName ? ' (' + p.trName + ')' : ''}.
+${o.topic ? `The preacher's topic or title: "${o.topic.slice(0, 160)}"\n` : ''}
+Passage text:
+${p.verses.map(v => (v.v ? v.v + ' ' : '') + v.t).join('\n').slice(0, 12000)}
+
+Write everything in ${lang}. Stay faithful to this passage and to mainstream Christian teaching. Quote only from the text above; do not quote other Bible translations. Keep slide text short: slides are read from across a room.
+Reply with only one JSON object, no other text, in this shape:
+{"title":"sermon title, at most 6 words","subtitle":"one short line","bigIdea":"the main truth in one sentence, at most 20 words","keyVerse":16,
+"context":["2 or 3 short lines of background: who wrote it, to whom, what was happening"],
+"points":[{"heading":"at most 7 words","verses":"16-17","text":"one or two sentences, at most 30 words","notes":"3 or 4 sentences of speaker notes with an everyday illustration","mood":"one of: ${AIMOODS}"}],
+"questions":["${o.kind === 'study' ? '4 or 5 open discussion questions' : '2 or 3 reflection questions'}"],
+"application":["3 short, concrete action steps for this week"],
+"prayer":"a closing prayer of 2 or 3 sentences","closing":"a short closing line, at most 8 words","mood":"one of: ${AIMOODS}"}
+Give 3 points (2 to 4 are fine). keyVerse is the number of the verse that best sums up the passage${p.verses[0]?.v ? '' : ' (use 0)'}.`;
+}
+function cleanAI(v, p){
+ if (!v || typeof v !== 'object') throw {code:'invalid_json'};
+ const str = (x, n) => String(x ?? '').replace(/\s+/g, ' ').trim().slice(0, n);
+ const arr = (a, n, m) => Array.isArray(a) ? a.map(x => str(x, m)).filter(Boolean).slice(0, n) : [];
+ const mood = m => { m = str(m, 20).toLowerCase(); m = MOOD_AI[m] || m; return has(SCENES, m) && m !== 'none' ? m : ''; };
+ const pts = (Array.isArray(v.points) ? v.points : []).slice(0, 4).map(x => x && typeof x === 'object' ? {heading:str(x.heading, 90), text:str(x.text, 260), notes:String(x.notes ?? '').trim().slice(0, 1200),
+  mood:mood(x.mood), range: /^\d{1,3}(\s*[-–]\s*\d{1,3})?$/.test(str(x.verses, 12)) && p.c ? `${p.book1 || p.book} ${p.c}:${str(x.verses, 12).replace(/\s*-\s*/, '–')}` : ''} : null).filter(x => x && x.heading);
+ const o = {title:str(v.title, 80), subtitle:str(v.subtitle, 120), bigIdea:str(v.bigIdea, 200), keyVerse:Number.isInteger(v.keyVerse) ? v.keyVerse : 0, context:arr(v.context, 4, 160),
+  points:pts, questions:arr(v.questions, 6, 200), application:arr(v.application, 4, 140), prayer:str(v.prayer, 500), closing:str(v.closing, 80), mood:mood(v.mood)};
+ if (!o.title && !o.points.length) throw {code:'invalid_json'};
+ return o;
+}
+
+/* ---- picker UI, shared by the Scripture tab and the sermon dialog ---- */
+const optList = (arr, v) => arr.map(([k, l]) => `<option value="${esc(k)}"${String(k) === String(v) ? ' selected' : ''}>${esc(l)}</option>`).join('');
+function refreshPick(){
+ document.querySelectorAll('[data-broot]').forEach(root => {
+  const set = (k, h) => { const n = root.querySelector(`[data-bx="${k}"]`); if (n) n.innerHTML = h; };
+  const list = B.list;
+  set('tr', list === null ? '<p class="tip">Loading translations…</p>' : `<select class="fld" data-btr aria-label="Bible translation">${optList(list.map(t => [t.id, `${t.id} · ${t.name}`]).concat([['PASTE','Paste my own text (NIV, ESV, NLT…)']]), B.id)}</select>`);
+  const ri = root.querySelector('[data-bref]'), tr = curTr(), paste = B.id === 'PASTE';
+  if (ri){ ri.placeholder = paste ? 'Reference for the slides, e.g. John 3:16-21' : 'Type a reference, e.g. John 3:16-21 or Psalm 23'; }
+  if (paste){
+   set('sel', ''); set('note', B.err ? `<span>${esc(B.err)}</span>` : '');
+   const pa = root.querySelector('[data-bx="paste"]');
+   if (pa && !pa.querySelector('textarea')) pa.innerHTML = `<textarea class="fld" data-bpaste rows="6" placeholder="Paste the verses here. Keep the verse numbers if you can, e.g. “16 For God so loved…”"></textarea>
+    <label class="rowl">Translation name <input class="fld" data-babbr maxlength="12" style="width:110px" aria-label="Translation abbreviation"></label>
+    <p class="tip">Most modern translations (NIV, ESV, NLT, NKJV) are copyrighted, so they can't be built in. Copy the passage from your Bible app and paste it here; check your church's licence for public display.</p>`;
+   const ta = pa?.querySelector('textarea'); if (ta && document.activeElement !== ta) ta.value = B.paste;
+   const ab = pa?.querySelector('[data-babbr]'); if (ab && document.activeElement !== ab) ab.value = B.pasteAbbr;
+   if (ri && document.activeElement !== ri) ri.value = B.pasteRef;
+  } else {
+   set('paste', '');
+   if (!tr){ set('sel', `<p class="tip">${B.loading ? 'Loading ' + esc(B.loading) + '…' : ''}</p>`); }
+   else {
+    clampRef(tr);
+    const chs = tr.books[B.b][1], nv = chs[B.c - 1].length;
+    const to = Array.from({length:nv - B.v1 + 1}, (_, k) => [`${B.c}:${B.v1 + k}`, String(B.v1 + k)]);
+    if (B.c2 !== B.c) to.push([`${B.c2}:${B.v2}`, `${B.c2}:${B.v2}`]);
+    set('sel', `<div class="bsel"><label>Book<select class="fld" data-bbook>${optList(tr.books.map((b, i) => [i, bookName(tr, i)]), B.b)}</select></label>
+     <label>Chapter<select class="fld" data-bchap>${optList(chs.map((_, i) => [i + 1, i + 1]), B.c)}</select></label>
+     <label>From verse<select class="fld" data-bfrom>${optList(chs[B.c - 1].map((_, i) => [i + 1, i + 1]), B.v1)}</select></label>
+     <label>To verse<select class="fld" data-bto>${optList(to, `${B.c2}:${B.v2}`)}</select></label></div>`);
+    if (ri && document.activeElement !== ri) ri.value = passage()?.label || '';
+    set('note', B.note ? `<span>${esc(B.note)}</span>` : '');
+   }
+  }
+  const p = passage();
+  set('prev', p ? `<div class="vh"><b>${esc(p.label)}</b>${p.trId ? ' · ' + esc(p.trId) : ''} <span>${p.verses.length} verse${p.verses.length === 1 ? '' : 's'}</span></div>
+   ${p.verses.map(v => `<p>${v.v ? `<sup>${v.v}</sup>` : ''}${esc(v.t)}</p>`).join('')}${p.cut ? `<p class="tip">Only the first ${MAXV} verses are used.</p>` : ''}` : `<p class="tip">${paste ? 'The passage appears here once you paste it.' : ''}</p>`);
+ });
+}
+document.addEventListener('change', ev => {
+ const t = ev.target; if (!t.closest?.('[data-broot]')) return;
+ const d = t.dataset, tr = curTr();
+ if (d.btr !== undefined){ B.id = t.value; B.note = ''; bSave(); if (B.id !== 'PASTE') loadTr(B.id).then(refreshPick); refreshPick(); return; }
+ if (!tr) return;
+ if (d.bbook !== undefined){ B.b = +t.value; B.c = B.c2 = 1; B.v1 = 1; B.v2 = tr.books[B.b][1][0].length; }
+ else if (d.bchap !== undefined){ B.c = B.c2 = +t.value; B.v1 = 1; B.v2 = tr.books[B.b][1][B.c - 1].length; }
+ else if (d.bfrom !== undefined){ B.v1 = +t.value; if (B.c2 === B.c && B.v2 < B.v1) B.v2 = B.v1; }
+ else if (d.bto !== undefined){ const [c, v] = t.value.split(':').map(Number); B.c2 = c; B.v2 = v; }
+ else return;
+ B.note = ''; bSave(); refreshPick();
+});
+document.addEventListener('input', ev => {
+ const t = ev.target; if (!t.closest?.('[data-broot]')) return;
+ const d = t.dataset;
+ if (d.bpaste !== undefined){ B.paste = t.value.slice(0, 40000); refreshPick(); return; }
+ if (d.babbr !== undefined){ B.pasteAbbr = t.value.slice(0, 12); bSave(); refreshPick(); return; }
+ if (d.bref === undefined) return;
+ if (B.id === 'PASTE'){ B.pasteRef = t.value.slice(0, 60); bSave(); refreshPick(); return; }
+ const r = parseRef(t.value, curTr());
+ if (r){ Object.assign(B, r); B.note = ''; bSave(); }
+ else B.note = t.value.trim().length > 2 ? 'Keep typing, e.g. “Romans 8:28-39”.' : '';
+ refreshPick();
+});
+async function bibleReady(){ await loadIndex(); if (B.id !== 'PASTE') await loadTr(B.id); refreshPick(); }
+
+/* ---- Scripture tab actions ---- */
+function bibleDrawer(){
+ return `<div data-bside><h4>Bible passage</h4><div data-broot>
+  <div data-bx="tr"></div>
+  <input class="fld" data-bref aria-label="Bible reference" style="margin-top:8px">
+  <div class="bnote" data-bx="note"></div><div data-bx="sel"></div><div data-bx="paste"></div>
+  <div class="vprev" data-bx="prev"></div></div>
+  <button class="btn pri wide" data-bslides>Add as scripture slides</button>
+  <button class="btn wide" data-btext>Add as text on this slide</button>
+  <h4>Whole presentation</h4><p class="tip">Make a full sermon or Bible study draft from a passage: title, reading, key verse, points, questions, prayer.</p>
+  <button class="btn wide" data-bdraft>${ic(IC.bible)}New sermon or study…</button></div>`;
+}
+$('#drawer').addEventListener('click', ev => {
+ const b = ev.target.closest('[data-bside] button'); if (!b) return;
+ const d = b.dataset;
+ if (d.bdraft !== undefined) return openWiz();
+ const p = passage(); if (!p || !p.verses.length){ toast('Pick a passage first.'); return; }
+ if (d.bslides !== undefined){
+  const ss = verseSlides(p, S0().bg.theme, true); mark();
+  deck.slides.splice(cur + 1, 0, ...ss); save(); selectSlide(cur + 1);
+  toast(`Added ${ss.length} slide${ss.length === 1 ? '' : 's'} for ${p.label}`);
+ } else if (d.btext !== undefined){
+  const text = vText(p.verses, true) + `\n— ${p.label}${p.trId ? ' (' + p.trId + ')' : ''}`;
+  const s = fitSize(text, 1240, 560, 44, 22, 1.4, 'Lora');
+  mark(); const e = cleanEl({type:'text', text, font:'Lora', size:s, lh:1.4, x:180, y:Math.round(450 - estH(text, s, 1240, 1.4, 'Lora') / 2), w:1240, anim:'blur', depth:.3});
+  S0().els.push(e); sel = [e.id]; save(); renderAll();
+ }
+});
+
+/* ---- the sermon dialog ---- */
+const W = {kind:'sermon', theme:'auto', sty:'classic', mode:'replace', nums:true, ai:true};
+let wCtl = null;
+const wiz = $('#wiz');
+function wOpts(){
+ const th = ['auto','royal','dawn','parch','olive','dusk','midnight','forest','lagoon','ink','paper'];
+ $('#wOpts').innerHTML = `<h4>Kind of presentation</h4>${chipRow('data-wkind', {sermon:'Sermon', study:'Bible study'}, W.kind)}
+  <h4>Colours</h4><div class="sw">${th.map(k => k === 'auto' ? `<button class="swb auto${W.theme === k ? ' on' : ''}" data-wtheme="auto">Match the passage</button>`
+   : `<button class="swb${W.theme === k ? ' on' : ''}" data-wtheme="${k}" style="background:${THEMES[k].bg};color:${THEMES[k].ink}">${THEMES[k].name}<i style="background:${THEMES[k].ac}"></i></button>`).join('')}</div>
+  <h4>Lettering</h4><div class="chips">${Object.entries(STY).map(([k, s]) => `<button class="chip${W.sty === k ? ' on' : ''}" data-wsty="${k}" style="font-family:'${s.h}'">${s.n}</button>`).join('')}</div>
+  <label class="ck"><input type="checkbox" data-wnums${W.nums ? ' checked' : ''}> Show verse numbers</label>
+  ${SAMPLE ? `<label class="ck"><input type="checkbox" data-wai${W.ai ? ' checked' : ''}> Let Claude write the message: title, big idea, points, questions and prayer</label>
+   <p class="tip">Claude reads the passage and drafts the content. The first time, you'll be asked to allow it; it uses your Claude account.</p>`
+   : `<p class="tip">The draft uses the passage itself: reading slides, a key verse, points taken from the verses, questions and a prayer, all ready for you to edit.</p>`}
+  <h4>Your current slides</h4>${chipRow('data-wmode', {replace:'Replace them', append:'Add after them'}, W.mode)}
+  ${W.mode === 'replace' ? '<p class="tip">You can bring them back with Undo.</p>' : ''}`;
+}
+function openWiz(){
+ if (PLAYER) return;
+ endEdit(true); stopPlay(true); closePop?.();
+ wiz.hidden = false; document.body.classList.add('wzon');
+ wOpts(); refreshPick(); bibleReady();
+ setTimeout(() => wiz.querySelector('[data-bref]')?.focus(), 60);
+}
+function closeWiz(){ if (wCtl){ wCtl.abort(); wCtl = null; } wiz.hidden = true; document.body.classList.remove('wzon'); $('#sermon').focus(); }
+const wStat = (t, busyNow) => { $('#wStat').textContent = t || ''; wiz.querySelector('[data-wgo]').disabled = !!busyNow; wiz.querySelector('[data-wstop]').hidden = !busyNow; };
+wiz.addEventListener('click', ev => {
+ if (ev.target === wiz) return closeWiz();
+ const b = ev.target.closest('button'); if (!b) return;
+ const d = b.dataset;
+ if (d.wclose !== undefined) return closeWiz();
+ if (d.wstop !== undefined){ wCtl?.abort(); return; }
+ if (d.wgo !== undefined) return wGo();
+ if (d.wkind) W.kind = d.wkind; else if (d.wtheme) W.theme = d.wtheme; else if (d.wsty) W.sty = d.wsty; else if (d.wmode) W.mode = d.wmode; else return;
+ wOpts();
+});
+wiz.addEventListener('change', ev => { const d = ev.target.dataset; if (d.wnums !== undefined) W.nums = ev.target.checked; if (d.wai !== undefined) W.ai = ev.target.checked; });
+async function wGo(){
+ const p = passage();
+ if (!p || !p.verses.length){ wStat(B.id === 'PASTE' ? 'Paste the passage text first.' : 'Pick a passage first.'); return; }
+ const o = {...W, topic:$('#wTopic').value.trim().slice(0, 160)};
+ let ai = null;
+ if (SAMPLE && W.ai){
+  wCtl = new AbortController(); const sig = wCtl.signal;
+  wStat('Claude is reading the passage. This can take up to a minute…', true);
+  try { ai = cleanAI(await SAMPLE.json(aiPrompt(p, o), {signal:sig, onText:({text}) => wStat(`Claude is writing… ${text.length} characters so far`, true)}), p); }
+  catch(e){
+   const c = e && e.code; wCtl = null;
+   if (c === 'cancelled'){ wStat('Stopped. Nothing was changed.'); return; }
+   if (['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'].includes(c)){ SAMPLE = null; wOpts(); }
+   const why = c === 'not_granted' ? 'Claude was not allowed' : c === 'rate_limited' ? 'Claude is busy right now' : c === 'session_expired' ? 'you need to sign in to Claude again' : 'Claude could not write it this time';
+   toast(`The message was drafted from the passage alone, because ${why}.`, 6500);
+  }
+  wCtl = null;
+ }
+ if (wiz.hidden) return;
+ const d = mkDeck(p, o, ai);
+ mark();
+ if (W.mode === 'replace'){ deck.slides = d.slides; deck.name = d.name; $('#deckName').value = d.name; cur = 0; }
+ else { cur = deck.slides.length; deck.slides.push(...d.slides); }
+ save(); wStat(''); closeWiz(); sel = []; renderAll();
+ toast(`Your ${o.kind === 'study' ? 'study' : 'sermon'} draft is ready: ${d.slides.length} slides. Click anything to change it.`, 5500);
+}
+$('#sermon').onclick = openWiz;
+if (!PLAYER){
+ (async () => { try { const s = await window.claude?.use?.('sample'); if (s){ SAMPLE = s; if (!wiz.hidden) wOpts(); } } catch(e) {} })();
+ loadIndex().then(() => { refreshPick(); if (tab === 'bible' || FRESH) bibleReady(); });
+ if (FRESH) setTimeout(openWiz, 300);
+}
+
+
+/* ================= export ================= */
+function loadScript(src){ return new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = src; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); }); }
+const fileName = ext => (String(deck.name || 'Presentation').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[–—]/g, '-').replace(/:/g, '.').replace(/[\\/*?"<>|\u0000-\u001f]+/g, '').replace(/[^\x20-\x7e]+/g, '-').trim() || 'Presentation') + '.' + ext;
+const themeOf = s => { const t = {...(THEMES[s.bg.theme] || THEMES.midnight)}; if (s.bg.color) t.bg = s.bg.color; return t; };
+async function measure(s){
+ const box = document.createElement('div');
+ box.style.cssText = 'position:fixed;left:-20000px;top:0;width:1600px;height:900px';
+ box.innerHTML = slideHTML(s, 'static'); document.body.append(box);
+ try { await document.fonts.ready; } catch(e) {}
+ const m = {}; box.querySelectorAll('.el').forEach(n => m[n.dataset.id] = n.offsetHeight);
+ box.remove(); return m;
+}
+async function bgImage(s){
+ const t = themeOf(s), W = 1920, H = 1080;
+ const c = document.createElement('canvas'); c.width = W; c.height = H;
+ const g = c.getContext('2d');
+ g.fillStyle = t.bg; g.fillRect(0, 0, W, H);
+ const img = srcOf(s.bg.img);
+ if (img){
+  const im = await loadImg(img), k = Math.max(W * 1.14 / im.naturalWidth, H * 1.14 / im.naturalHeight);
+  g.drawImage(im, (W - im.naturalWidth * k) / 2, (H - im.naturalHeight * k) / 2, im.naturalWidth * k, im.naturalHeight * k);
+  g.globalAlpha = s.bg.dim; g.fillRect(0, 0, W, H); g.globalAlpha = 1;
+ }
+ for (const [, svg, cls] of SCENES[s.bg.scene]()){
+  const src = svg.replace(/var\(--(\w+)\)/g, (m, k) => t[k] || '#000');
+  const doc = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">${src}</svg>`;
+  const im = await loadImg('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(doc));
+  g.filter = cls === 'blur' ? 'blur(67px)' : cls === 'blur2' ? 'blur(23px)' : 'none';
+  g.drawImage(im, -W * .07, -H * .07, W * 1.14, H * 1.14);
+  g.filter = 'none';
+ }
+ return c.toDataURL('image/jpeg', .9);
+}
+// shapes and images drawn to pictures, so corners, filters and odd shapes survive
+async function rasterEl(e, t){
+ const Z = 2;
+ if (e.type === 'image'){
+  const src = srcOf(e.src); if (!src) return null;
+  const w = Math.round(e.w * Z), h = Math.round(e.h * Z), c = document.createElement('canvas'); c.width = w; c.height = h;
+  const g = c.getContext('2d'), im = await loadImg(src);
+  g.globalAlpha = e.op; g.beginPath();
+  if (g.roundRect) g.roundRect(0, 0, w, h, Math.min(e.r * Z, w / 2, h / 2)); else g.rect(0, 0, w, h);
+  g.clip(); g.filter = FILTERS[e.filter];
+  if (e.flip){ g.translate(w, 0); g.scale(-1, 1); }
+  const k = Math.max(w / im.naturalWidth, h / im.naturalHeight);
+  g.drawImage(im, (w - im.naturalWidth * k) / 2, (h - im.naturalHeight * k) / 2, im.naturalWidth * k, im.naturalHeight * k);
+  return {data:c.toDataURL('image/png'), pad:0};
+ }
+ const S1 = SHAPES[e.shape], fill = e.fill === 'none' ? 'none' : hexOf(e.fill, t), stroke = e.stroke === 'none' ? 'none' : hexOf(e.stroke, t);
+ const sw = e.stroke === 'none' ? 0 : e.sw, lw = Math.max(e.sw, 2), pad = Math.max(sw, S1.line ? lw : 0);
+ let body;
+ if (S1.box) body = (S1.round ? `<ellipse cx="${e.w / 2}" cy="${e.h / 2}" rx="${Math.max(0, e.w / 2 - sw / 2)}" ry="${Math.max(0, e.h / 2 - sw / 2)}"`
+  : `<rect x="${sw / 2}" y="${sw / 2}" width="${Math.max(0, e.w - sw)}" height="${Math.max(0, e.h - sw)}" rx="${Math.max(0, e.r - sw / 2)}"`) + ` fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
+ else body = `<path d="${S1.d}" transform="scale(${e.w / 100} ${e.h / 100})" vector-effect="non-scaling-stroke" fill="${S1.line ? 'none' : fill}" stroke="${S1.line ? fill : stroke}" stroke-width="${S1.line ? lw : sw}" stroke-linejoin="round" stroke-linecap="round"/>`;
+ const W = Math.round((e.w + pad * 2) * Z), H = Math.round((e.h + pad * 2) * Z);
+ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="${-pad} ${-pad} ${e.w + pad * 2} ${e.h + pad * 2}">${body}</svg>`;
+ const im = await loadImg('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg));
+ const c = document.createElement('canvas'); c.width = W; c.height = H;
+ const g = c.getContext('2d'); g.globalAlpha = e.op; g.drawImage(im, 0, 0, W, H);
+ return {data:c.toDataURL('image/png'), pad};
+}
+async function buildPptx(){
+ if (!window.PptxGenJS) await loadScript('https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js');
+ const P = new PptxGenJS(); P.layout = 'LAYOUT_WIDE'; P.title = deck.name || 'Presentation';
+ const U = v => +(v / 120).toFixed(3);
+ for (const [n, s] of deck.slides.entries()){
+  toast(`Building slide ${n + 1} of ${deck.slides.length}…`, 0);
+  const t = themeOf(s), sl = P.addSlide(), m = await measure(s);
+  sl.background = {data: await bgImage(s)};
+  for (const e of s.els){
+   const base = {x:U(e.x), y:U(e.y), w:U(e.w), h:U(e.type === 'text' ? (m[e.id] || e.h) : e.h), rotate:e.rot};
+   if (e.type === 'text'){
+    const txt = e.upper ? e.text.toUpperCase() : e.text, pt = e.size * .6;
+    const o = {...base, fontFace:e.font, fontSize:+pt.toFixed(1), bold:e.weight >= 600, italic:e.italic, color:hexOf(e.color, t).slice(1), align:e.align, valign:'top', margin:0,
+     lineSpacingMultiple:e.lh, charSpacing:+(e.ls * pt).toFixed(2), transparency:Math.round((1 - e.op) * 100)};
+    if (e.hl !== 'none') o.highlight = hexOf(e.hl, t).slice(1);
+    if (e.list) sl.addText(txt.split('\n').filter(l => l.trim()).map(l => ({text:l, options:{bullet:{code:'25CF'}, breakLine:true}})), {...o, paraSpaceAfter:+(pt * .45).toFixed(1)});
+    else if (/[⁰¹²³⁴⁵⁶⁷⁸⁹]/.test(txt)){
+     const rs = [];
+     txt.split(/([⁰¹²³⁴⁵⁶⁷⁸⁹]+)/).forEach((part, k) => { if (!part) return;
+      if (k % 2) rs.push({text:supDigits(part), options:{superscript:true}});
+      else part.split('\n').forEach((l, j, a) => rs.push({text:l, options: j < a.length - 1 ? {breakLine:true} : {}})); });
+     sl.addText(rs, o);
+    } else sl.addText(txt, o);
+   } else if (e.type === 'shape' && ((e.shape === 'rect' && !e.r) || e.shape === 'circle')){
+    const o = {...base, fill: e.fill === 'none' ? {color:'FFFFFF', transparency:100} : {color:hexOf(e.fill, t).slice(1), transparency:Math.round((1 - e.op) * 100)}};
+    if (e.sw && e.stroke !== 'none') o.line = {color:hexOf(e.stroke, t).slice(1), width:+(e.sw * .6).toFixed(1)};
+    sl.addShape(e.shape === 'circle' ? P.ShapeType.ellipse : P.ShapeType.rect, o);
+   } else {
+    const r = await rasterEl(e, t);
+    if (r) sl.addImage({data:r.data, x:U(e.x - r.pad), y:U(e.y - r.pad), w:U(e.w + r.pad * 2), h:U(e.h + r.pad * 2), rotate:e.rot});
+   }
+  }
+  if (s.notes) sl.addNotes(s.notes);
+ }
+ return P.write({outputType:'blob'});
+}
+function playerHTML(){
+ const json = JSON.stringify(deck).replace(/</g, '\\u003c');
+ const head = HEAD0.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(deck.name || 'Presentation')}</title>`);
+ return `<!DOCTYPE html>\n<html lang="en">\n<head>${head}<script>window.DS_DECK=${json};<\/script>\n</head>\n<body>${BODY0}</body>\n</html>\n`;
+}
+let DL = null, busy = false;
+async function exportAs(kind){
+ $('#menu').hidden = true; $('#exp').setAttribute('aria-expanded', 'false');
+ if (!DL || busy) return;
+ busy = true; endEdit(true);
+ try {
+  const data = kind === 'pptx' ? await buildPptx() : playerHTML();
+  if (!DL.local) toast('Ready. Confirm the download to save it.');
+  await DL.save({filename:fileName(kind), data});
+  toast('Saved ' + fileName(kind));
+ } catch(e) {
+  const c = e && e.code;
+  toast(c === 'declined' ? 'Download cancelled.' : c === 'rate_limited' ? 'A download is already waiting for you. Try again in a moment.' :
+   c === 'host_unavailable' ? 'This app cannot save files. Open the page in a browser to export.' : 'Export failed. Please try again.', 5000);
+ } finally { busy = false; }
+}
+$('#exp').onclick = () => { const m = $('#menu'); m.hidden = !m.hidden; $('#exp').setAttribute('aria-expanded', String(!m.hidden)); };
+$('#xPptx').onclick = () => exportAs('pptx');
+$('#xHtml').onclick = () => exportAs('html');
+const LOCAL_DL = {local:true, save: async ({filename, data}) => {
+ const blob = data instanceof Blob ? data : new Blob([data], {type:'text/html'});
+ const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename; document.body.append(a); a.click();
+ setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 5000); }};
+if (!PLAYER){
+ if (!window.claude){ DL = LOCAL_DL; $('#expw').hidden = false; }   // running on its own, outside Claude
+ else (async () => { try { const d = await window.claude.use('downloads'); if (d){ DL = d; $('#expw').hidden = false; } } catch(e) {} })();
+}
+
+if (PLAYER){ document.body.classList.add('player'); startPresent(); }
+else { save(); renderAll(); fit(); document.fonts?.ready.then(() => { measureText(); drawOv(); }); }
+}
+</script>
+</body>
+</html>

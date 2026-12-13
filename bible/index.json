@@ -1,0 +1,50 @@
+[
+{
+"id": "BSB",
+"name": "Berean Standard Bible",
+"lang": "en",
+"file": "bible/bsb.json"
+},
+{
+"id": "KJV",
+"name": "King James Version",
+"lang": "en",
+"file": "bible/kjv.json"
+},
+{
+"id": "NHEB",
+"name": "New Heart English Bible",
+"lang": "en",
+"file": "bible/nheb.json"
+},
+{
+"id": "ASV",
+"name": "American Standard Version",
+"lang": "en",
+"file": "bible/asv.json"
+},
+{
+"id": "BBE",
+"name": "Bible in Basic English",
+"lang": "en",
+"file": "bible/bbe.json"
+},
+{
+"id": "DRA",
+"name": "Douay-Rheims (Challoner)",
+"lang": "en",
+"file": "bible/dra.json"
+},
+{
+"id": "RV1909",
+"name": "Reina-Valera 1909",
+"lang": "es",
+"file": "bible/rv1909.json"
+},
+{
+"id": "ABTAG",
+"name": "Ang Biblia 1905",
+"lang": "tl",
+"file": "bible/abtag.json"
+}
+]
