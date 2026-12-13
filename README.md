@@ -14,6 +14,11 @@ Bible Study Presentation Maker: preaching and Bible study slides with animated t
    reflection or discussion questions, application, a prayer and a closing slide. Each slide gets a
    Bible-themed parallax background (sunrise, cross, dove, harvest, starry night, sea, fire, path,
    olive branch, clouds, open Bible, mountains) chosen from the words in the passage.
+
+   **Study questions** (on for Bible study, a tick box for a Message) adds a section before the prayer: one question
+   per slide, grouped **Observe** (what the text says), **Understand** (what it means) and **Apply** (what to do), with a
+   hint for the leader in the speaker notes. It replaces the single questions slide. Without Claude it uses six
+   general questions in English, Spanish or Tagalog; with Claude the questions are written for the passage and name their verses.
 5. Edit anything: drag, resize and rotate text, shapes and your own photos; change fonts, colours,
    animations and transitions; add verses from the **Scripture** tab.
 6. Present full screen with speaker notes, or **Export** to PowerPoint (.pptx) or a single .html file that plays anywhere.

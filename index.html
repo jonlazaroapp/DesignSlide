@@ -1813,16 +1813,31 @@ const DIVS = [0, 5, 17, 22, 27, 39, 43, 44, 57, 65];
 const LX = {
  en:{sermon:'Message', study:'Bible study', read:'Read with me', key:'Key verse', ctx:'Setting the scene', msg:'The big idea', disc:"Let's discuss", reflect:'Reflect', apply:'Live it out', pray:"Let's pray", peace:'Go in peace',
   ot:'Old Testament', nt:'New Testament', dc:'Deuterocanon', chap:(c, n) => `Chapter ${c} of ${n}`, addCtx:'Add who wrote it, to whom, and why',
+  sq:'Study questions', grp:{o:'Observe', u:'Understand', a:'Apply'},
+  sqQ:{o:['What do these verses say happened, or what do they say is true?','Who is speaking, and to whom? What stands out to you?'],
+   u:['What does this passage teach us about God, and about people?','Why do you think this was written to its first readers?'],
+   a:['What is one thing God is asking you to believe or do because of this passage?','Who could you share this with this week, and how?']},
+  sqHint:{o:'Stay with the text first. Ask people to point to the verse where they see it.', u:'Look for the meaning before the application. Let several people answer before you add your own view.', a:'Make it personal and specific. Give people a moment to think, or to answer in pairs.'},
   q:['What does this passage show us about God?','Which words or ideas repeat, and why might that matter?','Is there a promise to hold on to, a command to obey or a warning to heed?','What would change this week if we took this passage seriously?'],
   app:r => [`Read ${r} again each morning this week`, 'Share one verse with someone who needs it', 'Pray the passage back to God in your own words'],
   prayer:r => `Father, thank you for your Word. Open our hearts to what you have shown us in ${r}, and help us live it out this week. In Jesus' name, amen.`},
  es:{sermon:'Mensaje', study:'Estudio bíblico', read:'Leamos juntos', key:'Versículo clave', ctx:'El contexto', msg:'La idea central', disc:'Conversemos', reflect:'Reflexionemos', apply:'Para vivirlo', pray:'Oremos', peace:'Vayan en paz',
   ot:'Antiguo Testamento', nt:'Nuevo Testamento', dc:'Deuterocanónicos', chap:(c, n) => `Capítulo ${c} de ${n}`, addCtx:'Agrega quién lo escribió, a quién y por qué',
+  sq:'Preguntas de estudio', grp:{o:'Observa', u:'Comprende', a:'Aplica'},
+  sqQ:{o:['¿Qué dicen estos versículos que sucedió, o qué dicen que es verdad?','¿Quién habla y a quién? ¿Qué te llama la atención?'],
+   u:['¿Qué nos enseña este pasaje acerca de Dios y de las personas?','¿Por qué crees que esto se escribió para sus primeros lectores?'],
+   a:['¿Qué te pide Dios creer o hacer por medio de este pasaje?','¿Con quién podrías compartir esto esta semana, y cómo?']},
+  sqHint:{o:'Quédense primero en el texto. Pide que señalen el versículo donde lo ven.', u:'Busquen el significado antes de la aplicación. Deja que varias personas respondan antes de dar tu opinión.', a:'Que sea personal y concreto. Da un momento para pensar o para responder en parejas.'},
   q:['¿Qué nos muestra este pasaje acerca de Dios?','¿Qué palabras o ideas se repiten y por qué importan?','¿Hay aquí una promesa que creer, un mandato que obedecer o una advertencia que atender?','¿Qué cambiaría esta semana si tomáramos en serio este pasaje?'],
   app:r => [`Lee ${r} cada mañana esta semana`, 'Comparte un versículo con alguien que lo necesite', 'Ora el pasaje a Dios con tus propias palabras'],
   prayer:r => `Padre, gracias por tu Palabra. Abre nuestro corazón a lo que nos has mostrado en ${r} y ayúdanos a vivirlo esta semana. En el nombre de Jesús, amén.`},
  tl:{sermon:'Mensahe', study:'Pag-aaral ng Biblia', read:'Sabay nating basahin', key:'Susing talata', ctx:'Ang konteksto', msg:'Ang pangunahing aral', disc:'Pag-usapan natin', reflect:'Pagnilayan', apply:'Isabuhay natin', pray:'Manalangin tayo', peace:'Humayo kayo nang may kapayapaan',
   ot:'Lumang Tipan', nt:'Bagong Tipan', dc:'Deuterokanoniko', chap:(c, n) => `Kabanata ${c} sa ${n}`, addCtx:'Idagdag kung sino ang sumulat, para kanino, at bakit',
+  sq:'Mga tanong sa pag-aaral', grp:{o:'Pagmasdan', u:'Unawain', a:'Ilapat'},
+  sqQ:{o:['Ayon sa mga talatang ito, ano ang nangyari o ano ang totoo?','Sino ang nagsasalita, at kanino? Ano ang napansin mo?'],
+   u:['Ano ang itinuturo ng talatang ito tungkol sa Diyos at sa tao?','Bakit kaya ito isinulat para sa mga unang bumasa nito?'],
+   a:['Ano ang isang bagay na hinihiling ng Diyos na paniwalaan o gawin mo dahil sa talatang ito?','Kanino mo ito maibabahagi ngayong linggo, at paano?']},
+  sqHint:{o:'Manatili muna sa teksto. Hilingin na ituro nila ang talatang nagpapakita nito.', u:'Hanapin muna ang kahulugan bago ang pagsasabuhay. Hayaang sumagot ang ilan bago mo ibigay ang iyong pananaw.', a:'Gawin itong personal at tiyak. Bigyan sila ng sandali para mag-isip o sumagot nang dalawahan.'},
   q:['Ano ang ipinapakita ng talatang ito tungkol sa Diyos?','Anong mga salita o ideya ang inuulit, at bakit ito mahalaga?','May pangako bang panghahawakan, utos na susundin, o babalang dapat pakinggan?','Ano ang magbabago ngayong linggo kung seseryosohin natin ang talatang ito?'],
   app:r => [`Basahin muli ang ${r} tuwing umaga ngayong linggo`, 'Ibahagi ang isang talata sa taong nangangailangan nito', 'Ipanalangin ang talata sa Diyos sa sarili mong salita'],
   prayer:r => `Ama, salamat po sa Iyong Salita. Buksan Mo ang aming puso sa ipinakita Mo sa amin sa ${r}, at tulungan Mo kaming isabuhay ito ngayong linggo. Sa pangalan ni Hesus, amen.`}
@@ -2171,17 +2186,42 @@ function mkDeck(p, o, ai){
   if (pt.range) els.push(Lab(pt.range, {align:'left', y:800, size:22}));
   out.push(slide(pt.mood ? (MOOD_AI[pt.mood] || pt.mood) : scene(k + 2), 'slide', els, pt.notes || ''));
  });
- // questions
+ // questions (left out when the study questions section is on)
+ if (!o.sq){
  const qs = ai?.questions?.length ? ai.questions : (o.kind === 'study' ? L.q : L.q.slice(0, 2).concat(L.q[3]));
  const qb = qs.join('\n'), qsz = fitSize(qb, 1240, 520, 42, 26, 1.4, st.b);
  out.push(slide(scene(2), 'fade', [H({text: o.kind === 'study' ? L.disc : L.reflect, size:84, align:'left', y:120}),
   {type:'shape', shape:'rect', fill:'ac', x:144, y:240, w:120, h:8, anim:'slide', depth:.4},
   Tx({text:qb, list:true, size:qsz, align:'left', y:300, w:1240, lh:1.4, weight:500})]));
+ }
  // application
  const ap = ai?.application?.length ? ai.application : L.app(p.label), ab = ap.join('\n'), asz = fitSize(ab, 1240, 480, 46, 28, 1.4, st.b);
  out.push(slide(scene(3), 'parallax', [H({text:L.apply, size:84, align:'left', y:120}),
   {type:'shape', shape:'rect', fill:'ac', x:144, y:240, w:120, h:8, anim:'slide', depth:.4},
   Tx({text:ab, list:true, size:asz, align:'left', y:300, w:1240, lh:1.4, weight:500})]));
+ // study questions: Observe, Understand, Apply, one question per slide, before the prayer
+ if (o.sq){
+  const G = ['o', 'u', 'a'], SC = {o:'book', u:'light', a:'path'};
+  let sq = (ai?.studyQ || []).filter(x => G.includes(x.g)).sort((x, y) => G.indexOf(x.g) - G.indexOf(y.g));
+  if (sq.length < 3) sq = G.flatMap(g => L.sqQ[g].map(q => ({g, q, range:'', hint:''})));
+  out.push(slide(scene(1), 'zoom', [
+   Lab(o.kind === 'study' ? L.study : L.sermon, {y:230}),
+   H({text:L.sq, size:fitSize(L.sq, 1312, 220, 120, 60, 1.08, st.h), lh:1.08, y:290, anim:'blur', depth:.45}),
+   ...G.flatMap((g, k) => [
+    {type:'shape', shape:'circle', fill:'ac', x:330 + k * 360, y:560, w:70, h:70, anim:'pop', depth:.5},
+    {type:'text', text:String(k + 1), font:st.h, weight:st.hw, size:36, color:'bg', align:'center', x:330 + k * 360, y:572, w:70, lh:1.1, anim:'pop', depth:.5},
+    Tx({text:L.grp[g], size:32, weight:700, font:'Inter', align:'left', x:416 + k * 360, y:577, w:260, lh:1.1, anim:'rise'})])],
+   G.map(g => `${L.grp[g]}: ${L.sqHint[g]}`).join('\n')));
+  sq.forEach((x, k) => {
+   const qsz = fitSize(x.q, 1240, 400, 76, 40, 1.2, st.h);
+   out.push(slide(SC[x.g], k ? 'fade' : 'slide', [
+    Lab(`${L.grp[x.g]} · ${k + 1} / ${sq.length}`, {align:'left', y:150}),
+    {type:'shape', shape:'rect', fill:'ac', x:144, y:200, w:120, h:8, anim:'slide', depth:.4},
+    H({text:x.q, size:qsz, lh:1.2, align:'left', y:260, w:1240, anim:'blur'}),
+    Lab(x.range || ref, {align:'left', y:800, size:22, depth:.2})],
+    x.hint || L.sqHint[x.g]));
+  });
+ }
  // prayer
  const pr = ai?.prayer || L.prayer(p.label), ps = fitSize(pr, 1200, 420, 48, 28, 1.45, st.b);
  out.push(slide('dove', 'fade', stackY([[Lab(L.pray), 30, 40], [Tx({text:pr, size:ps, lh:1.45, italic:true, x:200, w:1200, anim:'blur'}), estH(pr, ps, 1200, 1.45, st.b)]]), pr));
@@ -2213,10 +2253,10 @@ Reply with only one JSON object, no other text, in this shape:
 {"title":"message title, at most 6 words","subtitle":"one short line","bigIdea":"the main truth in one sentence, at most 20 words","bigIdeaStress":"1 to 3 words copied exactly from bigIdea that carry its weight","keyVerse":16,"keyVerseStress":"1 to 4 words copied exactly from the key verse that matter most",
 "context":["2 or 3 short lines of background: who wrote it, to whom, what was happening"],
 "points":[{"heading":"at most 7 words","stress":"1 or 2 words copied exactly from heading","verses":"16-17","text":"one or two sentences, at most 30 words","notes":"3 or 4 sentences of speaker notes with an everyday illustration","mood":"one of: ${AIMOODS}"}],
-"questions":["${o.kind === 'study' ? '4 or 5 open discussion questions' : '2 or 3 reflection questions'}"],
+${o.sq ? `"studyQuestions":[{"type":"observe, understand or apply","q":"one open question, at most 22 words","verses":"16-17","hint":"one sentence to help the leader guide the answers"}],` : `"questions":["${o.kind === 'study' ? '4 or 5 open discussion questions' : '2 or 3 reflection questions'}"],`}
 "application":["3 short, concrete action steps for this week"],
 "prayer":"a closing prayer of 2 or 3 sentences","closing":"a short closing line, at most 8 words","mood":"one of: ${AIMOODS}"}
-Give 3 points (2 to 4 are fine). keyVerse is the number of the verse that best sums up the passage${p.verses[0]?.v ? '' : ' (use 0)'}.`;
+Give 3 points (2 to 4 are fine).${o.sq ? ' Give 6 studyQuestions in this order: 2 observe (what the text says), 2 understand (what it means), 2 apply (what to do). Tie each to the verses it is about.' : ''} keyVerse is the number of the verse that best sums up the passage${p.verses[0]?.v ? '' : ' (use 0)'}.`;
 }
 function cleanAI(v, p){
  if (!v || typeof v !== 'object') throw {code:'invalid_json'};
@@ -2227,7 +2267,9 @@ function cleanAI(v, p){
   stress:str(x.stress, 60), mood:mood(x.mood), range: /^\d{1,3}(\s*[-–]\s*\d{1,3})?$/.test(str(x.verses, 12)) && p.c ? `${p.book1 || p.book} ${p.c}:${str(x.verses, 12).replace(/\s*-\s*/, '–')}` : ''} : null).filter(x => x && x.heading);
  const o = {title:str(v.title, 80), subtitle:str(v.subtitle, 120), bigIdea:str(v.bigIdea, 200), keyVerse:Number.isInteger(v.keyVerse) ? v.keyVerse : 0,
   bigStress:str(v.bigIdeaStress, 60), keyStress:str(v.keyVerseStress, 80), context:arr(v.context, 4, 160),
-  points:pts, questions:arr(v.questions, 6, 200), application:arr(v.application, 4, 140), prayer:str(v.prayer, 500), closing:str(v.closing, 80), mood:mood(v.mood)};
+  points:pts, studyQ:(Array.isArray(v.studyQuestions) ? v.studyQuestions : []).slice(0, 9).map(x => x && typeof x === 'object' ? {g:{observe:'o', understand:'u', apply:'a'}[str(x.type, 20).toLowerCase()] || '', q:str(x.q, 220), hint:str(x.hint, 300),
+   range: /^\d{1,3}(\s*[-–]\s*\d{1,3})?$/.test(str(x.verses, 12)) && p.c ? `${p.book1 || p.book} ${p.c}:${str(x.verses, 12).replace(/\s*-\s*/, '–')}` : ''} : null).filter(x => x && x.g && x.q),
+  questions:arr(v.questions, 6, 200), application:arr(v.application, 4, 140), prayer:str(v.prayer, 500), closing:str(v.closing, 80), mood:mood(v.mood)};
  if (!o.title && !o.points.length) throw {code:'invalid_json'};
  return o;
 }
@@ -2351,7 +2393,8 @@ $('#drawer').addEventListener('click', ev => {
 });
 
 /* ---- the sermon dialog ---- */
-const W = {kind:'sermon', theme:'auto', sty:'classic', mode:'replace', nums:true, ai:true};
+const W = {kind:'sermon', theme:'auto', sty:'classic', mode:'replace', nums:true, ai:true, sq:null};
+const wSq = () => W.sq ?? W.kind === 'study';
 let wCtl = null;
 const wiz = $('#wiz');
 function wOpts(){
@@ -2361,6 +2404,8 @@ function wOpts(){
    : `<button class="swb${W.theme === k ? ' on' : ''}" data-wtheme="${k}" style="background:${THEMES[k].bg};color:${THEMES[k].ink}">${THEMES[k].name}<i style="background:${THEMES[k].ac}"></i></button>`).join('')}</div>
   <h4>Lettering</h4><div class="chips">${Object.entries(STY).map(([k, s]) => `<button class="chip${W.sty === k ? ' on' : ''}" data-wsty="${k}" style="font-family:'${s.h}'">${s.n}</button>`).join('')}</div>
   <label class="ck"><input type="checkbox" data-wnums${W.nums ? ' checked' : ''}> Show verse numbers</label>
+  <label class="ck"><input type="checkbox" data-wsq${wSq() ? ' checked' : ''}> Add study questions before the end</label>
+  <p class="tip">One question per slide, grouped Observe, Understand, Apply, with a hint for the leader in the notes. It goes before the prayer.</p>
   ${SAMPLE && passage()?.note ? `<p class="tip">This translation's publisher doesn't allow its text to be sent to an AI, so this draft is built from the passage alone.</p>` : ''}
   ${SAMPLE ? `<label class="ck"><input type="checkbox" data-wai${W.ai ? ' checked' : ''}> Let Claude write the message: title, big idea, points, questions and prayer</label>
    <p class="tip">Claude reads the passage and drafts the content. The first time, you'll be asked to allow it; it uses your Claude account.</p>`
@@ -2384,14 +2429,14 @@ wiz.addEventListener('click', ev => {
  if (d.wclose !== undefined) return closeWiz();
  if (d.wstop !== undefined){ wCtl?.abort(); return; }
  if (d.wgo !== undefined) return wGo();
- if (d.wkind) W.kind = d.wkind; else if (d.wtheme) W.theme = d.wtheme; else if (d.wsty) W.sty = d.wsty; else if (d.wmode) W.mode = d.wmode; else return;
+ if (d.wkind){ W.kind = d.wkind; W.sq = null; } else if (d.wtheme) W.theme = d.wtheme; else if (d.wsty) W.sty = d.wsty; else if (d.wmode) W.mode = d.wmode; else return;
  wOpts();
 });
-wiz.addEventListener('change', ev => { const d = ev.target.dataset; if (d.wnums !== undefined) W.nums = ev.target.checked; if (d.wai !== undefined) W.ai = ev.target.checked; });
+wiz.addEventListener('change', ev => { const d = ev.target.dataset; if (d.wnums !== undefined) W.nums = ev.target.checked; if (d.wai !== undefined) W.ai = ev.target.checked; if (d.wsq !== undefined) W.sq = ev.target.checked; });
 async function wGo(){
  const p = passage();
  if (!p || !p.verses.length){ wStat(B.id === 'PASTE' ? 'Paste the passage text first.' : 'Pick a passage first.'); return; }
- const o = {...W, topic:$('#wTopic').value.trim().slice(0, 160)};
+ const o = {...W, sq:wSq(), topic:$('#wTopic').value.trim().slice(0, 160)};
  let ai = null;
  if (SAMPLE && W.ai && !p.note){
   wCtl = new AbortController(); const sig = wCtl.signal;
