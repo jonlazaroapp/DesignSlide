@@ -57,6 +57,13 @@ On the online version, **NIV** and **NLT (your API.Bible key)** are also in the 
 As API.Bible requires, each passage shown is reported to its usage counter (FUMS), and the publisher's
 copyright line goes on the closing slide. NIV and NLT text is never sent to Claude.
 
+## Slide templates
+
+The **Design** tab has templates for church: message title, scripture reading, key verse, main point, message outline,
+fill in the blank, big word, then and now, the story of the Bible, discussion, prayer, welcome, announcements, worship
+lyrics and giving. Each takes the current slide's colours; replace the [BRACKETS] with your own details. General templates
+(title, bullets, split, big number, quote, three points, section, photo story, blank) are listed below them.
+
 ## Emphasis marks
 
 Select a text box, click **Emphasis** in the toolbar, and pick a style for the words that matter: highlighter, circle,

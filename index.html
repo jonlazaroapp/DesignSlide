@@ -757,6 +757,10 @@ const SAMPLE_V1 = {name:'Chasing northern light', slides:[
  {title:'Thank you', sub:'Questions welcome', layout:'title', theme:'blush', scene:'orbs', trans:'wipe', anim:'letters'}
 ]};
 
+// template helpers: plain text, heading, small label (1600×900 units)
+const tT = o => ({type:'text', font:'Inter', size:36, color:'ink', align:'left', lh:1.3, anim:'rise', depth:.3, x:144, w:1312, ...o});
+const tH = o => tT({font:'Syne', weight:800, ls:-.02, lh:1.05, depth:.45, ...o});
+const tL = (text, o) => tT({text, size:24, weight:700, upper:true, ls:.2, lh:1.2, color:'ac', ...o});
 const TPLS = [
  {n:'Title', v1:{title:'Your big idea', sub:'A line that sets the scene', layout:'title', scene:'orbs', trans:'parallax', anim:'letters'}},
  {n:'Bullets', v1:{title:'Three things to know', body:'The first point\nThe second point\nThe third point', layout:'bullets', scene:'waves', trans:'parallax', anim:'slide'}},
@@ -784,6 +788,85 @@ const TPLS = [
   {type:'text', text:'Drop a photo on the card', size:30, align:'center', x:900, y:420, w:520, rot:-3, op:.7, depth:.5},
   {type:'text', text:'A place worth the trip', font:'Playfair Display', weight:700, size:96, lh:1.05, x:144, y:220, w:640, anim:'blur', depth:.35},
   {type:'text', text:'Write a short caption about where and when this was.', size:32, lh:1.45, x:144, y:560, w:600, op:.86, anim:'rise'}]})},
+
+ // ---- for church: messages, Bible study and services ----
+ {n:'Message title', g:'church', make: () => ({bg:{scene:'rays'}, trans:'parallax', els:[
+  tL('MESSAGE', {y:250, align:'center'}),
+  tH({text:'Message title', size:120, align:'center', y:305, anim:'letters'}),
+  tT({text:'[SPEAKER NAME] · [DATE]', size:34, align:'center', y:480, op:.8}),
+  tT({text:'John 3:16–21', size:28, weight:700, align:'center', y:540, color:'ac'})]})},
+ {n:'Scripture reading', g:'church', make: () => ({bg:{scene:'stars'}, trans:'zoom', els:[
+  {type:'shape', shape:'rounded', fill:'bg', r:40, op:.62, x:110, y:150, w:1380, h:560, anim:'scale', depth:.15},
+  tT({text:'¹⁶ For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life. ¹⁷ For God sent not his Son into the world to condemn the world; but that the world through him might be saved.', font:'Lora', size:46, lh:1.45, weight:500, x:180, y:220, w:1240, align:'center', anim:'blur', depth:.25}),
+  tL('John 3:16–17 · KJV', {y:760, align:'center', size:22})]})},
+ {n:'Key verse', g:'church', make: () => ({bg:{scene:'stars'}, trans:'curtain', els:[
+  tH({text:'“', font:'Playfair Display', weight:700, size:240, color:'ac', lh:1, x:110, y:90, w:240, anim:'pop', depth:.6}),
+  tL('KEY VERSE', {x:210, y:220, w:1180}),
+  tT({text:'I can do all things through Christ which strengtheneth me.', font:'Lora', italic:true, size:76, lh:1.25, weight:500, x:210, y:280, w:1180, anim:'blur', depth:.35, marks:[{t:'all things', k:'hl', c:'ac'}]}),
+  tT({text:'— Philippians 4:13', size:32, weight:700, x:210, y:620, w:1180})]})},
+ {n:'Main point', g:'church', make: () => ({bg:{scene:'path'}, trans:'slide', els:[
+  {type:'shape', shape:'circle', fill:'ac', x:144, y:150, w:110, h:110, anim:'pop', depth:.6},
+  tT({text:'1', font:'Inter', weight:800, size:58, color:'bg', align:'center', x:144, y:173, w:110, lh:1.1, anim:'pop', depth:.6}),
+  tH({text:'God’s love has no limits', size:88, x:144, y:300, w:1200, anim:'slide', marks:[{t:'no limits', k:'circle', c:'ac'}]}),
+  tT({text:'One or two sentences that explain this point in plain words.', font:'Lora', size:40, lh:1.42, x:144, y:530, w:1100, op:.92}),
+  tL('John 3:16', {x:144, y:790, size:22})]})},
+ {n:'Message outline', g:'church', make: () => ({bg:{scene:'none'}, trans:'fade', els:[
+  tH({text:'Today’s message', size:84, x:144, y:120, w:1312}),
+  {type:'shape', shape:'rect', fill:'ac', x:144, y:235, w:120, h:8, anim:'slide', depth:.4},
+  ...['God loves the world','Jesus came to save','We step into the light'].flatMap((t, k) => [
+   tT({text:['I','II','III'][k], font:'Syne', weight:800, size:56, color:'ac', x:144, y:310 + k * 150, w:120, anim:'rise'}),
+   tT({text:t, font:'Syne', weight:700, size:54, x:290, y:312 + k * 150, w:1100, anim:'rise'})])]})},
+ {n:'Fill in the blank', g:'church', make: () => ({bg:{scene:'none'}, trans:'fade', notes:'Answer: [THE MISSING WORD]', els:[
+  tL('FILL IN THE BLANK', {y:220, align:'center'}),
+  tH({text:'God’s love is', size:110, align:'center', y:300}),
+  {type:'shape', shape:'rect', fill:'ac', x:500, y:520, w:600, h:10, anim:'slide', depth:.4},
+  tT({text:'Write the answer in your notes', size:30, align:'center', y:600, op:.75})]})},
+ {n:'Big word', g:'church', make: () => ({bg:{scene:'rays'}, trans:'zoom', els:[
+  tH({text:'Grace.', size:240, align:'center', y:240, anim:'scale', marks:[{t:'Grace', k:'under', c:'ac'}]}),
+  tT({text:'Undeserved, unearned, unending.', size:40, align:'center', y:560, op:.85})]})},
+ {n:'Then and now', g:'church', make: () => ({bg:{scene:'none'}, trans:'flip', els:[
+  tH({text:'Then and now', size:80, align:'center', y:100}),
+  {type:'shape', shape:'rounded', fill:'c1', r:36, x:144, y:250, w:630, h:520, anim:'slide', depth:.3},
+  {type:'shape', shape:'rounded', fill:'ac', r:36, x:826, y:250, w:630, h:520, anim:'slide', depth:.5},
+  tT({text:'BEFORE', size:26, weight:700, ls:.2, x:200, y:300, w:520, op:.8}),
+  tT({text:'Lost in the dark', font:'Syne', weight:800, size:56, lh:1.1, x:200, y:350, w:520}),
+  tT({text:'Two lines about life before.', size:32, lh:1.4, x:200, y:520, w:520, op:.85}),
+  tT({text:'AFTER', size:26, weight:700, ls:.2, color:'bg', x:882, y:300, w:520, op:.85}),
+  tT({text:'Walking in the light', font:'Syne', weight:800, size:56, lh:1.1, color:'bg', x:882, y:350, w:520}),
+  tT({text:'Two lines about life after.', size:32, lh:1.4, color:'bg', x:882, y:520, w:520, op:.9})]})},
+ {n:'Story of the Bible', g:'church', make: () => ({bg:{scene:'none'}, trans:'slide', els:[
+  tH({text:'The big story', size:84, x:144, y:120, w:1312}),
+  {type:'shape', shape:'rect', fill:'c1', x:200, y:477, w:1200, h:6, anim:'slide', depth:.2},
+  ...['Creation','Fall','Redemption','Restoration'].flatMap((t, k) => [
+   {type:'shape', shape:'circle', fill:'ac', x:170 + k * 400, y:450, w:60, h:60, anim:'pop', depth:.6},
+   tT({text:t, font:'Syne', weight:700, size:40, align:'center', x:50 + k * 400, y:540, w:300}),
+   tT({text:['Genesis 1–2','Genesis 3','The Gospels','Revelation 21'][k], size:26, align:'center', x:50 + k * 400, y:600, w:300, op:.75})])]})},
+ {n:'Discussion', g:'church', make: () => ({bg:{scene:'olive'}, trans:'fade', els:[
+  tH({text:'Let’s talk', size:84, x:144, y:120, w:1312}),
+  {type:'shape', shape:'rect', fill:'ac', x:144, y:235, w:120, h:8, anim:'slide', depth:.4},
+  tT({text:'What stood out to you in this passage?\nWhere do you see God at work in your week?\nWhat is one step you can take?', list:true, size:44, lh:1.4, weight:500, x:144, y:300, w:1240})]})},
+ {n:'Prayer', g:'church', make: () => ({bg:{scene:'dove'}, trans:'fade', els:[
+  tL('LET’S PRAY', {y:280, align:'center'}),
+  tT({text:'Lord, thank you for your word today. Help us to live it out this week. In Jesus’ name, amen.', font:'Lora', italic:true, size:52, lh:1.45, align:'center', x:200, y:340, w:1200, anim:'blur'})]})},
+ {n:'Welcome', g:'church', make: () => ({bg:{scene:'clouds'}, trans:'parallax', els:[
+  tL('WELCOME TO', {y:260, align:'center'}),
+  tH({text:'[CHURCH NAME]', size:84, align:'center', y:320, anim:'letters'}),
+  tT({text:'We’re glad you’re here. The service begins in a few minutes.', size:36, align:'center', y:480, op:.85})]})},
+ {n:'Announcements', g:'church', make: () => ({bg:{scene:'none'}, trans:'slide', els:[
+  tH({text:'This week', size:84, x:144, y:110, w:1312}),
+  ...[0, 1, 2].flatMap(k => [
+   {type:'shape', shape:'rounded', fill:'c1', r:30, x:144 + k * 450, y:260, w:410, h:500, anim:'rise', depth:.3},
+   tT({text:'[DAY] · [TIME]', size:26, weight:700, color:'ac', x:184 + k * 450, y:310, w:330}),
+   tT({text:['Prayer meeting','Youth night','Bible study'][k], font:'Syne', weight:800, size:46, lh:1.1, x:184 + k * 450, y:360, w:330}),
+   tT({text:'[PLACE]. A short line about who it is for.', size:28, lh:1.4, x:184 + k * 450, y:500, w:330, op:.85})])]})},
+ {n:'Worship lyrics', g:'church', make: () => ({bg:{scene:'clouds'}, trans:'fade', els:[
+  tT({text:'[FIRST LINE OF THE SONG]\n[SECOND LINE]\n[THIRD LINE]\n[FOURTH LINE]', font:'Syne', weight:700, size:62, lh:1.35, align:'center', x:144, y:260, w:1312, anim:'blur'}),
+  tT({text:'[SONG TITLE] · [CCLI NUMBER]', size:22, align:'center', y:820, op:.6, anim:'none'})]})},
+ {n:'Giving', g:'church', make: () => ({bg:{scene:'wheat'}, trans:'parallax', els:[
+  tL('GIVING', {y:280, align:'center'}),
+  tH({text:'God loveth a cheerful giver.', size:96, align:'center', x:200, y:340, w:1200, marks:[{t:'cheerful', k:'circle', c:'ac'}]}),
+  tT({text:'2 Corinthians 9:7', size:30, weight:700, align:'center', y:580}),
+  tT({text:'Give online at [GIVING LINK]', size:34, align:'center', y:650, op:.85})]})},
  {n:'Blank', make: () => ({bg:{scene:'none'}, trans:'fade', els:[]})}
 ];
 function tplSlide(i, theme){
@@ -969,7 +1052,8 @@ function renderDrawer(){
  let h = '';
  if (tab === 'bible') h = bibleDrawer();
  else if (tab === 'tpl'){
-  h = `<h4>Slide templates</h4><p class="tip">Adds a new slide after this one, in this slide's colours.</p><div class="g2">${TPLS.map((t, i) => `<button class="tt" data-tpl="${i}"><div class="tv">${slideHTML(tplSlide(i, th), 'static')}</div>${t.n}</button>`).join('')}</div>
+  const tb = g => TPLS.map((t, i) => [t, i]).filter(([t]) => (t.g || 'gen') === g).map(([t, i]) => `<button class="tt" data-tpl="${i}"><div class="tv">${slideHTML(tplSlide(i, th), 'static')}</div>${t.n}</button>`).join('');
+  h = `<h4>For church</h4><p class="tip">Adds a new slide after this one, in this slide's colours. Replace the [BRACKETS] with your own details.</p><div class="g2">${tb('church')}</div><h4>General</h4><div class="g2">${tb('gen')}</div>
    <h4>Colour theme for the whole deck</h4><div class="sw">${Object.entries(THEMES).map(([k, t]) => `<button class="swb" data-deck-theme="${k}" style="background:${t.bg};color:${t.ink}">${t.name}<i style="background:${t.ac}"></i></button>`).join('')}</div>`;
  } else if (tab === 'text'){
   h = `<h4>Add text</h4>
