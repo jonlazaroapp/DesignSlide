@@ -100,6 +100,9 @@ test('the dashboard is the home screen, and the logo links to it', async () => {
   await p.waitForSelector('#home:not([hidden]) .hmh');
   assert.ok(await p.locator('#wiz').isHidden(), 'no wizard pop-up on a first visit');
   assert.match(await p.textContent('#home'), /No presentations yet/);
+  for (const h of ['About DesignSlide', 'Credits']) assert.ok(await p.locator('#home .hab h2', { hasText: h }).count(), h);
+  for (const t of ['scrollmapper/bible_databases', 'Openverse', 'PptxGenJS', 'Source code on GitHub'])
+    assert.equal(await p.getAttribute(`#home .hab a:text-is("${t}")`, 'target'), '_blank', t + ' opens in a new tab');
   await p.keyboard.press('Escape'); assert.ok(await p.locator('#home').isVisible(), 'Escape keeps the home screen when there is no presentation');
 
   // closing the wizard without making anything returns home

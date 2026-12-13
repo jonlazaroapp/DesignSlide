@@ -344,6 +344,14 @@ textarea.fld{resize:vertical;line-height:1.45}
 .re .tv{width:112px;flex:none}
 .re span{flex:1;min-width:0}.re b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.re small{color:var(--mute)}
 .hme{color:var(--mute);padding:18px 0}
+.hab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px;margin-top:44px;padding-top:6px;border-top:1px solid var(--line)}
+.hab h2{margin-top:24px}
+.hab p,.hab li{font-size:14px;line-height:1.6;color:var(--mute)}
+.hab p{margin:0 0 10px}.hab p b,.hab li b{color:var(--ink);font-weight:600}
+.hab a{color:var(--acc);text-decoration:underline;text-underline-offset:2px}
+.hab ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.hab .ver{font-size:12.5px}
+@media(max-width:760px){.hab{grid-template-columns:1fr;gap:0}}
 @media(max-width:560px){.dc.new{min-height:84px;grid-auto-flow:column}.hm{padding:18px 16px 48px}}
 #wiz{position:fixed;inset:0;z-index:60;background:rgb(10 10 16/.55);backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px}
 .wz{background:var(--panel);border-radius:20px;width:min(1040px,100%);max-height:calc(100dvh - 40px);display:flex;flex-direction:column;box-shadow:0 30px 80px -20px rgb(0 0 0/.5);overflow:hidden}
@@ -2621,6 +2629,29 @@ function ago(t){
  const d = Math.round(h / 24); if (d < 7) return d === 1 ? 'yesterday' : `${d} days ago`;
  return new Date(t).toLocaleDateString(undefined, {month:'short', day:'numeric', year: new Date(t).getFullYear() === new Date().getFullYear() ? undefined : 'numeric'});
 }
+const APP_VER = '2026.12';
+const ext = (u, t) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
+function aboutHTML(){
+ return `<div class="hab">
+  <section aria-labelledby="hab1"><h2 id="hab1">About DesignSlide</h2>
+   <p>DesignSlide makes animated slides for preaching and Bible study. Pick a translation and a passage, and it drafts a whole presentation: the reading, a key verse, points, study questions and a prayer, over Bible-themed backgrounds. Then change anything: text, photos, colours, animations and emphasis marks.</p>
+   <p>Present full screen with speaker notes, or export to PowerPoint or a single HTML file that plays anywhere.</p>
+   <p><b>Your work stays with you.</b> Presentations and API keys are kept in this browser on this device. The app only goes online to load fonts, fetch Bible text you ask for, and search photos. Export a presentation to keep a copy or open it on another computer.</p>
+   <p class="ver">Version ${APP_VER} · ${ext('https://github.com/jonlazaroapp/DesignSlide', 'Source code on GitHub')}</p>
+  </section>
+  <section aria-labelledby="hab2"><h2 id="hab2">Credits</h2>
+   <ul>
+    <li><b>Bible text.</b> BSB (Berean Standard Bible), KJV, NHEB, ASV, BBE, Douay-Rheims, Reina-Valera 1909 and Ang Biblia 1905 are in the public domain; the text comes from ${ext('https://github.com/scrollmapper/bible_databases', 'scrollmapper/bible_databases')}.</li>
+    <li><b>ESV, NIV and NLT</b> come, with your own key, from the ${ext('https://api.esv.org', 'ESV API')} by Crossway and from ${ext('https://api.bible', 'API.Bible')} by the American Bible Society. ESV® © Crossway; NIV® © Biblica, Inc.; NLT © Tyndale House Foundation. Each presentation carries the notice its publisher requires.</li>
+    <li><b>Photos.</b> Free photos are found through ${ext('https://openverse.org', 'Openverse')}. Each photo's creator and licence go in the slide's speaker notes, and CC BY photos get a credit line on the slide.</li>
+    <li><b>Fonts.</b> Inter, Syne, Montserrat, Poppins, Outfit, Space Grotesk, Playfair Display, DM Serif Display, Fraunces, Lora, Bebas Neue, Anton, Archivo Black, Caveat and Cinzel, from ${ext('https://fonts.google.com', 'Google Fonts')} under the SIL Open Font License.</li>
+    <li><b>PowerPoint export</b> uses ${ext('https://github.com/gitbrent/PptxGenJS', 'PptxGenJS')} by Brent Ely (MIT License).</li>
+    <li><b>Drafting with Claude.</b> Inside Claude, ${ext('https://www.anthropic.com', 'Anthropic')}'s Claude can write the message for you.</li>
+    <li><b>The logo</b> is the ichthys, the fish early Christians drew as a sign of faith.</li>
+   </ul>
+  </section>
+ </div>`;
+}
 const HM = {q:''};
 const svgI = p => `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
 async function renderHome(){
@@ -2647,7 +2678,7 @@ async function renderHome(){
      <b>${esc(m.name)}</b><small>${m.count} slide${m.count === 1 ? '' : 's'} · edited ${ago(m.updated)}</small></div>`).join('')}
   </div>
   ${q && !shown.length ? '<p class="hme">No presentation has that name.</p>' : ''}
-  <p class="tip" style="margin-top:28px">Presentations are kept in this browser on this device. Export one to keep a copy or open it elsewhere.</p>`;
+  ${aboutHTML()}`;
  const f = $('#hmIn [data-hq]'); if (f && HM.focus){ f.focus(); f.setSelectionRange(f.value.length, f.value.length); }
 }
 async function openHome(){
