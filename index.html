@@ -367,6 +367,14 @@ textarea.fld{resize:vertical;line-height:1.45}
 .wzf{display:flex;gap:10px;align-items:center;justify-content:flex-end;padding:14px 24px;border-top:1px solid var(--line)}
 .wzf .tip0{flex:1}
 .wz .vprev{max-height:300px}
+.tmode{margin-bottom:10px}.tmode .chip.on,.chip.on{border-color:var(--acc)}
+.tfon [data-bref],.tfon [data-bx="sel"],.tfon [data-bx="note"],.tfon [data-bx="prev"]{display:none}
+#tRes{margin-top:8px}
+.tt{font:600 13px Inter,sans-serif;margin:14px 0 6px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.tp{display:flex;flex-direction:column;gap:1px;width:100%;text-align:left;padding:9px 12px;margin:0 0 6px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:inherit;font:inherit;cursor:pointer}
+.tp:hover,.tp:focus-visible{border-color:var(--acc)}
+.tp b{font-weight:600;font-size:14.5px}.tp small{color:var(--mute);font-size:13px}
+#tRes .chips{margin-top:4px}
 body.wzon{overflow:hidden}
 @media(max-width:760px){.wzb{grid-template-columns:1fr;gap:0}#wiz{padding:0}.wz{max-height:100dvh;height:100dvh;border-radius:0}}
 @media(prefers-reduced-motion:reduce){
@@ -440,7 +448,10 @@ body.wzon{overflow:hidden}
   <div class="wzb">
    <section data-broot>
     <h4><b>1</b>Bible translation</h4><div data-bx="tr"></div>
-    <h4><b>2</b>Passage</h4><input class="fld" data-bref aria-label="Bible reference">
+    <h4><b>2</b>Passage</h4>
+    <div class="chips tmode" role="group" aria-label="How to choose the passage"><button class="chip on" data-tmode="ref">I know the passage</button><button class="chip" data-tmode="topic">Find by topic</button></div>
+    <div id="tFind" hidden><input class="fld" id="tQ" type="search" maxlength="80" autocomplete="off" placeholder="Search a topic, e.g. hope, worry, forgiveness" aria-label="Topic to search"><div id="tRes" aria-live="polite"></div></div>
+    <input class="fld" data-bref aria-label="Bible reference">
     <div class="bnote" data-bx="note"></div><div data-bx="sel"></div><div data-bx="paste"></div>
     <div class="vprev" data-bx="prev"></div>
    </section>
@@ -2503,6 +2514,358 @@ $('#drawer').addEventListener('click', ev => {
 /* ---- the sermon dialog ---- */
 const W = {kind:'sermon', theme:'auto', sty:'classic', mode:'new', nums:true, ai:true, sq:null};
 const wSq = () => W.sq ?? W.kind === 'study';
+/* ---- find passages by topic: a built-in list of references (no Bible text), plus Claude's suggestions ---- */
+const TOPICS = `
+Hope|hope,hopeless,future,discouraged,esperanza,pag-asa
+Romans 15:13~God fills us with joy and peace so we overflow with hope
+Lamentations 3:19-26~His mercies are new every morning
+Jeremiah 29:10-14~Plans for a future and a hope, even in exile
+Romans 5:1-5~Suffering produces hope that does not let us down
+1 Peter 1:3-9~A living hope through the resurrection
+Worry and anxiety|anxiety,anxious,worry,worried,stress,stressed,overwhelmed,ansiedad,preocupacion,pag-aalala,balisa
+Philippians 4:4-9~Pray about everything, and God's peace will guard you
+Matthew 6:25-34~Don't worry about tomorrow; seek the kingdom first
+1 Peter 5:6-11~Cast all your care on him, because he cares for you
+Psalm 55:16-22~Cast your burden on the Lord and he will sustain you
+Fear and courage|fear,afraid,scared,courage,brave,bold,miedo,valor,takot,tapang
+Joshua 1:1-9~Be strong and courageous; God goes with you
+Isaiah 41:8-13~Do not fear, for I am with you
+Psalm 27~The Lord is my light; whom shall I fear?
+Psalm 46~God is our refuge when the earth gives way
+2 Timothy 1:6-12~God gave us a spirit of power, love and a sound mind
+God's love|love,loved,god's love,god loves,amor,pag-ibig,pagmamahal
+John 3:16-21~God so loved the world that he gave his Son
+Romans 8:31-39~Nothing can separate us from the love of God
+1 John 4:7-19~God is love, and we love because he first loved us
+Ephesians 3:14-21~How wide and long and high and deep is his love
+Luke 15:11-32~The father runs to welcome his lost son home
+Loving others|love one another,neighbor,neighbour,kindness,compassion,amar al projimo,kapwa,kabaitan
+1 Corinthians 13~Love is patient, love is kind
+John 13:31-35~Love one another as I have loved you
+Luke 10:25-37~The good Samaritan: who is my neighbour?
+Romans 12:9-21~Let love be genuine; overcome evil with good
+Forgiveness|forgive,forgiven,forgiveness,guilt,shame,confession,perdon,perdonar,kapatawaran,patawad
+Matthew 18:21-35~Forgive as you have been forgiven
+Psalm 51~Create in me a clean heart, O God
+1 John 1:5-10~If we confess our sins, he is faithful to forgive
+Colossians 3:12-17~Bear with one another and forgive as the Lord forgave you
+Luke 7:36-50~The one who is forgiven much loves much
+Grace|grace,mercy,undeserved,gracia,misericordia,biyaya,awa
+Ephesians 2:1-10~Saved by grace through faith, not by works
+Romans 5:6-11~While we were still sinners, Christ died for us
+2 Corinthians 12:7-10~My grace is sufficient for you
+Titus 2:11-14~The grace of God has appeared, bringing salvation
+Salvation and the gospel|salvation,saved,gospel,good news,born again,evangelio,salvacion,kaligtasan,ebanghelyo
+John 3:1-21~You must be born again
+Romans 10:8-17~Everyone who calls on the name of the Lord will be saved
+1 Corinthians 15:1-11~The gospel: Christ died, was buried and rose again
+Acts 16:25-34~Believe in the Lord Jesus and you will be saved
+Luke 19:1-10~The Son of Man came to seek and save the lost
+Faith and trust|faith,believe,belief,trust,doubt,fe,confianza,pananampalataya,tiwala
+Hebrews 11:1-16~Faith is the assurance of things hoped for
+Proverbs 3:1-8~Trust in the Lord with all your heart
+Mark 9:20-29~I believe; help my unbelief
+Romans 4:16-25~Abraham believed God's promise against all hope
+James 2:14-26~Faith without works is dead
+Prayer|prayer,pray,praying,oracion,orar,panalangin,manalangin
+Matthew 6:5-15~Jesus teaches us how to pray
+Luke 11:1-13~Ask, seek, knock
+Luke 18:1-8~Always pray and do not lose heart
+James 5:13-18~The prayer of a righteous person is powerful
+Peace and rest|peace,rest,calm,restless,paz,descanso,kapayapaan,pahinga
+John 14:25-31~My peace I give you; do not let your hearts be troubled
+Matthew 11:25-30~Come to me, all who are weary
+Isaiah 26:1-4~Perfect peace for the mind that trusts in God
+Psalm 23~The Lord is my shepherd
+Grief and comfort|grief,grieving,death,loss,mourning,funeral,comfort,duelo,consuelo,dalamhati,lamay,libing
+John 11:17-44~I am the resurrection and the life
+1 Thessalonians 4:13-18~We do not grieve as those without hope
+Revelation 21:1-7~He will wipe away every tear
+2 Corinthians 1:3-7~The God of all comfort comforts us in our troubles
+Psalm 23~Even through the darkest valley, you are with me
+Suffering and trials|suffering,trials,trial,pain,hardship,hard times,sufrimiento,prueba,pagdurusa,pagsubok
+James 1:2-12~Count it joy when you face trials
+Romans 8:18-30~God works all things together for good
+2 Corinthians 4:7-18~Hard pressed but not crushed
+1 Peter 4:12-19~Don't be surprised by fiery trials
+Habakkuk 3:17-19~Though the fig tree does not blossom, I will rejoice
+Thanksgiving|thanks,thankful,thanksgiving,gratitude,grateful,gracias,gratitud,pasasalamat
+Psalm 100~Enter his gates with thanksgiving
+Psalm 103:1-14~Bless the Lord and forget not all his benefits
+Luke 17:11-19~Ten were healed; one came back to say thank you
+1 Thessalonians 5:16-24~Give thanks in all circumstances
+Joy|joy,happy,happiness,rejoice,gozo,alegria,kagalakan,saya
+Philippians 4:4-9~Rejoice in the Lord always
+John 15:9-17~That my joy may be in you and your joy may be full
+Nehemiah 8:9-12~The joy of the Lord is your strength
+Psalm 16~In your presence there is fullness of joy
+Family and marriage|family,marriage,married,husband,wife,parents,parenting,children,home,familia,matrimonio,pamilya,kasal,mag-asawa
+Ephesians 5:21-33~Husbands and wives, out of reverence for Christ
+Deuteronomy 6:4-9~Teach these words to your children
+Genesis 2:18-25~It is not good for man to be alone
+Ruth 1:6-18~Where you go I will go
+Psalm 127~Unless the Lord builds the house
+Ephesians 6:1-4~Children and parents
+Mothers|mother,mothers,mom,mother's day,madre,dia de las madres,ina,nanay
+Proverbs 31:10-31~A woman who fears the Lord is to be praised
+2 Timothy 1:3-7~The sincere faith of Lois and Eunice
+1 Samuel 1:20-28~Hannah gives her son back to the Lord
+Luke 1:46-55~Mary's song of praise
+Fathers|father,fathers,dad,father's day,padre,dia del padre,ama,tatay
+Psalm 103:8-14~As a father has compassion on his children
+Proverbs 4:1-9~Listen, my son, to a father's instruction
+Ephesians 6:1-4~Fathers, bring them up in the Lord
+Luke 15:11-32~A father's welcome for a lost son
+Christmas|christmas,advent,nativity,birth of jesus,navidad,adviento,pasko
+Luke 2:1-20~A Saviour is born: the shepherds' good news
+Isaiah 9:2-7~Unto us a child is born
+Matthew 2:1-12~The wise men worship the newborn king
+John 1:1-14~The Word became flesh
+Luke 1:26-38~Mary hears she will bear the Son of God
+Easter and the resurrection|easter,resurrection,risen,empty tomb,pascua,resurreccion,muling pagkabuhay
+Matthew 28:1-10~He is not here; he has risen
+John 20:1-18~Mary meets the risen Jesus
+Luke 24:13-35~The road to Emmaus
+1 Corinthians 15:12-26~If Christ is not raised, our faith is in vain
+Romans 6:1-11~Raised to walk in newness of life
+The cross|cross,good friday,crucifixion,holy week,sacrifice,atonement,cruz,viernes santo,semana santa,krus,biyernes santo,mahal na araw
+Isaiah 53~He was pierced for our transgressions
+Mark 15:21-39~Truly this man was the Son of God
+John 19:16-30~It is finished
+Philippians 2:5-11~Obedient to death, even death on a cross
+Hebrews 10:11-25~One sacrifice for sins for all time
+The Holy Spirit|holy spirit,spirit,pentecost,gifts,fruit of the spirit,espiritu santo,pentecostes,banal na espiritu
+Acts 2:1-21~The Spirit comes at Pentecost
+John 14:15-27~The Helper who will be with you forever
+Galatians 5:16-26~The fruit of the Spirit
+Romans 8:1-17~Led by the Spirit as children of God
+Identity in Christ|identity,who am i,worth,self-worth,value,new creation,adopted,identidad,valor propio,pagkakakilanlan
+2 Corinthians 5:14-21~If anyone is in Christ, they are a new creation
+Ephesians 1:3-14~Chosen, adopted and sealed in Christ
+Psalm 139:1-18~Fearfully and wonderfully made
+1 Peter 2:4-10~A chosen people, God's own possession
+Galatians 2:15-21~I have been crucified with Christ
+Purpose and calling|purpose,calling,called,vocation,plan,meaning,proposito,llamado,layunin,tawag
+Isaiah 6:1-8~Here am I, send me
+Jeremiah 1:4-10~Before you were born I set you apart
+Romans 12:1-8~Living sacrifices with different gifts
+Matthew 5:13-16~You are the salt of the earth and the light of the world
+Ephesians 2:8-10~Created in Christ Jesus for good works
+Guidance and decisions|guidance,decision,decisions,direction,will of god,choices,guia,decisiones,gabay,desisyon
+Proverbs 3:1-12~He will make your paths straight
+Psalm 32:6-11~I will instruct you in the way you should go
+Psalm 119:105-112~Your word is a lamp to my feet
+James 1:2-8~If you lack wisdom, ask God
+Isaiah 30:19-21~This is the way; walk in it
+Wisdom|wisdom,wise,sabiduria,karunungan
+Proverbs 2:1-11~The Lord gives wisdom
+James 3:13-18~The wisdom that comes from above
+1 Corinthians 1:18-31~Christ, the wisdom of God
+Proverbs 9:7-12~The fear of the Lord is the beginning of wisdom
+Temptation and sin|temptation,tempted,sin,struggle,addiction,purity,tentacion,pecado,tukso,kasalanan
+1 Corinthians 10:12-14~God provides a way of escape
+Matthew 4:1-11~Jesus is tempted in the wilderness
+James 1:12-18~Desire gives birth to sin
+Hebrews 4:14-16~A high priest who was tempted as we are
+Romans 7:15-25~I do what I do not want to do
+New beginnings|new beginning,new start,fresh start,second chance,repentance,repent,change,arrepentimiento,nuevo comienzo,pagsisisi,bagong simula
+Isaiah 43:16-21~See, I am doing a new thing
+Luke 15:11-32~The lost son comes home
+2 Corinthians 5:17-21~The old has gone, the new has come
+Jonah 3~A second chance for Jonah and for Nineveh
+John 21:15-19~Peter is restored after denying Jesus
+Generosity and giving|giving,generosity,generous,tithe,tithing,offering,stewardship,ofrenda,diezmo,pagbibigay,ikapu,handog
+2 Corinthians 9:6-15~God loves a cheerful giver
+Luke 21:1-4~The widow's offering
+Malachi 3:8-12~Bring the whole tithe into the storehouse
+Acts 4:32-37~They shared everything they had
+Money and contentment|money,contentment,content,wealth,greed,rich,materialism,dinero,contentamiento,pera,kasiyahan
+Philippians 4:10-20~I have learned to be content in every situation
+Matthew 6:19-24~Treasures in heaven
+1 Timothy 6:6-19~Godliness with contentment is great gain
+Luke 12:13-21~The rich fool
+Hebrews 13:5-6~I will never leave you nor forsake you
+Serving and humility|serve,serving,service,servant,humility,humble,volunteer,servicio,humildad,paglilingkod,kababaang-loob
+John 13:1-17~Jesus washes the disciples' feet
+Philippians 2:1-11~Have the same mind as Christ
+Mark 10:35-45~The Son of Man came to serve
+Matthew 25:31-46~Whatever you did for the least of these
+The church and unity|church,unity,body of christ,fellowship,community,small group,iglesia,unidad,simbahan,iglesya,pagkakaisa
+1 Corinthians 12:12-27~Many parts, one body
+Acts 2:42-47~The first believers devoted themselves to fellowship
+Ephesians 4:1-16~Keep the unity of the Spirit
+Psalm 133~How good when God's people live together in unity
+Hebrews 10:19-25~Do not give up meeting together
+Mission and sharing faith|mission,missions,evangelism,witness,share the gospel,great commission,outreach,mision,evangelismo,misyon,pagpapatotoo
+Matthew 28:16-20~Go and make disciples of all nations
+Acts 1:1-11~You will be my witnesses
+Acts 8:26-40~Philip and the Ethiopian official
+1 Peter 3:13-17~Always be ready to give a reason for your hope
+Romans 10:8-17~How will they hear without someone preaching?
+God's faithfulness|faithfulness,faithful,promise,promises,fidelidad,promesas,katapatan,pangako
+Lamentations 3:19-33~Great is your faithfulness
+Deuteronomy 7:6-11~The faithful God who keeps his covenant
+Joshua 21:43-45~Not one of God's good promises failed
+Psalm 89:1-8~I will sing of the Lord's love forever
+Healing|healing,heal,sickness,sick,illness,health,sanidad,sanacion,enfermedad,kagalingan,paggaling,sakit
+Mark 5:21-43~Jesus heals a woman and raises a girl
+James 5:13-18~Pray for one another, that you may be healed
+Psalm 103:1-14~He heals all your diseases
+Isaiah 53:1-6~By his wounds we are healed
+Waiting and patience|waiting,wait,patience,patient,wait on the lord,paciencia,espera,paghihintay,pagtitiis
+Isaiah 40:27-31~Those who wait on the Lord renew their strength
+Psalm 40:1-5~I waited patiently for the Lord
+James 5:7-11~Be patient like the farmer waiting for rain
+Habakkuk 2:1-4~If it seems slow, wait for it
+Strength for the weary|strength,strong,tired,weary,burnout,exhausted,fuerza,cansado,lakas,pagod
+Isaiah 40:27-31~They will soar on wings like eagles
+Psalm 121~My help comes from the Lord
+Matthew 11:25-30~Rest for your souls
+2 Corinthians 12:7-10~When I am weak, then I am strong
+Loneliness|lonely,loneliness,alone,abandoned,rejected,soledad,solo,kalungkutan,nag-iisa
+Psalm 139:1-18~You know me and you are always with me
+Deuteronomy 31:1-8~He will never leave you nor forsake you
+Psalm 68:4-6~God sets the lonely in families
+Psalm 25:16-21~Turn to me, for I am lonely
+Anger and reconciliation|anger,angry,conflict,reconciliation,relationships,quarrel,enojo,ira,reconciliacion,galit,away,pagkakasundo
+Ephesians 4:25-32~Be angry and do not sin
+Matthew 5:21-26~First be reconciled to your brother
+James 1:19-27~Quick to listen, slow to speak, slow to anger
+Matthew 18:15-20~Going to the one who wronged you
+Romans 12:17-21~As far as it depends on you, live at peace
+Worship and praise|worship,praise,adoracion,alabanza,pagsamba,papuri
+Psalm 95~Come, let us bow down and worship
+Psalm 150~Let everything that has breath praise the Lord
+John 4:19-26~Worship in spirit and in truth
+Revelation 4~Holy, holy, holy is the Lord God Almighty
+Isaiah 6:1-8~Isaiah sees the Lord high and lifted up
+Holiness and obedience|holiness,holy,obedience,obey,obedient,santidad,obediencia,kabanalan,pagsunod
+1 Peter 1:13-25~Be holy, for I am holy
+Romans 12:1-2~Do not be conformed to this world
+John 14:15-24~If you love me, keep my commandments
+Micah 6:6-8~Do justice, love mercy, walk humbly
+Justice and the poor|justice,poor,poverty,oppression,injustice,widow,orphan,justicia,pobres,katarungan,mahirap
+Micah 6:6-8~What does the Lord require of you?
+Isaiah 58:6-12~The fast God chooses: loose the chains of injustice
+Amos 5:21-24~Let justice roll down like waters
+Luke 4:16-21~Good news to the poor
+James 2:1-13~Show no favouritism
+Leadership|leadership,leader,leaders,elders,liderazgo,lider,pamumuno,pinuno
+1 Peter 5:1-5~Shepherd the flock among you
+Exodus 18:13-27~Jethro teaches Moses to share the load
+Nehemiah 1~Nehemiah prays before he leads
+Mark 10:35-45~Whoever wants to be great must be your servant
+Who Jesus is|jesus,christ,who is jesus,messiah,son of god,jesucristo,cristo,hesus,kristo
+John 1:1-18~In the beginning was the Word
+Colossians 1:15-23~The image of the invisible God
+Matthew 16:13-20~Who do you say I am?
+John 10:7-18~I am the good shepherd
+Hebrews 1:1-4~God has spoken to us by his Son
+Heaven and eternal life|heaven,eternal life,afterlife,second coming,cielo,vida eterna,langit,buhay na walang hanggan
+John 14:1-6~In my Father's house are many rooms
+Revelation 21:1-7~A new heaven and a new earth
+1 Corinthians 15:50-58~Death is swallowed up in victory
+2 Corinthians 5:1-10~An eternal house in heaven
+Philippians 3:17-21~Our citizenship is in heaven
+Young people|youth,young people,teens,teenagers,students,jovenes,juventud,kabataan
+1 Timothy 4:11-16~Don't let anyone look down on you because you are young
+Psalm 119:9-16~How can a young person stay pure?
+1 Samuel 17:32-50~David faces Goliath
+Ecclesiastes 12:1-7~Remember your Creator in the days of your youth
+Daniel 1:8-17~Daniel stands firm in a foreign court
+A new year|new year,year,beginnings,goals,ano nuevo,bagong taon
+Isaiah 43:16-21~See, I am doing a new thing
+Philippians 3:12-16~Forgetting what is behind, I press on
+Psalm 90~Teach us to number our days
+Ecclesiastes 3:1-15~A time for everything
+Lamentations 3:19-26~New every morning
+Creation|creation,creator,nature,environment,creacion,naturaleza,paglikha,kalikasan
+Genesis 1~In the beginning God created
+Psalm 19~The heavens declare the glory of God
+Psalm 8~What is man that you are mindful of him?
+Job 38:1-18~Where were you when I laid the earth's foundation?
+Work|work,job,career,business,workplace,trabajo,empleo,trabaho
+Colossians 3:17-24~Work at it with all your heart, as for the Lord
+Genesis 2:8-15~God gives Adam work in the garden
+Ecclesiastes 2:17-26~Finding enjoyment in our work as a gift of God
+2 Thessalonians 3:6-13~Do not grow weary in doing good
+Baptism|baptism,baptize,baptized,bautismo,bautizo,binyag,bautismo sa tubig
+Matthew 3:13-17~Jesus is baptised
+Romans 6:1-11~Buried with him in baptism
+Acts 2:37-41~Repent and be baptised
+Acts 8:26-40~Here is water; why shouldn't I be baptised?
+The Lord's Supper|communion,lord's supper,lord supper,eucharist,breaking bread,santa cena,comunion,banal na hapunan
+1 Corinthians 11:23-29~Do this in remembrance of me
+Luke 22:14-23~This is my body given for you
+John 6:35-51~I am the bread of life`.trim().split(/\n(?=[^~\n]+\|)/).map(b => { const [h, ...ps] = b.split('\n'), [t, k] = h.split('|');
+ return {t, k:[t, ...k.split(',')].map(x => nk(x)), ps:ps.map(l => { const [ref, why] = l.split('~'); return {ref, why}; })}; });
+const TF = {on:false, q:'', ai:{}, busy:'', auto:''};
+const tStr = (x, n) => String(x ?? '').replace(/\s+/g, ' ').trim().slice(0, n);
+const TPOP = ['Hope', 'Worry and anxiety', 'Forgiveness', 'Grace', 'Faith and trust', 'Prayer', 'Grief and comfort', 'Family and marriage', 'Christmas', 'Easter and the resurrection', 'Identity in Christ', 'Strength for the weary'];
+function tMatch(q){
+ const k = nk(q), ws = String(q).toLowerCase().split(/[^\p{L}\d']+/u).map(nk).filter(w => w.length > 2);
+ if (k.length < 2) return [];
+ return TOPICS.map(t => {
+  let sc = 0;
+  for (const x of t.k){
+   if (x === k) sc = Math.max(sc, 4);
+   else if (x.startsWith(k) || (k.length > 3 && k.includes(x) && x.length > 3)) sc = Math.max(sc, 3);
+   else if (ws.some(w => x.startsWith(w))) sc = Math.max(sc, 1);
+  }
+  return [sc, t];
+ }).filter(x => x[0]).sort((a, b) => b[0] - a[0]).slice(0, 3).map(x => x[1]);
+}
+const tBtn = (p, t) => `<button class="tp" data-tpick="${esc(p.ref)}" data-ttopic="${esc(t)}"><b>${esc(p.ref)}</b>${p.why ? `<small>${esc(p.why)}</small>` : ''}</button>`;
+function tRender(){
+ const sec = wiz.querySelector('[data-broot]');
+ sec.classList.toggle('tfon', TF.on); $('#tFind').hidden = !TF.on;
+ wiz.querySelectorAll('[data-tmode]').forEach(b => b.classList.toggle('on', (b.dataset.tmode === 'topic') === TF.on));
+ if (!TF.on) return;
+ const q = TF.q.trim(), hits = tMatch(q), ai = TF.ai[nk(q)];
+ let h = '';
+ if (!q) h = `<p class="tip">Type what the message is about, or start with one of these:</p><div class="chips">${TPOP.map(t => `<button class="chip" data-tq="${esc(t)}">${esc(t)}</button>`).join('')}</div>`;
+ else {
+  h += hits.map(t => `<div class="tt">${esc(t.t)}</div>${t.ps.map(p => tBtn(p, t.t)).join('')}`).join('');
+  if (Array.isArray(ai) && ai.length) h += `<div class="tt">Suggested by Claude</div>${ai.map(p => tBtn(p, q)).join('')}<p class="tip">Check each passage before you use it.</p>`;
+  else if (ai === 'none') h += '<p class="tip">Claude found no passages it could suggest for this. Try other words.</p>';
+  if (!hits.length && !ai) h += `<p class="tip">No built-in topic matches “${esc(q)}”. Try a simpler word, like hope, grief or family${SAMPLE ? ', or ask Claude' : ''}.</p>`;
+  if (SAMPLE && !Array.isArray(ai) && q.length > 1) h += TF.busy === nk(q) ? '<p class="tip">Claude is looking for passages…</p>' : `<button class="btn" data-tai>${hits.length ? 'Ask Claude for more passages' : 'Ask Claude for passages'}</button>`;
+ }
+ $('#tRes').innerHTML = h;
+}
+async function tAsk(){
+ const q = TF.q.trim().slice(0, 80), key = nk(q); if (!SAMPLE || !q || TF.busy) return;
+ TF.busy = key; tRender();
+ try {
+  const kj = await loadTr('KJV');
+  const v = await SAMPLE.json(`Suggest Bible passages for a ${W.kind === 'study' ? 'Bible study' : 'church message'} on this topic: "${q.replace(/"/g, "'")}".
+Reply with JSON only: {"passages":[{"ref":"Book chapter:verse-verse","why":"one short line, at most 14 words, on how it speaks to the topic"}]}
+Give 6 passages, each 3 to 30 verses long, from the 66 books of the Protestant Bible, with full English book names (for example "1 Corinthians 13:4-7"). Choose well-known passages that clearly fit; mix the Old and New Testaments where that fits. If the topic is not something the Bible speaks to, return {"passages":[]}.`);
+  const seen = new Set(), out = [];
+  for (const x of Array.isArray(v?.passages) ? v.passages.slice(0, 10) : []){
+   const ref = tStr(x?.ref, 40), r = kj && parseRef(ref, kj); if (!r) continue;
+   const lab = `${bookName(kj, r.b, r.c === r.c2)} ${r.c}:${r.v1}` + (r.c2 !== r.c ? `–${r.c2}:${r.v2}` : r.v2 !== r.v1 ? `–${r.v2}` : '');
+   if (seen.has(lab)) continue; seen.add(lab); out.push({ref:lab, why:tStr(x?.why, 120)});
+  }
+  TF.ai[key] = out.length ? out.slice(0, 6) : 'none';
+ } catch(e){
+  const c = e && e.code;
+  if (['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'].includes(c)){ SAMPLE = null; wOpts(); }
+  if (c !== 'cancelled') toast(c === 'not_granted' ? 'Claude was not allowed, so only the built-in topics are shown.' : 'Claude could not suggest passages this time. Try again in a moment.', 5000);
+ }
+ TF.busy = ''; if (!wiz.hidden) tRender();
+}
+function tPick(ref, topic){
+ const tr = curTr(), tp = $('#wTopic');
+ if (B.id === 'PASTE'){ B.pasteRef = ref; toast(`Now paste ${ref} from your Bible app.`); }
+ else if (!tr) B.pend = ref;
+ else { const r = parseRef(ref, tr); if (!r){ toast(`${ref} isn't in this translation.`); return; } Object.assign(B, r); B.note = ''; }
+ bSave();
+ if (topic && (!tp.value.trim() || tp.value === TF.auto)){ tp.value = TF.auto = topic.slice(0, 160); }
+ TF.on = false; tRender(); refreshPick();
+ const ri = wiz.querySelector('[data-bref]'); if (ri && tr) ri.value = refLabel(tr);
+ wiz.querySelector('[data-bx="prev"]')?.scrollIntoView?.({block:'nearest'});
+}
 let wCtl = null;
 const wiz = $('#wiz');
 function wOpts(){
@@ -2525,7 +2888,7 @@ function openWiz(){
  if (PLAYER) return;
  endEdit(true); stopPlay(true); closePop?.();
  wiz.hidden = false; document.body.classList.add('wzon');
- wOpts(); refreshPick(); bibleReady();
+ wOpts(); tRender(); refreshPick(); bibleReady();
  setTimeout(() => wiz.querySelector('[data-bref]')?.focus(), 60);
 }
 function closeWiz(){ if (wCtl){ wCtl.abort(); wCtl = null; } wiz.hidden = true; document.body.classList.remove('wzon'); if (isSample) openHome(); else $('#sermon').focus(); }
@@ -2540,6 +2903,16 @@ wiz.addEventListener('click', ev => {
  if (d.wkind){ W.kind = d.wkind; W.sq = null; } else if (d.wtheme) W.theme = d.wtheme; else if (d.wsty) W.sty = d.wsty; else if (d.wmode) W.mode = d.wmode; else return;
  wOpts();
 });
+wiz.addEventListener('click', ev => {
+ const b = ev.target.closest('button'); if (!b) return;
+ const d = b.dataset;
+ if (d.tmode){ TF.on = d.tmode === 'topic'; tRender(); if (TF.on) setTimeout(() => $('#tQ').focus(), 30); else wiz.querySelector('[data-bref]')?.focus(); }
+ else if (d.tq){ TF.q = $('#tQ').value = d.tq; tRender(); }
+ else if (d.tpick) tPick(d.tpick, d.ttopic);
+ else if (d.tai !== undefined) tAsk();
+});
+$('#tQ').addEventListener('input', ev => { TF.q = ev.target.value.slice(0, 80); tRender(); });
+$('#tQ').addEventListener('keydown', ev => { if (ev.key === 'Enter'){ ev.preventDefault(); const f = $('#tRes .tp'); if (f) f.focus(); else if (SAMPLE) tAsk(); } });
 wiz.addEventListener('change', ev => { const d = ev.target.dataset; if (d.wnums !== undefined) W.nums = ev.target.checked; if (d.wai !== undefined) W.ai = ev.target.checked; if (d.wsq !== undefined) W.sq = ev.target.checked; });
 async function wGo(){
  const p = passage();

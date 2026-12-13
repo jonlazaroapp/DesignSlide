@@ -9,6 +9,10 @@ Bible Study Presentation Maker: preaching and Bible study slides with animated t
 1. Open the app. It starts on your **Presentations** dashboard; click **New from a passage**.
 2. Choose a Bible translation.
 3. Choose a passage: type a reference (`John 3:16-21`, `Ps 23`, `1 Cor 13:4-7`) or pick book, chapter and verses.
+   Not sure which passage? Choose **Find by topic** and type what the message is about (hope, worry, grief,
+   family, Christmas…). DesignSlide suggests passages from a built-in list of about 50 topics, each with a line on
+   why it fits; English, Spanish and Tagalog words work. Picking one fills in the passage and the topic. With Claude
+   you can also **Ask Claude for passages**: only your topic is sent, never Bible text.
 4. Add a topic if you like, pick Message or Bible study, colours and lettering, then **Create presentation**.
    The draft has a title, the reading, the scripture split across slides, a key verse, background, points,
    reflection or discussion questions (up to three), a prayer and a closing slide. Each slide gets a
