@@ -101,8 +101,12 @@ test('the dashboard is the home screen, and the logo links to it', async () => {
   assert.ok(await p.locator('#wiz').isHidden(), 'no wizard pop-up on a first visit');
   assert.match(await p.textContent('#home'), /No presentations yet/);
   assert.match(await p.textContent('#home .hab'), /make sharing the gospel easier[\s\S]*Made by Jon Lazaro/);
-  for (const h of ['About DesignSlide', 'Credits']) assert.ok(await p.locator('#home .hab h2', { hasText: h }).count(), h);
-  for (const t of ['scrollmapper/bible_databases', 'Openverse', 'PptxGenJS', 'Source code on GitHub'])
+  for (const h of ['About DesignSlide', 'Support DesignSlide']) assert.ok(await p.locator('#home .hab h2', { hasText: h }).count(), h);
+  await c.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: srv.url.replace(/\/$/, '') });
+  await p.evaluate(() => { delete Navigator.prototype.share; });
+  await p.click('#home [data-hshare]'); await p.waitForTimeout(200);
+  assert.match(await p.evaluate(() => navigator.clipboard.readText()), /jonlazaroapp\.github\.io\/DesignSlide/, 'Share copies the app link');
+  for (const t of ['Credits', 'Send an idea or report a problem', 'Source code on GitHub'])
     assert.equal(await p.getAttribute(`#home .hab a:text-is("${t}")`, 'target'), '_blank', t + ' opens in a new tab');
   await p.keyboard.press('Escape'); assert.ok(await p.locator('#home').isVisible(), 'Escape keeps the home screen when there is no presentation');
 

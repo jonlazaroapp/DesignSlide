@@ -351,6 +351,7 @@ textarea.fld{resize:vertical;line-height:1.45}
 .hab a{color:var(--acc);text-decoration:underline;text-underline-offset:2px}
 .hab ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .hab .ver{font-size:12.5px}
+.hab li .chip{margin-left:6px;vertical-align:baseline}
 @media(max-width:760px){.hab{grid-template-columns:1fr;gap:0}}
 @media(max-width:560px){.dc.new{min-height:84px;grid-auto-flow:column}.hm{padding:18px 16px 48px}}
 #wiz{position:fixed;inset:0;z-index:60;background:rgb(10 10 16/.55);backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px}
@@ -2630,6 +2631,8 @@ function ago(t){
  return new Date(t).toLocaleDateString(undefined, {month:'short', day:'numeric', year: new Date(t).getFullYear() === new Date().getFullYear() ? undefined : 'numeric'});
 }
 const APP_VER = '2026.12';
+const APP_URL = 'https://jonlazaroapp.github.io/DesignSlide/';
+const GIVE = {url:'', label:'Give'};   // the developer's giving link; the Give line shows once this is set
 const ext = (u, t) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
 function aboutHTML(){
  return `<div class="hab">
@@ -2638,17 +2641,15 @@ function aboutHTML(){
    <p>Preparing to teach God's Word takes time, and making slides shouldn't take it away. DesignSlide turns a Bible passage into a clear, beautiful presentation in moments, so pastors, small-group leaders, youth workers, Sunday school teachers and anyone who shares the good news can spend less time on design and more time on the message and the people they are serving.</p>
    <p>It is free to use, works in any browser, and is ready for the pulpit, a living room Bible study or a screen shared across the world.</p>
    <p><b>Made by Jon Lazaro</b></p>
-   <p class="ver">Version ${APP_VER} · ${ext('https://github.com/jonlazaroapp/DesignSlide', 'Source code on GitHub')}</p>
+   <p class="ver">Version ${APP_VER} · ${ext('https://github.com/jonlazaroapp/DesignSlide#credits', 'Credits')} · ${ext('https://github.com/jonlazaroapp/DesignSlide', 'Source code on GitHub')}</p>
   </section>
-  <section aria-labelledby="hab2"><h2 id="hab2">Credits</h2>
+  <section aria-labelledby="hab2"><h2 id="hab2">Support DesignSlide</h2>
+   <p>DesignSlide is free, and it is made by one person. If it has helped you share the gospel, here is how you can help keep it going:</p>
    <ul>
-    <li><b>Bible text.</b> BSB (Berean Standard Bible), KJV, NHEB, ASV, BBE, Douay-Rheims, Reina-Valera 1909 and Ang Biblia 1905 are in the public domain; the text comes from ${ext('https://github.com/scrollmapper/bible_databases', 'scrollmapper/bible_databases')}.</li>
-    <li><b>ESV, NIV and NLT</b> come, with your own key, from the ${ext('https://api.esv.org', 'ESV API')} by Crossway and from ${ext('https://api.bible', 'API.Bible')} by the American Bible Society. ESV® © Crossway; NIV® © Biblica, Inc.; NLT © Tyndale House Foundation. Each presentation carries the notice its publisher requires.</li>
-    <li><b>Photos.</b> Free photos are found through ${ext('https://openverse.org', 'Openverse')}. Each photo's creator and licence go in the slide's speaker notes, and CC BY photos get a credit line on the slide.</li>
-    <li><b>Fonts.</b> Inter, Syne, Montserrat, Poppins, Outfit, Space Grotesk, Playfair Display, DM Serif Display, Fraunces, Lora, Bebas Neue, Anton, Archivo Black, Caveat and Cinzel, from ${ext('https://fonts.google.com', 'Google Fonts')} under the SIL Open Font License.</li>
-    <li><b>PowerPoint export</b> uses ${ext('https://github.com/gitbrent/PptxGenJS', 'PptxGenJS')} by Brent Ely (MIT License).</li>
-    <li><b>Drafting with Claude.</b> Inside Claude, ${ext('https://www.anthropic.com', 'Anthropic')}'s Claude can write the message for you.</li>
-    <li><b>The logo</b> is the ichthys, the fish early Christians drew as a sign of faith.</li>
+    ${GIVE.url ? `<li><b>Give.</b> A gift of any size helps cover the time and costs of building it. ${ext(GIVE.url, GIVE.label)}</li>` : ''}
+    <li><b>Pray</b> for this work, and for everyone who uses it to teach God's Word.</li>
+    <li><b>Share it</b> with your pastor, small group or ministry team. <button class="chip" data-hshare>Share DesignSlide</button></li>
+    <li><b>Tell us what would help.</b> ${ext('https://github.com/jonlazaroapp/DesignSlide/issues', 'Send an idea or report a problem')} on GitHub.</li>
    </ul>
   </section>
  </div>`;
@@ -2714,6 +2715,13 @@ $('#logoBtn').addEventListener('click', ev => { ev.preventDefault(); openHome();
 $('#home').addEventListener('input', ev => { if (ev.target.matches('[data-hq]')){ HM.q = ev.target.value; HM.focus = true; renderHome(); } });
 $('#home').addEventListener('keydown', ev => { const c = ev.target.closest?.('.dc[data-hopen]'); if (c && ev.target === c && (ev.key === 'Enter' || ev.key === ' ')){ ev.preventDefault(); openDeck(c.dataset.hopen); } });
 $('#home').addEventListener('click', async ev => {
+ if (ev.target.closest('[data-hshare]')){
+  const msg = 'DesignSlide makes slides for preaching and Bible study from any Bible passage. It is free:';
+  try { if (navigator.share){ await navigator.share({title:'DesignSlide', text:msg, url:APP_URL}); return; } } catch(e) { if (e?.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(`${msg} ${APP_URL}`); toast('Link copied. Paste it in a message to share DesignSlide.'); }
+  catch(e) { toast(`Share this link: ${APP_URL}`, 8000); }
+  return;
+ }
  const b = ev.target.closest('[data-hnew],[data-hdup],[data-hdel],[data-hopen]'); if (!b) return;
  const d = b.dataset;
  if (d.hnew === 'blank'){ await newDeck('Untitled presentation', [tplSlide(TPLS.length - 1, 'grace')]); closeHome(); return; }

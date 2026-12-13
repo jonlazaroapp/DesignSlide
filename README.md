@@ -80,7 +80,7 @@ preview of each. From there you can open, duplicate or delete a presentation, or
 passage. A new draft from the **New presentation**
 dialog becomes its own presentation; choose **Add to this one** to add its slides to the open presentation instead.
 At the bottom of the home screen, **About DesignSlide** says why the app exists (to make sharing the gospel easier) and who made it (Jon Lazaro), and
-**Credits** lists the Bible texts, Bible services, photo search, fonts and the PowerPoint library the app uses.
+**Support DesignSlide** shows how to help: give, pray, share the app, or send an idea or a problem on GitHub.
 Presentations are kept in the browser on that device (in IndexedDB, which has room for photos). Export one to keep a copy
 or to move it to another computer.
 
@@ -106,6 +106,21 @@ formatting (highlight, underline, strikethrough, or bold colour for circles and 
 DesignSlide uses the **Bold Grace** brand: a solid gold fish (the ichthys) with a play button cut into it, on night blue.
 Colours: night #121226, glory gold #F2B33D, royal #3B2BD9, ember #FF6B4A, linen #F7F3EC. Type: Syne for titles,
 Lora for scripture, Inter for the interface. A matching **Bold Grace** slide theme is the first choice in the colours list.
+
+## Credits
+
+- **Bible text.** BSB (Berean Standard Bible), KJV, NHEB, ASV, BBE, Douay-Rheims, Reina-Valera 1909 and Ang Biblia 1905 are
+  in the public domain; the text comes from [scrollmapper/bible_databases](https://github.com/scrollmapper/bible_databases).
+- **ESV, NIV and NLT** come, with your own key, from the [ESV API](https://api.esv.org) by Crossway and from
+  [API.Bible](https://api.bible) by the American Bible Society. ESV® © Crossway; NIV® © Biblica, Inc.; NLT © Tyndale House
+  Foundation. Each presentation carries the notice its publisher requires.
+- **Photos** are found through [Openverse](https://openverse.org). Each photo's creator and licence go in the slide's speaker
+  notes, and CC BY photos get a credit line on the slide.
+- **Fonts.** Inter, Syne, Montserrat, Poppins, Outfit, Space Grotesk, Playfair Display, DM Serif Display, Fraunces, Lora,
+  Bebas Neue, Anton, Archivo Black, Caveat and Cinzel, from [Google Fonts](https://fonts.google.com) under the SIL Open Font License.
+- **PowerPoint export** uses [PptxGenJS](https://github.com/gitbrent/PptxGenJS) by Brent Ely (MIT License).
+- **Drafting with Claude.** Inside Claude, [Anthropic](https://www.anthropic.com)'s Claude can write the message for you.
+- **The logo** is the ichthys, the fish early Christians drew as a sign of faith.
 
 ## Running it
 
