@@ -1928,7 +1928,7 @@ const DIVN = {en:['Law','History','Poetry and wisdom','Major prophets','Minor pr
  tl:['Kautusan','Kasaysayan','Tula at karunungan','Mga pangunahing propeta','Mga minor na propeta','Mga Ebanghelyo','Kasaysayan','Mga sulat ni Pablo','Mga pangkalahatang sulat','Propesiya']};
 const DIVS = [0, 5, 17, 22, 27, 39, 43, 44, 57, 65];
 const LX = {
- en:{sermon:'Message', study:'Bible study', read:'Read with me', key:'Key verse', ctx:'Setting the scene', msg:'The big idea', disc:"Let's discuss", reflect:'Reflect', apply:'Live it out', pray:"Let's pray", peace:'Go in peace',
+ en:{sermon:'Message', study:'Bible study', read:'Read with me', key:'Key verse', ctx:'Setting the scene', msg:'The big idea', disc:"Let's discuss", reflect:'Reflect', pray:"Let's pray", peace:'Go in peace',
   ot:'Old Testament', nt:'New Testament', dc:'Deuterocanon', chap:(c, n) => `Chapter ${c} of ${n}`, addCtx:'Add who wrote it, to whom, and why',
   sq:'Study questions', grp:{o:'Observe', u:'Understand', a:'Apply'},
   sqQ:{o:['What do these verses say happened, or what do they say is true?','Who is speaking, and to whom? What stands out to you?'],
@@ -1936,9 +1936,8 @@ const LX = {
    a:['What is one thing God is asking you to believe or do because of this passage?','Who could you share this with this week, and how?']},
   sqHint:{o:'Stay with the text first. Ask people to point to the verse where they see it.', u:'Look for the meaning before the application. Let several people answer before you add your own view.', a:'Make it personal and specific. Give people a moment to think, or to answer in pairs.'},
   q:['What does this passage show us about God?','Which words or ideas repeat, and why might that matter?','Is there a promise to hold on to, a command to obey or a warning to heed?','What would change this week if we took this passage seriously?'],
-  app:r => [`Read ${r} again each morning this week`, 'Share one verse with someone who needs it', 'Pray the passage back to God in your own words'],
   prayer:r => `Father, thank you for your Word. Open our hearts to what you have shown us in ${r}, and help us live it out this week. In Jesus' name, amen.`},
- es:{sermon:'Mensaje', study:'Estudio bíblico', read:'Leamos juntos', key:'Versículo clave', ctx:'El contexto', msg:'La idea central', disc:'Conversemos', reflect:'Reflexionemos', apply:'Para vivirlo', pray:'Oremos', peace:'Vayan en paz',
+ es:{sermon:'Mensaje', study:'Estudio bíblico', read:'Leamos juntos', key:'Versículo clave', ctx:'El contexto', msg:'La idea central', disc:'Conversemos', reflect:'Reflexionemos', pray:'Oremos', peace:'Vayan en paz',
   ot:'Antiguo Testamento', nt:'Nuevo Testamento', dc:'Deuterocanónicos', chap:(c, n) => `Capítulo ${c} de ${n}`, addCtx:'Agrega quién lo escribió, a quién y por qué',
   sq:'Preguntas de estudio', grp:{o:'Observa', u:'Comprende', a:'Aplica'},
   sqQ:{o:['¿Qué dicen estos versículos que sucedió, o qué dicen que es verdad?','¿Quién habla y a quién? ¿Qué te llama la atención?'],
@@ -1946,9 +1945,8 @@ const LX = {
    a:['¿Qué te pide Dios creer o hacer por medio de este pasaje?','¿Con quién podrías compartir esto esta semana, y cómo?']},
   sqHint:{o:'Quédense primero en el texto. Pide que señalen el versículo donde lo ven.', u:'Busquen el significado antes de la aplicación. Deja que varias personas respondan antes de dar tu opinión.', a:'Que sea personal y concreto. Da un momento para pensar o para responder en parejas.'},
   q:['¿Qué nos muestra este pasaje acerca de Dios?','¿Qué palabras o ideas se repiten y por qué importan?','¿Hay aquí una promesa que creer, un mandato que obedecer o una advertencia que atender?','¿Qué cambiaría esta semana si tomáramos en serio este pasaje?'],
-  app:r => [`Lee ${r} cada mañana esta semana`, 'Comparte un versículo con alguien que lo necesite', 'Ora el pasaje a Dios con tus propias palabras'],
   prayer:r => `Padre, gracias por tu Palabra. Abre nuestro corazón a lo que nos has mostrado en ${r} y ayúdanos a vivirlo esta semana. En el nombre de Jesús, amén.`},
- tl:{sermon:'Mensahe', study:'Pag-aaral ng Biblia', read:'Sabay nating basahin', key:'Susing talata', ctx:'Ang konteksto', msg:'Ang pangunahing aral', disc:'Pag-usapan natin', reflect:'Pagnilayan', apply:'Isabuhay natin', pray:'Manalangin tayo', peace:'Humayo kayo nang may kapayapaan',
+ tl:{sermon:'Mensahe', study:'Pag-aaral ng Biblia', read:'Sabay nating basahin', key:'Susing talata', ctx:'Ang konteksto', msg:'Ang pangunahing aral', disc:'Pag-usapan natin', reflect:'Pagnilayan', pray:'Manalangin tayo', peace:'Humayo kayo nang may kapayapaan',
   ot:'Lumang Tipan', nt:'Bagong Tipan', dc:'Deuterokanoniko', chap:(c, n) => `Kabanata ${c} sa ${n}`, addCtx:'Idagdag kung sino ang sumulat, para kanino, at bakit',
   sq:'Mga tanong sa pag-aaral', grp:{o:'Pagmasdan', u:'Unawain', a:'Ilapat'},
   sqQ:{o:['Ayon sa mga talatang ito, ano ang nangyari o ano ang totoo?','Sino ang nagsasalita, at kanino? Ano ang napansin mo?'],
@@ -1956,7 +1954,6 @@ const LX = {
    a:['Ano ang isang bagay na hinihiling ng Diyos na paniwalaan o gawin mo dahil sa talatang ito?','Kanino mo ito maibabahagi ngayong linggo, at paano?']},
   sqHint:{o:'Manatili muna sa teksto. Hilingin na ituro nila ang talatang nagpapakita nito.', u:'Hanapin muna ang kahulugan bago ang pagsasabuhay. Hayaang sumagot ang ilan bago mo ibigay ang iyong pananaw.', a:'Gawin itong personal at tiyak. Bigyan sila ng sandali para mag-isip o sumagot nang dalawahan.'},
   q:['Ano ang ipinapakita ng talatang ito tungkol sa Diyos?','Anong mga salita o ideya ang inuulit, at bakit ito mahalaga?','May pangako bang panghahawakan, utos na susundin, o babalang dapat pakinggan?','Ano ang magbabago ngayong linggo kung seseryosohin natin ang talatang ito?'],
-  app:r => [`Basahin muli ang ${r} tuwing umaga ngayong linggo`, 'Ibahagi ang isang talata sa taong nangangailangan nito', 'Ipanalangin ang talata sa Diyos sa sarili mong salita'],
   prayer:r => `Ama, salamat po sa Iyong Salita. Buksan Mo ang aming puso sa ipinakita Mo sa amin sa ${r}, at tulungan Mo kaming isabuhay ito ngayong linggo. Sa pangalan ni Hesus, amen.`}
 };
 const LANGN = {en:'English', es:'Spanish', tl:'Tagalog (Filipino)'};
@@ -2305,22 +2302,17 @@ function mkDeck(p, o, ai){
  });
  // questions (left out when the study questions section is on)
  if (!o.sq){
- const qs = ai?.questions?.length ? ai.questions : (o.kind === 'study' ? L.q : L.q.slice(0, 2).concat(L.q[3]));
+ const qs = (ai?.questions?.length ? ai.questions : (o.kind === 'study' ? L.q.slice(0, 3) : L.q.slice(0, 2).concat(L.q[3]))).slice(0, 3);
  const qb = qs.join('\n'), qsz = fitSize(qb, 1240, 520, 42, 26, 1.4, st.b);
  out.push(slide(scene(2), 'fade', [H({text: o.kind === 'study' ? L.disc : L.reflect, size:84, align:'left', y:120}),
   {type:'shape', shape:'rect', fill:'ac', x:144, y:240, w:120, h:8, anim:'slide', depth:.4},
   Tx({text:qb, list:true, size:qsz, align:'left', y:300, w:1240, lh:1.4, weight:500})]));
  }
- // application
- const ap = ai?.application?.length ? ai.application : L.app(p.label), ab = ap.join('\n'), asz = fitSize(ab, 1240, 480, 46, 28, 1.4, st.b);
- out.push(slide(scene(3), 'parallax', [H({text:L.apply, size:84, align:'left', y:120}),
-  {type:'shape', shape:'rect', fill:'ac', x:144, y:240, w:120, h:8, anim:'slide', depth:.4},
-  Tx({text:ab, list:true, size:asz, align:'left', y:300, w:1240, lh:1.4, weight:500})]));
  // study questions: Observe, Understand, Apply, one question per slide, before the prayer
  if (o.sq){
   const G = ['o', 'u', 'a'], SC = {o:'book', u:'light', a:'path'};
-  let sq = (ai?.studyQ || []).filter(x => G.includes(x.g)).sort((x, y) => G.indexOf(x.g) - G.indexOf(y.g));
-  if (sq.length < 3) sq = G.flatMap(g => L.sqQ[g].map(q => ({g, q, range:'', hint:''})));
+  // at most 3: one per group, Claude's when it gave one, otherwise the built-in question
+  const sq = G.map(g => (ai?.studyQ || []).find(x => x.g === g) || {g, q:L.sqQ[g][0], range:'', hint:''});
   out.push(slide(scene(1), 'zoom', [
    Lab(o.kind === 'study' ? L.study : L.sermon, {y:230}),
    H({text:L.sq, size:fitSize(L.sq, 1312, 220, 120, 60, 1.08, st.h), lh:1.08, y:290, anim:'blur', depth:.45}),
@@ -2370,10 +2362,9 @@ Reply with only one JSON object, no other text, in this shape:
 {"title":"message title, at most 6 words","subtitle":"one short line","bigIdea":"the main truth in one sentence, at most 20 words","bigIdeaStress":"1 to 3 words copied exactly from bigIdea that carry its weight","keyVerse":16,"keyVerseStress":"1 to 4 words copied exactly from the key verse that matter most",
 "context":["2 or 3 short lines of background: who wrote it, to whom, what was happening"],
 "points":[{"heading":"at most 7 words","stress":"1 or 2 words copied exactly from heading","verses":"16-17","text":"one or two sentences, at most 30 words","notes":"3 or 4 sentences of speaker notes with an everyday illustration","mood":"one of: ${AIMOODS}"}],
-${o.sq ? `"studyQuestions":[{"type":"observe, understand or apply","q":"one open question, at most 22 words","verses":"16-17","hint":"one sentence to help the leader guide the answers"}],` : `"questions":["${o.kind === 'study' ? '4 or 5 open discussion questions' : '2 or 3 reflection questions'}"],`}
-"application":["3 short, concrete action steps for this week"],
+${o.sq ? `"studyQuestions":[{"type":"observe, understand or apply","q":"one open question, at most 22 words","verses":"16-17","hint":"one sentence to help the leader guide the answers"}],` : `"questions":["${o.kind === 'study' ? '3 open discussion questions' : '2 or 3 reflection questions'}"],`}
 "prayer":"a closing prayer of 2 or 3 sentences","closing":"a short closing line, at most 8 words","mood":"one of: ${AIMOODS}"}
-Give 3 points (2 to 4 are fine).${o.sq ? ' Give 6 studyQuestions in this order: 2 observe (what the text says), 2 understand (what it means), 2 apply (what to do). Tie each to the verses it is about.' : ''} keyVerse is the number of the verse that best sums up the passage${p.verses[0]?.v ? '' : ' (use 0)'}.`;
+Give 3 points (2 to 4 are fine).${o.sq ? ' Give exactly 3 studyQuestions in this order: 1 observe (what the text says), 1 understand (what it means), 1 apply (what to do). Tie each to the verses it is about.' : ''} keyVerse is the number of the verse that best sums up the passage${p.verses[0]?.v ? '' : ' (use 0)'}.`;
 }
 function cleanAI(v, p){
  if (!v || typeof v !== 'object') throw {code:'invalid_json'};
@@ -2386,7 +2377,7 @@ function cleanAI(v, p){
   bigStress:str(v.bigIdeaStress, 60), keyStress:str(v.keyVerseStress, 80), context:arr(v.context, 4, 160),
   points:pts, studyQ:(Array.isArray(v.studyQuestions) ? v.studyQuestions : []).slice(0, 9).map(x => x && typeof x === 'object' ? {g:{observe:'o', understand:'u', apply:'a'}[str(x.type, 20).toLowerCase()] || '', q:str(x.q, 220), hint:str(x.hint, 300),
    range: /^\d{1,3}(\s*[-–]\s*\d{1,3})?$/.test(str(x.verses, 12)) && p.c ? `${p.book1 || p.book} ${p.c}:${str(x.verses, 12).replace(/\s*-\s*/, '–')}` : ''} : null).filter(x => x && x.g && x.q),
-  questions:arr(v.questions, 6, 200), application:arr(v.application, 4, 140), prayer:str(v.prayer, 500), closing:str(v.closing, 80), mood:mood(v.mood)};
+  questions:arr(v.questions, 3, 200), prayer:str(v.prayer, 500), closing:str(v.closing, 80), mood:mood(v.mood)};
  if (!o.title && !o.points.length) throw {code:'invalid_json'};
  return o;
 }

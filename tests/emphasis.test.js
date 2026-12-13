@@ -11,7 +11,7 @@ const AI = { title: 'Love That Gives', subtitle: 'Why God sent his Son', bigIdea
   points: [{ heading: 'God loves the whole world', stress: 'whole world', verses: '16', text: 'No one is outside the reach of his love.', notes: 'n', mood: 'light' },
     { heading: 'Jesus came to save', stress: 'save', verses: '17-18', text: 'He came to rescue, not to condemn.', notes: 'n', mood: 'cross' },
     { heading: 'Step into the light', stress: 'not in heading', verses: '19-21', text: 'Truth draws us out of hiding.', notes: 'n', mood: 'path' }],
-  questions: ['What surprises you?', 'Where do you hide?'], application: ['Thank God daily', 'Tell one person', 'Read John 3'],
+  questions: ['What surprises you?', 'Where do you hide?'],
   prayer: 'Lord, thank you. Amen.', closing: 'Walk in the light', mood: 'cross' };
 
 let srv, browser;

@@ -11,13 +11,13 @@ Bible Study Presentation Maker: preaching and Bible study slides with animated t
 3. Choose a passage: type a reference (`John 3:16-21`, `Ps 23`, `1 Cor 13:4-7`) or pick book, chapter and verses.
 4. Add a topic if you like, pick Message or Bible study, colours and lettering, then **Create presentation**.
    The draft has a title, the reading, the scripture split across slides, a key verse, background, points,
-   reflection or discussion questions, application, a prayer and a closing slide. Each slide gets a
+   reflection or discussion questions (up to three), a prayer and a closing slide. Each slide gets a
    Bible-themed parallax background (sunrise, cross, dove, harvest, starry night, sea, fire, path,
    olive branch, clouds, open Bible, mountains) chosen from the words in the passage.
 
-   **Study questions** (on for Bible study, a tick box for a Message) adds a section before the prayer: one question
-   per slide, grouped **Observe** (what the text says), **Understand** (what it means) and **Apply** (what to do), with a
-   hint for the leader in the speaker notes. It replaces the single questions slide. Without Claude it uses six
+   **Study questions** (on for Bible study, a tick box for a Message) adds a section before the prayer: three questions, one
+   per slide: **Observe** (what the text says), **Understand** (what it means) and **Apply** (what to do), with a
+   hint for the leader in the speaker notes. It replaces the single questions slide. Without Claude it uses three
    general questions in English, Spanish or Tagalog; with Claude the questions are written for the passage and name their verses.
 5. Edit anything: drag, resize and rotate text, shapes and your own photos; change fonts, colours,
    animations and transitions; add verses from the **Scripture** tab.
