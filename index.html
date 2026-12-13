@@ -1966,6 +1966,7 @@ function refreshPick(){
    }
    if (!tr){ set('sel', `<p class="tip">${B.loading ? 'Loading ' + esc(B.loading) + '…' : ''}</p>`); }
    else {
+    if (B.pend != null){ const r = parseRef(B.pend, tr); if (r){ Object.assign(B, r); B.note = ''; bSave(); } B.pend = null; }
     clampRef(tr);
     const chs = tr.books[B.b][1], nv = chs[B.c - 1].length;
     const to = Array.from({length:nv - B.v1 + 1}, (_, k) => [`${B.c}:${B.v1 + k}`, String(B.v1 + k)]);
@@ -1980,7 +1981,7 @@ function refreshPick(){
   }
   const p = passage();
   set('prev', p ? `<div class="vh"><b>${esc(p.label)}</b>${p.trId ? ' · ' + esc(p.trId) : ''} <span>${p.verses.length} verse${p.verses.length === 1 ? '' : 's'}</span></div>
-   ${p.verses.map(v => `<p>${v.v ? `<sup>${v.v}</sup>` : ''}${esc(v.t)}</p>`).join('')}${p.cut ? `<p class="tip">Only the first ${MAXV} verses are used.</p>` : ''}` : `<p class="tip">${paste ? 'The passage appears here once you paste it.' : ''}</p>`);
+   ${p.verses.map(v => `<p>${v.v ? `<sup>${v.v}</sup>` : ''}${esc(v.t)}</p>`).join('')}${p.cut ? `<p class="tip">Only the first ${MAXV} verses are used.</p>` : ''}` : paste ? '<p class="tip">The passage appears here once you paste it.</p>' : '');
  });
 }
 document.addEventListener('click', ev => {
@@ -2012,7 +2013,10 @@ document.addEventListener('input', ev => {
  if (d.babbr !== undefined){ B.pasteAbbr = t.value.slice(0, 12); bSave(); refreshPick(); return; }
  if (d.bref === undefined) return;
  if (B.id === 'PASTE'){ B.pasteRef = t.value.slice(0, 60); bSave(); refreshPick(); return; }
- const r = parseRef(t.value, curTr());
+ const tr = curTr();
+ if (!tr){ B.pend = t.value; refreshPick(); return; }
+ B.pend = null;
+ const r = parseRef(t.value, tr);
  if (r){ Object.assign(B, r); B.note = ''; bSave(); }
  else B.note = t.value.trim().length > 2 ? 'Keep typing, e.g. “Romans 8:28-39”.' : '';
  refreshPick();
