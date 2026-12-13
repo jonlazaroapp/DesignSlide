@@ -137,6 +137,12 @@ input[type=color]{width:44px;height:36px;border:1px solid var(--line);border-rad
 
 #pop{position:fixed;z-index:45;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;width:272px;box-shadow:0 18px 40px -12px rgb(0 0 0/.35)}
 #pop h5{margin:2px 0 8px;font-size:12.5px;font-weight:600;color:var(--mute)}
+.mkg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.mkg button{--ac:var(--acc);--mc:var(--acc);border:1px solid var(--line);background:var(--bg0,transparent);border-radius:9px;padding:9px 6px 7px;font:600 14px Inter,sans-serif;color:var(--ink0,inherit);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px}
+.mkg button small{font:500 11px Inter,sans-serif;color:var(--mute)}
+.mkg button:hover{border-color:var(--acc)}
+.mkl{display:grid;gap:4px;margin-top:4px}.mkl div{display:flex;align-items:center;gap:6px;font-size:13px}.mkl span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mkl i{width:10px;height:10px;border-radius:50%;flex:none}.mkl button{border:0;background:none;color:var(--mute);cursor:pointer;font-size:16px;line-height:1;padding:2px 4px}
 .sws{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin-bottom:12px}
 .sws button{aspect-ratio:1;border-radius:7px;border:1px solid rgb(127 127 127/.35);padding:0}
 .sws button.on{outline:2px solid var(--acc);outline-offset:1px}
@@ -195,6 +201,24 @@ input[type=color]{width:44px;height:36px;border:1px solid var(--line);border-rad
 .imw img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
 .miss{width:100%;height:100%;background:repeating-linear-gradient(45deg,rgb(127 127 127/.25) 0 10px,rgb(127 127 127/.12) 10px 20px)}
 .w{display:inline-block;white-space:nowrap}
+/* word emphasis: drawn on after the text appears */
+@property --p{syntax:'<percentage>';inherits:true;initial-value:100%}
+.mk{--mc:var(--ac);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.K-hl{background:linear-gradient(color-mix(in srgb,var(--mc) 62%,transparent),color-mix(in srgb,var(--mc) 62%,transparent)) 0 62%/var(--p) 72% no-repeat;padding:0 .14em;margin:0 -.14em;border-radius:.12em}
+.K-under{background:linear-gradient(var(--mc),var(--mc)) 0 96%/var(--p) .11em no-repeat;padding-bottom:.06em}
+.K-dash{background:repeating-linear-gradient(90deg,var(--mc) 0 .34em,transparent .34em .54em) 0 96%/var(--p) .1em no-repeat;padding-bottom:.06em}
+.K-strike{background:linear-gradient(var(--mc),var(--mc)) 0 58%/var(--p) .09em no-repeat}
+.K-color{color:var(--mc);font-weight:bolder}
+.K-circle,.K-box,.K-cross{position:relative;display:inline-block;white-space:nowrap}
+.mkd{position:absolute;left:-.32em;top:-.16em;width:calc(100% + .64em);height:calc(100% + .32em);overflow:visible;pointer-events:none}
+.K-cross .mkd{left:-.08em;top:.02em;width:calc(100% + .16em);height:calc(100% - .04em)}
+.mkd path{fill:none;stroke:var(--mc);stroke-width:.075em;stroke-linecap:round;stroke-linejoin:round}
+.anim.play .mk{animation:mkP .6s cubic-bezier(.3,.7,.3,1) both;animation-delay:calc(var(--i) * 130ms + var(--t0,200ms) + var(--md,700ms) + var(--mi) * 380ms)}
+.anim.play .K-color{animation-name:mkC}
+.anim.play .mkd path{stroke-dasharray:1.02;animation:mkD .75s cubic-bezier(.4,.2,.3,1) both;animation-delay:calc(var(--i) * 130ms + var(--t0,200ms) + var(--md,700ms) + var(--mi) * 380ms + var(--pd,0ms))}
+@keyframes mkP{from{--p:0%}}
+@keyframes mkC{from{color:inherit}}
+@keyframes mkD{from{stroke-dashoffset:1.02}to{stroke-dashoffset:0}}
 .ch{display:inline-block}
 
 /* element animations */
@@ -297,7 +321,7 @@ textarea.fld{resize:vertical;line-height:1.45}
 body.wzon{overflow:hidden}
 @media(max-width:760px){.wzb{grid-template-columns:1fr;gap:0}#wiz{padding:0}.wz{max-height:100dvh;height:100dvh;border-radius:0}}
 @media(prefers-reduced-motion:reduce){
- .fl,.spin,.anim.play .an,.anim.play .A-letters .ch{animation:none!important;opacity:1!important}
+ .fl,.spin,.anim.play .an,.anim.play .A-letters .ch,.anim.play .mk,.anim.play .mkd path{animation:none!important;opacity:1!important}
  .in,.out,.in .inner,.out .inner,.in .content{animation-duration:1ms!important}
 }
 </style>
@@ -416,6 +440,7 @@ const THEMES = {
 const TOKENS = {ink:'Text',ac:'Accent',c1:'Soft',c2:'Deep',c3:'Light',bg:'Background'};
 const PALETTE = ['#ffffff','#d9d9de','#8a8a96','#16161d','#000000','#ff5a4e','#ff8a3d','#f7c948','#3ec28f','#0e8a6a','#17a2b8','#2433ff','#7a5cff','#e84393','#7a1f3d','#5c3b1e'];
 const FONTS = ['Cinzel','Syne','Inter','Montserrat','Poppins','Outfit','Space Grotesk','Playfair Display','DM Serif Display','Fraunces','Lora','Bebas Neue','Anton','Archivo Black','Caveat'];
+const MARKS = {hl:'Highlighter', circle:'Circle', under:'Underline', dash:'Dashed line', box:'Box', strike:'Cross out', cross:'X out', color:'Colour'};
 const ANIMS = {none:'None',rise:'Rise',blur:'Blur in',scale:'Scale',pop:'Pop',slide:'Slide in',letters:'Letters'};
 const TRANS = {parallax:'Parallax',slide:'Slide',zoom:'Zoom',flip:'Flip',curtain:'Curtain',wipe:'Wipe',fade:'Fade',none:'None'};
 const FILTERS = {none:'none',mono:'grayscale(1) contrast(1.1)',warm:'sepia(.35) saturate(1.3)',cool:'hue-rotate(-12deg) saturate(1.1) brightness(1.05)',vivid:'saturate(1.6) contrast(1.1)',fade:'contrast(.85) brightness(1.1) saturate(.75)'};
@@ -575,14 +600,49 @@ function shapeSVG(S0, fill, stroke, swCss, lineW){
 const SUPD = '⁰¹²³⁴⁵⁶⁷⁸⁹', SUPRE = /[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g;
 const supDigits = m => [...m].map(ch => SUPD.indexOf(ch)).join('');
 const supify = h => h.replace(SUPRE, m => `<sup class="vn">${supDigits(m)}</sup>`);
+// hand-drawn strokes in a 100×40 box, stretched over the words
+const MKD = {circle:['M58 1.5C84 1.5 99 9 98.5 20.5 98 32 74 39 48 38.5 21 38 1.5 31.5 2 19.5 2.5 8 25 .5 52 1 63 1.2 71 2.5 78 4.5'],
+ box:['M4 5 96 3.5 97 36 3.5 37.5 4.5 3'], cross:['M4 5 96 35', 'M96 5 4 35']};
+function findMark(text, t, from = 0){
+ if (!t) return -1;
+ const i = text.indexOf(t, from); return i >= 0 ? i : text.toLowerCase().indexOf(t.toLowerCase(), from);
+}
+// split text into plain and marked pieces: [{s, m, mi}]
+function markPieces(text, marks, used){
+ const rs = [];
+ (marks || []).forEach((m, mi) => {
+  if (used && used.has(mi)) return;
+  const a = findMark(text, m.t.trim()); if (a < 0) return;
+  const b = a + m.t.trim().length; if (rs.some(r => a < r.b && b > r.a)) return;
+  rs.push({a, b, m, mi}); used && used.add(mi);
+ });
+ rs.sort((x, y) => x.a - y.a);
+ const out = []; let p = 0;
+ for (const r of rs){ if (r.a > p) out.push({s:text.slice(p, r.a)}); out.push({s:text.slice(r.a, r.b), m:r.m, mi:r.mi}); p = r.b; }
+ if (p < text.length) out.push({s:text.slice(p)});
+ return out;
+}
+function markHTML(text, marks, used, letters, jr){
+ let k = 0;
+ return markPieces(text, marks, used).map(pc => {
+  const inner = letters ? charsJ(pc.s, jr) : supify(esc(pc.s));
+  if (!pc.m) return inner;
+  const d = MKD[pc.m.k], md = letters ? `;--md:${jr.j * 30 + 500}ms` : '';
+  return `<span class="mk K-${pc.m.k}" style="--mc:${col(pc.m.c, 'var(--ac)')};--mi:${k++}${md}">${inner}${d ? `<svg class="mkd" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">${d.map((p, n) => `<path d="${p}" pathLength="1" vector-effect="non-scaling-stroke"${n ? ' style="--pd:260ms"' : ''}/>`).join('')}</svg>` : ''}</span>`;
+ }).join('');
+}
+function charsJ(text, jr){
+ return String(text).split(' ').map(w => w ? `<span class="w">${[...w].map(c => `<span class="ch" style="--j:${jr.j++}">${esc(c)}</span>`).join('')}</span>` : '').join(' ');
+}
 function elHTML(e, i, mode){
  let st = `left:${e.x / 16}%;top:${e.y / 9}%;width:${e.w / 16}%;--r:${e.rot}deg;--d:${e.depth};opacity:${e.op}`;
  if (e.type !== 'text') st += `;height:${e.h / 9}%`;
  let inner;
  if (e.type === 'text'){
   const ts = `font-family:'${e.font}',sans-serif;font-size:${e.size / 16}cqw;font-weight:${e.weight};font-style:${e.italic ? 'italic' : 'normal'};color:${col(e.color)};text-align:${e.align};line-height:${e.lh};letter-spacing:${e.ls}em;text-transform:${e.upper ? 'uppercase' : 'none'}${e.shadow ? ';text-shadow:0 .06em .35em rgb(0 0 0/.45)' : ''}`;
-  let c = e.list ? `<ul class="lst">${e.text.split('\n').filter(l => l.trim()).map(l => `<li>${supify(esc(l))}</li>`).join('')}</ul>`
-   : (mode === 'anim' && e.anim === 'letters') ? chars(e.text) : supify(esc(e.text));
+  const used = new Set(), mk = e.marks && e.marks.length ? e.marks : null;
+  let c = e.list ? `<ul class="lst">${e.text.split('\n').filter(l => l.trim()).map(l => `<li><span>${mk ? markHTML(l, mk, used) : supify(esc(l))}</span></li>`).join('')}</ul>`
+   : (mode === 'anim' && e.anim === 'letters') ? (mk ? markHTML(e.text, mk, used, true, {j:0}) : chars(e.text)) : mk ? markHTML(e.text, mk, used) : supify(esc(e.text));
   if (e.hl !== 'none' && !e.list) c = `<span class="hl" style="background:${col(e.hl, 'transparent')}">${c}</span>`;
   inner = `<div class="tx" style="${ts}">${c}</div>`;
  } else if (e.type === 'shape'){
@@ -616,7 +676,9 @@ function cleanEl(e){
   rot:num(e.rot, 0, -360, 360), op:num(e.op, 1, 0, 1), depth:num(e.depth, .3, -1, 1), anim: has(ANIMS, e.anim) ? e.anim : 'none'};
  if (e.type === 'text') Object.assign(o, {text:String(e.text ?? ''), font: FONTS.includes(e.font) ? e.font : 'Inter', size:num(e.size, 40, 4, 1200), weight:num(e.weight, 400, 100, 900),
   italic:!!e.italic, upper:!!e.upper, list:!!e.list, shadow:!!e.shadow, align:['left','center','right'].includes(e.align) ? e.align : 'left',
-  lh:num(e.lh, 1.25, .6, 3), ls:num(e.ls, 0, -.2, 1), color:cc(e.color, 'ink'), hl:cc(e.hl, 'none')});
+  lh:num(e.lh, 1.25, .6, 3), ls:num(e.ls, 0, -.2, 1), color:cc(e.color, 'ink'), hl:cc(e.hl, 'none'),
+  marks:(Array.isArray(e.marks) ? e.marks : []).filter(m => m && typeof m.t === 'string' && m.t.trim()).slice(0, 12)
+   .map(m => ({t:m.t.trim().slice(0, 120), k: has(MARKS, m.k) ? m.k : 'hl', c:cc(m.c, 'ac')}))});
  else if (e.type === 'shape') Object.assign(o, {shape: has(SHAPES, e.shape) ? e.shape : 'rect', fill:cc(e.fill, 'ac'), stroke:cc(e.stroke, 'none'), sw:num(e.sw, 0, 0, 200), r:num(e.r, 0, 0, 2000)});
  else Object.assign(o, {src: IDRE.test(e.src || '') ? e.src : '', r:num(e.r, 0, 0, 2000), filter: has(FILTERS, e.filter) ? e.filter : 'none', flip:!!e.flip, shadow:!!e.shadow});
  if (o.anim === 'letters' && o.type !== 'text') o.anim = 'rise';
@@ -858,6 +920,7 @@ function selectSlide(i){
 /* ---- icons ---- */
 const ic = p => `<svg viewBox="0 0 24 24">${p}</svg>`;
 const IC = {
+ mark:'<path d="m14.5 4.5 5 5L10 19H5v-5z"/><path d="M3 22h18"/>',
  tpl:'<rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/>',
  text:'<path d="M5 6V4h14v2M12 4v16M9 20h6"/>',
  el:'<circle cx="7.5" cy="7.5" r="4"/><path d="M14 3h7v7h-7zM7.5 13l4.5 8H3z"/><path d="m17.5 13 4 4-4 4-4-4z"/>',
@@ -966,7 +1029,8 @@ function renderCtx(){
   <button class="cb${f.list ? ' on' : ''}" data-t="list" title="Bulleted list" aria-label="Bulleted list">${ic(IC.list)}</button>
   <button class="cb" data-act="spacing" title="Letter and line spacing" aria-label="Spacing">${ic(IC.spacing)}</button>
   <button class="cb${f.hl !== 'none' ? ' on' : ''}" data-color="hl" title="Highlight" aria-label="Highlight">${ic(IC.hl)}</button>
-  <button class="cb${f.shadow ? ' on' : ''}" data-t="shadow" title="Text shadow" aria-label="Text shadow">${ic(IC.shadow)}</button>`;
+  <button class="cb${f.shadow ? ' on' : ''}" data-t="shadow" title="Text shadow" aria-label="Text shadow">${ic(IC.shadow)}</button>
+  <button class="cb${ss.some(x => x.marks?.length) ? ' on' : ''}" data-act="emph" title="Emphasise words: circle, highlight, underline, cross out" aria-label="Emphasise words">${ic(IC.mark)}<span class="lbl">Emphasis</span></button>`;
  if (one === 'shape'){
   const line = ss.every(e => e.shape === 'line');
   h += `<button class="cb" data-color="fill"><span class="cdot" style="background:${dotCol(f.fill)}"></span>${line ? 'Colour' : 'Fill'}</button>`;
@@ -1322,6 +1386,7 @@ $('#ctx').addEventListener('click', ev => {
  if (a === 'spacing') return openPop(b, `<h5>Letter spacing</h5><input type="range" data-pp="ls" min="-0.1" max="0.5" step="0.01" value="${f.ls}" style="width:100%" aria-label="Letter spacing"><h5 style="margin-top:12px">Line spacing</h5><input type="range" data-pp="lh" min="0.8" max="2.2" step="0.05" value="${f.lh}" style="width:100%" aria-label="Line spacing">`);
  if (a === 'pos') return openPop(b, `<h5>Align ${ss.length > 1 ? 'to each other' : 'to the slide'}</h5><div class="pgrid">${[['left','Left'],['hc','Centre'],['right','Right'],['top','Top'],['vc','Middle'],['bottom','Bottom']].map(([k, l]) => `<button data-al="${k}">${l}</button>`).join('')}</div>
    <h5>Layer</h5><div class="pgrid" style="grid-template-columns:repeat(2,minmax(0,1fr))">${[['front','Bring to front'],['fwd','Forward'],['bwd','Backward'],['back','Send to back']].map(([k, l]) => `<button data-ly="${k}">${l}</button>`).join('')}</div>`);
+ if (a === 'emph') return openEmph(b);
  if (a === 'dup') return dupSel();
  if (a === 'del') return delSel();
  if (a === 'asbg'){ mark(); S0().bg.img = f.src; S0().els = S0().els.filter(e => e.id !== f.id); sel = []; commit(); renderDrawer(); return; }
@@ -1340,6 +1405,39 @@ function openPop(anchor, html){
  pop.style.top = Math.min(r.bottom + 6, innerHeight - pop.offsetHeight - 8) + 'px';
 }
 function closePop(){ pop.hidden = true; popAnchor = null; popColor = null; }
+/* ---- emphasis marks ---- */
+let selWords = '', emC = 'ac';
+document.addEventListener('selectionchange', () => {
+ if (!editingId) return;
+ const g = getSelection(), n = nodeOf(editingId);
+ if (n && g.rangeCount && n.contains(g.anchorNode)) selWords = g.toString().replace(/\s+/g, ' ').trim().slice(0, 120);
+});
+$('#ctx').addEventListener('mousedown', ev => { if (editingId && ev.target.closest('[data-act="emph"]')) ev.preventDefault(); });
+function emphHTML(){
+ const ss = selEls().filter(e => e.type === 'text'), t = THEMES[S0().bg.theme];
+ const list = ss.length === 1 ? ss[0].marks : [];
+ return `<h5>Words to emphasise</h5><input class="fld" data-mkt value="${esc(selWords)}" placeholder="Type or select words in the text" style="width:100%;margin-bottom:10px" aria-label="Words to emphasise">
+  <h5>Style</h5><div class="mkg">${Object.entries(MARKS).map(([k, l]) => `<button data-mk="${k}" title="${l}"><span class="mk K-${k}">word${MKD[k] ? `<svg class="mkd" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">${MKD[k].map(p => `<path d="${p}" vector-effect="non-scaling-stroke"/>`).join('')}</svg>` : ''}</span><small>${l}</small></button>`).join('')}</div>
+  <h5>Colour</h5><div class="sws">${['ac','c1','c2','c3','ink'].map(k => `<button data-mkc="${k}" title="${TOKENS[k]}" aria-label="${TOKENS[k]}"${emC === k ? ' class="on"' : ''} style="background:${t[k]}"></button>`).join('')}${['#ffd60a','#ff4d6d','#3ddc97','#4cc9f0'].map(c => `<button data-mkc="${c}"${emC === c ? ' class="on"' : ''} style="background:${c}" aria-label="${c}"></button>`).join('')}</div>
+  ${list.length ? `<h5 style="margin-top:12px">On this text</h5><div class="mkl">${list.map((m, i) => `<div><i style="background:${hexOf(m.c, t, '#888888')}"></i><span>“${esc(m.t)}” · ${MARKS[m.k]}</span><button data-mkdel="${i}" aria-label="Remove">×</button></div>`).join('')}</div>` : ''}
+  <p class="tip" style="margin:10px 0 0">Double-click the text and select a word first, or type it here. The mark draws itself on when the slide plays.</p>`;
+}
+function openEmph(anchor){
+ if (editingId) endEdit();
+ anchor = $('#ctx [data-act="emph"]') || anchor;
+ openPop(anchor, emphHTML());
+ const inp = pop.querySelector('[data-mkt]'); if (inp && !selWords) inp.focus();
+}
+function addMark(k){
+ const w = (pop.querySelector('[data-mkt]')?.value || '').replace(/\s+/g, ' ').trim();
+ if (!w){ toast('Type or select the words to emphasise first.'); pop.querySelector('[data-mkt]')?.focus(); return; }
+ const ts = selEls().filter(e => e.type === 'text' && findMark(e.text.replace(/\s+/g, ' '), w) >= 0);
+ if (!ts.length){ toast(`“${w}” isn't in the selected text.`); return; }
+ mark();
+ for (const e of ts){ e.marks = (e.marks || []).filter(m => m.t.toLowerCase() !== w.toLowerCase()); e.marks.push({t:w, k, c:emC}); if (e.marks.length > 12) e.marks.shift(); }
+ selWords = ''; save(); renderStage(); renderCtx(); refreshEmph();
+}
+function refreshEmph(){ const a = $('#ctx [data-act="emph"]'); if (a){ pop.innerHTML = emphHTML(); popAnchor = a; } }
 function openColor(anchor, prop){
  const f = selEls()[0]; if (!f) return;
  const curv = f[prop], t = THEMES[S0().bg.theme], none = prop !== 'color';
@@ -1350,6 +1448,9 @@ function openColor(anchor, prop){
 }
 pop.addEventListener('click', ev => {
  const b = ev.target.closest('button'); if (!b) return;
+ if (b.dataset.mk) return addMark(b.dataset.mk);
+ if (b.dataset.mkc){ emC = b.dataset.mkc; const w = pop.querySelector('[data-mkt]')?.value || ''; selWords = w; refreshEmph(); return; }
+ if (b.dataset.mkdel){ const e = selEls()[0]; if (e?.marks){ mark(); e.marks.splice(+b.dataset.mkdel, 1); save(); renderStage(); renderCtx(); refreshEmph(); } return; }
  if (b.dataset.cv && popColor){ setProp(popColor, b.dataset.cv); renderCtx(); pop.querySelectorAll('.sws .on').forEach(x => x.classList.remove('on')); b.classList.add('on'); }
  if (b.dataset.al) align(b.dataset.al);
  if (b.dataset.ly) layer(b.dataset.ly);
@@ -1787,6 +1888,14 @@ function stackY(items, cy = 450){ // items: [el, h, gapAfter]
  let y = cy - total / 2; for (const [e, h, g = 0] of items){ e.y = Math.round(y); y += h + g; }
  return items.map(x => x[0]);
 }
+// a word worth highlighting in a verse when Claude didn't choose one
+const KEYW = ['eternal life','everlasting life','loved','love','grace','faith','mercy','peace','hope','joy','salvation','saved','forgive','light','life','God','Lord','Jesus','Christ',
+ 'vida eterna','amor','amó','gracia','fe','misericordia','paz','esperanza','gozo','salvación','luz','vida','Dios','Señor','Jesús','Cristo',
+ 'buhay na walang hanggan','pag-ibig','suminta','biyaya','pananampalataya','awa','kapayapaan','pag-asa','kagalakan','kaligtasan','ilaw','buhay','Dios','Diyos','Panginoon','Jesus','Cristo'];
+function keyWord(t){
+ for (const w of KEYW){ const m = new RegExp(`(^|[^\\p{L}])(${w})(?![\\p{L}])`, 'iu').exec(t); if (m) return m[2]; }
+ return '';
+}
 function mkDeck(p, o, ai){
  const L = LX[p.lang] || LX.en, st = STY[o.sty] || STY.classic, ranks = moodRank(p.verses.map(v => v.t).join(' '));
  const theme = o.theme === 'auto' ? (MOOD_THEME[ai?.mood] || MOOD_THEME[ranks[0]] || 'midnight') : o.theme;
@@ -1795,6 +1904,7 @@ function mkDeck(p, o, ai){
  const Tx = x => ({type:'text', font:st.b, weight:400, lh:1.42, color:'ink', align:'center', anim:'rise', depth:.25, x:144, w:1312, shadow:dark, ...x});
  const Lab = (text, x) => ({type:'text', font:'Inter', weight:700, upper:true, ls:.2, size:24, lh:1.2, color:'ac', align:'center', anim:'rise', depth:.3, x:144, w:1312, text, ...x});
  const slide = (scene, trans, els, notes = '') => ({bg:{theme, scene}, trans, notes, els});
+ const mk = (text, w, k, c = 'ac') => w && findMark(text, w) >= 0 ? [{t:w, k, c}] : [];
  const scene = k => ranks[k % ranks.length];
  const ref = `${p.label}${p.trId ? ' · ' + p.trId : ''}`;
  const out = [];
@@ -1810,7 +1920,7 @@ function mkDeck(p, o, ai){
  // big idea (sermon with Claude)
  if (ai?.bigIdea && o.kind !== 'study'){
   const s = fitSize(ai.bigIdea, 1200, 420, 84, 44, 1.15, st.h);
-  out.push(slide(scene(1), 'fade', stackY([[Lab(L.msg), 30, 40], [H({text:ai.bigIdea, size:s, lh:1.15, x:200, w:1200, anim:'blur'}), estH(ai.bigIdea, s, 1200, 1.15, st.h)]]), ai.bigIdea));
+  out.push(slide(scene(1), 'fade', stackY([[Lab(L.msg), 30, 40], [H({text:ai.bigIdea, size:s, lh:1.15, x:200, w:1200, anim:'blur', marks:mk(ai.bigIdea, ai.bigStress, 'under')}), estH(ai.bigIdea, s, 1200, 1.15, st.h)]]), ai.bigIdea));
  }
  // context
  const ctxSlide = () => {
@@ -1851,7 +1961,7 @@ function mkDeck(p, o, ai){
   out.push(slide(scene(1), 'curtain', [
    H({text:'“', size:240, color:'ac', lh:1, y:70, x:110, w:240, align:'left', anim:'pop', depth:.6, font:'Playfair Display', weight:700}),
    Lab(L.key, {y:190, align:'left', x:210, w:1180}),
-   Tx({text:keyV.t, size:s, lh:1.25, x:210, w:1180, y:260, align:'left', italic:true, anim:'blur', depth:.35, weight:500}),
+   Tx({text:keyV.t, size:s, lh:1.25, x:210, w:1180, y:260, align:'left', italic:true, anim:'blur', depth:.35, weight:500, marks:mk(keyV.t, ai?.keyVerse === keyV.v && ai.keyStress || keyWord(keyV.t), 'hl')}),
    Tx({text:'— ' + vRange(p, [keyV]), size:30, x:210, w:1180, y:Math.min(800, 290 + estH(keyV.t, s, 1180, 1.25, st.b)), align:'left', weight:700, font:'Inter'})], keyV.t));
  }
  if (o.kind !== 'study') ctxSlide();
@@ -1870,7 +1980,7 @@ function mkDeck(p, o, ai){
   const bs = fitSize(pt.text, 1180, 300, 40, 26, 1.42, st.b);
   const els = [{type:'shape', shape:'circle', fill:'ac', x:144, y:120, w:110, h:110, anim:'pop', depth:.6},
    {type:'text', text:String(k + 1), font:st.h, weight:st.hw, size:58, color:'bg', align:'center', x:144, y:143, w:110, lh:1.1, anim:'pop', depth:.6},
-   H({text:pt.heading, size:hs, lh:1.08, align:'left', y:280, w:1180, anim:'slide'})];
+   H({text:pt.heading, size:hs, lh:1.08, align:'left', y:280, w:1180, anim:'slide', marks:mk(pt.heading, pt.stress, 'circle')})];
   if (pt.text) els.push(Tx({text:pt.text, size:bs, align:'left', y:Math.round(335 + hh), w:1180, italic:!!pt.quote, op:.92}));
   if (pt.range) els.push(Lab(pt.range, {align:'left', y:800, size:22}));
   out.push(slide(pt.mood ? (MOOD_AI[pt.mood] || pt.mood) : scene(k + 2), 'slide', els, pt.notes || ''));
@@ -1914,9 +2024,9 @@ ${p.verses.map(v => (v.v ? v.v + ' ' : '') + v.t).join('\n').slice(0, 12000)}
 
 Write everything in ${lang}. Stay faithful to this passage and to mainstream Christian teaching. Quote only from the text above; do not quote other Bible translations. Keep slide text short: slides are read from across a room.
 Reply with only one JSON object, no other text, in this shape:
-{"title":"message title, at most 6 words","subtitle":"one short line","bigIdea":"the main truth in one sentence, at most 20 words","keyVerse":16,
+{"title":"message title, at most 6 words","subtitle":"one short line","bigIdea":"the main truth in one sentence, at most 20 words","bigIdeaStress":"1 to 3 words copied exactly from bigIdea that carry its weight","keyVerse":16,"keyVerseStress":"1 to 4 words copied exactly from the key verse that matter most",
 "context":["2 or 3 short lines of background: who wrote it, to whom, what was happening"],
-"points":[{"heading":"at most 7 words","verses":"16-17","text":"one or two sentences, at most 30 words","notes":"3 or 4 sentences of speaker notes with an everyday illustration","mood":"one of: ${AIMOODS}"}],
+"points":[{"heading":"at most 7 words","stress":"1 or 2 words copied exactly from heading","verses":"16-17","text":"one or two sentences, at most 30 words","notes":"3 or 4 sentences of speaker notes with an everyday illustration","mood":"one of: ${AIMOODS}"}],
 "questions":["${o.kind === 'study' ? '4 or 5 open discussion questions' : '2 or 3 reflection questions'}"],
 "application":["3 short, concrete action steps for this week"],
 "prayer":"a closing prayer of 2 or 3 sentences","closing":"a short closing line, at most 8 words","mood":"one of: ${AIMOODS}"}
@@ -1928,8 +2038,9 @@ function cleanAI(v, p){
  const arr = (a, n, m) => Array.isArray(a) ? a.map(x => str(x, m)).filter(Boolean).slice(0, n) : [];
  const mood = m => { m = str(m, 20).toLowerCase(); m = MOOD_AI[m] || m; return has(SCENES, m) && m !== 'none' ? m : ''; };
  const pts = (Array.isArray(v.points) ? v.points : []).slice(0, 4).map(x => x && typeof x === 'object' ? {heading:str(x.heading, 90), text:str(x.text, 260), notes:String(x.notes ?? '').trim().slice(0, 1200),
-  mood:mood(x.mood), range: /^\d{1,3}(\s*[-–]\s*\d{1,3})?$/.test(str(x.verses, 12)) && p.c ? `${p.book1 || p.book} ${p.c}:${str(x.verses, 12).replace(/\s*-\s*/, '–')}` : ''} : null).filter(x => x && x.heading);
- const o = {title:str(v.title, 80), subtitle:str(v.subtitle, 120), bigIdea:str(v.bigIdea, 200), keyVerse:Number.isInteger(v.keyVerse) ? v.keyVerse : 0, context:arr(v.context, 4, 160),
+  stress:str(x.stress, 60), mood:mood(x.mood), range: /^\d{1,3}(\s*[-–]\s*\d{1,3})?$/.test(str(x.verses, 12)) && p.c ? `${p.book1 || p.book} ${p.c}:${str(x.verses, 12).replace(/\s*-\s*/, '–')}` : ''} : null).filter(x => x && x.heading);
+ const o = {title:str(v.title, 80), subtitle:str(v.subtitle, 120), bigIdea:str(v.bigIdea, 200), keyVerse:Number.isInteger(v.keyVerse) ? v.keyVerse : 0,
+  bigStress:str(v.bigIdeaStress, 60), keyStress:str(v.keyVerseStress, 80), context:arr(v.context, 4, 160),
   points:pts, questions:arr(v.questions, 6, 200), application:arr(v.application, 4, 140), prayer:str(v.prayer, 500), closing:str(v.closing, 80), mood:mood(v.mood)};
  if (!o.title && !o.points.length) throw {code:'invalid_json'};
  return o;
@@ -2186,6 +2297,25 @@ async function rasterEl(e, t){
  const g = c.getContext('2d'); g.globalAlpha = e.op; g.drawImage(im, 0, 0, W, H);
  return {data:c.toDataURL('image/png'), pad};
 }
+// text runs for PowerPoint: verse numbers as superscript, emphasis as the nearest PowerPoint formatting
+function pptRuns(text, e, t, used){
+ const rs = [];
+ for (const pc of markPieces(text, e.marks, used)){
+  const op = {};
+  if (pc.m){ const c = hexOf(pc.m.c, t, '#ffcc00').slice(1);
+   if (pc.m.k === 'hl') op.highlight = c;
+   else if (pc.m.k === 'under') op.underline = {style:'heavy', color:c};
+   else if (pc.m.k === 'dash') op.underline = {style:'dashHeavy', color:c};
+   else if (pc.m.k === 'strike') op.strike = 'sngStrike';
+   else if (pc.m.k === 'cross') op.strike = 'dblStrike';
+   else { op.color = c; op.bold = true; if (pc.m.k !== 'color') op.underline = {style:'sng', color:c}; } }
+  const str = e.upper ? pc.s.toUpperCase() : pc.s;
+  str.split(/([⁰¹²³⁴⁵⁶⁷⁸⁹]+)/).forEach((part, k) => { if (!part) return;
+   if (k % 2) rs.push({text:supDigits(part), options:{...op, superscript:true}});
+   else part.split('\n').forEach((l, j, a) => rs.push({text:l, options: j < a.length - 1 ? {...op, breakLine:true} : {...op}})); });
+ }
+ return rs;
+}
 async function buildPptx(){
  if (!window.PptxGenJS) await loadScript('https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js');
  const P = new PptxGenJS(); P.layout = 'LAYOUT_WIDE'; P.title = deck.name || 'Presentation';
@@ -2201,14 +2331,14 @@ async function buildPptx(){
     const o = {...base, fontFace:e.font, fontSize:+pt.toFixed(1), bold:e.weight >= 600, italic:e.italic, color:hexOf(e.color, t).slice(1), align:e.align, valign:'top', margin:0,
      lineSpacingMultiple:e.lh, charSpacing:+(e.ls * pt).toFixed(2), transparency:Math.round((1 - e.op) * 100)};
     if (e.hl !== 'none') o.highlight = hexOf(e.hl, t).slice(1);
-    if (e.list) sl.addText(txt.split('\n').filter(l => l.trim()).map(l => ({text:l, options:{bullet:{code:'25CF'}, breakLine:true}})), {...o, paraSpaceAfter:+(pt * .45).toFixed(1)});
-    else if (/[⁰¹²³⁴⁵⁶⁷⁸⁹]/.test(txt)){
+    const used = new Set();
+    if (e.list){
      const rs = [];
-     txt.split(/([⁰¹²³⁴⁵⁶⁷⁸⁹]+)/).forEach((part, k) => { if (!part) return;
-      if (k % 2) rs.push({text:supDigits(part), options:{superscript:true}});
-      else part.split('\n').forEach((l, j, a) => rs.push({text:l, options: j < a.length - 1 ? {breakLine:true} : {}})); });
-     sl.addText(rs, o);
-    } else sl.addText(txt, o);
+     e.text.split('\n').filter(l => l.trim()).forEach(l => { const lr = pptRuns(l, e, t, used); if (!lr.length) return;
+      lr[0].options = {...lr[0].options, bullet:{code:'25CF'}}; lr.at(-1).options = {...lr.at(-1).options, breakLine:true}; rs.push(...lr); });
+     sl.addText(rs, {...o, paraSpaceAfter:+(pt * .45).toFixed(1)});
+    } else if (/[⁰¹²³⁴⁵⁶⁷⁸⁹]/.test(txt) || e.marks?.length) sl.addText(pptRuns(e.text, e, t, used), o);
+    else sl.addText(txt, o);
    } else if (e.type === 'shape' && ((e.shape === 'rect' && !e.r) || e.shape === 'circle')){
     const o = {...base, fill: e.fill === 'none' ? {color:'FFFFFF', transparency:100} : {color:hexOf(e.fill, t).slice(1), transparency:Math.round((1 - e.op) * 100)}};
     if (e.sw && e.stroke !== 'none') o.line = {color:hexOf(e.stroke, t).slice(1), width:+(e.sw * .6).toFixed(1)};

@@ -57,6 +57,14 @@ On the online version, **NIV** and **NLT (your API.Bible key)** are also in the 
 As API.Bible requires, each passage shown is reported to its usage counter (FUMS), and the publisher's
 copyright line goes on the closing slide. NIV and NLT text is never sent to Claude.
 
+## Emphasis marks
+
+Select a text box, click **Emphasis** in the toolbar, and pick a style for the words that matter: highlighter, circle,
+underline, dashed line, box, cross out, X out or colour. Double-click the text and select a word first, or type the words.
+When the slide plays, each mark draws itself on after the text appears. Drafts add a few marks on their own: the key word of
+the key verse, and (with Claude) the heart of the big idea and of each point. In PowerPoint, marks become the nearest built-in
+formatting (highlight, underline, strikethrough, or bold colour for circles and boxes).
+
 ## Running it
 
 It is one HTML page plus the `bible/` folder; no build step. Because the page loads the Bible files with `fetch`,
