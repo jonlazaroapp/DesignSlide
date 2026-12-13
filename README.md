@@ -45,6 +45,18 @@ the text comes from Crossway's ESV service and the key stays in your browser. Fo
 "ESV", the closing slide carries the ESV copyright notice and a link to www.esv.org, at most 500 verses are fetched at a time,
 and ESV text is never sent to Claude.
 
+### NIV and NLT with an API.Bible key
+
+On the online version, **NIV** and **NLT (your API.Bible key)** are also in the list. They come from API.Bible (American Bible Society):
+
+1. Sign up at api.bible and create an app to get a free Starter key (non-commercial use, 5,000 requests a month).
+2. In your dashboard open **Plan → Edit Plan → Edit Bible Licenses** and add the NIV and the NLT
+   (the Starter plan allows up to 3 licensed Bibles).
+3. Choose NIV or NLT in DesignSlide, paste the key, and save it. The key stays in your browser.
+
+As API.Bible requires, each passage shown is reported to its usage counter (FUMS), and the publisher's
+copyright line goes on the closing slide. NIV and NLT text is never sent to Claude.
+
 ## Running it
 
 It is one HTML page plus the `bible/` folder; no build step. Because the page loads the Bible files with `fetch`,

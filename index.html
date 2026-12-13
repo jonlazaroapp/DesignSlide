@@ -1578,7 +1578,7 @@ function loadIndex(){
  if (!idxP) idxP = fetch('bible/index.json').then(r => { if (!r.ok) throw 0; return r.json(); }).then(a => {
   B.list = (Array.isArray(a) ? a : []).filter(t => t && /^[A-Z0-9]{2,8}$/.test(t.id) && /^bible\/[a-z0-9]+\.json$/.test(t.file))
    .map(t => ({id:t.id, name:String(t.name || t.id).slice(0, 60), lang: has(LX, t.lang) ? t.lang : 'en', file:t.file}));
-  if (!window.claude && B.list.some(t => t.id === 'KJV')) B.list.splice(1, 0, {id:'ESV', name:'English Standard Version (your ESV key)', lang:'en', remote:'esv'});
+  if (!window.claude && B.list.some(t => t.id === 'KJV')) B.list.splice(1, 0, ...REMOTE.map(r => ({id:r.id, name:`${r.name} (your ${PROV[r.prov].name} key)`, lang:'en', remote:r.prov})));
   if (B.id !== 'PASTE' && !B.list.some(t => t.id === B.id)) B.id = B.list[0]?.id || 'PASTE';
  }).catch(() => { B.list = []; B.id = 'PASTE'; B.err = 'The Bible files could not be loaded here, so paste the passage text instead.'; });
  return idxP;
@@ -1586,7 +1586,7 @@ function loadIndex(){
 const trP = {};
 function loadTr(id){
  const meta = (B.list || []).find(t => t.id === id); if (!meta) return Promise.resolve(null);
- if (meta.remote) return loadTr('KJV').then(k => k ? (B.tr[id] = {...k, id, name:'English Standard Version', lang:'en', remote:meta.remote}) : null);
+ if (meta.remote) return loadTr('KJV').then(k => k ? (B.tr[id] = {...k, id, name:rMeta(id).name, lang:'en', remote:true, prov:meta.remote}) : null);
  if (!trP[id]){ B.loading = id; refreshPick();
   trP[id] = fetch(meta.file).then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => {
    const books = (Array.isArray(d.books) ? d.books : []).filter(b => Array.isArray(b) && typeof b[0] === 'string' && Array.isArray(b[1]))
@@ -1642,36 +1642,102 @@ function refLabel(tr){
  const chs = tr.books[B.b][1], whole = B.c === B.c2 && B.v1 === 1 && B.v2 === chs[B.c - 1].length, bn = bookName(tr, B.b, whole || B.c === B.c2);
  return whole ? `${bn} ${B.c}` : `${bn} ${B.c}:${B.v1}` + (B.c2 !== B.c ? `–${B.c2}:${B.v2}` : B.v2 !== B.v1 ? `–${B.v2}` : '');
 }
-/* ---- ESV, fetched from Crossway's API with the user's own key ---- */
-const EKEY = 'designslide.esvkey', ESVC = {};
-let esvKey = ''; try { esvKey = localStorage.getItem(EKEY) || ''; } catch(e) {}
-let esvT = 0;
-const esvQ = tr => { const chs = tr.books[B.b][1], bn = bookName(tr, B.b, true);
- return B.c === B.c2 && B.v1 === 1 && B.v2 === chs[B.c - 1].length ? `${bn} ${B.c}` : `${bn} ${B.c}:${B.v1}-${B.c2 !== B.c ? B.c2 + ':' : ''}${B.v2}`; };
-function esvKick(tr){
- const q = esvQ(tr); if (!esvKey || ESVC[q]) return;
- clearTimeout(esvT);
- esvT = setTimeout(() => {
-  if (ESVC[q]) return;
-  ESVC[q] = {loading:true}; refreshPick();
-  const u = 'https://api.esv.org/v3/passage/text/?' + new URLSearchParams({q, 'include-passage-references':'false', 'include-footnotes':'false', 'include-headings':'false',
+/* ---- ESV (Crossway) and NIV/NLT (API.Bible), fetched with the user's own key ---- */
+const USFM = 'GEN EXO LEV NUM DEU JOS JDG RUT 1SA 2SA 1KI 2KI 1CH 2CH EZR NEH EST JOB PSA PRO ECC SNG ISA JER LAM EZK DAN HOS JOL AMO OBA JON MIC NAM HAB ZEP HAG ZEC MAL MAT MRK LUK JHN ACT ROM 1CO 2CO GAL EPH PHP COL 1TH 2TH 1TI 2TI TIT PHM HEB JAS 1PE 2PE 1JN 2JN 3JN JUD REV'.split(' ');
+const PROV = {
+ esv:{name:'ESV', site:'api.esv.org', store:'designslide.esvkey', keyRe:/^[A-Za-z0-9]{20,80}$/,
+  help:'Get a free key for non-commercial use at <a href="https://api.esv.org/" target="_blank" rel="noopener">api.esv.org</a> (sign in, then “Create an API application”).'},
+ abs:{name:'API.Bible', site:'api.bible', store:'designslide.abskey', keyRe:/^[A-Za-z0-9_-]{16,100}$/,
+  help:'Get a free Starter key at <a href="https://api.bible/" target="_blank" rel="noopener">api.bible</a>. In your dashboard, open Plan → Edit Plan → Edit Bible Licenses and add NIV and NLT (the free plan allows 3).'}
+};
+const REMOTE = [
+ {id:'ESV', name:'English Standard Version', prov:'esv'},
+ {id:'NIV', name:'New International Version', prov:'abs', match:/^NIV(11|2011)?$|new international version/i, prefer:'78a9f6124f344018-01'},
+ {id:'NLT', name:'New Living Translation', prov:'abs', match:/^NLT(SE)?$|new living translation/i}
+];
+const RKEY = {}; for (const k in PROV) try { RKEY[k] = localStorage.getItem(PROV[k].store) || ''; } catch(e) { RKEY[k] = ''; }
+const RC = {}, ABSID = {};
+try { Object.assign(ABSID, JSON.parse(localStorage.getItem('designslide.absids') || '{}')); } catch(e) {}
+let rT = 0, absListP = null;
+const ESV_NOTE = 'Scripture quotations are from the ESV® Bible (The Holy Bible, English Standard Version®), © 2001 by Crossway, a publishing ministry of Good News Publishers. Used by permission. All rights reserved. www.esv.org';
+const rMeta = id => REMOTE.find(r => r.id === id);
+// the reference as a query: "John 3:16-21" for ESV, "JHN.3.16-JHN.3.21" for API.Bible
+function rQ(tr){
+ const chs = tr.books[B.b][1];
+ if (tr.prov === 'abs'){ const bk = USFM[tr.canon[B.b]]; return `${bk}.${B.c}.${B.v1}-${bk}.${B.c2}.${B.v2}`; }
+ const bn = bookName(tr, B.b, true);
+ return B.c === B.c2 && B.v1 === 1 && B.v2 === chs[B.c - 1].length ? `${bn} ${B.c}` : `${bn} ${B.c}:${B.v1}-${B.c2 !== B.c ? B.c2 + ':' : ''}${B.v2}`;
+}
+const rKey = tr => tr.id + '|' + rQ(tr);
+// "[16] For God so loved…[17] …" → verses; the chapter goes up when the number goes down
+function splitVerses(txt, c){
+ const parts = String(txt).split(/\[(\d{1,3})\]/), out = []; let prev = 0;
+ for (let k = 1; k < parts.length; k += 2){ const v = +parts[k], t = parts[k + 1].replace(/\s+/g, ' ').trim();
+  if (v <= prev) c++; prev = v; if (t) out.push({c, v, t}); }
+ return out;
+}
+const fail = (msg, key) => { throw {msg, key}; };
+async function absBibleId(m){
+ if (ABSID[m.id]?.k === RKEY.abs.slice(0, 6)) return ABSID[m.id].id;
+ if (!absListP) absListP = fetch('https://rest.api.bible/v1/bibles?language=eng', {headers:{'api-key':RKEY.abs}}).then(async r => {
+  if (r.status === 401 || r.status === 403) fail('API.Bible did not accept this key. Check it and save it again.', true);
+  if (!r.ok) fail(`API.Bible could not list your Bibles (error ${r.status}).`);
+  return (await r.json())?.data || [];
+ }).catch(e => { absListP = null; throw e; });
+ const list = await absListP;
+ const hits = list.filter(x => m.match.test(String(x.abbreviation || '')) || m.match.test(String(x.abbreviationLocal || '')) || m.match.test(String(x.name || '')));
+ const hit = hits.find(x => x.id === m.prefer) || hits[0];
+ if (!hit) fail(`${m.id} is not on your API.Bible plan yet. In your API.Bible dashboard, open Plan → Edit Plan → Edit Bible Licenses and add ${m.id}, then try again.`);
+ ABSID[m.id] = {id:String(hit.id), k:RKEY.abs.slice(0, 6)};
+ try { localStorage.setItem('designslide.absids', JSON.stringify(ABSID)); } catch(e) {}
+ return ABSID[m.id].id;
+}
+// API.Bible asks web apps to report which passages were shown (its Fair Use system)
+let fumsOn = false;
+function fumsTrack(token){
+ if (!token) return;
+ if (!fumsOn){ fumsOn = true; window.fumsData = window.fumsData || []; window.fums = window.fums || function(){ window.fumsData.push(arguments); };
+  const sc = document.createElement('script'); sc.src = 'https://pkg.api.bible/fumsV3.min.js'; sc.async = true; document.head.appendChild(sc); }
+ window.fums('trackView', token);
+}
+async function rFetch(tr){
+ const m = rMeta(tr.id), key = RKEY[tr.prov];
+ if (tr.prov === 'esv'){
+  const u = 'https://api.esv.org/v3/passage/text/?' + new URLSearchParams({q:rQ(tr), 'include-passage-references':'false', 'include-footnotes':'false', 'include-headings':'false',
    'include-short-copyright':'false', 'include-verse-numbers':'true', 'include-first-verse-numbers':'true', 'indent-paragraphs':'0', 'indent-poetry':'false', 'line-length':'0'});
-  fetch(u, {headers:{Authorization:'Token ' + esvKey}}).then(async r => {
-   if (r.status === 401 || r.status === 403) throw {msg:'ESV did not accept this key. Check it and save it again.', key:true};
-   if (r.status === 429) throw {msg:'ESV asks us to slow down. Try again in a minute.'};
-   if (!r.ok) throw {msg:`ESV could not send the passage (error ${r.status}).`};
-   const d = await r.json(), txt = String(d?.passages?.[0] ?? ''), start = Number(d?.parsed?.[0]?.[0]) || 0;
-   let c = Math.floor(start / 1000) % 1000 || B.c, prev = 0; const verses = [];
-   const parts = txt.split(/\[(\d{1,3})\]/);
-   for (let k = 1; k < parts.length; k += 2){ const v = +parts[k], t = parts[k + 1].replace(/\s+/g, ' ').trim();
-    if (v <= prev) c++; prev = v; if (t) verses.push({c, v, t}); }
-   if (!verses.length) throw {msg:'ESV sent no text for this passage.'};
-   ESVC[q] = {verses:verses.slice(0, 500)};
-  }).catch(e => { ESVC[q] = {err: e?.msg || 'Could not reach ESV. Check your connection.', key:!!e?.key}; })
+  const r = await fetch(u, {headers:{Authorization:'Token ' + key}});
+  if (r.status === 401 || r.status === 403) fail('ESV did not accept this key. Check it and save it again.', true);
+  if (r.status === 429) fail('ESV asks us to slow down. Try again in a minute.');
+  if (!r.ok) fail(`ESV could not send the passage (error ${r.status}).`);
+  const d = await r.json(), start = Number(d?.parsed?.[0]?.[0]) || 0;
+  return {verses:splitVerses(d?.passages?.[0] ?? '', Math.floor(start / 1000) % 1000 || B.c), note:ESV_NOTE};
+ }
+ const id = await absBibleId(m);
+ const u = `https://rest.api.bible/v1/bibles/${encodeURIComponent(id)}/passages/${rQ(tr)}?` + new URLSearchParams({'content-type':'text', 'include-notes':'false', 'include-titles':'false', 'include-chapter-numbers':'false', 'include-verse-numbers':'true'});
+ const r = await fetch(u, {headers:{'api-key':key}});
+ if (r.status === 401 || r.status === 403) fail('API.Bible did not accept this key, or this Bible is not on your plan.', true);
+ if (r.status === 429) fail('Your API.Bible monthly limit is used up. It resets next month.');
+ if (r.status === 404) fail(`${m.id} doesn't have this passage. Check the reference.`);
+ if (!r.ok) fail(`API.Bible could not send the passage (error ${r.status}).`);
+ const d = await r.json();
+ fumsTrack(d?.meta?.fumsToken);
+ const c0 = Number(String(d?.data?.id || '').split('.')[1]) || B.c;
+ return {verses:splitVerses(d?.data?.content ?? '', c0), note:String(d?.data?.copyright || '').replace(/\s+/g, ' ').trim().slice(0, 400) || `${m.name} (${m.id}). Used by permission.`};
+}
+function rKick(tr){
+ const q = rKey(tr); if (!RKEY[tr.prov] || RC[q]) return;
+ clearTimeout(rT);
+ rT = setTimeout(() => {
+  if (RC[q]) return;
+  RC[q] = {loading:true}; refreshPick();
+  rFetch(tr).then(res => {
+   if (!res.verses.length) fail(`${tr.id} sent no text for this passage.`);
+   RC[q] = {verses:res.verses.slice(0, 200), note:res.note};
+  }).catch(e => { RC[q] = {err: e?.msg || `Could not reach ${PROV[tr.prov].name}. Check your connection.`, key:!!e?.key}; })
    .finally(refreshPick);
  }, 350);
 }
-const ESV_NOTE = 'Scripture quotations are from the ESV® Bible (The Holy Bible, English Standard Version®), © 2001 by Crossway, a publishing ministry of Good News Publishers. Used by permission. All rights reserved. www.esv.org';
+const rClear = prov => { for (const k in RC) if (rMeta(k.split('|')[0])?.prov === prov) delete RC[k]; };
 function passage(){
  if (B.id === 'PASTE'){
   const txt = B.paste.trim(); if (!txt) return null;
@@ -1685,13 +1751,14 @@ function passage(){
  const tr = curTr(); if (!tr) return null; clampRef(tr);
  const chs = tr.books[B.b][1];
  let verses = [];
- if (tr.remote){ const c = ESVC[esvQ(tr)]; if (!c || !c.verses) return null; verses = c.verses; }
+ let note = '';
+ if (tr.remote){ const c = RC[rKey(tr)]; if (!c || !c.verses) return null; verses = c.verses; note = c.note; }
  else for (let c = B.c; c <= B.c2; c++){
   const vs = chs[c - 1] || [], a = c === B.c ? B.v1 : 1, z = c === B.c2 ? B.v2 : vs.length;
   for (let v = a; v <= z; v++) if (vs[v - 1]) verses.push({c, v, t:vs[v - 1]});
  }
  const label = refLabel(tr);
- return {label, trId:tr.id, trName:tr.name, lang:tr.lang, verses:verses.slice(0, MAXV), book:bookName(tr, B.b), book1:bookName(tr, B.b, true), canon:tr.canon[B.b], nchap:chs.length, c:B.c, cut:verses.length > MAXV};
+ return {label, note, trId:tr.id, trName:tr.name, lang:tr.lang, verses:verses.slice(0, MAXV), book:bookName(tr, B.b), book1:bookName(tr, B.b, true), canon:tr.canon[B.b], nchap:chs.length, c:B.c, cut:verses.length > MAXV};
 }
 const vText = (vs, nums) => vs.map(x => (nums && x.v ? sup(x.v) + ' ' : '') + x.t).join(' ');
 function vRange(p, vs){
@@ -1826,7 +1893,7 @@ function mkDeck(p, o, ai){
  const cl = ai?.closing || L.peace;
  out.push(slide(scene(0), 'parallax', stackY([[H({text:cl, size:fitSize(cl, 1312, 300, 120, 56, 1.08, st.h), lh:1.08, anim: cl.length < 34 ? 'letters' : 'blur'}), estH(cl, fitSize(cl, 1312, 300, 120, 56, 1.08, st.h), 1312, 1.08, st.h), 40],
   [Tx({text:ref, size:30, op:.8, font:'Inter'}), 40]])));
- if (/^ESV$/i.test(p.trId)) out.at(-1).els.push(Tx({text:ESV_NOTE, size:15, lh:1.35, op:.7, font:'Inter', x:200, w:1200, y:800, anim:'none', depth:.1}));
+ if (p.note) out.at(-1).els.push(Tx({text:p.note, size:15, lh:1.35, op:.7, font:'Inter', x:200, w:1200, y:800, anim:'none', depth:.1}));
  return {name:title, slides:out.map(s => cleanSlide(s, deck.assets))};
 }
 // just the scripture, for the Scripture tab
@@ -1874,7 +1941,7 @@ function refreshPick(){
  document.querySelectorAll('[data-broot]').forEach(root => {
   const set = (k, h) => { const n = root.querySelector(`[data-bx="${k}"]`); if (n) n.innerHTML = h; };
   const list = B.list;
-  set('tr', list === null ? '<p class="tip">Loading translations…</p>' : `<select class="fld" data-btr aria-label="Bible translation">${optList(list.map(t => [t.id, `${t.id} · ${t.name}`]).concat([['PASTE','Paste my own text (NIV, ESV, NLT…)']]), B.id)}</select>`);
+  set('tr', list === null ? '<p class="tip">Loading translations…</p>' : `<select class="fld" data-btr aria-label="Bible translation">${optList(list.map(t => [t.id, `${t.id} · ${t.name}`]).concat([['PASTE', window.claude ? 'Paste my own text (NIV, ESV, NLT…)' : 'Paste my own text (NKJV, NASB, CSB…)']]), B.id)}</select>`);
   const ri = root.querySelector('[data-bref]'), tr = curTr(), paste = B.id === 'PASTE';
   if (ri){ ri.placeholder = paste ? 'Reference for the slides, e.g. John 3:16-21' : 'Type a reference, e.g. John 3:16-21 or Psalm 23'; }
   if (paste){
@@ -1882,20 +1949,20 @@ function refreshPick(){
    const pa = root.querySelector('[data-bx="paste"]');
    if (pa && !pa.querySelector('textarea')) pa.innerHTML = `<textarea class="fld" data-bpaste rows="6" placeholder="Paste the verses here. Keep the verse numbers if you can, e.g. “16 For God so loved…”"></textarea>
     <label class="rowl">Translation name <input class="fld" data-babbr maxlength="12" style="width:110px" aria-label="Translation abbreviation"></label>
-    <p class="tip">Most modern translations (NIV, ESV, NLT, NKJV) are copyrighted, so they can't be built in. Copy the passage from your Bible app and paste it here; check your church's licence for public display.</p>`;
+    <p class="tip">Most modern translations are copyrighted, so they can't be built in. Copy the passage from your Bible app and paste it here; check your church's licence for public display.</p>`;
    const ta = pa?.querySelector('textarea'); if (ta && document.activeElement !== ta) ta.value = B.paste;
    const ab = pa?.querySelector('[data-babbr]'); if (ab && document.activeElement !== ab) ab.value = B.pasteAbbr;
    if (ri && document.activeElement !== ri) ri.value = B.pasteRef;
   } else {
-   const esv = (list || []).find(t => t.id === B.id)?.remote === 'esv';
-   if (!esv) set('paste', '');
+   const prov = (list || []).find(t => t.id === B.id)?.remote;
+   if (!prov) set('paste', '');
    else {
-    const st = tr ? ESVC[esvQ(tr)] : null;
-    set('paste', esvKey ? `<p class="tip esvst">${st?.loading ? 'Getting the passage from ESV…' : st?.err ? esc(st.err) + (st.key ? '' : ' <button class="lnk" data-esvretry>Try again</button>') : 'Text from Crossway\'s ESV service, using your key.'} <button class="lnk" data-esvforget>Change key</button></p>`
-     : `<div class="esvk"><label class="rowl" style="flex-wrap:wrap">Your ESV API key <input class="fld" data-esvkey type="password" autocomplete="off" spellcheck="false" placeholder="Paste your key"></label>
-      <button class="btn pri" data-esvsave>Save key</button>
-      <p class="tip">Get a free key for non-commercial use at <a href="https://api.esv.org/" target="_blank" rel="noopener">api.esv.org</a> (sign in, then “Create an API application”). The key stays in this browser only. ESV text can't be sent to Claude, so drafts from ESV are built from the passage alone.</p></div>`);
-    if (tr) esvKick(tr);
+    const P = PROV[prov], st = tr ? RC[rKey(tr)] : null;
+    set('paste', RKEY[prov] ? `<p class="tip esvst">${st?.loading ? `Getting the passage from ${P.name}…` : st?.err ? esc(st.err) + (st.key ? '' : ' <button class="lnk" data-rretry>Try again</button>') : `Text from ${P.name}, using your key.`} <button class="lnk" data-rforget="${prov}">Change key</button></p>`
+     : `<div class="esvk"><label class="rowl" style="flex-wrap:wrap">Your ${P.name} key <input class="fld" data-rkey type="password" autocomplete="off" spellcheck="false" placeholder="Paste your key"></label>
+      <button class="btn pri" data-rsave="${prov}">Save key</button>
+      <p class="tip">${P.help} The key stays in this browser only. These translations can't be sent to Claude, so drafts from them are built from the passage alone.</p></div>`);
+    if (tr) rKick(tr);
    }
    if (!tr){ set('sel', `<p class="tip">${B.loading ? 'Loading ' + esc(B.loading) + '…' : ''}</p>`); }
    else {
@@ -1918,12 +1985,13 @@ function refreshPick(){
 }
 document.addEventListener('click', ev => {
  const b = ev.target.closest?.('[data-broot] button'); if (!b) return;
- if (b.dataset.esvsave !== undefined){
-  const v = b.closest('[data-broot]').querySelector('[data-esvkey]')?.value.trim() || '';
-  if (!/^[A-Za-z0-9]{20,80}$/.test(v)){ toast('That doesn\'t look like an ESV key. It is a long run of letters and numbers.'); return; }
-  esvKey = v; try { localStorage.setItem(EKEY, v); } catch(e) {} for (const k in ESVC) delete ESVC[k]; refreshPick();
- } else if (b.dataset.esvretry !== undefined){ const tr = curTr(); if (tr) delete ESVC[esvQ(tr)]; refreshPick();
- } else if (b.dataset.esvforget !== undefined){ esvKey = ''; try { localStorage.removeItem(EKEY); } catch(e) {} for (const k in ESVC) delete ESVC[k]; refreshPick(); }
+ const d = b.dataset;
+ if (d.rsave){ const P = PROV[d.rsave]; if (!P) return;
+  const v = b.closest('[data-broot]').querySelector('[data-rkey]')?.value.trim() || '';
+  if (!P.keyRe.test(v)){ toast(`That doesn't look like a ${P.name} key. Copy the whole key from your ${P.site} account.`); return; }
+  RKEY[d.rsave] = v; try { localStorage.setItem(P.store, v); } catch(e) {} rClear(d.rsave); if (d.rsave === 'abs') absListP = null; refreshPick();
+ } else if (d.rretry !== undefined){ const tr = curTr(); if (tr) delete RC[rKey(tr)]; refreshPick();
+ } else if (d.rforget && PROV[d.rforget]){ RKEY[d.rforget] = ''; try { localStorage.removeItem(PROV[d.rforget].store); } catch(e) {} rClear(d.rforget); if (d.rforget === 'abs') absListP = null; refreshPick(); }
 });
 document.addEventListener('change', ev => {
  const t = ev.target; if (!t.closest?.('[data-broot]')) return;
@@ -1970,11 +2038,11 @@ $('#drawer').addEventListener('click', ev => {
  const p = passage(); if (!p || !p.verses.length){ toast('Pick a passage first.'); return; }
  if (d.bslides !== undefined){
   const ss = verseSlides(p, S0().bg.theme, true); mark();
-  if (/^ESV$/i.test(p.trId)) ss.at(-1).els.push(cleanEl({type:'text', text:ESV_NOTE, font:'Inter', size:15, lh:1.35, op:.7, align:'center', x:200, w:1200, y:860, anim:'none', depth:.1}));
+  if (p.note) ss.at(-1).els.push(cleanEl({type:'text', text:p.note, font:'Inter', size:15, lh:1.35, op:.7, align:'center', x:200, w:1200, y:860, anim:'none', depth:.1}));
   deck.slides.splice(cur + 1, 0, ...ss); save(); selectSlide(cur + 1);
   toast(`Added ${ss.length} slide${ss.length === 1 ? '' : 's'} for ${p.label}`);
  } else if (d.btext !== undefined){
-  const text = vText(p.verses, true) + `\n— ${p.label}${p.trId ? ' (' + p.trId + ')' : ''}` + (/^ESV$/i.test(p.trId) ? '\n' + ESV_NOTE : '');
+  const text = vText(p.verses, true) + `\n— ${p.label}${p.trId ? ' (' + p.trId + ')' : ''}` + (p.note ? '\n' + p.note : '');
   const s = fitSize(text, 1240, 560, 44, 22, 1.4, 'Lora');
   mark(); const e = cleanEl({type:'text', text, font:'Lora', size:s, lh:1.4, x:180, y:Math.round(450 - estH(text, s, 1240, 1.4, 'Lora') / 2), w:1240, anim:'blur', depth:.3});
   S0().els.push(e); sel = [e.id]; save(); renderAll();
@@ -1992,7 +2060,7 @@ function wOpts(){
    : `<button class="swb${W.theme === k ? ' on' : ''}" data-wtheme="${k}" style="background:${THEMES[k].bg};color:${THEMES[k].ink}">${THEMES[k].name}<i style="background:${THEMES[k].ac}"></i></button>`).join('')}</div>
   <h4>Lettering</h4><div class="chips">${Object.entries(STY).map(([k, s]) => `<button class="chip${W.sty === k ? ' on' : ''}" data-wsty="${k}" style="font-family:'${s.h}'">${s.n}</button>`).join('')}</div>
   <label class="ck"><input type="checkbox" data-wnums${W.nums ? ' checked' : ''}> Show verse numbers</label>
-  ${SAMPLE && /^ESV$/i.test(passage()?.trId || (B.id === 'PASTE' ? B.pasteAbbr : '')) ? `<p class="tip">Crossway doesn't allow ESV text to be sent to an AI, so this draft is built from the passage alone.</p>` : ''}
+  ${SAMPLE && passage()?.note ? `<p class="tip">This translation's publisher doesn't allow its text to be sent to an AI, so this draft is built from the passage alone.</p>` : ''}
   ${SAMPLE ? `<label class="ck"><input type="checkbox" data-wai${W.ai ? ' checked' : ''}> Let Claude write the message: title, big idea, points, questions and prayer</label>
    <p class="tip">Claude reads the passage and drafts the content. The first time, you'll be asked to allow it; it uses your Claude account.</p>`
    : `<p class="tip">The draft uses the passage itself: reading slides, a key verse, points taken from the verses, questions and a prayer, all ready for you to edit.</p>`}
@@ -2024,7 +2092,7 @@ async function wGo(){
  if (!p || !p.verses.length){ wStat(B.id === 'PASTE' ? 'Paste the passage text first.' : 'Pick a passage first.'); return; }
  const o = {...W, topic:$('#wTopic').value.trim().slice(0, 160)};
  let ai = null;
- if (SAMPLE && W.ai && !/^ESV$/i.test(p.trId)){
+ if (SAMPLE && W.ai && !p.note){
   wCtl = new AbortController(); const sig = wCtl.signal;
   wStat('Claude is reading the passage. This can take up to a minute…', true);
   try { ai = cleanAI(await SAMPLE.json(aiPrompt(p, o), {signal:sig, onText:({text}) => wStat(`Claude is writing… ${text.length} characters so far`, true)}), p); }
