@@ -9,10 +9,16 @@ Bible Study Presentation Maker: preaching and Bible study slides with animated t
 1. Open the app. It starts on your **Presentations** dashboard; click **New from a passage**.
 2. Choose a Bible translation.
 3. Choose a passage: type a reference (`John 3:16-21`, `Ps 23`, `1 Cor 13:4-7`) or pick book, chapter and verses.
-   Not sure which passage? Choose **Find by topic** and type what the message is about (hope, worry, grief,
-   family, Christmas…). DesignSlide suggests passages from a built-in list of about 50 topics, each with a line on
-   why it fits; English, Spanish and Tagalog words work. Picking one fills in the passage and the topic. With Claude
-   you can also **Ask Claude for passages**: only your topic is sent, never Bible text.
+   Not sure which passage? Choose **Find by topic** and type any topic or question (anxiety, raising teenagers,
+   life after death…). You get:
+   - **What the Bible says about it**: the closest of about 6,000 topics, with related topics to switch to, and its
+     verses ranked by how many people found them helpful, each with its text in your translation.
+   - **Message passages**: longer, hand-picked passages for about 50 common message topics, each with a line on why it fits.
+   - **Verses that say it**: verses that contain your words.
+   - With Claude, **Ask Claude for passages**: only your topic is sent, never Bible text.
+
+   English, Spanish and Tagalog words work. Picking one fills in the passage and the topic; widen a single verse with
+   the From and To boxes.
 4. Add a topic if you like, pick Message or Bible study, colours and lettering, then **Create presentation**.
    The draft has a title, the reading, the scripture split across slides, a key verse, background, points,
    reflection or discussion questions (up to three), a prayer and a closing slide. Each slide gets a
@@ -118,6 +124,9 @@ Lora for scripture, Inter for the interface. A matching **Bold Grace** slide the
 - **ESV, NIV and NLT** come, with your own key, from the [ESV API](https://api.esv.org) by Crossway and from
   [API.Bible](https://api.bible) by the American Bible Society. ESV® © Crossway; NIV® © Biblica, Inc.; NLT © Tyndale House
   Foundation. Each presentation carries the notice its publisher requires.
+- **Topics.** Find by topic uses the [OpenBible.info](https://www.openbible.info/topics/) Topical Bible (CC BY), via the
+  XML copy in [ozf1r/qsearch](https://github.com/ozf1r/qsearch), stored as `bible/topics.txt`: about 6,000 topics, each
+  with verses in the order people voted them most helpful. It holds references only, no Bible text.
 - **Photos** are found through [Openverse](https://openverse.org). Each photo's creator and licence go in the slide's speaker
   notes, and CC BY photos get a credit line on the slide.
 - **Fonts.** Inter, Syne, Montserrat, Poppins, Outfit, Space Grotesk, Playfair Display, DM Serif Display, Fraunces, Lora,

@@ -32,11 +32,11 @@ test('searching a topic suggests passages; picking one fills the passage and the
   await p.click('#wiz [data-tmode="topic"]');
   assert.equal(await p.locator('#wiz [data-bref]').isVisible(), false, 'the reference box steps aside');
   assert.ok(await p.locator('#tRes [data-tq]').count() >= 6, 'popular topics to start from');
-  await p.fill('#tQ', 'worried');
+  await p.fill('#tQ', 'worried'); await p.waitForTimeout(300);
   assert.match(await p.locator('#tRes').innerText(), /Worry and anxiety[\s\S]*Philippians 4:4-9/i);
-  await p.fill('#tQ', 'perdón');
+  await p.fill('#tQ', 'perdón'); await p.waitForTimeout(300);
   assert.match(await p.locator('#tRes').innerText(), /Forgiveness/i, 'Spanish words find topics too');
-  await p.fill('#tQ', 'grief');
+  await p.fill('#tQ', 'grief'); await p.waitForTimeout(300);
   await p.locator('#tRes').screenshot({ path: path.join(OUT, 'topics.png') });
   await p.click('#tRes [data-tpick="1 Thessalonians 4:13-18"]');
   assert.equal(await p.locator('#wiz [data-bref]').inputValue(), '1 Thessalonians 4:13–18');
@@ -46,9 +46,40 @@ test('searching a topic suggests passages; picking one fills the passage and the
   const d = await deck(p);
   assert.ok(JSON.stringify(d).includes('1 Thessalonians 4:13'), 'the draft uses the chosen passage');
   await p.click('#sermon'); await wizardReady(p);
-  await p.click('#wiz [data-tmode="topic"]'); await p.fill('#tQ', 'xyzzy');
-  assert.match(await p.locator('#tRes').innerText(), /No built-in topic matches/);
+  await p.click('#wiz [data-tmode="topic"]'); await p.fill('#tQ', 'xyzzy'); await p.waitForTimeout(300);
+  assert.match(await p.locator('#tRes').innerText(), /Nothing matches/);
   assert.equal(await p.locator('#tRes [data-tai]').count(), 0, 'no Claude button without Claude');
+  assert.deepEqual(errs, []);
+  await c.close();
+});
+
+test('the open topic index: any topic, ranked verses with their text, and words in the verses', async () => {
+  const c = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const errs = []; const p = await c.newPage(); watchErrors(p, errs);
+  await p.goto(srv.url); await wizardReady(p);
+  await p.click('#wiz [data-tmode="topic"]');
+  await p.fill('#tQ', 'anxiety'); await p.waitForSelector('#tRes [data-tset]');
+  let t = await p.locator('#tRes').innerText();
+  assert.match(t, /What the Bible says about anxiety/i);
+  const first = p.locator('#tRes [data-tset]').first();
+  assert.match(await first.innerText(), /^Philippians 4:6–7\n.*careful for nothing/, 'most helpful verse first, with its text');
+  assert.match(t, /OpenBible\.info/, 'credits the topic data');
+  await p.fill('#tQ', 'raising teenagers'); await p.waitForTimeout(300);
+  assert.ok(await p.locator('#tRes [data-tset]').count() >= 4, 'everyday topics beyond the built-in list');
+  await p.fill('#tQ', 'mustard seed'); await p.waitForTimeout(300);
+  t = await p.locator('#tRes').innerText();
+  assert.match(t, /Verses that say “mustard seed”[\s\S]*Matthew 13:31/i, 'searches the words of the verses too');
+  await p.fill('#tQ', 'anxiety'); await p.waitForTimeout(300);
+  await p.locator('#tRes').screenshot({ path: path.join(OUT, 'topics-openbible.png') });
+  await first.click();
+  assert.equal(await p.locator('#wiz [data-bref]').inputValue(), 'Philippians 4:6–7');
+  assert.equal(await p.locator('#wTopic').inputValue(), 'Anxiety');
+  // a Spanish translation shows its own text and names
+  await p.selectOption('#wiz [data-btr]', 'RV1909'); await p.waitForTimeout(800);
+  await p.click('#wiz [data-tmode="topic"]'); await p.waitForTimeout(300);
+  assert.match(await p.locator('#tRes [data-tset]').first().innerText(), /^Filipenses 4:6–7/);
+  await p.locator('#tRes [data-tset]').nth(1).click();
+  assert.match(await p.locator('#wiz [data-bref]').inputValue(), /^1 Pedro 5:7/);
   assert.deepEqual(errs, []);
   await c.close();
 });
@@ -63,7 +94,7 @@ test('Claude suggests more passages from the topic alone, and bad references are
   const p = await c.newPage();
   await p.goto(srv.url); await wizardReady(p);
   await p.click('#wiz [data-tmode="topic"]'); await p.fill('#tQ', 'heartbreak');
-  await p.click('#tRes [data-tai]'); await p.waitForSelector('#tRes .tt');
+  await p.waitForTimeout(300); await p.click('#tRes [data-tai]'); await p.waitForSelector('#tRes [data-tpick]');
   const txt = await p.locator('#tRes').innerText();
   assert.match(txt, /Suggested by Claude[\s\S]*Psalm 34:15–22[\s\S]*Matthew 5:1–12/i);
   assert.doesNotMatch(txt, /Hezekiah|duplicate/);
