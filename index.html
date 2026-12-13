@@ -370,7 +370,6 @@ body.wzon{overflow:hidden}
 <div class="app" id="app">
  <header>
   <a class="logo" href="#presentations" id="logoBtn" title="Your presentations" aria-label="DesignSlide: your presentations"><svg viewBox="0 0 120 60" aria-hidden="true"><path d="M6 30C30 6 72 6 98 30 72 54 30 54 6 30ZM96 30 116 13V47Z" fill="#f2b33d"/><path class="eye" d="M42 21 58 30 42 39Z"/></svg><span>DesignSlide</span></a>
-  <button class="btn" id="homeBtn" title="Your presentations"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span class="lbl">Presentations</span></button>
   <input id="deckName" aria-label="Deck name" value="Untitled deck">
   <div class="sp"></div>
   <button class="btn" id="undo" title="Undo (Ctrl+Z)" aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></button>
@@ -2680,7 +2679,6 @@ async function newDeck(name, slides){
  const d = cleanDeck({version:2, id:uid(), name, created:t, updated:t, edits:[{at:t, s:0}], assets:{}, slides});
  isSample = false; useDeck(d, 0); await libNow();
 }
-$('#homeBtn').onclick = openHome;
 $('#logoBtn').addEventListener('click', ev => { ev.preventDefault(); openHome(); });
 $('#home').addEventListener('input', ev => { if (ev.target.matches('[data-hq]')){ HM.q = ev.target.value; HM.focus = true; renderHome(); } });
 $('#home').addEventListener('keydown', ev => { const c = ev.target.closest?.('.dc[data-hopen]'); if (c && ev.target === c && (ev.key === 'Enter' || ev.key === ' ')){ ev.preventDefault(); openDeck(c.dataset.hopen); } });

@@ -16,7 +16,7 @@ async function draft(p, kind, ref) {
   await p.click('[data-wgo]'); await p.waitForSelector('#wiz', { state: 'hidden' }); await p.waitForTimeout(500);
 }
 const cards = p => p.$$eval('#home .dc[data-hopen] b', a => a.map(x => x.textContent));
-const home = async p => { await p.click('#homeBtn'); await p.waitForSelector('#home:not([hidden]) .dc'); };
+const home = async p => { await p.click('header a.logo'); await p.waitForSelector('#home:not([hidden]) .dc'); };
 
 test('presentations are kept, listed with recent edits, and can be reopened', async () => {
   const c = await browser.newContext({ viewport: { width: 1440, height: 900 } });

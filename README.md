@@ -73,7 +73,7 @@ minimal sun layouts. Each takes the current slide's colours; replace the [BRACKE
 
 ## Presentations dashboard
 
-The app opens on this dashboard, its home screen. From the editor, click the **DesignSlide** logo (or **Presentations**) to come
+The app opens on this dashboard, its home screen. From the editor, click the **DesignSlide** logo to come
 back; it is a link to `#presentations`, so the browser's Back button returns to the editor. The dashboard shows everything you've made: **Recent edits** (which slide of which presentation
 you changed, and when; click one to jump straight back to that slide) and **Your presentations**, newest first, with a
 preview of each. From there you can open, duplicate or delete a presentation, or start a blank one or a new one from a
