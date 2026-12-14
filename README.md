@@ -27,7 +27,7 @@ Bible Study Presentation Maker: preaching and Bible study slides with animated t
    and the title slide shows the series name.
 
    **Who writes the message**: the passage alone (no AI), **Claude** (inside Claude), **ChatGPT** with your own OpenAI
-   API key (kept in your browser; requests go straight from your browser to OpenAI), or **any AI by copy and paste**:
+   API key (on the website; kept in your browser; requests go straight from your browser to OpenAI), or **any AI by copy and paste**:
    DesignSlide shows instructions to paste into ChatGPT, Gemini, Copilot or another chat, and builds the slides from the
    answer you paste back. ESV, NIV and NLT text is never offered to any AI; with those, the draft is built from the passage alone.
    The draft has a title, the reading, the scripture split across slides, a key verse, background, points,

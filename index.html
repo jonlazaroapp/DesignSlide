@@ -3007,7 +3007,7 @@ function tDone(topic){
  wiz.querySelector('[data-bx="prev"]')?.scrollIntoView?.({block:'nearest'});
 }
 // the AI that can suggest passages: Claude inside Claude, else ChatGPT once the user has saved a key
-const tAI = () => SAMPLE ? 'Claude' : OAI.key ? 'ChatGPT' : '';
+const tAI = () => SAMPLE ? 'Claude' : OAI.key && !window.claude ? 'ChatGPT' : '';
 async function tAsk(){
  const q = TF.q.trim().slice(0, 80), key = nk(q); if (!tAI() || !q || TF.busy) return;
  TF.busy = key; tRender();
@@ -3109,8 +3109,9 @@ wiz.addEventListener('change', ev => { const d = ev.target.dataset; if (d.wnums 
 /* ---- who writes the message: the passage alone, Claude, ChatGPT with the user's own key, or any AI by copy and paste ---- */
 const OAI = {store:'designslide.openaikey', mstore:'designslide.openaimodel', key:'', model:'gpt-4o-mini'};
 try { OAI.key = localStorage.getItem(OAI.store) || ''; OAI.model = localStorage.getItem(OAI.mstore) || OAI.model; } catch(e) {}
-const WRITERS = () => ({none:'The passage alone', ...(SAMPLE ? {claude:'Claude'} : {}), openai:'ChatGPT (your key)', paste:'Any AI (copy and paste)'});
-const wWriter = () => { const w = W.writer || (SAMPLE && W.ai ? 'claude' : 'none'); return w === 'claude' && !SAMPLE ? 'none' : w; };
+// inside Claude the page can't reach other sites, so ChatGPT is offered only when the app runs on its own
+const WRITERS = () => ({none:'The passage alone', ...(SAMPLE ? {claude:'Claude'} : {}), ...(window.claude ? {} : {openai:'ChatGPT (your key)'}), paste:'Any AI (copy and paste)'});
+const wWriter = () => { const w = W.writer || (SAMPLE && W.ai ? 'claude' : 'none'); return (w === 'claude' && !SAMPLE) || (w === 'openai' && window.claude) ? 'none' : w; };
 function wWriterHTML(){
  const w = wWriter(), locked = passage()?.note;
  let h = `<h4>Who writes the message</h4>${chipRow('data-wwriter', WRITERS(), w)}`;
