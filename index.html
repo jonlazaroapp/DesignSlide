@@ -367,7 +367,26 @@ textarea.fld{resize:vertical;line-height:1.45}
 .wzf{display:flex;gap:10px;align-items:center;justify-content:flex-end;padding:14px 24px;border-top:1px solid var(--line)}
 .wzf .tip0{flex:1}
 .wz .vprev{max-height:300px}
-.tmode{margin-bottom:10px}.tmode .chip.on,.chip.on{border-color:var(--acc)}
+.tmode{margin-bottom:10px}
+.sers i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+.serc{display:inline-flex;align-items:center}.serc .chip{border-top-right-radius:0;border-bottom-right-radius:0;padding-right:8px}
+.serx{min-height:36px;padding:0 10px;border:1px solid var(--line);border-left:0;border-radius:0 999px 999px 0;background:var(--panel);color:var(--mute);font-size:16px;cursor:pointer}.serc.on .serx{border-color:var(--acc)}
+.sern{display:flex;gap:8px;margin-top:8px}.sern .fld{flex:1}
+.wz{position:relative}
+.mdl{position:fixed;inset:0;z-index:62;background:rgb(10 10 16/.55);backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px}.mdl[hidden]{display:none}
+.mdw{background:var(--panel);border-radius:20px;width:min(1040px,100%);max-height:calc(100dvh - 40px);display:flex;flex-direction:column;box-shadow:0 30px 80px -20px rgb(0 0 0/.5);overflow:hidden}
+.mdw .wzh h2{margin:0;font:800 24px/1.15 Syne,sans-serif}.mdw .wzh p{margin:6px 0 0;color:var(--mute);font-size:14px}
+.gfxb{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;padding:12px 24px 22px;overflow:auto}
+.gfxp{display:grid;place-items:center;background:var(--soft);border-radius:14px;padding:12px;min-height:300px}
+#gfxc{max-width:100%;max-height:62vh;border-radius:6px;box-shadow:0 10px 30px -12px rgb(0 0 0/.4)}
+.gfxb .chip small{color:var(--mute);font-size:11px}
+.hopv{background:#fff;border-radius:12px;padding:22px 26px;max-height:62vh;overflow:auto;box-shadow:inset 0 0 0 1px var(--line)}
+@media(max-width:760px){.gfxb{grid-template-columns:1fr}.mdl{padding:0}.mdw{max-height:100dvh;height:100dvh;border-radius:0}}
+#hoprint{display:none}
+@media print{body.hoprinting>*:not(#hoprint){display:none!important}body.hoprinting #hoprint{display:block!important}body.hoprinting{background:#fff;overflow:visible!important}}
+.wpaste{position:absolute;inset:0;z-index:3;background:var(--panel);padding:22px 24px;overflow:auto;display:flex;flex-direction:column;gap:4px}
+.wpaste h3{margin:0 0 6px;font:800 22px/1.2 Syne,sans-serif}.wpaste textarea{width:100%;font:13px/1.45 ui-monospace,Menlo,monospace;resize:vertical}
+.wpb{display:flex;gap:10px;justify-content:flex-end;align-items:center;margin:8px 0 10px}.wpb .tip0{flex:1;color:#c0392b;font-size:13px}.tmode .chip.on,.chip.on{border-color:var(--acc)}
 .tfon [data-bref],.tfon [data-bx="sel"],.tfon [data-bx="note"],.tfon [data-bx="prev"]{display:none}
 #tRes{margin-top:8px}
 .tt{font:600 13px Inter,sans-serif;margin:14px 0 6px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
@@ -375,7 +394,14 @@ textarea.fld{resize:vertical;line-height:1.45}
 .tp:hover,.tp:focus-visible{border-color:var(--acc)}
 .tp b{font-weight:600;font-size:14.5px}.tp small{color:var(--mute);font-size:13px}
 #tRes .chips{margin-top:4px}
-#tRes .tps{margin:0 0 10px}#tRes .tps .chip{min-height:30px;font-size:13px}
+#tRes .tps{margin:0 0 10px}
+.tpw{display:flex;gap:6px;align-items:stretch;margin:0 0 6px}.tpw .tp{margin:0;flex:1;min-width:0}
+.tctx{flex:none;width:78px;border:1px dashed var(--line);border-radius:12px;background:none;color:var(--acc);font:600 12px Inter,sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.tctx span{color:var(--mute);font-weight:500;font-size:11px}.tctx:hover{border-color:var(--acc)}
+.nvs{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 8px;background:var(--panel)}
+.nvs>b{display:block;font-size:14.5px;margin-bottom:4px}.nvsee{font-size:13px;color:var(--mute);margin-bottom:6px}
+.nve{font-size:13px;line-height:1.5;margin:6px 0;color:var(--mute)}.nve.sub{padding-left:14px}.nve span{margin-right:6px;color:var(--ink)}
+.nvr{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:1px 8px;margin:2px 4px 2px 0;font:12px Inter,sans-serif;cursor:pointer}.nvr:hover{border-color:var(--acc)}#tRes .tps .chip{min-height:30px;font-size:13px}
 .tcred{margin-top:14px}.tcred a{color:var(--acc)}
 body.wzon{overflow:hidden}
 @media(max-width:760px){.wzb{grid-template-columns:1fr;gap:0}#wiz{padding:0}.wz{max-height:100dvh;height:100dvh;border-radius:0}}
@@ -399,6 +425,8 @@ body.wzon{overflow:hidden}
    <div class="menu" id="menu" hidden>
     <button id="xPptx">PowerPoint (.pptx)<small>Editable text, opens in Keynote and Google Slides</small></button>
     <button id="xHtml">Presentation file (.html)<small>Plays with every animation in any browser</small></button>
+    <button id="xGfx">Image for social media (.png)<small>This slide as a square, portrait, story or wide picture</small></button>
+    <button id="xHand">Handout (print or PDF)<small>Points and questions on paper, with fill-in blanks if you like</small></button>
    </div>
   </div>
   <button class="btn pri" id="present"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="currentColor"/></svg><span class="lbl">Present</span></button>
@@ -2241,7 +2269,7 @@ function mkDeck(p, o, ai){
  const sub = ai?.subtitle || (title !== p.label ? p.label : '');
  const ts = fitSize(title, 1312, 360, 140, 60, 1.08, st.h);
  const tEl = H({text:title, size:ts, lh:1.08, anim: title.length < 34 ? 'letters' : 'blur', depth:.45});
- const items = [[Lab(o.kind === 'study' ? L.study : L.sermon), 30, 34], [tEl, estH(title, ts, 1312, 1.08, st.h), 36]];
+ const items = [[Lab(o.seriesName ? `${o.seriesName} · ${o.kind === 'study' ? L.study : L.sermon}` : o.kind === 'study' ? L.study : L.sermon), 30, 34], [tEl, estH(title, ts, 1312, 1.08, st.h), 36]];
  if (sub) items.push([Tx({text:sub, size:40, weight:700, op:.92}), 58, 18]);
  items.push([Tx({text: sub === p.label ? p.trName : ref, size:26, op:.75, font:'Inter'}), 36]);
  out.push(slide(ai?.mood ? (MOOD_AI[ai.mood] || ai.mood) : scene(0), 'parallax', stackY(items), `${p.label}${p.trName ? ' (' + p.trName + ')' : ''}`));
@@ -2514,294 +2542,312 @@ $('#drawer').addEventListener('click', ev => {
 });
 
 /* ---- the sermon dialog ---- */
-const W = {kind:'sermon', theme:'auto', sty:'classic', mode:'new', nums:true, ai:true, sq:null};
+const W = {kind:'sermon', theme:'auto', sty:'classic', mode:'new', nums:true, ai:true, sq:null, series:'', naming:false};
+/* ---- message series: a saved look (colours, lettering, kind, options) reused week after week ---- */
+const SERK = 'designslide.series';
+let SER = []; try { SER = (JSON.parse(localStorage.getItem(SERK) || '[]') || []).filter(x => x && IDRE.test(x.id) && typeof x.name === 'string' && (x.theme === 'auto' || has(THEMES, x.theme)) && has(STY, x.sty)).slice(0, 40); } catch(e) { SER = []; }
+const serSave = () => { try { localStorage.setItem(SERK, JSON.stringify(SER)); } catch(e) {} };
+function serUse(id){
+ const x = SER.find(y => y.id === id); W.series = x ? id : '';
+ if (x){ W.theme = x.theme; W.sty = x.sty; W.kind = x.kind === 'study' ? 'study' : 'sermon'; W.nums = x.nums !== false; W.sq = typeof x.sq === 'boolean' ? x.sq : null; }
+}
+function serHTML(){
+ let h = `<h4>Series <small>optional</small></h4><div class="chips sers"><button class="chip${W.series ? '' : ' on'}" data-wser="">None</button>${SER.map(x => `<span class="serc${W.series === x.id ? ' on' : ''}"><button class="chip${W.series === x.id ? ' on' : ''}" data-wser="${x.id}"><i style="background:${x.theme === 'auto' ? 'conic-gradient(#24123f,#f3d9b1,#0e6b70,#24123f)' : THEMES[x.theme].ac}"></i>${esc(x.name)}</button><button class="serx" data-wserdel="${x.id}" aria-label="Delete the series ${esc(x.name)}">×</button></span>`).join('')}</div>`;
+ h += W.naming ? `<div class="sern"><input class="fld" data-wsername maxlength="60" placeholder="Series name, e.g. Faith That Works" aria-label="Series name"><button class="btn pri" data-wsersave>Save</button><button class="btn" data-wsercancel>Cancel</button></div>
+  <p class="tip">Saves the kind, colours, lettering and options chosen below${W.theme === 'auto' ? '. Pick colours instead of “Match the passage” so every week looks the same' : ''}.</p>`
+  : `<p class="tip">${W.series ? 'Every presentation in this series gets the same look, and its title slide shows the series name.' : 'A series keeps the same look for every week.'} <button class="lnk" data-wsernew>Save these choices as a series</button></p>`;
+ return h;
+}
 const wSq = () => W.sq ?? W.kind === 'study';
 /* ---- find passages by topic: a built-in list of references (no Bible text), plus Claude's suggestions ---- */
 const TOPICS = `
-Hope|hope,hopeless,future,discouraged,esperanza,pag-asa
-Romans 15:13~God fills us with joy and peace so we overflow with hope
-Lamentations 3:19-26~His mercies are new every morning
-Jeremiah 29:10-14~Plans for a future and a hope, even in exile
-Romans 5:1-5~Suffering produces hope that does not let us down
-1 Peter 1:3-9~A living hope through the resurrection
-Worry and anxiety|anxiety,anxious,worry,worried,stress,stressed,overwhelmed,ansiedad,preocupacion,pag-aalala,balisa
-Philippians 4:4-9~Pray about everything, and God's peace will guard you
-Matthew 6:25-34~Don't worry about tomorrow; seek the kingdom first
-1 Peter 5:6-11~Cast all your care on him, because he cares for you
-Psalm 55:16-22~Cast your burden on the Lord and he will sustain you
-Fear and courage|fear,afraid,scared,courage,brave,bold,miedo,valor,takot,tapang
-Joshua 1:1-9~Be strong and courageous; God goes with you
-Isaiah 41:8-13~Do not fear, for I am with you
-Psalm 27~The Lord is my light; whom shall I fear?
-Psalm 46~God is our refuge when the earth gives way
-2 Timothy 1:6-12~God gave us a spirit of power, love and a sound mind
-God's love|love,loved,god's love,god loves,amor,pag-ibig,pagmamahal
-John 3:16-21~God so loved the world that he gave his Son
-Romans 8:31-39~Nothing can separate us from the love of God
-1 John 4:7-19~God is love, and we love because he first loved us
-Ephesians 3:14-21~How wide and long and high and deep is his love
-Luke 15:11-32~The father runs to welcome his lost son home
-Loving others|love one another,neighbor,neighbour,kindness,compassion,amar al projimo,kapwa,kabaitan
-1 Corinthians 13~Love is patient, love is kind
-John 13:31-35~Love one another as I have loved you
-Luke 10:25-37~The good Samaritan: who is my neighbour?
-Romans 12:9-21~Let love be genuine; overcome evil with good
-Forgiveness|forgive,forgiven,forgiveness,guilt,shame,confession,perdon,perdonar,kapatawaran,patawad
-Matthew 18:21-35~Forgive as you have been forgiven
-Psalm 51~Create in me a clean heart, O God
-1 John 1:5-10~If we confess our sins, he is faithful to forgive
-Colossians 3:12-17~Bear with one another and forgive as the Lord forgave you
-Luke 7:36-50~The one who is forgiven much loves much
-Grace|grace,mercy,undeserved,gracia,misericordia,biyaya,awa
-Ephesians 2:1-10~Saved by grace through faith, not by works
-Romans 5:6-11~While we were still sinners, Christ died for us
-2 Corinthians 12:7-10~My grace is sufficient for you
-Titus 2:11-14~The grace of God has appeared, bringing salvation
-Salvation and the gospel|salvation,saved,gospel,good news,born again,evangelio,salvacion,kaligtasan,ebanghelyo
-John 3:1-21~You must be born again
-Romans 10:8-17~Everyone who calls on the name of the Lord will be saved
-1 Corinthians 15:1-11~The gospel: Christ died, was buried and rose again
-Acts 16:25-34~Believe in the Lord Jesus and you will be saved
-Luke 19:1-10~The Son of Man came to seek and save the lost
-Faith and trust|faith,believe,belief,trust,doubt,fe,confianza,pananampalataya,tiwala
-Hebrews 11:1-16~Faith is the assurance of things hoped for
-Proverbs 3:1-8~Trust in the Lord with all your heart
-Mark 9:20-29~I believe; help my unbelief
-Romans 4:16-25~Abraham believed God's promise against all hope
-James 2:14-26~Faith without works is dead
-Prayer|prayer,pray,praying,oracion,orar,panalangin,manalangin
-Matthew 6:5-15~Jesus teaches us how to pray
-Luke 11:1-13~Ask, seek, knock
-Luke 18:1-8~Always pray and do not lose heart
-James 5:13-18~The prayer of a righteous person is powerful
-Peace and rest|peace,rest,calm,restless,paz,descanso,kapayapaan,pahinga
-John 14:25-31~My peace I give you; do not let your hearts be troubled
-Matthew 11:25-30~Come to me, all who are weary
-Isaiah 26:1-4~Perfect peace for the mind that trusts in God
-Psalm 23~The Lord is my shepherd
-Grief and comfort|grief,grieving,death,loss,mourning,funeral,comfort,duelo,consuelo,dalamhati,lamay,libing
-John 11:17-44~I am the resurrection and the life
-1 Thessalonians 4:13-18~We do not grieve as those without hope
-Revelation 21:1-7~He will wipe away every tear
-2 Corinthians 1:3-7~The God of all comfort comforts us in our troubles
-Psalm 23~Even through the darkest valley, you are with me
-Suffering and trials|suffering,trials,trial,pain,hardship,hard times,sufrimiento,prueba,pagdurusa,pagsubok
-James 1:2-12~Count it joy when you face trials
-Romans 8:18-30~God works all things together for good
-2 Corinthians 4:7-18~Hard pressed but not crushed
-1 Peter 4:12-19~Don't be surprised by fiery trials
-Habakkuk 3:17-19~Though the fig tree does not blossom, I will rejoice
-Thanksgiving|thanks,thankful,thanksgiving,gratitude,grateful,gracias,gratitud,pasasalamat
-Psalm 100~Enter his gates with thanksgiving
-Psalm 103:1-14~Bless the Lord and forget not all his benefits
-Luke 17:11-19~Ten were healed; one came back to say thank you
-1 Thessalonians 5:16-24~Give thanks in all circumstances
-Joy|joy,happy,happiness,rejoice,gozo,alegria,kagalakan,saya
-Philippians 4:4-9~Rejoice in the Lord always
-John 15:9-17~That my joy may be in you and your joy may be full
-Nehemiah 8:9-12~The joy of the Lord is your strength
-Psalm 16~In your presence there is fullness of joy
-Family and marriage|family,marriage,married,husband,wife,parents,parenting,children,home,familia,matrimonio,pamilya,kasal,mag-asawa
-Ephesians 5:21-33~Husbands and wives, out of reverence for Christ
-Deuteronomy 6:4-9~Teach these words to your children
-Genesis 2:18-25~It is not good for man to be alone
-Ruth 1:6-18~Where you go I will go
-Psalm 127~Unless the Lord builds the house
-Ephesians 6:1-4~Children and parents
-Mothers|mother,mothers,mom,mother's day,madre,dia de las madres,ina,nanay
-Proverbs 31:10-31~A woman who fears the Lord is to be praised
-2 Timothy 1:3-7~The sincere faith of Lois and Eunice
-1 Samuel 1:20-28~Hannah gives her son back to the Lord
-Luke 1:46-55~Mary's song of praise
-Fathers|father,fathers,dad,father's day,padre,dia del padre,ama,tatay
-Psalm 103:8-14~As a father has compassion on his children
-Proverbs 4:1-9~Listen, my son, to a father's instruction
-Ephesians 6:1-4~Fathers, bring them up in the Lord
-Luke 15:11-32~A father's welcome for a lost son
-Christmas|christmas,advent,nativity,birth of jesus,navidad,adviento,pasko
-Luke 2:1-20~A Saviour is born: the shepherds' good news
-Isaiah 9:2-7~Unto us a child is born
-Matthew 2:1-12~The wise men worship the newborn king
-John 1:1-14~The Word became flesh
-Luke 1:26-38~Mary hears she will bear the Son of God
-Easter and the resurrection|easter,resurrection,risen,empty tomb,pascua,resurreccion,muling pagkabuhay
-Matthew 28:1-10~He is not here; he has risen
-John 20:1-18~Mary meets the risen Jesus
-Luke 24:13-35~The road to Emmaus
-1 Corinthians 15:12-26~If Christ is not raised, our faith is in vain
-Romans 6:1-11~Raised to walk in newness of life
-The cross|cross,good friday,crucifixion,holy week,sacrifice,atonement,cruz,viernes santo,semana santa,krus,biyernes santo,mahal na araw
-Isaiah 53~He was pierced for our transgressions
-Mark 15:21-39~Truly this man was the Son of God
-John 19:16-30~It is finished
-Philippians 2:5-11~Obedient to death, even death on a cross
-Hebrews 10:11-25~One sacrifice for sins for all time
-The Holy Spirit|holy spirit,spirit,pentecost,gifts,fruit of the spirit,espiritu santo,pentecostes,banal na espiritu
-Acts 2:1-21~The Spirit comes at Pentecost
-John 14:15-27~The Helper who will be with you forever
-Galatians 5:16-26~The fruit of the Spirit
-Romans 8:1-17~Led by the Spirit as children of God
-Identity in Christ|identity,who am i,worth,self-worth,value,new creation,adopted,identidad,valor propio,pagkakakilanlan
-2 Corinthians 5:14-21~If anyone is in Christ, they are a new creation
-Ephesians 1:3-14~Chosen, adopted and sealed in Christ
-Psalm 139:1-18~Fearfully and wonderfully made
-1 Peter 2:4-10~A chosen people, God's own possession
-Galatians 2:15-21~I have been crucified with Christ
-Purpose and calling|purpose,calling,called,vocation,plan,meaning,proposito,llamado,layunin,tawag
-Isaiah 6:1-8~Here am I, send me
-Jeremiah 1:4-10~Before you were born I set you apart
-Romans 12:1-8~Living sacrifices with different gifts
-Matthew 5:13-16~You are the salt of the earth and the light of the world
-Ephesians 2:8-10~Created in Christ Jesus for good works
-Guidance and decisions|guidance,decision,decisions,direction,will of god,choices,guia,decisiones,gabay,desisyon
-Proverbs 3:1-12~He will make your paths straight
-Psalm 32:6-11~I will instruct you in the way you should go
-Psalm 119:105-112~Your word is a lamp to my feet
-James 1:2-8~If you lack wisdom, ask God
-Isaiah 30:19-21~This is the way; walk in it
-Wisdom|wisdom,wise,sabiduria,karunungan
-Proverbs 2:1-11~The Lord gives wisdom
-James 3:13-18~The wisdom that comes from above
-1 Corinthians 1:18-31~Christ, the wisdom of God
-Proverbs 9:7-12~The fear of the Lord is the beginning of wisdom
-Temptation and sin|temptation,tempted,sin,struggle,addiction,purity,tentacion,pecado,tukso,kasalanan
-1 Corinthians 10:12-14~God provides a way of escape
-Matthew 4:1-11~Jesus is tempted in the wilderness
-James 1:12-18~Desire gives birth to sin
-Hebrews 4:14-16~A high priest who was tempted as we are
-Romans 7:15-25~I do what I do not want to do
-New beginnings|new beginning,new start,fresh start,second chance,repentance,repent,change,arrepentimiento,nuevo comienzo,pagsisisi,bagong simula
-Isaiah 43:16-21~See, I am doing a new thing
-Luke 15:11-32~The lost son comes home
-2 Corinthians 5:17-21~The old has gone, the new has come
-Jonah 3~A second chance for Jonah and for Nineveh
-John 21:15-19~Peter is restored after denying Jesus
-Generosity and giving|giving,generosity,generous,tithe,tithing,offering,stewardship,ofrenda,diezmo,pagbibigay,ikapu,handog
-2 Corinthians 9:6-15~God loves a cheerful giver
-Luke 21:1-4~The widow's offering
-Malachi 3:8-12~Bring the whole tithe into the storehouse
-Acts 4:32-37~They shared everything they had
-Money and contentment|money,contentment,content,wealth,greed,rich,materialism,dinero,contentamiento,pera,kasiyahan
-Philippians 4:10-20~I have learned to be content in every situation
-Matthew 6:19-24~Treasures in heaven
-1 Timothy 6:6-19~Godliness with contentment is great gain
-Luke 12:13-21~The rich fool
-Hebrews 13:5-6~I will never leave you nor forsake you
-Serving and humility|serve,serving,service,servant,humility,humble,volunteer,servicio,humildad,paglilingkod,kababaang-loob
-John 13:1-17~Jesus washes the disciples' feet
-Philippians 2:1-11~Have the same mind as Christ
-Mark 10:35-45~The Son of Man came to serve
-Matthew 25:31-46~Whatever you did for the least of these
-The church and unity|church,unity,body of christ,fellowship,community,small group,iglesia,unidad,simbahan,iglesya,pagkakaisa
-1 Corinthians 12:12-27~Many parts, one body
-Acts 2:42-47~The first believers devoted themselves to fellowship
-Ephesians 4:1-16~Keep the unity of the Spirit
-Psalm 133~How good when God's people live together in unity
-Hebrews 10:19-25~Do not give up meeting together
-Mission and sharing faith|mission,missions,evangelism,witness,share the gospel,great commission,outreach,mision,evangelismo,misyon,pagpapatotoo
-Matthew 28:16-20~Go and make disciples of all nations
-Acts 1:1-11~You will be my witnesses
-Acts 8:26-40~Philip and the Ethiopian official
-1 Peter 3:13-17~Always be ready to give a reason for your hope
-Romans 10:8-17~How will they hear without someone preaching?
-God's faithfulness|faithfulness,faithful,promise,promises,fidelidad,promesas,katapatan,pangako
-Lamentations 3:19-33~Great is your faithfulness
-Deuteronomy 7:6-11~The faithful God who keeps his covenant
-Joshua 21:43-45~Not one of God's good promises failed
-Psalm 89:1-8~I will sing of the Lord's love forever
-Healing|healing,heal,sickness,sick,illness,health,sanidad,sanacion,enfermedad,kagalingan,paggaling,sakit
-Mark 5:21-43~Jesus heals a woman and raises a girl
-James 5:13-18~Pray for one another, that you may be healed
-Psalm 103:1-14~He heals all your diseases
-Isaiah 53:1-6~By his wounds we are healed
-Waiting and patience|waiting,wait,patience,patient,wait on the lord,paciencia,espera,paghihintay,pagtitiis
-Isaiah 40:27-31~Those who wait on the Lord renew their strength
-Psalm 40:1-5~I waited patiently for the Lord
-James 5:7-11~Be patient like the farmer waiting for rain
-Habakkuk 2:1-4~If it seems slow, wait for it
-Strength for the weary|strength,strong,tired,weary,burnout,exhausted,fuerza,cansado,lakas,pagod
-Isaiah 40:27-31~They will soar on wings like eagles
-Psalm 121~My help comes from the Lord
-Matthew 11:25-30~Rest for your souls
-2 Corinthians 12:7-10~When I am weak, then I am strong
-Loneliness|lonely,loneliness,alone,abandoned,rejected,soledad,solo,kalungkutan,nag-iisa
-Psalm 139:1-18~You know me and you are always with me
-Deuteronomy 31:1-8~He will never leave you nor forsake you
-Psalm 68:4-6~God sets the lonely in families
-Psalm 25:16-21~Turn to me, for I am lonely
-Anger and reconciliation|anger,angry,conflict,reconciliation,relationships,quarrel,enojo,ira,reconciliacion,galit,away,pagkakasundo
-Ephesians 4:25-32~Be angry and do not sin
-Matthew 5:21-26~First be reconciled to your brother
-James 1:19-27~Quick to listen, slow to speak, slow to anger
-Matthew 18:15-20~Going to the one who wronged you
-Romans 12:17-21~As far as it depends on you, live at peace
-Worship and praise|worship,praise,adoracion,alabanza,pagsamba,papuri
-Psalm 95~Come, let us bow down and worship
-Psalm 150~Let everything that has breath praise the Lord
-John 4:19-26~Worship in spirit and in truth
-Revelation 4~Holy, holy, holy is the Lord God Almighty
-Isaiah 6:1-8~Isaiah sees the Lord high and lifted up
-Holiness and obedience|holiness,holy,obedience,obey,obedient,santidad,obediencia,kabanalan,pagsunod
-1 Peter 1:13-25~Be holy, for I am holy
-Romans 12:1-2~Do not be conformed to this world
-John 14:15-24~If you love me, keep my commandments
-Micah 6:6-8~Do justice, love mercy, walk humbly
-Justice and the poor|justice,poor,poverty,oppression,injustice,widow,orphan,justicia,pobres,katarungan,mahirap
-Micah 6:6-8~What does the Lord require of you?
-Isaiah 58:6-12~The fast God chooses: loose the chains of injustice
-Amos 5:21-24~Let justice roll down like waters
-Luke 4:16-21~Good news to the poor
-James 2:1-13~Show no favouritism
-Leadership|leadership,leader,leaders,elders,liderazgo,lider,pamumuno,pinuno
-1 Peter 5:1-5~Shepherd the flock among you
-Exodus 18:13-27~Jethro teaches Moses to share the load
-Nehemiah 1~Nehemiah prays before he leads
-Mark 10:35-45~Whoever wants to be great must be your servant
-Who Jesus is|jesus,christ,who is jesus,messiah,son of god,jesucristo,cristo,hesus,kristo
-John 1:1-18~In the beginning was the Word
-Colossians 1:15-23~The image of the invisible God
-Matthew 16:13-20~Who do you say I am?
-John 10:7-18~I am the good shepherd
-Hebrews 1:1-4~God has spoken to us by his Son
-Heaven and eternal life|heaven,eternal life,afterlife,second coming,cielo,vida eterna,langit,buhay na walang hanggan
-John 14:1-6~In my Father's house are many rooms
-Revelation 21:1-7~A new heaven and a new earth
-1 Corinthians 15:50-58~Death is swallowed up in victory
-2 Corinthians 5:1-10~An eternal house in heaven
-Philippians 3:17-21~Our citizenship is in heaven
-Young people|youth,young people,teens,teenagers,students,jovenes,juventud,kabataan
-1 Timothy 4:11-16~Don't let anyone look down on you because you are young
-Psalm 119:9-16~How can a young person stay pure?
-1 Samuel 17:32-50~David faces Goliath
-Ecclesiastes 12:1-7~Remember your Creator in the days of your youth
-Daniel 1:8-17~Daniel stands firm in a foreign court
-A new year|new year,year,beginnings,goals,ano nuevo,bagong taon
-Isaiah 43:16-21~See, I am doing a new thing
-Philippians 3:12-16~Forgetting what is behind, I press on
-Psalm 90~Teach us to number our days
-Ecclesiastes 3:1-15~A time for everything
-Lamentations 3:19-26~New every morning
-Creation|creation,creator,nature,environment,creacion,naturaleza,paglikha,kalikasan
-Genesis 1~In the beginning God created
-Psalm 19~The heavens declare the glory of God
-Psalm 8~What is man that you are mindful of him?
-Job 38:1-18~Where were you when I laid the earth's foundation?
-Work|work,job,career,business,workplace,trabajo,empleo,trabaho
-Colossians 3:17-24~Work at it with all your heart, as for the Lord
-Genesis 2:8-15~God gives Adam work in the garden
-Ecclesiastes 2:17-26~Finding enjoyment in our work as a gift of God
-2 Thessalonians 3:6-13~Do not grow weary in doing good
-Baptism|baptism,baptize,baptized,bautismo,bautizo,binyag,bautismo sa tubig
-Matthew 3:13-17~Jesus is baptised
-Romans 6:1-11~Buried with him in baptism
-Acts 2:37-41~Repent and be baptised
-Acts 8:26-40~Here is water; why shouldn't I be baptised?
-The Lord's Supper|communion,lord's supper,lord supper,eucharist,breaking bread,santa cena,comunion,banal na hapunan
-1 Corinthians 11:23-29~Do this in remembrance of me
-Luke 22:14-23~This is my body given for you
-John 6:35-51~I am the bread of life`.trim().split(/\n(?=[^~\n]+\|)/).map(b => { const [h, ...ps] = b.split('\n'), [t, k] = h.split('|');
- return {t, k:[t, ...k.split(',')].map(x => nk(x)), ps:ps.map(l => { const [ref, why] = l.split('~'); return {ref, why}; })}; });
-const TF = {on:false, q:'', ai:{}, busy:'', auto:'', sel:'', more:false};
+Hope|hope,hopeless,future,discouraged,esperanza,pag-asa|Esperanza|Pag-asa
+Romans 15:13~God fills us with joy and peace so we overflow with hope~Dios nos llena de gozo y paz para que abundemos en esperanza~Pinupuno tayo ng Diyos ng galak at kapayapaan upang umapaw sa pag-asa
+Lamentations 3:19-26~His mercies are new every morning~Sus misericordias son nuevas cada mañana~Bago ang kanyang mga kahabagan tuwing umaga
+Jeremiah 29:10-14~Plans for a future and a hope, even in exile~Planes de un futuro y una esperanza, aun en el exilio~Mga plano para sa kinabukasan at pag-asa, kahit sa pagkatapon
+Romans 5:1-5~Suffering produces hope that does not let us down~El sufrimiento produce una esperanza que no defrauda~Ang pagdurusa ay nagbubunga ng pag-asang hindi bumibigo
+1 Peter 1:3-9~A living hope through the resurrection~Una esperanza viva por la resurrección~Isang buháy na pag-asa sa pamamagitan ng muling pagkabuhay
+Worry and anxiety|anxiety,anxious,worry,worried,stress,stressed,overwhelmed,ansiedad,preocupacion,pag-aalala,balisa|Preocupación y ansiedad|Pag-aalala at pagkabalisa
+Philippians 4:4-9~Pray about everything, and God's peace will guard you~Oren por todo, y la paz de Dios los guardará~Ipanalangin ang lahat, at iingatan kayo ng kapayapaan ng Diyos
+Matthew 6:25-34~Don't worry about tomorrow; seek the kingdom first~No se preocupen por el mañana; busquen primero el reino~Huwag mabalisa sa bukas; unahin ang kaharian
+1 Peter 5:6-11~Cast all your care on him, because he cares for you~Echen toda su ansiedad sobre él, porque él cuida de ustedes~Ipagkatiwala sa kanya ang lahat ng alalahanin, sapagkat siya'y nagmamalasakit
+Psalm 55:16-22~Cast your burden on the Lord and he will sustain you~Echa tu carga sobre el Señor y él te sostendrá~Ipasa sa Panginoon ang iyong pasanin at aalalayan ka niya
+Fear and courage|fear,afraid,scared,courage,brave,bold,miedo,valor,takot,tapang|Temor y valentía|Takot at lakas ng loob
+Joshua 1:1-9~Be strong and courageous; God goes with you~Sé fuerte y valiente; Dios va contigo~Magpakatatag at magpakatapang; kasama mo ang Diyos
+Isaiah 41:8-13~Do not fear, for I am with you~No temas, porque yo estoy contigo~Huwag kang matakot, sapagkat ako'y kasama mo
+Psalm 27~The Lord is my light; whom shall I fear?~El Señor es mi luz; ¿de quién temeré?~Ang Panginoon ang aking ilaw; kanino ako matatakot?
+Psalm 46~God is our refuge when the earth gives way~Dios es nuestro refugio aunque la tierra tiemble~Ang Diyos ang ating kanlungan kahit mayanig ang lupa
+2 Timothy 1:6-12~God gave us a spirit of power, love and a sound mind~Dios nos dio espíritu de poder, amor y dominio propio~Binigyan tayo ng Diyos ng espiritu ng kapangyarihan, pag-ibig at pagpipigil
+God's love|love,loved,god's love,god loves,amor,pag-ibig,pagmamahal|El amor de Dios|Ang pag-ibig ng Diyos
+John 3:16-21~God so loved the world that he gave his Son~De tal manera amó Dios al mundo que dio a su Hijo~Gayon na lamang ang pag-ibig ng Diyos sa sanlibutan kaya ibinigay niya ang kanyang Anak
+Romans 8:31-39~Nothing can separate us from the love of God~Nada nos puede separar del amor de Dios~Walang makapaghihiwalay sa atin sa pag-ibig ng Diyos
+1 John 4:7-19~God is love, and we love because he first loved us~Dios es amor, y amamos porque él nos amó primero~Ang Diyos ay pag-ibig, at umiibig tayo dahil siya ang unang umibig
+Ephesians 3:14-21~How wide and long and high and deep is his love~Cuán ancho, largo, alto y profundo es su amor~Gaano kalawak, kahaba, kataas at kalalim ang kanyang pag-ibig
+Luke 15:11-32~The father runs to welcome his lost son home~El padre corre a recibir a su hijo perdido~Tumakbo ang ama upang salubungin ang nawalang anak
+Loving others|love one another,neighbor,neighbour,kindness,compassion,amar al projimo,kapwa,kabaitan|Amar a los demás|Pag-ibig sa kapwa
+1 Corinthians 13~Love is patient, love is kind~El amor es paciente, el amor es bondadoso~Ang pag-ibig ay matiyaga, ang pag-ibig ay mabait
+John 13:31-35~Love one another as I have loved you~Ámense unos a otros como yo los he amado~Mag-ibigan kayo gaya ng pag-ibig ko sa inyo
+Luke 10:25-37~The good Samaritan: who is my neighbour?~El buen samaritano: ¿quién es mi prójimo?~Ang mabuting Samaritano: sino ang aking kapwa?
+Romans 12:9-21~Let love be genuine; overcome evil with good~Que el amor sea sincero; vence el mal con el bien~Maging tapat ang pag-ibig; daigin ang masama sa mabuti
+Forgiveness|forgive,forgiven,forgiveness,guilt,shame,confession,perdon,perdonar,kapatawaran,patawad|Perdón|Kapatawaran
+Matthew 18:21-35~Forgive as you have been forgiven~Perdonen como han sido perdonados~Magpatawad gaya ng pagpapatawad sa inyo
+Psalm 51~Create in me a clean heart, O God~Crea en mí, oh Dios, un corazón limpio~Likhain mo sa akin ang isang malinis na puso, O Diyos
+1 John 1:5-10~If we confess our sins, he is faithful to forgive~Si confesamos nuestros pecados, él es fiel para perdonar~Kung ipahahayag natin ang ating mga kasalanan, tapat siyang magpatawad
+Colossians 3:12-17~Bear with one another and forgive as the Lord forgave you~Sopórtense y perdónense como el Señor los perdonó~Magpasensiyahan at magpatawaran gaya ng pagpapatawad ng Panginoon
+Luke 7:36-50~The one who is forgiven much loves much~Aquel a quien mucho se le perdona, mucho ama~Ang pinatawad nang malaki ay umiibig nang malaki
+Grace|grace,mercy,undeserved,gracia,misericordia,biyaya,awa|Gracia|Biyaya
+Ephesians 2:1-10~Saved by grace through faith, not by works~Salvos por gracia mediante la fe, no por obras~Naligtas sa biyaya sa pamamagitan ng pananampalataya, hindi sa gawa
+Romans 5:6-11~While we were still sinners, Christ died for us~Siendo aún pecadores, Cristo murió por nosotros~Habang tayo'y makasalanan pa, namatay si Cristo para sa atin
+2 Corinthians 12:7-10~My grace is sufficient for you~Bástate mi gracia~Sapat na sa iyo ang aking biyaya
+Titus 2:11-14~The grace of God has appeared, bringing salvation~La gracia de Dios se ha manifestado para salvación~Nahayag ang biyaya ng Diyos na nagdadala ng kaligtasan
+Salvation and the gospel|salvation,saved,gospel,good news,born again,evangelio,salvacion,kaligtasan,ebanghelyo|Salvación y el evangelio|Kaligtasan at ang ebanghelyo
+John 3:1-21~You must be born again~Es necesario nacer de nuevo~Kailangan kang ipanganak na muli
+Romans 10:8-17~Everyone who calls on the name of the Lord will be saved~Todo el que invoque el nombre del Señor será salvo~Ang sinumang tumawag sa pangalan ng Panginoon ay maliligtas
+1 Corinthians 15:1-11~The gospel: Christ died, was buried and rose again~El evangelio: Cristo murió, fue sepultado y resucitó~Ang ebanghelyo: namatay si Cristo, inilibing at muling nabuhay
+Acts 16:25-34~Believe in the Lord Jesus and you will be saved~Cree en el Señor Jesús y serás salvo~Sumampalataya ka sa Panginoong Jesus at maliligtas ka
+Luke 19:1-10~The Son of Man came to seek and save the lost~El Hijo del Hombre vino a buscar y salvar lo perdido~Dumating ang Anak ng Tao upang hanapin at iligtas ang nawawala
+Faith and trust|faith,believe,belief,trust,doubt,fe,confianza,pananampalataya,tiwala|Fe y confianza|Pananampalataya at tiwala
+Hebrews 11:1-16~Faith is the assurance of things hoped for~La fe es la certeza de lo que se espera~Ang pananampalataya ay katiyakan sa mga bagay na inaasahan
+Proverbs 3:1-8~Trust in the Lord with all your heart~Confía en el Señor con todo tu corazón~Magtiwala ka sa Panginoon nang buong puso
+Mark 9:20-29~I believe; help my unbelief~Creo; ayuda mi incredulidad~Sumasampalataya ako; tulungan mo ang aking kawalan ng pananampalataya
+Romans 4:16-25~Abraham believed God's promise against all hope~Abraham creyó la promesa de Dios contra toda esperanza~Naniwala si Abraham sa pangako ng Diyos kahit wala nang pag-asa
+James 2:14-26~Faith without works is dead~La fe sin obras está muerta~Patay ang pananampalatayang walang gawa
+Prayer|prayer,pray,praying,oracion,orar,panalangin,manalangin|Oración|Panalangin
+Matthew 6:5-15~Jesus teaches us how to pray~Jesús nos enseña a orar~Itinuro ni Jesus kung paano manalangin
+Luke 11:1-13~Ask, seek, knock~Pidan, busquen, llamen~Humingi, humanap, kumatok
+Luke 18:1-8~Always pray and do not lose heart~Orar siempre y no desanimarse~Laging manalangin at huwag manghina
+James 5:13-18~The prayer of a righteous person is powerful~La oración del justo es poderosa~Makapangyarihan ang panalangin ng taong matuwid
+Peace and rest|peace,rest,calm,restless,paz,descanso,kapayapaan,pahinga|Paz y descanso|Kapayapaan at kapahingahan
+John 14:25-31~My peace I give you; do not let your hearts be troubled~Mi paz les doy; no se turbe su corazón~Ibinibigay ko sa inyo ang aking kapayapaan; huwag mabagabag ang inyong puso
+Matthew 11:25-30~Come to me, all who are weary~Vengan a mí todos los que están cansados~Lumapit kayo sa akin, kayong lahat na pagod
+Isaiah 26:1-4~Perfect peace for the mind that trusts in God~Perfecta paz para la mente que confía en Dios~Ganap na kapayapaan sa isip na nagtitiwala sa Diyos
+Psalm 23~The Lord is my shepherd~El Señor es mi pastor~Ang Panginoon ang aking pastol
+Grief and comfort|grief,grieving,death,loss,mourning,funeral,comfort,duelo,consuelo,dalamhati,lamay,libing|Duelo y consuelo|Pagdadalamhati at kaaliwan
+John 11:17-44~I am the resurrection and the life~Yo soy la resurrección y la vida~Ako ang muling pagkabuhay at ang buhay
+1 Thessalonians 4:13-18~We do not grieve as those without hope~No nos entristecemos como los que no tienen esperanza~Hindi tayo nagdadalamhati gaya ng mga walang pag-asa
+Revelation 21:1-7~He will wipe away every tear~Él enjugará toda lágrima~Papahirin niya ang bawat luha
+2 Corinthians 1:3-7~The God of all comfort comforts us in our troubles~El Dios de toda consolación nos consuela en nuestras tribulaciones~Inaaliw tayo ng Diyos ng lahat ng kaaliwan sa ating mga kapighatian
+Psalm 23~Even through the darkest valley, you are with me~Aun en el valle más oscuro, tú estás conmigo~Kahit sa pinakamadilim na lambak, kasama kita
+Suffering and trials|suffering,trials,trial,pain,hardship,hard times,sufrimiento,prueba,pagdurusa,pagsubok|Sufrimiento y pruebas|Pagdurusa at mga pagsubok
+James 1:2-12~Count it joy when you face trials~Ténganlo por sumo gozo cuando enfrenten pruebas~Ituring na kagalakan kapag dumaranas ng mga pagsubok
+Romans 8:18-30~God works all things together for good~Dios dispone todas las cosas para bien~Pinagtutulung-tulong ng Diyos ang lahat para sa ikabubuti
+2 Corinthians 4:7-18~Hard pressed but not crushed~Atribulados, pero no angustiados~Ginigipit, ngunit hindi nadudurog
+1 Peter 4:12-19~Don't be surprised by fiery trials~No se sorprendan por el fuego de la prueba~Huwag magtaka sa nag-aapoy na pagsubok
+Habakkuk 3:17-19~Though the fig tree does not blossom, I will rejoice~Aunque la higuera no florezca, me alegraré~Kahit hindi mamulaklak ang puno ng igos, magagalak ako
+Thanksgiving|thanks,thankful,thanksgiving,gratitude,grateful,gracias,gratitud,pasasalamat|Acción de gracias|Pasasalamat
+Psalm 100~Enter his gates with thanksgiving~Entren por sus puertas con acción de gracias~Pumasok sa kanyang mga pintuan nang may pasasalamat
+Psalm 103:1-14~Bless the Lord and forget not all his benefits~Bendice al Señor y no olvides ninguno de sus beneficios~Purihin ang Panginoon at huwag kalimutan ang kanyang mga kabutihan
+Luke 17:11-19~Ten were healed; one came back to say thank you~Diez fueron sanados; uno volvió a dar gracias~Sampu ang gumaling; isa ang bumalik upang magpasalamat
+1 Thessalonians 5:16-24~Give thanks in all circumstances~Den gracias en todo~Magpasalamat sa lahat ng pagkakataon
+Joy|joy,happy,happiness,rejoice,gozo,alegria,kagalakan,saya|Gozo|Kagalakan
+Philippians 4:4-9~Rejoice in the Lord always~Regocíjense en el Señor siempre~Magalak kayong lagi sa Panginoon
+John 15:9-17~That my joy may be in you and your joy may be full~Que mi gozo esté en ustedes y su gozo sea completo~Upang ang aking galak ay mapasainyo at malubos ang inyong galak
+Nehemiah 8:9-12~The joy of the Lord is your strength~El gozo del Señor es su fortaleza~Ang kagalakan sa Panginoon ang inyong lakas
+Psalm 16~In your presence there is fullness of joy~En tu presencia hay plenitud de gozo~Sa iyong presensya ay may lubos na kagalakan
+Family and marriage|family,marriage,married,husband,wife,parents,parenting,children,home,familia,matrimonio,pamilya,kasal,mag-asawa|Familia y matrimonio|Pamilya at pag-aasawa
+Ephesians 5:21-33~Husbands and wives, out of reverence for Christ~Esposos y esposas, por reverencia a Cristo~Mga asawang lalaki at babae, dahil sa paggalang kay Cristo
+Deuteronomy 6:4-9~Teach these words to your children~Enseña estas palabras a tus hijos~Ituro ang mga salitang ito sa iyong mga anak
+Genesis 2:18-25~It is not good for man to be alone~No es bueno que el hombre esté solo~Hindi mabuti na ang lalaki ay mag-isa
+Ruth 1:6-18~Where you go I will go~A dondequiera que tú vayas, iré yo~Saan ka man pumunta ay sasama ako
+Psalm 127~Unless the Lord builds the house~Si el Señor no edifica la casa~Malibang ang Panginoon ang magtayo ng bahay
+Ephesians 6:1-4~Children and parents~Hijos y padres~Mga anak at mga magulang
+Mothers|mother,mothers,mom,mother's day,madre,dia de las madres,ina,nanay|Madres|Mga ina
+Proverbs 31:10-31~A woman who fears the Lord is to be praised~La mujer que teme al Señor será alabada~Ang babaeng may takot sa Panginoon ay pupurihin
+2 Timothy 1:3-7~The sincere faith of Lois and Eunice~La fe sincera de Loida y Eunice~Ang tapat na pananampalataya nina Loida at Eunice
+1 Samuel 1:20-28~Hannah gives her son back to the Lord~Ana entrega a su hijo al Señor~Ibinalik ni Ana ang kanyang anak sa Panginoon
+Luke 1:46-55~Mary's song of praise~El cántico de alabanza de María~Ang awit ng papuri ni Maria
+Fathers|father,fathers,dad,father's day,padre,dia del padre,ama,tatay|Padres|Mga ama
+Psalm 103:8-14~As a father has compassion on his children~Como el padre se compadece de sus hijos~Gaya ng pagkahabag ng ama sa kanyang mga anak
+Proverbs 4:1-9~Listen, my son, to a father's instruction~Escucha, hijo mío, la instrucción de un padre~Makinig, anak, sa turo ng isang ama
+Ephesians 6:1-4~Fathers, bring them up in the Lord~Padres, críenlos en el Señor~Mga ama, palakihin sila sa Panginoon
+Luke 15:11-32~A father's welcome for a lost son~La bienvenida de un padre a su hijo perdido~Ang pagsalubong ng ama sa nawalang anak
+Christmas|christmas,advent,nativity,birth of jesus,navidad,adviento,pasko|Navidad|Pasko
+Luke 2:1-20~A Saviour is born: the shepherds' good news~Ha nacido un Salvador: la buena noticia de los pastores~Isinilang ang Tagapagligtas: ang mabuting balita sa mga pastol
+Isaiah 9:2-7~Unto us a child is born~Un niño nos es nacido~Isang sanggol ang isinilang para sa atin
+Matthew 2:1-12~The wise men worship the newborn king~Los sabios adoran al rey recién nacido~Sinamba ng mga pantas ang bagong silang na hari
+John 1:1-14~The Word became flesh~El Verbo se hizo carne~Ang Salita ay nagkatawang-tao
+Luke 1:26-38~Mary hears she will bear the Son of God~María oye que dará a luz al Hijo de Dios~Narinig ni Maria na isisilang niya ang Anak ng Diyos
+Easter and the resurrection|easter,resurrection,risen,empty tomb,pascua,resurreccion,muling pagkabuhay|Pascua y la resurrección|Pasko ng Pagkabuhay
+Matthew 28:1-10~He is not here; he has risen~No está aquí; ha resucitado~Wala siya rito; siya'y muling nabuhay
+John 20:1-18~Mary meets the risen Jesus~María se encuentra con Jesús resucitado~Nakita ni Maria si Jesus na muling nabuhay
+Luke 24:13-35~The road to Emmaus~El camino a Emaús~Ang daan patungong Emaus
+1 Corinthians 15:12-26~If Christ is not raised, our faith is in vain~Si Cristo no resucitó, vana es nuestra fe~Kung hindi muling nabuhay si Cristo, walang kabuluhan ang ating pananampalataya
+Romans 6:1-11~Raised to walk in newness of life~Resucitados para andar en vida nueva~Binuhay upang lumakad sa bagong buhay
+The cross|cross,good friday,crucifixion,holy week,sacrifice,atonement,cruz,viernes santo,semana santa,krus,biyernes santo,mahal na araw|La cruz|Ang krus
+Isaiah 53~He was pierced for our transgressions~Fue herido por nuestras rebeliones~Siya'y sinugatan dahil sa ating mga pagsalangsang
+Mark 15:21-39~Truly this man was the Son of God~Verdaderamente este hombre era Hijo de Dios~Tunay na ang taong ito ay Anak ng Diyos
+John 19:16-30~It is finished~Consumado es~Naganap na
+Philippians 2:5-11~Obedient to death, even death on a cross~Obediente hasta la muerte, y muerte de cruz~Masunurin hanggang kamatayan, maging kamatayan sa krus
+Hebrews 10:11-25~One sacrifice for sins for all time~Un solo sacrificio por los pecados para siempre~Iisang handog para sa mga kasalanan magpakailanman
+The Holy Spirit|holy spirit,spirit,pentecost,gifts,fruit of the spirit,espiritu santo,pentecostes,banal na espiritu|El Espíritu Santo|Ang Banal na Espiritu
+Acts 2:1-21~The Spirit comes at Pentecost~El Espíritu viene en Pentecostés~Dumating ang Espiritu sa Pentecostes
+John 14:15-27~The Helper who will be with you forever~El Consolador que estará con ustedes para siempre~Ang Tagapagtanggol na makakasama ninyo magpakailanman
+Galatians 5:16-26~The fruit of the Spirit~El fruto del Espíritu~Ang bunga ng Espiritu
+Romans 8:1-17~Led by the Spirit as children of God~Guiados por el Espíritu como hijos de Dios~Pinapatnubayan ng Espiritu bilang mga anak ng Diyos
+Identity in Christ|identity,who am i,worth,self-worth,value,new creation,adopted,identidad,valor propio,pagkakakilanlan|Identidad en Cristo|Pagkakakilanlan kay Cristo
+2 Corinthians 5:14-21~If anyone is in Christ, they are a new creation~Si alguno está en Cristo, nueva criatura es~Ang sinumang nakay Cristo ay bagong nilalang
+Ephesians 1:3-14~Chosen, adopted and sealed in Christ~Escogidos, adoptados y sellados en Cristo~Hinirang, inampon at tinatakan kay Cristo
+Psalm 139:1-18~Fearfully and wonderfully made~Formidables y maravillosas son tus obras~Kamangha-mangha at kahanga-hanga ang pagkakalikha sa akin
+1 Peter 2:4-10~A chosen people, God's own possession~Linaje escogido, pueblo que pertenece a Dios~Isang lahing hinirang, bayang pag-aari ng Diyos
+Galatians 2:15-21~I have been crucified with Christ~Con Cristo estoy juntamente crucificado~Ako'y napako sa krus kasama ni Cristo
+Purpose and calling|purpose,calling,called,vocation,plan,meaning,proposito,llamado,layunin,tawag|Propósito y llamado|Layunin at pagkatawag
+Isaiah 6:1-8~Here am I, send me~Heme aquí, envíame a mí~Narito ako, ako ang suguin mo
+Jeremiah 1:4-10~Before you were born I set you apart~Antes que nacieras te santifiqué~Bago ka pa isinilang ay ibinukod na kita
+Romans 12:1-8~Living sacrifices with different gifts~Sacrificios vivos con dones diferentes~Mga buháy na handog na may iba't ibang kaloob
+Matthew 5:13-16~You are the salt of the earth and the light of the world~Ustedes son la sal de la tierra y la luz del mundo~Kayo ang asin ng lupa at ilaw ng sanlibutan
+Ephesians 2:8-10~Created in Christ Jesus for good works~Creados en Cristo Jesús para buenas obras~Nilikha kay Cristo Jesus para sa mabubuting gawa
+Guidance and decisions|guidance,decision,decisions,direction,will of god,choices,guia,decisiones,gabay,desisyon|Guía y decisiones|Patnubay at mga desisyon
+Proverbs 3:1-12~He will make your paths straight~Él enderezará tus veredas~Itutuwid niya ang iyong mga landas
+Psalm 32:6-11~I will instruct you in the way you should go~Te haré entender y te enseñaré el camino~Tuturuan kita sa daang dapat mong lakaran
+Psalm 119:105-112~Your word is a lamp to my feet~Lámpara es a mis pies tu palabra~Ilawan sa aking mga paa ang iyong salita
+James 1:2-8~If you lack wisdom, ask God~Si a alguno le falta sabiduría, pídala a Dios~Kung may nagkukulang sa karunungan, humingi siya sa Diyos
+Isaiah 30:19-21~This is the way; walk in it~Este es el camino; anden por él~Ito ang daan; dito kayo lumakad
+Wisdom|wisdom,wise,sabiduria,karunungan|Sabiduría|Karunungan
+Proverbs 2:1-11~The Lord gives wisdom~El Señor da la sabiduría~Ang Panginoon ang nagbibigay ng karunungan
+James 3:13-18~The wisdom that comes from above~La sabiduría que viene de lo alto~Ang karunungang mula sa itaas
+1 Corinthians 1:18-31~Christ, the wisdom of God~Cristo, sabiduría de Dios~Si Cristo, ang karunungan ng Diyos
+Proverbs 9:7-12~The fear of the Lord is the beginning of wisdom~El temor del Señor es el principio de la sabiduría~Ang takot sa Panginoon ang pasimula ng karunungan
+Temptation and sin|temptation,tempted,sin,struggle,addiction,purity,tentacion,pecado,tukso,kasalanan|Tentación y pecado|Tukso at kasalanan
+1 Corinthians 10:12-14~God provides a way of escape~Dios da la salida~Naglalaan ang Diyos ng paraan ng pagtakas
+Matthew 4:1-11~Jesus is tempted in the wilderness~Jesús es tentado en el desierto~Tinukso si Jesus sa ilang
+James 1:12-18~Desire gives birth to sin~El deseo da a luz al pecado~Ang masamang nasa ang nagsisilang ng kasalanan
+Hebrews 4:14-16~A high priest who was tempted as we are~Un sumo sacerdote que fue tentado como nosotros~Isang dakilang saserdote na tinukso gaya natin
+Romans 7:15-25~I do what I do not want to do~Hago lo que no quiero hacer~Ginagawa ko ang hindi ko gustong gawin
+New beginnings|new beginning,new start,fresh start,second chance,repentance,repent,change,arrepentimiento,nuevo comienzo,pagsisisi,bagong simula|Nuevos comienzos|Bagong simula
+Isaiah 43:16-21~See, I am doing a new thing~He aquí que yo hago algo nuevo~Narito, gumagawa ako ng bagong bagay
+Luke 15:11-32~The lost son comes home~El hijo perdido vuelve a casa~Umuwi ang nawalang anak
+2 Corinthians 5:17-21~The old has gone, the new has come~Lo viejo pasó; todo es hecho nuevo~Lumipas na ang dati; narito, ang lahat ay bago
+Jonah 3~A second chance for Jonah and for Nineveh~Una segunda oportunidad para Jonás y para Nínive~Ikalawang pagkakataon para kay Jonas at sa Nineve
+John 21:15-19~Peter is restored after denying Jesus~Pedro es restaurado después de negar a Jesús~Ibinalik si Pedro matapos niyang ikaila si Jesus
+Generosity and giving|giving,generosity,generous,tithe,tithing,offering,stewardship,ofrenda,diezmo,pagbibigay,ikapu,handog|Generosidad y ofrendas|Pagkabukas-palad at pagbibigay
+2 Corinthians 9:6-15~God loves a cheerful giver~Dios ama al dador alegre~Iniibig ng Diyos ang nagbibigay nang masaya
+Luke 21:1-4~The widow's offering~La ofrenda de la viuda~Ang handog ng balo
+Malachi 3:8-12~Bring the whole tithe into the storehouse~Traigan todos los diezmos al alfolí~Dalhin ang buong ikapu sa kamalig
+Acts 4:32-37~They shared everything they had~Compartían todo lo que tenían~Pinagsasaluhan nila ang lahat ng kanilang ari-arian
+Money and contentment|money,contentment,content,wealth,greed,rich,materialism,dinero,contentamiento,pera,kasiyahan|Dinero y contentamiento|Pera at kasiyahan
+Philippians 4:10-20~I have learned to be content in every situation~He aprendido a contentarme en cualquier situación~Natutunan kong maging kontento sa anumang kalagayan
+Matthew 6:19-24~Treasures in heaven~Tesoros en el cielo~Mga kayamanan sa langit
+1 Timothy 6:6-19~Godliness with contentment is great gain~La piedad con contentamiento es gran ganancia~Malaking pakinabang ang kabanalang may kasiyahan
+Luke 12:13-21~The rich fool~El rico insensato~Ang hangal na mayaman
+Hebrews 13:5-6~I will never leave you nor forsake you~No te dejaré ni te desampararé~Hindi kita iiwan ni pababayaan
+Serving and humility|serve,serving,service,servant,humility,humble,volunteer,servicio,humildad,paglilingkod,kababaang-loob|Servicio y humildad|Paglilingkod at kababaang-loob
+John 13:1-17~Jesus washes the disciples' feet~Jesús lava los pies de sus discípulos~Hinugasan ni Jesus ang mga paa ng kanyang mga alagad
+Philippians 2:1-11~Have the same mind as Christ~Tengan el mismo sentir de Cristo~Taglayin ang kaisipang na kay Cristo
+Mark 10:35-45~The Son of Man came to serve~El Hijo del Hombre vino a servir~Dumating ang Anak ng Tao upang maglingkod
+Matthew 25:31-46~Whatever you did for the least of these~Lo que hicieron por el más pequeño~Anumang ginawa ninyo sa pinakahamak
+The church and unity|church,unity,body of christ,fellowship,community,small group,iglesia,unidad,simbahan,iglesya,pagkakaisa|La iglesia y la unidad|Ang iglesia at pagkakaisa
+1 Corinthians 12:12-27~Many parts, one body~Muchos miembros, un solo cuerpo~Maraming bahagi, iisang katawan
+Acts 2:42-47~The first believers devoted themselves to fellowship~Los primeros creyentes perseveraban en la comunión~Nagpatuloy ang mga unang mananampalataya sa pagsasamahan
+Ephesians 4:1-16~Keep the unity of the Spirit~Guarden la unidad del Espíritu~Ingatan ang pagkakaisa ng Espiritu
+Psalm 133~How good when God's people live together in unity~Cuán bueno es que el pueblo de Dios habite en unidad~Napakabuti kapag ang bayan ng Diyos ay namumuhay nang nagkakaisa
+Hebrews 10:19-25~Do not give up meeting together~No dejen de congregarse~Huwag pabayaan ang pagtitipon
+Mission and sharing faith|mission,missions,evangelism,witness,share the gospel,great commission,outreach,mision,evangelismo,misyon,pagpapatotoo|Misión y compartir la fe|Misyon at pagbabahagi ng pananampalataya
+Matthew 28:16-20~Go and make disciples of all nations~Vayan y hagan discípulos a todas las naciones~Humayo at gawing alagad ang lahat ng bansa
+Acts 1:1-11~You will be my witnesses~Me serán testigos~Kayo'y magiging mga saksi ko
+Acts 8:26-40~Philip and the Ethiopian official~Felipe y el funcionario etíope~Si Felipe at ang opisyal na taga-Etiopia
+1 Peter 3:13-17~Always be ready to give a reason for your hope~Estén siempre listos para dar razón de su esperanza~Laging maging handa na magpaliwanag ng inyong pag-asa
+Romans 10:8-17~How will they hear without someone preaching?~¿Cómo oirán sin haber quién les predique?~Paano sila makaririnig kung walang mangangaral?
+God's faithfulness|faithfulness,faithful,promise,promises,fidelidad,promesas,katapatan,pangako|La fidelidad de Dios|Ang katapatan ng Diyos
+Lamentations 3:19-33~Great is your faithfulness~Grande es tu fidelidad~Dakila ang iyong katapatan
+Deuteronomy 7:6-11~The faithful God who keeps his covenant~El Dios fiel que guarda su pacto~Ang tapat na Diyos na tumutupad sa kanyang tipan
+Joshua 21:43-45~Not one of God's good promises failed~No faltó ni una de las buenas promesas de Dios~Walang isa mang mabuting pangako ng Diyos ang hindi natupad
+Psalm 89:1-8~I will sing of the Lord's love forever~Cantaré para siempre el amor del Señor~Aawitin ko magpakailanman ang pag-ibig ng Panginoon
+Healing|healing,heal,sickness,sick,illness,health,sanidad,sanacion,enfermedad,kagalingan,paggaling,sakit|Sanidad|Kagalingan
+Mark 5:21-43~Jesus heals a woman and raises a girl~Jesús sana a una mujer y resucita a una niña~Pinagaling ni Jesus ang isang babae at binuhay ang isang batang babae
+James 5:13-18~Pray for one another, that you may be healed~Oren unos por otros para que sean sanados~Ipanalangin ang isa't isa upang kayo'y gumaling
+Psalm 103:1-14~He heals all your diseases~Él sana todas tus dolencias~Pinagagaling niya ang lahat mong karamdaman
+Isaiah 53:1-6~By his wounds we are healed~Por sus heridas fuimos sanados~Sa kanyang mga sugat tayo'y pinagaling
+Waiting and patience|waiting,wait,patience,patient,wait on the lord,paciencia,espera,paghihintay,pagtitiis|Espera y paciencia|Paghihintay at pagtitiis
+Isaiah 40:27-31~Those who wait on the Lord renew their strength~Los que esperan en el Señor renovarán sus fuerzas~Ang mga umaasa sa Panginoon ay magkakaroon ng bagong lakas
+Psalm 40:1-5~I waited patiently for the Lord~Pacientemente esperé al Señor~Matiyaga kong hinintay ang Panginoon
+James 5:7-11~Be patient like the farmer waiting for rain~Sean pacientes como el labrador que espera la lluvia~Maging matiyaga gaya ng magsasakang naghihintay ng ulan
+Habakkuk 2:1-4~If it seems slow, wait for it~Aunque tarde, espérala~Kahit tila mabagal, hintayin mo ito
+Strength for the weary|strength,strong,tired,weary,burnout,exhausted,fuerza,cansado,lakas,pagod|Fuerza para el cansado|Lakas para sa napapagod
+Isaiah 40:27-31~They will soar on wings like eagles~Levantarán alas como las águilas~Papailanlang sila na may pakpak gaya ng mga agila
+Psalm 121~My help comes from the Lord~Mi socorro viene del Señor~Ang tulong ko'y mula sa Panginoon
+Matthew 11:25-30~Rest for your souls~Descanso para sus almas~Kapahingahan para sa inyong kaluluwa
+2 Corinthians 12:7-10~When I am weak, then I am strong~Cuando soy débil, entonces soy fuerte~Kapag ako'y mahina, saka ako malakas
+Loneliness|lonely,loneliness,alone,abandoned,rejected,soledad,solo,kalungkutan,nag-iisa|Soledad|Kalungkutan
+Psalm 139:1-18~You know me and you are always with me~Tú me conoces y siempre estás conmigo~Kilala mo ako at lagi kang kasama ko
+Deuteronomy 31:1-8~He will never leave you nor forsake you~Él no te dejará ni te desamparará~Hindi ka niya iiwan ni pababayaan
+Psalm 68:4-6~God sets the lonely in families~Dios hace habitar en familia a los desamparados~Inilalagay ng Diyos ang nag-iisa sa isang pamilya
+Psalm 25:16-21~Turn to me, for I am lonely~Mírame, porque estoy solo~Bumaling ka sa akin, sapagkat ako'y nag-iisa
+Anger and reconciliation|anger,angry,conflict,reconciliation,relationships,quarrel,enojo,ira,reconciliacion,galit,away,pagkakasundo|Enojo y reconciliación|Galit at pagkakasundo
+Ephesians 4:25-32~Be angry and do not sin~Enójense, pero no pequen~Magalit, ngunit huwag magkasala
+Matthew 5:21-26~First be reconciled to your brother~Reconcíliate primero con tu hermano~Makipagkasundo ka muna sa iyong kapatid
+James 1:19-27~Quick to listen, slow to speak, slow to anger~Prontos para oír, tardos para hablar, tardos para airarse~Maging maagap sa pakikinig, mabagal sa pagsasalita at sa pagkagalit
+Matthew 18:15-20~Going to the one who wronged you~Ir a quien te ofendió~Lapitan ang taong nagkasala sa iyo
+Romans 12:17-21~As far as it depends on you, live at peace~En cuanto dependa de ustedes, vivan en paz~Hangga't maaari, mamuhay nang payapa sa lahat
+Worship and praise|worship,praise,adoracion,alabanza,pagsamba,papuri|Adoración y alabanza|Pagsamba at papuri
+Psalm 95~Come, let us bow down and worship~Vengan, adoremos y postrémonos~Halikayo, yumukod tayo at sumamba
+Psalm 150~Let everything that has breath praise the Lord~Todo lo que respira alabe al Señor~Purihin ng lahat ng may hininga ang Panginoon
+John 4:19-26~Worship in spirit and in truth~Adorar en espíritu y en verdad~Sumamba sa espiritu at katotohanan
+Revelation 4~Holy, holy, holy is the Lord God Almighty~Santo, santo, santo es el Señor Dios Todopoderoso~Banal, banal, banal ang Panginoong Diyos na Makapangyarihan
+Isaiah 6:1-8~Isaiah sees the Lord high and lifted up~Isaías ve al Señor alto y sublime~Nakita ni Isaias ang Panginoon na mataas at dakila
+Holiness and obedience|holiness,holy,obedience,obey,obedient,santidad,obediencia,kabanalan,pagsunod|Santidad y obediencia|Kabanalan at pagsunod
+1 Peter 1:13-25~Be holy, for I am holy~Sean santos, porque yo soy santo~Maging banal kayo, sapagkat ako'y banal
+Romans 12:1-2~Do not be conformed to this world~No se conformen a este mundo~Huwag kayong makiayon sa sanlibutang ito
+John 14:15-24~If you love me, keep my commandments~Si me aman, guarden mis mandamientos~Kung iniibig ninyo ako, susundin ninyo ang aking mga utos
+Micah 6:6-8~Do justice, love mercy, walk humbly~Hacer justicia, amar misericordia, andar humildemente~Gumawa ng katarungan, ibigin ang awa, lumakad nang may kababaang-loob
+Justice and the poor|justice,poor,poverty,oppression,injustice,widow,orphan,justicia,pobres,katarungan,mahirap|Justicia y los pobres|Katarungan at ang mga dukha
+Micah 6:6-8~What does the Lord require of you?~¿Qué pide el Señor de ti?~Ano ang hinihingi sa iyo ng Panginoon?
+Isaiah 58:6-12~The fast God chooses: loose the chains of injustice~El ayuno que Dios escoge: desatar las ligaduras de injusticia~Ang pag-aayunong pinili ng Diyos: kalagan ang tanikala ng kawalang-katarungan
+Amos 5:21-24~Let justice roll down like waters~Que corra el juicio como las aguas~Padaluyin ang katarungan gaya ng tubig
+Luke 4:16-21~Good news to the poor~Buenas noticias a los pobres~Mabuting balita sa mga dukha
+James 2:1-13~Show no favouritism~No hagan acepción de personas~Huwag magtangi ng tao
+Leadership|leadership,leader,leaders,elders,liderazgo,lider,pamumuno,pinuno|Liderazgo|Pamumuno
+1 Peter 5:1-5~Shepherd the flock among you~Apacienten la grey que está entre ustedes~Pangalagaan ang kawan na nasa inyo
+Exodus 18:13-27~Jethro teaches Moses to share the load~Jetro enseña a Moisés a compartir la carga~Tinuruan ni Jetro si Moises na hatiin ang pasanin
+Nehemiah 1~Nehemiah prays before he leads~Nehemías ora antes de dirigir~Nanalangin si Nehemias bago mamuno
+Mark 10:35-45~Whoever wants to be great must be your servant~El que quiera ser grande será su servidor~Ang gustong maging dakila ay dapat maging lingkod
+Who Jesus is|jesus,christ,who is jesus,messiah,son of god,jesucristo,cristo,hesus,kristo|Quién es Jesús|Sino si Jesus
+John 1:1-18~In the beginning was the Word~En el principio era el Verbo~Sa simula pa ay naroon na ang Salita
+Colossians 1:15-23~The image of the invisible God~La imagen del Dios invisible~Ang larawan ng Diyos na hindi nakikita
+Matthew 16:13-20~Who do you say I am?~¿Quién dicen que soy yo?~Sino ako ayon sa inyo?
+John 10:7-18~I am the good shepherd~Yo soy el buen pastor~Ako ang mabuting pastol
+Hebrews 1:1-4~God has spoken to us by his Son~Dios nos ha hablado por el Hijo~Nagsalita sa atin ang Diyos sa pamamagitan ng Anak
+Heaven and eternal life|heaven,eternal life,afterlife,second coming,cielo,vida eterna,langit,buhay na walang hanggan|El cielo y la vida eterna|Langit at buhay na walang hanggan
+John 14:1-6~In my Father's house are many rooms~En la casa de mi Padre muchas moradas hay~Sa bahay ng aking Ama ay maraming silid
+Revelation 21:1-7~A new heaven and a new earth~Un cielo nuevo y una tierra nueva~Isang bagong langit at bagong lupa
+1 Corinthians 15:50-58~Death is swallowed up in victory~Sorbida es la muerte en victoria~Nilamon ng tagumpay ang kamatayan
+2 Corinthians 5:1-10~An eternal house in heaven~Una casa eterna en los cielos~Isang walang hanggang tahanan sa langit
+Philippians 3:17-21~Our citizenship is in heaven~Nuestra ciudadanía está en los cielos~Ang ating pagkamamamayan ay nasa langit
+Young people|youth,young people,teens,teenagers,students,jovenes,juventud,kabataan|Jóvenes|Kabataan
+1 Timothy 4:11-16~Don't let anyone look down on you because you are young~Que nadie te menosprecie por ser joven~Huwag hayaang hamakin ka dahil ikaw ay bata
+Psalm 119:9-16~How can a young person stay pure?~¿Con qué limpiará el joven su camino?~Paano mananatiling malinis ang kabataan?
+1 Samuel 17:32-50~David faces Goliath~David enfrenta a Goliat~Hinarap ni David si Goliat
+Ecclesiastes 12:1-7~Remember your Creator in the days of your youth~Acuérdate de tu Creador en los días de tu juventud~Alalahanin ang iyong Maylikha sa panahon ng iyong kabataan
+Daniel 1:8-17~Daniel stands firm in a foreign court~Daniel se mantiene firme en una corte extranjera~Nanindigan si Daniel sa isang banyagang palasyo
+A new year|new year,year,beginnings,goals,ano nuevo,bagong taon|Un nuevo año|Bagong taon
+Isaiah 43:16-21~See, I am doing a new thing~He aquí que yo hago algo nuevo~Narito, gumagawa ako ng bagong bagay
+Philippians 3:12-16~Forgetting what is behind, I press on~Olvidando lo que queda atrás, prosigo~Kinakalimutan ang nasa likuran, nagpapatuloy ako
+Psalm 90~Teach us to number our days~Enséñanos a contar nuestros días~Turuan mo kaming bilangin ang aming mga araw
+Ecclesiastes 3:1-15~A time for everything~Todo tiene su tiempo~May panahon para sa lahat ng bagay
+Lamentations 3:19-26~New every morning~Nuevas cada mañana~Bago tuwing umaga
+Creation|creation,creator,nature,environment,creacion,naturaleza,paglikha,kalikasan|La creación|Ang paglikha
+Genesis 1~In the beginning God created~En el principio creó Dios~Sa simula ay nilikha ng Diyos
+Psalm 19~The heavens declare the glory of God~Los cielos cuentan la gloria de Dios~Ipinahahayag ng kalangitan ang kaluwalhatian ng Diyos
+Psalm 8~What is man that you are mindful of him?~¿Qué es el hombre para que tengas de él memoria?~Ano ang tao upang alalahanin mo siya?
+Job 38:1-18~Where were you when I laid the earth's foundation?~¿Dónde estabas cuando fundé la tierra?~Nasaan ka nang ilatag ko ang pundasyon ng lupa?
+Work|work,job,career,business,workplace,trabajo,empleo,trabaho|El trabajo|Trabaho
+Colossians 3:17-24~Work at it with all your heart, as for the Lord~Háganlo de corazón, como para el Señor~Gawin ito nang buong puso, na parang para sa Panginoon
+Genesis 2:8-15~God gives Adam work in the garden~Dios da a Adán trabajo en el huerto~Binigyan ng Diyos si Adan ng gawain sa halamanan
+Ecclesiastes 2:17-26~Finding enjoyment in our work as a gift of God~Disfrutar del trabajo como un regalo de Dios~Ang pagtamasa sa ating gawain bilang kaloob ng Diyos
+2 Thessalonians 3:6-13~Do not grow weary in doing good~No se cansen de hacer el bien~Huwag kayong mapagod sa paggawa ng mabuti
+Baptism|baptism,baptize,baptized,bautismo,bautizo,binyag,bautismo sa tubig|El bautismo|Ang bautismo
+Matthew 3:13-17~Jesus is baptised~Jesús es bautizado~Bininyagan si Jesus
+Romans 6:1-11~Buried with him in baptism~Sepultados con él en el bautismo~Inilibing kasama niya sa bautismo
+Acts 2:37-41~Repent and be baptised~Arrepiéntanse y bautícense~Magsisi at magpabautismo
+Acts 8:26-40~Here is water; why shouldn't I be baptised?~Aquí hay agua; ¿qué impide que yo sea bautizado?~Narito ang tubig; ano ang hadlang upang ako'y bautismuhan?
+The Lord's Supper|communion,lord's supper,lord supper,eucharist,breaking bread,santa cena,comunion,banal na hapunan|La Santa Cena|Ang Banal na Hapunan
+1 Corinthians 11:23-29~Do this in remembrance of me~Hagan esto en memoria de mí~Gawin ninyo ito sa pag-alala sa akin
+Luke 22:14-23~This is my body given for you~Esto es mi cuerpo que por ustedes es dado~Ito ang aking katawan na ibinigay para sa inyo
+John 6:35-51~I am the bread of life~Yo soy el pan de vida~Ako ang tinapay ng buhay`.trim().split(/\n(?=[^~\n]+\|)/).map(b => { const [h, ...ps] = b.split('\n'), [t, k, es, tl] = h.split('|');
+ return {t, tt:{es, tl}, k:[t, es, tl, ...k.split(',')].map(x => nk(x)), ps:ps.map(l => { const [ref, why, wes, wtl] = l.split('~'); return {ref, why, w:{es:wes, tl:wtl}}; })}; });
+// a topic's title and reasons in the language of the chosen translation
+const tLang = () => { const l = langOf(); return l === 'es' || l === 'tl' ? l : ''; };
+const tTitle = t => (tLang() && t.tt[tLang()]) || t.t, tW = p => (tLang() && p.w?.[tLang()]) || p.why;
+const TF = {on:false, q:'', ai:{}, busy:'', auto:'', sel:'', more:false, nvBusy:false, nvAll:''};
 const tStr = (x, n) => String(x ?? '').replace(/\s+/g, ' ').trim().slice(0, n);
 const TPOP = ['Hope', 'Worry and anxiety', 'Forgiveness', 'Grace', 'Faith and trust', 'Prayer', 'Grief and comfort', 'Family and marriage', 'Christmas', 'Easter and the resurrection', 'Identity in Christ', 'Strength for the weary'];
 function tMatch(q){
@@ -2817,7 +2863,10 @@ function tMatch(q){
   return [sc, t];
  }).filter(x => x[0]).sort((a, b) => b[0] - a[0]).slice(0, 3).map(x => x[1]);
 }
-const tBtn = (p, t) => `<button class="tp" data-tpick="${esc(p.ref)}" data-ttopic="${esc(t)}"><b>${esc(p.ref)}</b>${p.why ? `<small>${esc(p.why)}</small>` : ''}</button>`;
+// a reference written in English ("Philippians 4:4-9"), shown with the book names of the chosen translation
+function tLabel(ref){ const tr = tTr(), x = tr && parseRef(ref, tr); if (!x) return ref;
+ return `${bookName(tr, x.b, x.c === x.c2)} ${x.c}` + (x.v1 === 1 && x.c === x.c2 && x.v2 === tr.books[x.b][1][x.c - 1].length ? '' : `:${x.v1}` + (x.c2 !== x.c ? `–${x.c2}:${x.v2}` : x.v2 !== x.v1 ? `–${x.v2}` : '')); }
+const tBtn = (p, t) => { const w = tW(p); return `<button class="tp" data-tpick="${esc(p.ref)}" data-ttopic="${esc(t)}" data-tlab="${esc(tLabel(p.ref))}"><b>${esc(tLabel(p.ref))}</b>${w ? `<small>${esc(w)}</small>` : ''}</button>`; };
 /* the open topic index (OpenBible.info, CC BY): about 6,000 topics, verses in order of how many people found them helpful */
 let TIX = null, TIXP = null;
 const tWords = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').split(/[^a-z0-9]+/).filter(w => w && !['and', 'the', 'of', 'a', 'an', 'to', 'in', 'for', 'about', 'what', 'does', 'bible', 'say', 'says', 'on', 'my', 'is', 'how', 'god', 'gods'].includes(w))
@@ -2847,9 +2896,11 @@ function tixFind(q){
 }
 // "49.4.6-7" (book counted from 0 = Genesis) → a range in a translation
 function tixRef(code, tr){
- const m = code.match(/^(\d+)\.(\d+)\.(\d+)(?:-(?:(\d+)\.)?(\d+))?$/); if (!m || !tr) return null;
+ const m = code.match(/^(\d+)\.(\d+)(?:\.(\d+)(?:-(?:(\d+)\.)?(\d+))?)?$/); if (!m || !tr) return null;
  const b = tr.canon.indexOf(+m[1]); if (b < 0) return null;
- const chs = tr.books[b][1], c = +m[2], v1 = +m[3], c2 = m[4] ? +m[4] : c, v2 = m[5] ? +m[5] : v1;
+ const chs = tr.books[b][1], c = +m[2];
+ if (!m[3]){ const n = chs[c - 1]?.length; if (!n) return null; return {b, c, v1:1, c2:c, v2:n, label:`${bookName(tr, b, true)} ${c}`, text:chs[c - 1].join(' ')}; }
+ const v1 = +m[3], c2 = m[4] ? +m[4] : c, v2 = m[5] ? +m[5] : v1;
  if (!chs[c - 1]?.[v1 - 1] || !chs[c2 - 1]?.[v2 - 1] || c2 < c || (c2 === c && v2 < v1)) return null;
  const one = c === c2 && v1 === v2;
  return {b, c, v1, c2, v2, label:`${bookName(tr, b, c === c2)} ${c}:${v1}` + (c2 !== c ? `–${c2}:${v2}` : one ? '' : `–${v2}`),
@@ -2868,7 +2919,48 @@ function tConc(q, tr){
  }));
  return res;
 }
-const tRow = (r, topic) => `<button class="tp" data-tset="${r.b}.${r.c}.${r.v1}.${r.c2}.${r.v2}" data-tlab="${esc(r.label)}" data-ttopic="${esc(topic)}"><b>${esc(r.label)}</b><small>${esc(tSnip(r.text))}</small></button>`;
+// a short reference can be widened to the verses around it, so the slides have a passage to read
+function tCtx(r, tr){
+ if (r.c !== r.c2 || r.v2 - r.v1 > 3) return null;
+ const n = tr.books[r.b][1][r.c - 1].length, v1 = Math.max(1, r.v1 - 3), v2 = Math.min(n, r.v2 + 4);
+ return v2 - v1 > r.v2 - r.v1 ? {v1, v2, label:`${bookName(tr, r.b, true)} ${r.c}:${v1}–${v2}`} : null;
+}
+const tRow = (r, topic, tr) => { const x = tr && tCtx(r, tr);
+ return `<div class="tpw"><button class="tp" data-tset="${r.b}.${r.c}.${r.v1}.${r.c2}.${r.v2}" data-tlab="${esc(r.label)}" data-ttopic="${esc(topic)}"><b>${esc(r.label)}</b><small>${esc(tSnip(r.text))}</small></button>`
+  + (x ? `<button class="tctx" data-tset="${r.b}.${r.c}.${x.v1}.${r.c}.${x.v2}" data-tlab="${esc(x.label)}" data-ttopic="${esc(topic)}" title="Use ${esc(x.label)}, the verses around it">+ context<span>${esc(x.label.replace(/^.* /, ''))}</span></button>` : '') + '</div>'; };
+/* Nave's Topical Bible (1896, public domain): about 5,300 subjects with their sub-topics, loaded only when asked for */
+let NV = null, NVP = null;
+function nvLoad(){
+ if (!NVP){ TF.nvBusy = true; NVP = fetch('bible/naves.txt').then(r => { if (!r.ok) throw 0; return r.text(); }).then(t => {
+  NV = []; let cur = null;
+  for (const l of t.split('\n')){
+   if (!l || l[0] === '#') continue;
+   if (l[0] === '@'){ const [n, see] = l.slice(1).split('\t'); cur = {n, w:tWords(n), see:see ? see.split('|') : [], e:[]}; NV.push(cur); }
+   else if (cur){ const [d, refs] = l.slice(1).split('\t'); cur.e.push({d, lv:+l[0], r:(refs || '').split(' ').filter(Boolean)}); }
+  }
+ }).catch(() => { NVP = null; toast("Could not load Nave's Topical Bible. Check your connection and try again."); }).finally(() => { TF.nvBusy = false; if (!wiz.hidden) tRender(); }); }
+ return NVP;
+}
+function nvFind(q){
+ if (!NV) return [];
+ const qw = tWords(q), ph = qw.join(' '); if (!qw.length) return [];
+ return NV.map(t => { const tw = t.w.join(' '); let sc = 0;
+  if (tw === ph) sc = 100; else if (tw.startsWith(ph)) sc = 60 - t.w.length;
+  else { const hit = qw.filter(w => t.w.some(x => x === w || (w.length > 3 && x.startsWith(w)))).length; if (hit === qw.length) sc = 40 - t.w.length * 3; }
+  return [sc + Math.min(8, t.e.length / 4), t]; }).filter(x => x[0] > 8).sort((a, b) => b[0] - a[0]).slice(0, 3).map(x => x[1]);
+}
+const nvCase = s => /[a-z]/.test(s) ? s : s.charAt(0) + s.slice(1).toLowerCase();
+function nvHTML(t, tr){
+ const ents = t.e.filter(e => e.r.length || e.d).slice(0, TF.nvAll === t.n ? 60 : 8);
+ let h = `<div class="nvs"><b>${esc(nvCase(t.n))}</b>`;
+ if (t.see.length) h += `<div class="nvsee">See also ${t.see.slice(0, 6).map(x => `<button class="lnk" data-tq="${esc(nvCase(x).toLowerCase())}">${esc(nvCase(x))}</button>`).join(', ')}</div>`;
+ for (const e of ents){
+  const rows = e.r.map(c => tixRef(c, tr)).filter(Boolean).slice(0, 12);
+  h += `<div class="nve${e.lv ? ' sub' : ''}"><span>${esc(e.d ? nvCase(e.d) : '')}</span>${rows.map(r => `<button class="nvr" data-tset="${r.b}.${r.c}.${r.v1}.${r.c2}.${r.v2}" data-tlab="${esc(r.label)}" data-ttopic="${esc(tCap(nvCase(t.n).toLowerCase()))}" title="${esc(tSnip(r.text))}">${esc(r.label)}</button>`).join('')}</div>`;
+ }
+ if (t.e.length > ents.length) h += `<button class="lnk" data-nvall="${esc(t.n)}">Show all ${t.e.length} sub-topics</button>`;
+ return h + '</div>';
+}
 const tCap = s => s.charAt(0).toUpperCase() + s.slice(1);
 function tRender(){
  const sec = wiz.querySelector('[data-broot]');
@@ -2877,24 +2969,26 @@ function tRender(){
  if (!TF.on) return;
  const q = TF.q.trim(), hits = tMatch(q), ai = TF.ai[nk(q)], tr = tTr();
  let h = '';
- if (!q) h = `<p class="tip">Type any topic or question, like “anxiety”, “raising teenagers” or “life after death”, or start with one of these:</p><div class="chips">${TPOP.map(t => `<button class="chip" data-tq="${esc(t)}">${esc(t)}</button>`).join('')}</div>`;
+ if (!q) h = `<p class="tip">Type any topic or question, like “anxiety”, “raising teenagers” or “life after death”, or start with one of these:</p><div class="chips">${TPOP.map(t => { const x = TOPICS.find(y => y.t === t), l = x ? tTitle(x) : t; return `<button class="chip" data-tq="${esc(l)}">${esc(l)}</button>`; }).join('')}</div>`;
  else {
   const tops = tixFind(q), sel = tops.find(t => t.n === TF.sel) || tops[0];
   if (tops.length){
    const rows = sel.r.map(c => tixRef(c, tr)).filter(Boolean), n = TF.more ? 30 : 8;
    h += `<div class="tt">What the Bible says about ${esc(sel.n)}</div>`;
    if (tops.length > 1) h += `<div class="chips tps">${tops.map(t => `<button class="chip${t === sel ? ' on' : ''}" data-tsel="${esc(t.n)}">${esc(tCap(t.n))}</button>`).join('')}</div>`;
-   h += rows.slice(0, n).map(r => tRow(r, tCap(sel.n))).join('') || '<p class="tip">Loading the verses…</p>';
+   h += rows.slice(0, n).map(r => tRow(r, tCap(sel.n), tr)).join('') || '<p class="tip">Loading the verses…</p>';
    if (rows.length > n) h += `<button class="lnk" data-tmore>Show ${rows.length - n} more</button>`;
   } else if (!TIX) h += '<p class="tip">Loading topics…</p>';
-  h += hits.map(t => `<div class="tt">Message passages · ${esc(t.t)}</div>${t.ps.map(p => tBtn(p, t.t)).join('')}`).join('');
+  h += hits.map(t => `<div class="tt">Message passages · ${esc(tTitle(t))}</div>${t.ps.map(p => tBtn(p, tTitle(t))).join('')}`).join('');
   const conc = tConc(q, tr);
-  if (conc.length) h += `<div class="tt">Verses that say “${esc(q)}”</div>${conc.map(r => tRow(r, tCap(q))).join('')}`;
-  if (Array.isArray(ai) && ai.length) h += `<div class="tt">Suggested by Claude</div>${ai.map(p => tBtn(p, q)).join('')}<p class="tip">Check each passage before you use it.</p>`;
-  else if (ai === 'none') h += '<p class="tip">Claude found no passages it could suggest for this. Try other words.</p>';
-  if (TIX && !tops.length && !hits.length && !conc.length && !ai) h += `<p class="tip">Nothing matches “${esc(q)}”. Try a simpler word, like hope, grief or family${SAMPLE ? ', or ask Claude' : ''}.</p>`;
-  if (SAMPLE && !Array.isArray(ai) && q.length > 1) h += TF.busy === nk(q) ? '<p class="tip">Claude is looking for passages…</p>' : `<button class="btn" data-tai>Ask Claude for passages</button>`;
-  h += `<p class="tip tcred">Verse text: ${esc(tr?.id || 'KJV')}. Topics from the <a href="https://www.openbible.info/topics/" target="_blank" rel="noopener">OpenBible.info</a> Topical Bible (CC BY), ranked by how many people found each verse helpful.</p>`;
+  if (conc.length) h += `<div class="tt">Verses that say “${esc(q)}”</div>${conc.map(r => tRow(r, tCap(q), tr)).join('')}`;
+  if (NV){ const nv = nvFind(q); if (nv.length) h += `<div class="tt">Nave's Topical Bible</div>${nv.map(t => nvHTML(t, tr)).join('')}`; }
+  else h += TF.nvBusy ? `<p class="tip">Loading Nave's Topical Bible…</p>` : `<button class="btn" data-nvload>Also search Nave's Topical Bible</button> `;
+  if (Array.isArray(ai) && ai.length) h += `<div class="tt">Suggested by ${tAI() || "AI"}</div>${ai.map(p => tBtn(p, q)).join('')}<p class="tip">Check each passage before you use it.</p>`;
+  else if (ai === 'none') h += `<p class="tip">${tAI() || "The AI"} found no passages it could suggest for this. Try other words.</p>`;
+  if (TIX && !tops.length && !hits.length && !conc.length && !ai) h += `<p class="tip">Nothing matches “${esc(q)}”. Try a simpler word, like hope, grief or family${tAI() ? ', or ask ' + tAI() : ''}.</p>`;
+  if (tAI() && !Array.isArray(ai) && q.length > 1) h += TF.busy === nk(q) ? `<p class="tip">${tAI()} is looking for passages…</p>` : `<button class="btn" data-tai>Ask ${tAI()} for passages</button>`;
+  h += `<p class="tip tcred">Verse text: ${esc(tr?.id || 'KJV')}. Topics from the <a href="https://www.openbible.info/topics/" target="_blank" rel="noopener">OpenBible.info</a> Topical Bible (CC BY), ranked by how many people found each verse helpful${NV ? ", and from Nave's Topical Bible (1896)" : ''}.</p>`;
  }
  $('#tRes').innerHTML = h;
 }
@@ -2912,12 +3006,15 @@ function tDone(topic){
  const ri = wiz.querySelector('[data-bref]'), tr = curTr(); if (ri && tr) ri.value = refLabel(tr);
  wiz.querySelector('[data-bx="prev"]')?.scrollIntoView?.({block:'nearest'});
 }
+// the AI that can suggest passages: Claude inside Claude, else ChatGPT once the user has saved a key
+const tAI = () => SAMPLE ? 'Claude' : OAI.key ? 'ChatGPT' : '';
 async function tAsk(){
- const q = TF.q.trim().slice(0, 80), key = nk(q); if (!SAMPLE || !q || TF.busy) return;
+ const q = TF.q.trim().slice(0, 80), key = nk(q); if (!tAI() || !q || TF.busy) return;
  TF.busy = key; tRender();
  try {
   const kj = await loadTr('KJV');
-  const v = await SAMPLE.json(`Suggest Bible passages for a ${W.kind === 'study' ? 'Bible study' : 'church message'} on this topic: "${q.replace(/"/g, "'")}".
+  const ask = SAMPLE ? pr => SAMPLE.json(pr) : pr => oaiJSON(pr);
+  const v = await ask(`Suggest Bible passages for a ${W.kind === 'study' ? 'Bible study' : 'church message'} on this topic: "${q.replace(/"/g, "'")}".
 Reply with JSON only: {"passages":[{"ref":"Book chapter:verse-verse","why":"one short line, at most 14 words, on how it speaks to the topic"}]}
 Give 6 passages, each 3 to 30 verses long, from the 66 books of the Protestant Bible, with full English book names (for example "1 Corinthians 13:4-7"). Choose well-known passages that clearly fit; mix the Old and New Testaments where that fits. If the topic is not something the Bible speaks to, return {"passages":[]}.`);
   const seen = new Set(), out = [];
@@ -2930,7 +3027,7 @@ Give 6 passages, each 3 to 30 verses long, from the 66 books of the Protestant B
  } catch(e){
   const c = e && e.code;
   if (['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'].includes(c)){ SAMPLE = null; wOpts(); }
-  if (c !== 'cancelled') toast(c === 'not_granted' ? 'Claude was not allowed, so only the built-in topics are shown.' : 'Claude could not suggest passages this time. Try again in a moment.', 5000);
+  if (c !== 'cancelled') toast(c === 'not_granted' ? 'Claude was not allowed, so only the built-in topics are shown.' : `${tAI() || 'The AI'} could not suggest passages this time. Try again in a moment.`, 5000);
  }
  TF.busy = ''; if (!wiz.hidden) tRender();
 }
@@ -2945,17 +3042,14 @@ let wCtl = null;
 const wiz = $('#wiz');
 function wOpts(){
  const th = ['auto','grace','royal','dawn','parch','olive','dusk','midnight','forest','lagoon','ink','paper'];
- $('#wOpts').innerHTML = `<h4>Kind of presentation</h4>${chipRow('data-wkind', {sermon:'Message', study:'Bible study'}, W.kind)}
+ $('#wOpts').innerHTML = `${serHTML()}<h4>Kind of presentation</h4>${chipRow('data-wkind', {sermon:'Message', study:'Bible study'}, W.kind)}
   <h4>Colours</h4><div class="sw">${th.map(k => k === 'auto' ? `<button class="swb auto${W.theme === k ? ' on' : ''}" data-wtheme="auto">Match the passage</button>`
    : `<button class="swb${W.theme === k ? ' on' : ''}" data-wtheme="${k}" style="background:${THEMES[k].bg};color:${THEMES[k].ink}">${THEMES[k].name}<i style="background:${THEMES[k].ac}"></i></button>`).join('')}</div>
   <h4>Lettering</h4><div class="chips">${Object.entries(STY).map(([k, s]) => `<button class="chip${W.sty === k ? ' on' : ''}" data-wsty="${k}" style="font-family:'${s.h}'">${s.n}</button>`).join('')}</div>
   <label class="ck"><input type="checkbox" data-wnums${W.nums ? ' checked' : ''}> Show verse numbers</label>
   <label class="ck"><input type="checkbox" data-wsq${wSq() ? ' checked' : ''}> Add study questions before the end</label>
   <p class="tip">One question per slide, grouped Observe, Understand, Apply, with a hint for the leader in the notes. It goes before the prayer.</p>
-  ${SAMPLE && passage()?.note ? `<p class="tip">This translation's publisher doesn't allow its text to be sent to an AI, so this draft is built from the passage alone.</p>` : ''}
-  ${SAMPLE ? `<label class="ck"><input type="checkbox" data-wai${W.ai ? ' checked' : ''}> Let Claude write the message: title, big idea, points, questions and prayer</label>
-   <p class="tip">Claude reads the passage and drafts the content. The first time, you'll be asked to allow it; it uses your Claude account.</p>`
-   : `<p class="tip">The draft uses the passage itself: reading slides, a key verse, points taken from the verses, questions and a prayer, all ready for you to edit.</p>`}
+  ${wWriterHTML()}
   ${isSample ? '' : `<h4>Where to put it</h4>${chipRow('data-wmode', {new:'New presentation', append:'Add to this one'}, W.mode)}
   ${W.mode === 'new' ? '<p class="tip">Your current presentation stays in Presentations.</p>' : ''}`}`;
 }
@@ -2975,7 +3069,24 @@ wiz.addEventListener('click', ev => {
  if (d.wclose !== undefined) return closeWiz();
  if (d.wstop !== undefined){ wCtl?.abort(); return; }
  if (d.wgo !== undefined) return wGo();
- if (d.wkind){ W.kind = d.wkind; W.sq = null; } else if (d.wtheme) W.theme = d.wtheme; else if (d.wsty) W.sty = d.wsty; else if (d.wmode) W.mode = d.wmode; else return;
+ if (d.wwriter){ W.writer = d.wwriter; if (d.wwriter === 'claude') W.ai = true; }
+ else if (d.woaisave !== undefined){
+  const k = wiz.querySelector('[data-woaikey]')?.value.trim() || '', m = (wiz.querySelector('[data-woaimodel]')?.value.trim() || 'gpt-4o-mini').slice(0, 40);
+  if (!/^sk-[A-Za-z0-9_\-]{20,200}$/.test(k)){ toast("That doesn't look like an OpenAI key. It starts with sk-."); return; }
+  if (!/^[A-Za-z0-9._:\-]{2,40}$/.test(m)){ toast('Check the model name, for example gpt-4o-mini.'); return; }
+  OAI.key = k; OAI.model = m; try { localStorage.setItem(OAI.store, k); localStorage.setItem(OAI.mstore, m); } catch(e) {}
+ }
+ else if (d.woaiforget !== undefined){ OAI.key = ''; try { localStorage.removeItem(OAI.store); } catch(e) {} }
+ else if (d.wser !== undefined) serUse(d.wser);
+ else if (d.wsernew !== undefined){ W.naming = true; wOpts(); setTimeout(() => wiz.querySelector('[data-wsername]')?.focus(), 30); return; }
+ else if (d.wsercancel !== undefined) W.naming = false;
+ else if (d.wsersave !== undefined){
+  const name = wiz.querySelector('[data-wsername]')?.value.trim().slice(0, 60); if (!name){ toast('Give the series a name.'); return; }
+  const x = {id:uid(), name, theme:W.theme, sty:W.sty, kind:W.kind, nums:W.nums, sq:W.sq};
+  SER = [x, ...SER.filter(y => y.name.toLowerCase() !== name.toLowerCase())].slice(0, 40); serSave(); W.series = x.id; W.naming = false; toast(`Saved the series “${name}”.`);
+ }
+ else if (d.wserdel){ const x = SER.find(y => y.id === d.wserdel); if (!x || !confirm(`Delete the series “${x.name}”? Presentations already made keep their look.`)) return; SER = SER.filter(y => y !== x); serSave(); if (W.series === x.id) W.series = ''; }
+ else if (d.wkind){ W.kind = d.wkind; W.sq = null; W.series = ''; } else if (d.wtheme){ W.theme = d.wtheme; W.series = ''; } else if (d.wsty){ W.sty = d.wsty; W.series = ''; } else if (d.wmode) W.mode = d.wmode; else return;
  wOpts();
 });
 wiz.addEventListener('click', ev => {
@@ -2987,25 +3098,89 @@ wiz.addEventListener('click', ev => {
  else if (d.tset) tSet(d.tset, d.tlab, d.ttopic);
  else if (d.tsel){ TF.sel = d.tsel; TF.more = false; tRender(); }
  else if (d.tmore !== undefined){ TF.more = true; tRender(); }
+ else if (d.nvload !== undefined){ nvLoad(); tRender(); }
+ else if (d.nvall){ TF.nvAll = d.nvall; tRender(); }
  else if (d.tai !== undefined) tAsk();
 });
 let tqT; $('#tQ').addEventListener('input', ev => { TF.q = ev.target.value.slice(0, 80); TF.sel = ''; TF.more = false; clearTimeout(tqT); tqT = setTimeout(tRender, 120); });
-$('#tQ').addEventListener('keydown', ev => { if (ev.key === 'Enter'){ ev.preventDefault(); const f = $('#tRes .tp'); if (f) f.focus(); else if (SAMPLE) tAsk(); } });
-wiz.addEventListener('change', ev => { const d = ev.target.dataset; if (d.wnums !== undefined) W.nums = ev.target.checked; if (d.wai !== undefined) W.ai = ev.target.checked; if (d.wsq !== undefined) W.sq = ev.target.checked; });
+$('#tQ').addEventListener('keydown', ev => { if (ev.key === 'Enter'){ ev.preventDefault(); const f = $('#tRes .tp'); if (f) f.focus(); else if (tAI()) tAsk(); } });
+wiz.addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target.dataset?.wsername !== undefined){ ev.preventDefault(); wiz.querySelector('[data-wsersave]')?.click(); } });
+wiz.addEventListener('change', ev => { const d = ev.target.dataset; if (d.wnums !== undefined || d.wsq !== undefined) W.series = ''; if (d.wnums !== undefined) W.nums = ev.target.checked; if (d.wai !== undefined) W.ai = ev.target.checked; if (d.wsq !== undefined) W.sq = ev.target.checked; });
+/* ---- who writes the message: the passage alone, Claude, ChatGPT with the user's own key, or any AI by copy and paste ---- */
+const OAI = {store:'designslide.openaikey', mstore:'designslide.openaimodel', key:'', model:'gpt-4o-mini'};
+try { OAI.key = localStorage.getItem(OAI.store) || ''; OAI.model = localStorage.getItem(OAI.mstore) || OAI.model; } catch(e) {}
+const WRITERS = () => ({none:'The passage alone', ...(SAMPLE ? {claude:'Claude'} : {}), openai:'ChatGPT (your key)', paste:'Any AI (copy and paste)'});
+const wWriter = () => { const w = W.writer || (SAMPLE && W.ai ? 'claude' : 'none'); return w === 'claude' && !SAMPLE ? 'none' : w; };
+function wWriterHTML(){
+ const w = wWriter(), locked = passage()?.note;
+ let h = `<h4>Who writes the message</h4>${chipRow('data-wwriter', WRITERS(), w)}`;
+ if (locked && w !== 'none') return h + `<p class="tip">This translation's publisher doesn't allow its text to be sent to an AI, so this draft is built from the passage alone. Choose a public-domain translation such as the BSB or KJV to have an AI write it.</p>`;
+ if (w === 'none') h += `<p class="tip">The draft uses the passage itself: reading slides, a key verse, points taken from the verses, questions and a prayer, all ready for you to edit.</p>`;
+ else if (w === 'claude') h += `<p class="tip">Claude reads the passage and drafts the title, big idea, points, questions and prayer. The first time, you'll be asked to allow it; it uses your Claude account.</p>`;
+ else if (w === 'openai') h += OAI.key ? `<p class="tip">ChatGPT drafts the title, big idea, points, questions and prayer, using your OpenAI key (model <b>${esc(OAI.model)}</b>). The passage and your topic go straight from this browser to OpenAI; each draft costs a little from your OpenAI credit. <button class="lnk" data-woaiforget>Change key</button></p>`
+  : `<div class="esvk"><label class="rowl" style="flex-wrap:wrap">Your OpenAI API key <input class="fld" data-woaikey type="password" autocomplete="off" spellcheck="false" placeholder="sk-…"></label>
+   <label class="rowl">Model <input class="fld" data-woaimodel value="${esc(OAI.model)}" maxlength="40" style="width:150px" spellcheck="false"></label>
+   <button class="btn pri" data-woaisave>Save key</button>
+   <p class="tip">Create a key at <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">platform.openai.com</a> (it needs API credit; a ChatGPT subscription alone isn't enough). The key stays in this browser only. No key? Choose “Any AI (copy and paste)”.</p></div>`;
+ else h += `<p class="tip">When you click Create presentation, you get instructions to copy into ChatGPT, Gemini, Copilot or any AI chat. Paste its answer back and the slides are built from it. Nothing is sent from DesignSlide.</p>`;
+ return h;
+}
+async function oaiJSON(prompt, sig){
+ let r;
+ try { r = await fetch('https://api.openai.com/v1/chat/completions', {method:'POST', signal:sig, headers:{'content-type':'application/json', authorization:`Bearer ${OAI.key}`},
+  body:JSON.stringify({model:OAI.model, response_format:{type:'json_object'}, messages:[{role:'system', content:'You help preachers and Bible study leaders prepare slides. Reply with one JSON object only.'}, {role:'user', content:prompt}]})}); }
+ catch(e){ if (e?.name === 'AbortError') throw {code:'cancelled'}; throw {code:'network'}; }
+ if (!r.ok) throw {code: r.status === 401 ? 'bad_key' : r.status === 429 ? 'rate_limited' : r.status === 404 ? 'no_model' : 'failed'};
+ return aiParse((await r.json())?.choices?.[0]?.message?.content || '');
+}
+// the JSON object in an answer, even with a code fence or a sentence around it
+function aiParse(t){
+ t = String(t); const a = t.indexOf('{'), b = t.lastIndexOf('}');
+ if (a < 0 || b <= a) throw {code:'invalid_json'};
+ try { return JSON.parse(t.slice(a, b + 1)); } catch(e) { throw {code:'invalid_json'}; }
+}
+// copy and paste: show the instructions, wait for the answer
+function pasteAI(prompt){
+ return new Promise((res, rej) => {
+  const box = document.createElement('div'); box.className = 'wpaste'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Write it with any AI');
+  box.innerHTML = `<h3>Write it with any AI</h3>
+   <p class="tip"><b>1.</b> Copy these instructions and paste them into ChatGPT, Gemini, Copilot or another AI chat.</p>
+   <textarea class="fld" readonly rows="6" data-pp>${esc(prompt)}</textarea>
+   <div class="wpb"><button class="btn pri" data-pcopy>Copy instructions</button></div>
+   <p class="tip"><b>2.</b> Copy the AI's whole answer and paste it here.</p>
+   <textarea class="fld" rows="6" data-pa placeholder="Paste the answer here. It starts with {"></textarea>
+   <div class="wpb"><span class="tip0" data-perr></span><button class="btn" data-pcancel>Cancel</button><button class="btn pri" data-pbuild>Build slides</button></div>`;
+  wiz.querySelector('.wz').append(box);
+  const done = f => { box.remove(); f(); };
+  box.addEventListener('click', async ev => {
+   const d = ev.target.closest('button')?.dataset; if (!d) return;
+   if (d.pcopy !== undefined){ const ta = box.querySelector('[data-pp]'); try { await navigator.clipboard.writeText(prompt); } catch(e) { ta.select(); document.execCommand?.('copy'); } toast('Copied. Paste it into your AI chat.'); }
+   else if (d.pcancel !== undefined) done(() => rej({code:'cancelled'}));
+   else if (d.pbuild !== undefined){ try { const v = aiParse(box.querySelector('[data-pa]').value); done(() => res(v)); } catch(e) { box.querySelector('[data-perr]').textContent = "That doesn't look like the AI's answer. Copy all of it, including the { and }."; } }
+  });
+  setTimeout(() => box.querySelector('[data-pcopy]')?.focus(), 30);
+ });
+}
 async function wGo(){
  const p = passage();
  if (!p || !p.verses.length){ wStat(B.id === 'PASTE' ? 'Paste the passage text first.' : 'Pick a passage first.'); return; }
- const o = {...W, sq:wSq(), topic:$('#wTopic').value.trim().slice(0, 160)};
- let ai = null;
- if (SAMPLE && W.ai && !p.note){
-  wCtl = new AbortController(); const sig = wCtl.signal;
-  wStat('Claude is reading the passage. This can take up to a minute…', true);
-  try { ai = cleanAI(await SAMPLE.json(aiPrompt(p, o), {signal:sig, onText:({text}) => wStat(`Claude is writing… ${text.length} characters so far`, true)}), p); }
+ const o = {...W, sq:wSq(), topic:$('#wTopic').value.trim().slice(0, 160), seriesName:SER.find(x => x.id === W.series)?.name || ''};
+ let ai = null; const who = p.note ? 'none' : wWriter();
+ if (who === 'openai' && !OAI.key){ wStat('Save your OpenAI key first, or choose another option.'); return; }
+ if (who !== 'none'){
+  wCtl = new AbortController(); const sig = wCtl.signal, nm = who === 'claude' ? 'Claude' : who === 'openai' ? 'ChatGPT' : 'the AI';
+  wStat(who === 'paste' ? 'Waiting for the AI’s answer…' : `${nm} is reading the passage. This can take up to a minute…`, true);
+  try {
+   const pr = aiPrompt(p, o);
+   const raw = who === 'claude' ? await SAMPLE.json(pr, {signal:sig, onText:({text}) => wStat(`Claude is writing… ${text.length} characters so far`, true)})
+    : who === 'openai' ? await oaiJSON(pr, sig) : await pasteAI(pr);
+   ai = cleanAI(raw, p);
+  }
   catch(e){
    const c = e && e.code; wCtl = null;
    if (c === 'cancelled'){ wStat('Stopped. Nothing was changed.'); return; }
    if (['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'].includes(c)){ SAMPLE = null; wOpts(); }
-   const why = c === 'not_granted' ? 'Claude was not allowed' : c === 'rate_limited' ? 'Claude is busy right now' : c === 'session_expired' ? 'you need to sign in to Claude again' : 'Claude could not write it this time';
+   const why = c === 'not_granted' ? 'Claude was not allowed' : c === 'bad_key' ? 'OpenAI did not accept your key' : c === 'no_model' ? `your OpenAI account can't use the model ${OAI.model}` : c === 'network' ? `${nm} could not be reached` : c === 'invalid_json' ? `${nm}'s answer was not in the expected form` : c === 'rate_limited' ? `${nm} is busy right now, or your credit has run out` : c === 'session_expired' ? 'you need to sign in to Claude again' : `${nm} could not write it this time`;
    toast(`The message was drafted from the passage alone, because ${why}.`, 6500);
   }
   wCtl = null;
@@ -3207,8 +3382,9 @@ async function measure(s){
  const m = {}; box.querySelectorAll('.el').forEach(n => m[n.dataset.id] = n.offsetHeight);
  box.remove(); return m;
 }
-async function bgImage(s){
- const t = themeOf(s), W = 1920, H = 1080;
+async function bgImage(s){ return (await bgCanvas(s, 1920, 1080)).toDataURL('image/jpeg', .9); }
+async function bgCanvas(s, W, H){
+ const t = themeOf(s);
  const c = document.createElement('canvas'); c.width = W; c.height = H;
  const g = c.getContext('2d');
  g.fillStyle = t.bg; g.fillRect(0, 0, W, H);
@@ -3228,7 +3404,7 @@ async function bgImage(s){
   g.drawImage(im, -W * .07, -H * .07, W * 1.14, H * 1.14);
   g.filter = 'none';
  }
- return c.toDataURL('image/jpeg', .9);
+ return c;
 }
 // shapes and images drawn to pictures, so corners, filters and odd shapes survive
 async function rasterEl(e, t){
@@ -3319,6 +3495,158 @@ function playerHTML(){
  return `<!DOCTYPE html>\n<html lang="en">\n<head>${head}<script>window.DS_DECK=${json};<\/script>\n</head>\n<body>${BODY0}</body>\n</html>\n`;
 }
 let DL = null, busy = false;
+/* ---- a slide as a picture for social media: its background, and its words laid out again for the shape ---- */
+const GFX = {sq:[1080, 1080, 'Square post'], pt:[1080, 1350, 'Portrait post'], st:[1080, 1920, 'Story'], wd:[1920, 1080, 'Wide']};
+const plainText = e => String(e.text || '').replace(/ /g, ' ');
+function gfxWrap(g, text, maxW){
+ const out = [];
+ for (const para of text.split('\n')){
+  const ws = para.split(/ +/); let line = '';
+  for (const w of ws){ const t = line ? line + ' ' + w : w; if (line && g.measureText(t).width > maxW){ out.push(line); line = w; } else line = t; }
+  out.push(line);
+ }
+ return out;
+}
+async function gfxCanvas(s, fmt){
+ const [W, H] = GFX[fmt] || GFX.sq, t = themeOf(s), c = await bgCanvas(s, W, H), g = c.getContext('2d');
+ const els = s.els.filter(e => e.type === 'text' && plainText(e).trim()).sort((a, b) => a.y - b.y);
+ if (!els.length) return c;
+ const boxW = W * (fmt === 'wd' ? .8 : .84);
+ let k = (fmt === 'wd' ? W / 1600 : W / 1600 * 1.3);
+ const fontOf = (e, px) => `${e.italic ? 'italic ' : ''}${e.weight || 400} ${px}px "${e.font}", sans-serif`;
+ try { await Promise.all(els.map(e => document.fonts.load(fontOf(e, 40)))); } catch(err) {}
+ const lay = () => els.map(e => {
+  const px = Math.max(14, e.size * k), lh = (e.lh || 1.3) * px;
+  g.font = fontOf(e, px); g.letterSpacing = `${(e.ls || 0) * px}px`;
+  let txt = plainText(e); if (e.upper) txt = txt.toUpperCase();
+  if (e.list) txt = txt.split('\n').map(l => '•  ' + l).join('\n');
+  const lines = gfxWrap(g, txt, boxW);
+  return {e, px, lh, lines, h:lines.length * lh};
+ });
+ let L = lay(), total = () => L.reduce((a, x, i) => a + x.h + (i ? x.px * .55 : 0), 0);
+ for (let n = 0; n < 12 && total() > H * .78; n++){ k *= .9; L = lay(); }
+ let y = (H - total()) / 2;
+ for (const [i, x] of L.entries()){
+  if (i) y += x.px * .55;
+  const e = x.e; g.save();
+  g.font = fontOf(e, x.px); g.letterSpacing = `${(e.ls || 0) * x.px}px`; g.globalAlpha = e.op ?? 1;
+  g.fillStyle = hexOf(e.color, t, t.ink); g.textBaseline = 'top';
+  if (e.shadow){ g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = x.px * .35; g.shadowOffsetY = x.px * .06; }
+  const left = e.list || (e.align === 'left' && fmt === 'wd');
+  g.textAlign = left ? 'left' : 'center';
+  const lx = left ? (W - boxW) / 2 : W / 2;
+  for (const l of x.lines){ g.fillText(l, lx, y + (x.lh - x.px) / 2); y += x.lh; }
+  g.restore();
+ }
+ return c;
+}
+let gfxFmt = 'sq';
+async function openGfx(){
+ $('#menu').hidden = true; $('#exp').setAttribute('aria-expanded', 'false'); endEdit(true);
+ let m = $('#gfxm');
+ if (!m){ m = document.createElement('div'); m.id = 'gfxm'; m.className = 'mdl'; document.body.append(m);
+  m.addEventListener('click', ev => { if (ev.target === m) return m.hidden = true; const d = ev.target.closest('button')?.dataset; if (!d) return;
+   if (d.gclose !== undefined) m.hidden = true; else if (d.gfmt){ gfxFmt = d.gfmt; gfxDraw(); } else if (d.gsave !== undefined) gfxSave(); }); }
+ m.innerHTML = `<div class="mdw" role="dialog" aria-modal="true" aria-label="Image for social media"><div class="wzh"><div><h2>Image for social media</h2><p>Slide ${cur + 1}, laid out for the shape you choose. Change the slide first if you want different words.</p></div>
+  <button class="cb" data-gclose aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="gfxb"><div class="gfxp"><canvas id="gfxc"></canvas></div><div><h4>Shape</h4><div class="chips">${Object.entries(GFX).map(([k, v]) => `<button class="chip${k === gfxFmt ? ' on' : ''}" data-gfmt="${k}">${v[2]}<small> ${v[0]}×${v[1]}</small></button>`).join('')}</div>
+  <p class="tip">Square and portrait suit Facebook and Instagram posts, story suits Stories and Status, wide suits YouTube and websites.</p>
+  <button class="btn pri" data-gsave>Download picture</button></div></div></div>`;
+ m.hidden = false; gfxDraw();
+}
+async function gfxDraw(){
+ const c = await gfxCanvas(S0(), gfxFmt), v = $('#gfxc'); if (!v) return;
+ v.width = c.width; v.height = c.height; v.getContext('2d').drawImage(c, 0, 0);
+ $('#gfxm').querySelectorAll('[data-gfmt]').forEach(b => b.classList.toggle('on', b.dataset.gfmt === gfxFmt));
+}
+async function gfxSave(){
+ if (!DL || busy) return; busy = true;
+ try {
+  const c = await gfxCanvas(S0(), gfxFmt), blob = await new Promise(res => c.toBlob(res, 'image/png'));
+  const name = fileName('png').replace(/\.png$/, `-slide${cur + 1}-${GFX[gfxFmt][2].toLowerCase().replace(/ /g, '-')}.png`);
+  if (!DL.local) toast('Ready. Confirm the download to save it.');
+  await DL.save({filename:name, data:blob}); toast('Saved ' + name);
+ } catch(e) { toast(e?.code === 'declined' ? 'Download cancelled.' : 'Could not save the picture. Please try again.', 5000); }
+ finally { busy = false; }
+}
+/* ---- a handout: the words of the presentation on paper, with blanks for the emphasised words if wanted ---- */
+const HO = {blanks:true, scripture:false, notes:false, lines:true};
+const isScripture = s => s.els.some(e => e.type === 'text' && /[⁰¹²³⁴⁵⁶⁷⁸⁹]/.test(e.text || ''));
+function handoutHTML(){
+ const ans = [], sec = [];
+ const txt = (e, blank) => {
+  let t = plainText(e).replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, m => HO.scripture ? `<sup>${supDigits(m)}</sup>` : ''); if (e.upper) t = t.toUpperCase();
+  let h = esc(t);
+  if (blank) for (const mk of e.marks || []){ const w = String(mk.t || ''); if (!w) continue; const ew = esc(e.upper ? w.toUpperCase() : w), i = h.indexOf(ew);
+   if (i >= 0){ ans.push(w); h = h.slice(0, i) + `<span class="bl">${ans.length}</span>` + h.slice(i + ew.length); } }
+  return h.replace(/&lt;(\/?)sup&gt;/gi, '<$1sup>').replace(/\n/g, '<br>');
+ };
+ const sl = deck.slides, first = sl[0], fe = first.els.filter(e => e.type === 'text' && plainText(e).trim()).sort((a, b) => a.y - b.y);
+ const big = fe.reduce((a, e) => !a || e.size > a.size ? e : a, null);
+ let head = `<h1>${big ? esc(plainText(big)) : esc(deck.name || 'Handout')}</h1>` + fe.filter(e => e !== big).map(e => `<p class="sub">${esc(plainText(e))}</p>`).join('');
+ sl.slice(1).forEach(s => {
+  if (!HO.scripture && isScripture(s)) return;
+  const es = s.els.filter(e => e.type === 'text' && (plainText(e).trim().length > 1 || /^\d$/.test(plainText(e).trim()))).sort((a, b) => a.y - b.y); if (!es.length) return;
+  const nums = es.filter(e => /^\d{1,2}$/.test(plainText(e).trim()));
+  // a slide of short words only (a reading title card, a closing line) adds nothing on paper
+  if (!nums.length && es.every(e => plainText(e).trim().length < 40 && !plainText(e).includes('?'))) return;
+  // a numbered diagram (the study questions overview) keeps only its title
+  if (nums.length > 1){ const t = es.filter(e => !nums.includes(e)).reduce((a, e) => !a || e.size > a.size ? e : a, null); if (t) sec.push(`<section><h2>${esc(plainText(t))}</h2></section>`); return; }
+  const num = nums[0], rest = es.filter(e => e !== num);
+  const labs = rest.filter(e => e.size <= 26 && e.upper), body = rest.filter(e => !labs.includes(e));
+  const hd = body.reduce((a, e) => !a || e.size > a.size ? e : a, null);
+  let h = labs.map(e => `<p class="k">${esc(plainText(e))}</p>`).join('');
+  if (hd) h += hd.italic && !num ? `<blockquote>${txt(hd, HO.blanks)}</blockquote>` : `<h2>${num ? plainText(num).trim() + '. ' : ''}${txt(hd, HO.blanks)}</h2>`;
+  h += body.filter(e => e !== hd).map(e => e.list ? `<ul>${plainText(e).split('\n').filter(Boolean).map(l => `<li>${esc(l)}</li>`).join('')}</ul>` : `<p>${txt(e, HO.blanks)}</p>`).join('');
+  if (HO.notes && s.notes) h += `<p class="nt">${esc(s.notes).replace(/\n/g, '<br>')}</p>`;
+  sec.push(`<section>${h}</section>`);
+ });
+ return `<article class="ho">${head}${sec.join('')}${HO.lines ? '<h3>Notes</h3><div class="lns">' + '<i></i>'.repeat(8) + '</div>' : ''}
+  ${ans.length ? `<p class="ak"><b>Answers:</b> ${ans.map((a, i) => `${i + 1}. ${esc(a)}`).join(' · ')}</p>` : ''}</article>`;
+}
+function openHandout(){
+ $('#menu').hidden = true; $('#exp').setAttribute('aria-expanded', 'false'); endEdit(true);
+ let m = $('#hom');
+ if (!m){ m = document.createElement('div'); m.id = 'hom'; m.className = 'mdl'; document.body.append(m);
+  m.addEventListener('click', ev => { if (ev.target === m) return m.hidden = true; const d = ev.target.closest('button')?.dataset; if (!d) return;
+   if (d.hclose !== undefined) m.hidden = true; else if (d.hprint !== undefined) hoPrint(); else if (d.hsave !== undefined) hoSave(); });
+  m.addEventListener('change', ev => { const k = ev.target.dataset.ho; if (k){ HO[k] = ev.target.checked; m.querySelector('.hopv').innerHTML = handoutHTML(); } }); }
+ const ck = (k, l) => `<label class="ck"><input type="checkbox" data-ho="${k}"${HO[k] ? ' checked' : ''}> ${l}</label>`;
+ m.innerHTML = `<div class="mdw" role="dialog" aria-modal="true" aria-label="Handout"><div class="wzh"><div><h2>Handout</h2><p>The words of this presentation on paper, for the congregation or a small group.</p></div>
+  <button class="cb" data-hclose aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="gfxb"><div class="hopv">${handoutHTML()}</div><div>
+  ${ck('blanks', 'Blanks for the emphasised words (circled, underlined or highlighted), with the answers at the end')}
+  ${ck('scripture', 'Include the Bible text')}${ck('notes', 'Include speaker notes (a leader copy)')}${ck('lines', 'Lines for notes')}
+  <p class="tip">“Print or save as PDF” opens the print window; choose “Save as PDF” there for a file.</p>
+  <button class="btn pri" data-hprint>Print or save as PDF</button> <button class="btn" data-hsave>Download handout (.html)</button></div></div></div>`;
+ m.hidden = false;
+}
+function hoPrint(){
+ let p = $('#hoprint'); if (!p){ p = document.createElement('div'); p.id = 'hoprint'; document.body.append(p); }
+ p.innerHTML = handoutHTML(); document.body.classList.add('hoprinting');
+ const done = () => { document.body.classList.remove('hoprinting'); window.removeEventListener('afterprint', done); };
+ window.addEventListener('afterprint', done);
+ try { window.print(); } catch(e) { done(); toast('Printing is not available here. Download the handout and print it from your browser.', 6000); }
+}
+async function hoSave(){
+ if (!DL || busy) return; busy = true;
+ try {
+  const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>${esc(deck.name || 'Handout')}</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>${HOCSS}body{margin:0;padding:24px;background:#fff}</style></head><body>${handoutHTML()}</body></html>`;
+  const name = fileName('html').replace(/\.html$/, '-handout.html');
+  if (!DL.local) toast('Ready. Confirm the download to save it.');
+  await DL.save({filename:name, data:new Blob([html], {type:'text/html'})}); toast('Saved ' + name);
+ } catch(e) { toast(e?.code === 'declined' ? 'Download cancelled.' : 'Could not save the handout. Please try again.', 5000); }
+ finally { busy = false; }
+}
+const HOCSS = `.ho{font:15px/1.55 Georgia,'Times New Roman',serif;color:#1a1a1a;max-width:720px;margin:0 auto}
+.ho h1{font:700 28px/1.2 Inter,Arial,sans-serif;margin:0 0 4px}.ho .sub{margin:0;color:#555;font:14px Inter,Arial,sans-serif}
+.ho section{margin:18px 0 0;break-inside:avoid}.ho .k{font:700 11px Inter,Arial,sans-serif;letter-spacing:.12em;color:#777;margin:0 0 2px;text-transform:uppercase}
+.ho blockquote{margin:2px 0 6px;font-style:italic;font-size:16px;border-left:3px solid #c9a227;padding-left:12px}
+.ho h2{font:700 18px/1.3 Inter,Arial,sans-serif;margin:0 0 4px}.ho p{margin:0 0 6px}.ho ul{margin:4px 0 6px;padding-left:20px}
+.ho sup{font-size:9px;color:#888;margin-right:2px}.ho .nt{font-size:13px;color:#555;border-left:3px solid #ddd;padding-left:10px}
+.ho .bl{display:inline-block;min-width:110px;border-bottom:1.5px solid #333;color:#999;font:10px Inter,Arial,sans-serif;text-align:left;vertical-align:baseline;line-height:1}
+.ho h3{font:700 14px Inter,Arial,sans-serif;margin:26px 0 8px}.ho .lns i{display:block;height:28px;border-bottom:1px solid #ccc}
+.ho .ak{margin-top:22px;font:12px Inter,Arial,sans-serif;color:#666;transform:rotate(180deg);text-align:right}`;
 async function exportAs(kind){
  $('#menu').hidden = true; $('#exp').setAttribute('aria-expanded', 'false');
  if (!DL || busy) return;
@@ -3337,6 +3665,9 @@ async function exportAs(kind){
 $('#exp').onclick = () => { const m = $('#menu'); m.hidden = !m.hidden; $('#exp').setAttribute('aria-expanded', String(!m.hidden)); };
 $('#xPptx').onclick = () => exportAs('pptx');
 $('#xHtml').onclick = () => exportAs('html');
+$('#xGfx').onclick = openGfx;
+$('#xHand').onclick = openHandout;
+document.head.insertAdjacentHTML('beforeend', `<style>${HOCSS}</style>`);
 const LOCAL_DL = {local:true, save: async ({filename, data}) => {
  const blob = data instanceof Blob ? data : new Blob([data], {type:'text/html'});
  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename; document.body.append(a); a.click();

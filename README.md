@@ -15,11 +15,21 @@ Bible Study Presentation Maker: preaching and Bible study slides with animated t
      verses ranked by how many people found them helpful, each with its text in your translation.
    - **Message passages**: longer, hand-picked passages for about 50 common message topics, each with a line on why it fits.
    - **Verses that say it**: verses that contain your words.
-   - With Claude, **Ask Claude for passages**: only your topic is sent, never Bible text.
+   - **Nave's Topical Bible**, on request: the classic 1896 index of about 5,300 subjects, strong on people, places
+     and doctrine, with its sub-topics and references.
+   - With Claude, or with your ChatGPT key, **Ask for passages**: only your topic is sent, never Bible text.
 
-   English, Spanish and Tagalog words work. Picking one fills in the passage and the topic; widen a single verse with
-   the From and To boxes.
+   English, Spanish and Tagalog words work, and with a Spanish or Tagalog translation the hand-picked topics and their
+   reasons are shown in that language. Picking one fills in the passage and the topic. A single verse has a
+   **+ context** button that takes the verses around it instead, so the slides have a passage to read.
 4. Add a topic if you like, pick Message or Bible study, colours and lettering, then **Create presentation**.
+   Preaching a series? **Save these choices as a series**: next week, pick the series and every choice comes back,
+   and the title slide shows the series name.
+
+   **Who writes the message**: the passage alone (no AI), **Claude** (inside Claude), **ChatGPT** with your own OpenAI
+   API key (kept in your browser; requests go straight from your browser to OpenAI), or **any AI by copy and paste**:
+   DesignSlide shows instructions to paste into ChatGPT, Gemini, Copilot or another chat, and builds the slides from the
+   answer you paste back. ESV, NIV and NLT text is never offered to any AI; with those, the draft is built from the passage alone.
    The draft has a title, the reading, the scripture split across slides, a key verse, background, points,
    reflection or discussion questions (up to three), a prayer and a closing slide. Each slide gets a
    Bible-themed parallax background (sunrise, cross, dove, harvest, starry night, sea, fire, path,
@@ -31,7 +41,12 @@ Bible Study Presentation Maker: preaching and Bible study slides with animated t
    general questions in English, Spanish or Tagalog; with Claude the questions are written for the passage and name their verses.
 5. Edit anything: drag, resize and rotate text, shapes and your own photos; change fonts, colours,
    animations and transitions; add verses from the **Scripture** tab.
-6. Present full screen with speaker notes, or **Export** to PowerPoint (.pptx) or a single .html file that plays anywhere.
+6. Present full screen with speaker notes, or **Export**:
+   - **PowerPoint (.pptx)**, or a single **.html** file that plays anywhere.
+   - **Image for social media**: the current slide as a square (1080×1080) or portrait (1080×1350) post, a story
+     (1080×1920) or a wide picture (1920×1080), with its background and words laid out for that shape.
+   - **Handout**: the points and questions on paper, to print or save as a PDF. It can turn the emphasised words into
+     numbered fill-in blanks (answers upside down at the end), include the Bible text, and include speaker notes for a leader copy.
 
 When it runs inside Claude, it can also ask Claude to write the message itself: title, big idea, points with speaker
 notes, questions and a prayer. On its own, the draft is built from the passage text.
@@ -127,6 +142,9 @@ Lora for scripture, Inter for the interface. A matching **Bold Grace** slide the
 - **Topics.** Find by topic uses the [OpenBible.info](https://www.openbible.info/topics/) Topical Bible (CC BY), via the
   XML copy in [ozf1r/qsearch](https://github.com/ozf1r/qsearch), stored as `bible/topics.txt`: about 6,000 topics, each
   with verses in the order people voted them most helpful. It holds references only, no Bible text.
+- **Nave's Topical Bible** by Orville J. Nave (1896) is in the public domain; the text comes from
+  [elcafe7/naves-cli](https://github.com/elcafe7/naves-cli) and is stored as `bible/naves.txt` (references only).
+- **ChatGPT** drafting uses the [OpenAI API](https://platform.openai.com) with your own key.
 - **Photos** are found through [Openverse](https://openverse.org). Each photo's creator and licence go in the slide's speaker
   notes, and CC BY photos get a credit line on the slide.
 - **Fonts.** Inter, Syne, Montserrat, Poppins, Outfit, Space Grotesk, Playfair Display, DM Serif Display, Fraunces, Lora,

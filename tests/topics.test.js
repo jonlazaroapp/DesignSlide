@@ -33,7 +33,7 @@ test('searching a topic suggests passages; picking one fills the passage and the
   assert.equal(await p.locator('#wiz [data-bref]').isVisible(), false, 'the reference box steps aside');
   assert.ok(await p.locator('#tRes [data-tq]').count() >= 6, 'popular topics to start from');
   await p.fill('#tQ', 'worried'); await p.waitForTimeout(300);
-  assert.match(await p.locator('#tRes').innerText(), /Worry and anxiety[\s\S]*Philippians 4:4-9/i);
+  assert.match(await p.locator('#tRes').innerText(), /Worry and anxiety[\s\S]*Philippians 4:4–9/i);
   await p.fill('#tQ', 'perdón'); await p.waitForTimeout(300);
   assert.match(await p.locator('#tRes').innerText(), /Forgiveness/i, 'Spanish words find topics too');
   await p.fill('#tQ', 'grief'); await p.waitForTimeout(300);
@@ -78,8 +78,31 @@ test('the open topic index: any topic, ranked verses with their text, and words 
   await p.selectOption('#wiz [data-btr]', 'RV1909'); await p.waitForTimeout(800);
   await p.click('#wiz [data-tmode="topic"]'); await p.waitForTimeout(300);
   assert.match(await p.locator('#tRes [data-tset]').first().innerText(), /^Filipenses 4:6–7/);
-  await p.locator('#tRes [data-tset]').nth(1).click();
+  await p.locator('#tRes .tp[data-tset]').nth(1).click();
   assert.match(await p.locator('#wiz [data-bref]').inputValue(), /^1 Pedro 5:7/);
+  assert.deepEqual(errs, []);
+  await c.close();
+});
+
+test('a single verse can be widened, Nave\'s Topical Bible on request, and Spanish titles and reasons', async () => {
+  const c = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const errs = []; const p = await c.newPage(); watchErrors(p, errs);
+  await p.goto(srv.url); await wizardReady(p);
+  await p.click('#wiz [data-tmode="topic"]'); await p.fill('#tQ', 'hope'); await p.waitForSelector('#tRes .tctx');
+  const ctx = p.locator('#tRes .tctx').first();
+  assert.match(await ctx.innerText(), /context\s*15:10–17/);
+  await ctx.click();
+  assert.equal(await p.locator('#wiz [data-bref]').inputValue(), 'Romans 15:10–17', 'Romans 15:13 with the verses around it');
+  await p.click('#wiz [data-tmode="topic"]'); await p.fill('#tQ', 'prayer'); await p.waitForTimeout(300);
+  await p.click('#tRes [data-nvload]'); await p.waitForSelector('#tRes .nvs', { timeout: 20000 });
+  const nv = await p.locator('#tRes .nvs').first().innerText();
+  assert.match(nv, /^Prayer/); assert.match(nv, /Without ceasing\s*1 Thessalonians 5:17/);
+  await p.locator('#tRes .nvs [data-tset]').first().click();
+  assert.equal(await p.locator('#wTopic').inputValue(), 'Prayer');
+  await p.selectOption('#wiz [data-btr]', 'RV1909'); await p.waitForTimeout(800);
+  await p.click('#wiz [data-tmode="topic"]'); await p.fill('#tQ', 'perdón'); await p.waitForTimeout(400);
+  const t = await p.locator('#tRes').innerText();
+  assert.match(t, /Message passages · Perdón[\s\S]*Mateo 18:21–35\s*Perdonen como han sido perdonados/i);
   assert.deepEqual(errs, []);
   await c.close();
 });
