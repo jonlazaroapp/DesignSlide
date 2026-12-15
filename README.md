@@ -266,6 +266,20 @@ easy to read; on the **Background** tab, **Darken** and **Soften** (a blur) adju
 line on the slide, and every photo's source goes in the speaker notes. Photos are saved inside the deck, so exports work
 offline. The search needs an internet connection and is hidden when the app runs inside Claude.
 
+## Edit a photo
+
+Select a picture on a slide and click **Edit photo** (or double-click it). The editor opens in the **Uploads** panel:
+
+- **Adjust**: brightness, contrast, saturation, warmth, vignette and blur, each with its own reset.
+- **Filters**: 14 looks with a strength slider. The look is applied on top of your adjustments.
+- **Crop**: drag the box or its corners, or pick a shape (free, original, square, 16:9, 4:5, 9:16), then flip if needed.
+  The original is kept, so **Reset** brings the whole photo back.
+- **Remove background**: photos of people use a small model that runs on your computer; nothing is uploaded. It
+  downloads once on first use, so that first time needs an internet connection. Photos on a plain backdrop are cut out
+  by colour and work offline. **Restore background** undoes it.
+
+Edits show on the slide straight away, and PowerPoint gets the photo as you see it.
+
 ## Emphasis marks
 
 Select a text box, click **Emphasis** in the toolbar, and pick a style for the words that matter: highlighter, circle,

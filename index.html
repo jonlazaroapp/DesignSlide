@@ -286,6 +286,22 @@ input[type=color]{width:44px;height:36px;border:1px solid var(--line);border-rad
 @keyframes aFade{from{opacity:0}}
 .cdat{width:300px}.cdr{display:grid;grid-template-columns:1fr 84px 26px;gap:6px;margin:0 0 6px}.cdr .fld{padding:6px 8px;font-size:13px;min-width:0}
 .cdat .x{border:0;background:none;color:var(--mute);font-size:18px;cursor:pointer}.cdat .cb{margin-top:2px}
+.imw,.frin{position:relative}.pov{position:absolute;inset:0;pointer-events:none}
+.pe .peh{display:flex;align-items:center;gap:10px;margin:0 0 10px}.pe .peh b{font-size:15px}
+.pev{display:grid;place-items:center;background:repeating-conic-gradient(#2a2a44 0 25%,#1d1d33 0 50%) 0 0/16px 16px;border-radius:12px;overflow:hidden;margin:0 0 10px;max-height:220px}
+.pft{position:relative;display:block;overflow:hidden;line-height:0}.pev .pft img{max-width:100%;max-height:220px;display:block}
+.pet{margin:0 0 12px;flex-wrap:nowrap}.pet .chip{padding:6px 10px;font-size:13px}.pes{display:block;margin:0 0 12px;font-size:13px;color:var(--mute)}.pes span{display:flex;justify-content:space-between;margin:0 0 4px}.pes output{color:var(--ink)}.pes input{width:100%}
+.pfl{gap:8px;margin:0 0 12px}.pfb{display:flex;flex-direction:column;gap:4px;align-items:stretch;background:none;border:0;padding:0;color:var(--mute);font-size:12px;cursor:pointer;text-align:center}
+.pfb .pft{border-radius:8px;border:2px solid transparent;aspect-ratio:1}.pfb .pft img{width:100%;height:100%;object-fit:cover}.pfb.on{color:var(--ink)}.pfb.on .pft{border-color:var(--ac,#f0c252)}
+.crst{position:relative;margin:8px 8px 14px;user-select:none;touch-action:none;line-height:0}.crdim{position:absolute;inset:0;overflow:hidden;pointer-events:none}.crhole{position:absolute;box-shadow:0 0 0 9999px rgb(0 0 0/.6)}.crst img{width:100%;display:block}
+.crbox{position:absolute;outline:2px solid #fff;cursor:move;background:linear-gradient(#fff6,#fff6) 33.3% 0/1px 100% no-repeat,linear-gradient(#fff6,#fff6) 66.6% 0/1px 100% no-repeat,linear-gradient(#fff6,#fff6) 0 33.3%/100% 1px no-repeat,linear-gradient(#fff6,#fff6) 0 66.6%/100% 1px no-repeat}
+.crbox i{position:absolute;width:16px;height:16px;background:#fff;border-radius:50%;box-shadow:0 1px 4px #0008;margin:-8px 0 0 -8px}
+.crh-nw{left:0;top:0;cursor:nwse-resize}.crh-n{left:50%;top:0;cursor:ns-resize}.crh-ne{left:100%;top:0;cursor:nesw-resize}.crh-e{left:100%;top:50%;cursor:ew-resize}
+.crh-se{left:100%;top:100%;cursor:nwse-resize}.crh-s{left:50%;top:100%;cursor:ns-resize}.crh-sw{left:0;top:100%;cursor:nesw-resize}.crh-w{left:0;top:50%;cursor:ew-resize}
+.row2{display:flex;gap:8px;margin:8px 0}.row2 .btn{flex:1}
+.pebg{background:repeating-conic-gradient(#2a2a44 0 25%,#1d1d33 0 50%) 0 0/16px 16px;border-radius:12px;padding:8px;margin:0 0 10px;display:grid;place-items:center}.pebg img{max-width:100%;max-height:200px}
+.pebusy{display:flex;align-items:center;gap:8px}.spin{width:16px;height:16px;border:2px solid var(--line);border-top-color:var(--ac,#f0c252);border-radius:50%;animation:spin .8s linear infinite;flex:none}
+.pedit{margin:6px 0}
 /* element animations */
 .anim .an{opacity:0}
 .anim.play .an{animation:var(--k) .95s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i) * 130ms + var(--t0,200ms))}
@@ -1188,9 +1204,9 @@ function elHTML(e, i, mode){
   inner = S0.box ? `<div class="shp" style="background:${fill};border:${noB ? 0 : `${e.sw / 16}cqw solid ${stroke}`};border-radius:${S0.round ? '50%' : e.r / 16 + 'cqw'}"></div>`
    : shapeSVG(S0, fill, stroke, noB ? 0 : `${e.sw / 16}cqw`, `${Math.max(e.sw, 2) / 16}cqw`);
  } else {
-  const src = srcOf(e.src), F0 = FRAMES[e.frame] || FRAMES.none, mask = F0.d ? `;-webkit-mask:${maskURL(e.frame)} 0 0/100% 100% no-repeat;mask:${maskURL(e.frame)} 0 0/100% 100% no-repeat` : '';
-  const ims = `object-position:${e.fx}% ${e.fy}%;transform-origin:${e.fx}% ${e.fy}%;filter:${FILTERS[e.filter]};transform:scale(${e.zm})${e.flip ? ' scaleX(-1)' : ''}`;
-  const ph = src ? `<img src="${src}" alt="" draggable="false" style="${ims}">` : `<div class="miss"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 15l5-5 4 4 3-3 4 4M15.5 8.5h.01"/></svg></div>`;
+  const src = srcOf(e.src), PL0 = photoLook(e), F0 = FRAMES[e.frame] || FRAMES.none, mask = F0.d ? `;-webkit-mask:${maskURL(e.frame)} 0 0/100% 100% no-repeat;mask:${maskURL(e.frame)} 0 0/100% 100% no-repeat` : '';
+  const ims = `object-position:${e.fx}% ${e.fy}%;transform-origin:${e.fx}% ${e.fy}%;filter:${photoFilter(PL0, '0.012cqw')};transform:scale(${e.zm})${e.flip ? ' scaleX(-1)' : ''}`;
+  const ph = src ? `<img src="${src}" alt="" draggable="false" style="${ims}">${photoOver(PL0)}` : `<div class="miss"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 15l5-5 4 4 3-3 4 4M15.5 8.5h.01"/></svg></div>`;
   inner = `<div class="imw${F0.kind ? ' fr-' + F0.kind : ''}" style="border-radius:${F0.d || F0.kind ? 0 : e.r / 16}cqw${mask}${e.shadow && !F0.d ? ';box-shadow:0 2cqh 5cqh -1cqh rgb(0 0 0/.5)' : ''}">${F0.kind ? `<div class="frin">${ph}</div>` : ph}</div>`;
   if (e.shadow && F0.d) inner = `<div class="frsh">${inner}</div>`;
  }
@@ -1225,8 +1241,9 @@ function cleanEl(e){
  else if (e.type === 'shape') Object.assign(o, {shape: has(SHAPES, e.shape) ? e.shape : 'rect', fill:cc(e.fill, 'ac'), stroke:cc(e.stroke, 'none'), sw:num(e.sw, 0, 0, 200), r:num(e.r, 0, 0, 2000)});
  else if (e.type === 'chart') Object.assign(o, {kind: has(CHARTS, e.kind) ? e.kind : 'col', pal: e.pal === 'multi' ? 'multi' : cc(e.pal, 'multi'), tc:cc(e.tc, 'ink'), vals: e.vals !== false,
   data:(Array.isArray(e.data) ? e.data : []).filter(d => d && typeof d === 'object').slice(0, 12).map(d => ({l:String(d.l ?? '').slice(0, 40), v:num(d.v, 0, -1e9, 1e9)}))});
- else Object.assign(o, {src: IDRE.test(e.src || '') ? e.src : '', r:num(e.r, 0, 0, 2000), filter: has(FILTERS, e.filter) ? e.filter : 'none', flip:!!e.flip, shadow:!!e.shadow,
-  frame: has(FRAMES, e.frame) ? e.frame : 'none', fx:num(e.fx, 50, 0, 100), fy:num(e.fy, 50, 0, 100), zm:num(e.zm, 1, 1, 4)});
+ else Object.assign(o, {src: IDRE.test(e.src || '') ? e.src : '', r:num(e.r, 0, 0, 2000), filter: has(PFX, e.filter) ? e.filter : 'none', fi:num(e.fi, 100, 0, 100), flip:!!e.flip, shadow:!!e.shadow, orig: IDRE.test(e.orig || '') ? e.orig : '',
+  adj:Object.fromEntries(Object.entries(ADJ).map(([k, [, lo, hi]]) => [k, num(e.adj?.[k], 0, lo, hi)]).filter(([, v]) => v)),
+  frame: has(FRAMES, e.frame) ? e.frame : 'none', fx:num(e.fx, 50, 0, 100), fy:num(e.fy, 50, 0, 100), zm:num(e.zm, 1, 1, 5)});
  if (o.type === 'chart' && !o.data.length) o.data = [{l:'A', v:1}];
  if (o.anim === 'letters' && o.type !== 'text') o.anim = 'rise';
  return o;
@@ -1716,10 +1733,14 @@ function renderDrawer(){
    <h4>Photo grids</h4><div class="g4">${Object.entries(GRIDS).map(([k, g]) => `<button class="shb grb" data-grid="${k}" data-elq="${esc(trUI(g.n).toLowerCase())} grid collage" title="${trUI(g.n)}" aria-label="${trUI(g.n)}"><svg viewBox="0 0 1600 900" aria-hidden="true">${g.b.map(([x, y, w, hh]) => `<rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="30"/>`).join('')}</svg></button>`).join('')}</div>
    <h4>Charts</h4><div class="g2 chs" style="${tv}">${Object.entries(CHARTS).map(([k, n]) => `<button class="chb" data-chart="${k}" data-elq="${esc(trUI(n).toLowerCase())} ${n.toLowerCase()} chart graph"><svg viewBox="0 0 400 260" aria-hidden="true">${chartSVG(cleanEl({type:'chart', kind:k, w:400, h:260, pal: k === 'line' || k === 'area' || k === 'prog' ? 'ac' : 'multi', vals:false, data:CSAMPLE[k].map(([l, v]) => ({l, v}))}), {...t, ...(s.bg.color ? {bg:s.bg.color} : {})})}</svg><span>${n}</span></button>`).join('')}</div>
    <p class="tip">Elements take the slide's theme colours, so they change when the theme does. Select a chart to change its numbers.</p>`;
+ } else if (tab === 'up' && peEl()){
+  h = peHTML(peEl());
  } else if (tab === 'up'){
+  PE.id = '';
   const ids = Object.keys(deck.assets);
   h = `${window.claude ? '' : photosHTML()}<h4>Your uploads</h4><button class="btn pri wide" data-upload="lib">Upload images</button>
    <p class="tip">Or drop images straight onto the slide, or paste one with Ctrl+V.</p>
+   ${(() => { const im = selEls().find(x => x.type === 'image' && x.src); return im ? `<button class="btn wide pedit" data-peopen="${im.id}">${ic(IC.spacing)}Edit the selected photo</button>` : '<p class="tip">To adjust a photo, add a filter, crop it or remove its background, select it on the slide and click <b>Edit photo</b>.</p>'; })()}
    ${ids.length ? `<div class="g2">${ids.map(id => `<div class="ast"><button class="ast" style="width:100%" data-asset="${id}" draggable="true" aria-label="Add this image"><img src="${deck.assets[id]}" alt=""></button><button class="x" data-del-asset="${id}" aria-label="Delete upload">×</button></div>`).join('')}</div>` : '<div class="drop">Your uploaded images appear here.</div>'}`;
  } else if (tab === 'bg'){
   const ids = Object.keys(deck.assets);
@@ -1750,6 +1771,7 @@ function renderDrawer(){
 const dotCol = c => c === 'none' ? 'transparent' : hexOf(c, THEMES[S0().bg.theme], '#000000');
 function renderCtx(){
  const c = $('#ctx');
+ { const s1 = selEls(); if (PE.id && tab === 'up' && s1.length === 1 && s1[0].type === 'image' && s1[0].src && s1[0].id !== PE.id){ PE.id = s1[0].id; PE.crop = null; renderDrawer(); } }
  if (playing){ c.innerHTML = `<span class="tip0">Previewing. Click the slide to keep editing.</span>`; return; }
  const ss = selEls();
  if (!ss.length){
@@ -1788,8 +1810,8 @@ function renderCtx(){
   <button class="cb${f.vals ? ' on' : ''}" data-t="vals">Numbers</button>
   ${ss.length === 1 ? `<button class="cb" data-act="cdata">${ic(IC.list)}Edit data</button>` : ''}`;
  if (one === 'image') h += `<label class="rg">Frame <select class="cs" data-p="frame">${opts(FRAMES_L, f.frame)}</select></label>
-  ${ss.length === 1 && f.src ? '<button class="cb" data-act="padj">Adjust photo</button>' : ''}
-  <label class="rg">Filter <select class="cs" data-p="filter">${opts(FILTERS_L, f.filter)}</select></label>
+  ${ss.length === 1 && f.src ? `<button class="cb pri" data-act="pedit">${ic(IC.spacing)}Edit photo</button><button class="cb" data-act="padj">Move and zoom</button>` : ''}
+  <label class="rg">Filter <select class="cs" data-p="filter">${opts(PFX_L, f.filter)}</select></label>
   ${ss.every(e => e.frame === 'none') ? `<label class="rg">Corners<input type="range" data-p="r" min="0" max="500" value="${f.r}"></label>` : ''}
   <button class="cb${f.flip ? ' on' : ''}" data-t="flip">${ic(IC.flip)}Flip</button>
   <button class="cb${f.shadow ? ' on' : ''}" data-t="shadow">Shadow</button>
@@ -1984,7 +2006,10 @@ function endDrag(ev){
 }
 cv.addEventListener('pointerup', endDrag);
 cv.addEventListener('pointercancel', endDrag);
-cv.addEventListener('dblclick', ev => { const n = ev.target.closest('.el'); if (n && !editingId && elById(n.dataset.id)?.type === 'text') startEdit(n.dataset.id); });
+cv.addEventListener('dblclick', ev => { if (editingId) return; const n = ev.target.closest('.el');
+ if (n && elById(n.dataset.id)?.type === 'text') return startEdit(n.dataset.id);
+ const u = toUnits(ev), e = n ? elById(n.dataset.id) : [...S0().els].reverse().find(q => u.x >= q.x && u.x <= q.x + q.w && u.y >= q.y && u.y <= q.y + q.h);
+ if (e?.type === 'image' && e.src) openPhotoEd(e.id); });
 cv.addEventListener('pointerleave', () => { if (hovId){ hovId = null; drawOv(); } });
 
 function doMove(dx, dy, noSnap){
@@ -2097,6 +2122,146 @@ const IDEAS = {
 const PH = {idea:'gold', q:'', as:'bg', res:null, busy:false, err:'', seq:0};
 const LICN = {cc0:'CC0', pdm:'Public domain', by:'CC BY', 'by-sa':'CC BY-SA'};
 const licName = x => (LICN[x.lic] || x.lic.toUpperCase()) + (/^by/.test(x.lic) && x.lv ? ' ' + x.lv : '');
+/* ================= photo editor: adjust, filters, crop, remove background ================= */
+// filters are presets in the same terms as the sliders, so a filter and your own adjustments add up
+const PFX = {none:{}, mono:{gray:1, ct:15}, warm:{sepia:.35, sat:30, warm:20}, cool:{hue:-12, sat:10, br:6, warm:-30}, vivid:{sat:60, ct:12}, fade:{ct:-18, br:12, sat:-25},
+ noir:{gray:1, ct:45, br:-8, vig:40}, golden:{warm:45, sat:15, br:6}, dawn:{hue:-8, warm:25, ct:-10, br:10}, ocean:{hue:12, warm:-40, sat:15},
+ retro:{sepia:.5, ct:-10, sat:-10, vig:30}, film:{ct:18, sat:-15, warm:10, vig:25}, dream:{br:14, ct:-20, blur:6, sat:10}, drama:{ct:40, sat:-10, vig:45, br:-6}};
+const PFX_L = {none:'Original', mono:'Mono', warm:'Warm', cool:'Cool', vivid:'Vivid', fade:'Faded', noir:'Noir', golden:'Golden hour', dawn:'Dawn', ocean:'Ocean',
+ retro:'Retro', film:'Film', dream:'Dreamy', drama:'Drama'};
+const ADJ = {br:['Brightness', -100, 100], ct:['Contrast', -100, 100], sat:['Saturation', -100, 100], warm:['Warmth', -100, 100], vig:['Vignette', 0, 100], blur:['Blur', 0, 100]};
+function photoLook(e){
+ const P = PFX[e.filter] || {}, k = (e.fi ?? 100) / 100, a = e.adj || {}, v = n => (P[n] || 0) * k + (a[n] || 0);
+ return {cut:!!e.orig, br:v('br'), ct:v('ct'), sat:v('sat'), warm:v('warm'), vig:Math.max(0, v('vig')), blur:Math.max(0, v('blur')), gray:(P.gray || 0) * k, sepia:(P.sepia || 0) * k, hue:(P.hue || 0) * k};
+}
+// blurU: the length of one blur step, e.g. '0.012cqw' or '0.4px'
+function photoFilter(L, blurU){
+ const f3 = v => +v.toFixed(3);
+ const n = blurU.match(/^[\d.]+/)[0], u = blurU.slice(n.length);
+ return `brightness(${f3(1 + L.br / 200)}) contrast(${f3(1 + L.ct / 200)}) saturate(${f3(Math.max(0, 1 + L.sat / 100))}) grayscale(${f3(L.gray)}) sepia(${f3(L.sepia)}) hue-rotate(${f3(L.hue)}deg)${L.warm > 0 ? ` sepia(${f3(L.warm / 100 * .32)}) saturate(${f3(1 + L.warm / 100 * .3)}) hue-rotate(${f3(-L.warm / 100 * 8)}deg)` : L.warm < 0 ? ` hue-rotate(${f3(-L.warm / 100 * 14)}deg) saturate(${f3(1 - L.warm / 100 * .1)})` : ''}${L.blur > 0 ? ` blur(${+(L.blur * n).toFixed(4)}${u})` : ''}`;
+}
+const photoOver = L => (L.vig > 0 && !L.cut ? `<i class="pov" style="background:radial-gradient(ellipse at center,transparent 52%,rgb(0 0 0/${f1(L.vig / 100 * .75)}) 100%)"></i>` : '');
+
+const PE = {id:'', sec:'adj', crop:null, ar:'free', rr:0, nw:0, nh:0, busy:'', drag:null};
+const CROP_AR = {free:['Free', 0], orig:['Original', -1], sq:['Square', 1], p45:['4:5', 4 / 5], w169:['16:9', 16 / 9], t916:['9:16', 9 / 16], w32:['3:2', 3 / 2]};
+function openPhotoEd(id, sec){
+ PE.id = id; if (sec) PE.sec = sec; PE.crop = null; PE.busy = '';
+ tab = 'up'; app.classList.remove('closed'); renderBar(); renderDrawer();
+}
+const peEl = () => { const e = PE.id && elById(PE.id); return e && e.type === 'image' && e.src ? e : null; };
+// what part of the photo the frame shows now, as fractions of the photo
+function cropOf(e, nw, nh){
+ const A = e.w / e.h, dx = Math.max(1, (nw / nh) / A), dy = Math.max(1, A / (nw / nh)), vx = Math.min(1, 1 / (e.zm * dx)), vy = Math.min(1, 1 / (e.zm * dy));
+ return {x:e.fx / 100 * (1 - vx), y:e.fy / 100 * (1 - vy), w:vx, h:vy};
+}
+function applyCrop(e, c, nw, nh){
+ const A = (c.w * nw) / (c.h * nh), area = e.w * e.h, cx = e.x + e.w / 2, cy = e.y + e.h / 2;
+ const w = Math.sqrt(area * A), h = w / A;
+ Object.assign(e, {w:Math.round(w), h:Math.round(h), x:Math.round(cx - w / 2), y:Math.round(cy - h / 2), zm:Math.min(5, 1 / Math.max(c.w, c.h)),
+  fx: c.w < .999 ? Math.max(0, Math.min(100, c.x / (1 - c.w) * 100)) : 50, fy: c.h < .999 ? Math.max(0, Math.min(100, c.y / (1 - c.h) * 100)) : 50});
+}
+function cropFit(rr){
+ let w = 1, h = 1; if (rr){ if (rr >= 1){ h = 1 / rr; if (h > 1){ h = 1; w = rr; } } else { w = rr; } if (w > 1){ w = 1; h = 1 / rr; } }
+ return {x:(1 - w) / 2, y:(1 - h) / 2, w, h};
+}
+function peHTML(e){
+ const src = srcOf(e.src), L = photoLook(e), tabs = [['adj', 'Adjust'], ['flt', 'Filters'], ['crop', 'Crop'], ['bg', 'Background']];
+ let b = '';
+ if (PE.sec === 'adj') b = Object.entries(ADJ).map(([k, [n, lo, hi]]) => `<label class="pes"><span>${n}<output>${Math.round(e.adj?.[k] || 0)}</output></span><input type="range" data-adj="${k}" min="${lo}" max="${hi}" value="${e.adj?.[k] || 0}" aria-label="${n}"></label>`).join('')
+  + `<button class="btn wide" data-adjreset>Reset adjustments</button>`;
+ else if (PE.sec === 'flt') b = `<div class="g3 pfl">${Object.entries(PFX_L).map(([k, n]) => { const l = photoLook({filter:k, fi:100});
+   return `<button class="pfb${e.filter === k ? ' on' : ''}" data-pflt="${k}"><span class="pft"><img src="${src}" alt="" style="filter:${photoFilter(l, '0.3px')}">${photoOver(l)}</span>${n}</button>`; }).join('')}</div>
+  ${e.filter !== 'none' ? `<label class="pes"><span>Strength<output>${e.fi}</output></span><input type="range" data-pfi min="0" max="100" value="${e.fi}" aria-label="Filter strength"></label>` : ''}`;
+ else if (PE.sec === 'crop'){
+  const c = PE.crop || {x:0, y:0, w:1, h:1};
+  b = `<div class="crst" data-crst${PE.nw ? '' : ' hidden'}><img src="${src}" alt="" draggable="false" style="${e.flip ? 'transform:scaleX(-1)' : ''}"><div class="crdim"><div class="crhole" style="left:${c.x * 100}%;top:${c.y * 100}%;width:${c.w * 100}%;height:${c.h * 100}%"></div></div><div class="crbox" data-crh="move" style="left:${c.x * 100}%;top:${c.y * 100}%;width:${c.w * 100}%;height:${c.h * 100}%">${['nw','n','ne','e','se','s','sw','w'].map(k => `<i data-crh="${k}" class="crh-${k}"></i>`).join('')}</div></div>
+   <div class="chips">${Object.entries(CROP_AR).map(([k, [n]]) => `<button class="chip${PE.ar === k ? ' on' : ''}" data-car="${k}">${n}</button>`).join('')}</div>
+   <p class="tip">Drag the box or its corners, then apply. The photo keeps all its pixels, so you can crop again later.</p>
+   <div class="row2"><button class="btn pri" data-crapply>Apply crop</button><button class="btn" data-crreset>Show whole photo</button></div>
+   <div class="row2"><button class="btn" data-peflip>${ic(IC.flip)}Flip</button></div>`;
+ } else b = `<div class="pebg"><img src="${src}" alt=""></div>
+   ${PE.busy ? `<p class="tip pebusy"><span class="spin"></span>${esc(PE.busy)}</p>` : `<button class="btn pri wide" data-pbg>${e.orig ? 'Remove background again' : 'Remove background'}</button>`}
+   ${e.orig && !PE.busy ? '<button class="btn wide" data-pbgundo>Restore the original photo</button>' : ''}
+   <p class="tip">Works best on photos of people. Plain backdrops, like a wall or a studio sheet, are removed too. It runs on this device, so the photo is not uploaded anywhere.</p>`;
+ return `<div class="pe"><div class="peh"><button class="cb" data-pedone aria-label="Back to uploads">‹ Uploads</button><b>Edit photo</b></div>
+  <div class="pev"><span class="pft"><img src="${src}" alt="" style="filter:${photoFilter(L, '0.3px')};${e.flip ? 'transform:scaleX(-1)' : ''}">${photoOver(L)}</span></div>
+  <div class="chips pet">${tabs.map(([k, n]) => `<button class="chip${PE.sec === k ? ' on' : ''}" data-pesec="${k}">${n}</button>`).join('')}</div>${b}</div>`;
+}
+async function peCropStart(e){
+ const im = await loadImg(srcOf(e.src)); PE.nw = im.naturalWidth; PE.nh = im.naturalHeight;
+ PE.crop = cropOf(e, PE.nw, PE.nh); PE.ar = 'free'; PE.rr = 0; renderDrawer();
+}
+function peCropBox(){ const c = PE.crop; if (c) $('#drawer').querySelectorAll('.crbox,.crhole').forEach(bx => Object.assign(bx.style, {left:c.x * 100 + '%', top:c.y * 100 + '%', width:c.w * 100 + '%', height:c.h * 100 + '%'})); }
+function peCropMove(ev){
+ const d = PE.drag, st = $('#drawer [data-crst]'); if (!d || !st) return;
+ const r = st.getBoundingClientRect(), dx = (ev.clientX - d.px) / r.width, dy = (ev.clientY - d.py) / r.height, MIN = .2, cl = (v, a, b) => Math.max(a, Math.min(b, v));
+ let {x, y, w, h} = d.c0;
+ if (d.h === 'move'){ x = cl(x + dx, 0, 1 - w); y = cl(y + dy, 0, 1 - h); }
+ else {
+  let x1 = x, y1 = y, x2 = x + w, y2 = y + h;
+  if (d.h.includes('w')) x1 = cl(x1 + dx, 0, x2 - MIN); if (d.h.includes('e')) x2 = cl(x2 + dx, x1 + MIN, 1);
+  if (d.h.includes('n')) y1 = cl(y1 + dy, 0, y2 - MIN); if (d.h.includes('s')) y2 = cl(y2 + dy, y1 + MIN, 1);
+  x = x1; y = y1; w = x2 - x1; h = y2 - y1;
+  if (PE.rr){
+   if (d.h === 'n' || d.h === 's') w = h * PE.rr; else h = w / PE.rr;
+   if (h > 1){ h = 1; w = h * PE.rr; } if (w > 1){ w = 1; h = w / PE.rr; }
+   if (d.h.includes('n')) y = y2 - h; if (d.h.includes('w')) x = x2 - w;
+   x = cl(x, 0, 1 - w); y = cl(y, 0, 1 - h);
+  }
+ }
+ PE.crop = {x, y, w, h}; peCropBox();
+}
+// background removal: people with an on-device model, plain backdrops by colour
+const MPV = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.4.0';
+let segP = null;
+function segmenter(){
+ return segP || (segP = (async () => {
+  const V = await import(MPV + '/vision_bundle.mjs');
+  const fs = await V.FilesetResolver.forVisionTasks(MPV + '/wasm');
+  return V.ImageSegmenter.createFromOptions(fs, {baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_multiclass_256x256/float32/latest/selfie_multiclass_256x256.tflite', delegate:'CPU'},
+   runningMode:'IMAGE', outputCategoryMask:false, outputConfidenceMasks:true});
+ })().catch(err => { segP = null; throw err; }));
+}
+async function personMask(cv){
+ const seg = await segmenter(), res = seg.segment(cv), m = res.confidenceMasks?.[0]; if (!m) return null;
+ const a = m.getAsFloat32Array(), out = new Uint8ClampedArray(m.width * m.height);
+ for (let i = 0; i < a.length; i++) out[i] = Math.round(Math.max(0, Math.min(1, (1 - a[i] - .2) / .6)) * 255);   // category 0 is the background
+ const r = {w:m.width, h:m.height, a:out}; res.close?.(); return r;
+}
+function plainMask(cv){
+ const W = Math.min(480, cv.width), k = W / cv.width, H = Math.round(cv.height * k), c = document.createElement('canvas'); c.width = W; c.height = H;
+ const g = c.getContext('2d', {willReadFrequently:true}); g.drawImage(cv, 0, 0, W, H); const d = g.getImageData(0, 0, W, H).data;
+ const seen = new Uint8Array(W * H), out = new Uint8ClampedArray(W * H).fill(255), q = [];
+ const px = i => [d[i * 4], d[i * 4 + 1], d[i * 4 + 2]], far = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+ const edge = []; for (let x = 0; x < W; x++) edge.push(x, (H - 1) * W + x); for (let y = 0; y < H; y++) edge.push(y * W, y * W + W - 1);
+ // only a plain backdrop: most of the edge is close to one colour
+ const med = [0, 1, 2].map(c => edge.map(i => d[i * 4 + c]).sort((a, b) => a - b)[edge.length >> 1]);
+ if (edge.filter(i => far(px(i), med) < 60).length / edge.length < .8) return null;
+ for (const i of edge) q.push([i, px(i), px(i)]);
+ let n = 0;
+ while (q.length){ const [i, ref, seed] = q.pop(); if (seen[i]) continue; const p = px(i); if (far(p, ref) > 22 || far(p, seed) > 60) continue;
+  seen[i] = 1; out[i] = 0; n++; const x = i % W, y = (i / W) | 0;
+  if (x > 0) q.push([i - 1, p, seed]); if (x < W - 1) q.push([i + 1, p, seed]); if (y > 0) q.push([i - W, p, seed]); if (y < H - 1) q.push([i + W, p, seed]); }
+ const f = n / (W * H); return f > .08 && f < .97 ? {w:W, h:H, a:out} : null;
+}
+async function removeBg(e){
+ const im = await loadImg(srcOf(e.orig || e.src)), k = Math.min(1, 1400 / Math.max(im.naturalWidth, im.naturalHeight));
+ const cv = document.createElement('canvas'); cv.width = Math.round(im.naturalWidth * k); cv.height = Math.round(im.naturalHeight * k); cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height);
+ let m = null, how = 'person';
+ try { m = await personMask(cv); if (m){ let s = 0; for (const v of m.a) s += v; const f = s / 255 / m.a.length; if (f < .03 || f > .97) m = null; } } catch(err) { m = null; }
+ if (!m){ m = plainMask(cv); how = 'plain'; }
+ if (!m) return '';
+ const mc = document.createElement('canvas'); mc.width = m.w; mc.height = m.h; const mg = mc.getContext('2d'), id = mg.createImageData(m.w, m.h);
+ for (let i = 0; i < m.a.length; i++){ id.data[i * 4 + 3] = m.a[i]; }
+ mg.putImageData(id, 0, 0);
+ const out = document.createElement('canvas'); out.width = cv.width; out.height = cv.height; const og = out.getContext('2d');
+ og.filter = `blur(${Math.max(1, cv.width / 700)}px)`; og.drawImage(mc, 0, 0, cv.width, cv.height); og.filter = 'none';
+ og.globalCompositeOperation = 'source-in'; og.drawImage(cv, 0, 0);
+ let d = out.toDataURL('image/webp', .9); if (!/^data:image\/webp/.test(d)) d = out.toDataURL('image/png');
+ const aid = uid(); deck.assets[aid] = d;
+ mark(); if (!e.orig) e.orig = e.src; e.src = aid; commit();
+ return how;
+}
 function photosHTML(){
  const I = IDEAS[PH.idea];
  return `<h4>Free photos</h4>
@@ -2166,6 +2331,24 @@ $('#drawer').addEventListener('click', ev => {
   sel = sel.filter(i => elById(i)); save(); renderAll(); return;
  }
  if (d.upload) return pickFiles(d.upload);
+ if (d.peopen) return openPhotoEd(d.peopen);
+ if (d.pedone !== undefined){ PE.id = ''; return renderDrawer(); }
+ if (d.pesec){ PE.sec = d.pesec; PE.crop = null; renderDrawer(); const e = peEl(); if (d.pesec === 'crop' && e) peCropStart(e); return; }
+ { const e = peEl();
+  if (e && d.pflt){ mark(); e.filter = d.pflt; if (!e.fi) e.fi = 100; save(); renderStage(); renderThumb(); renderCtx(); return renderDrawer(); }
+  if (e && d.adjreset !== undefined){ mark(); e.adj = {}; save(); renderStage(); renderThumb(); return renderDrawer(); }
+  if (e && d.car){ PE.ar = d.car; const v = CROP_AR[d.car][1]; PE.rr = v === -1 ? 1 : v ? v * PE.nh / PE.nw : 0; if (PE.rr) PE.crop = cropFit(PE.rr); return renderDrawer(); }
+  if (e && d.crapply !== undefined && PE.crop){ mark(); applyCrop(e, PE.crop, PE.nw, PE.nh); commit(); toast('Cropped.'); return; }
+  if (e && d.crreset !== undefined){ PE.ar = 'free'; PE.rr = 0; PE.crop = {x:0, y:0, w:1, h:1}; return renderDrawer(); }
+  if (e && d.peflip !== undefined){ mark(); e.flip = !e.flip; commit(); return renderDrawer(); }
+  if (e && d.pbg !== undefined && !PE.busy){
+   PE.busy = 'Finding the background… The first time takes a little longer.'; renderDrawer();
+   removeBg(e).then(how => { PE.busy = ''; renderDrawer(); toast(how === 'person' ? 'Background removed.' : how === 'plain' ? 'Plain background removed.' : 'This photo has no plain background to remove. For photos of people, connect to the internet once so the people finder can load.', 6000); })
+    .catch(() => { PE.busy = ''; renderDrawer(); toast('Could not remove the background. Try again.'); });
+   return;
+  }
+  if (e && d.pbgundo !== undefined){ mark(); e.src = e.orig; e.orig = ''; commit(); return renderDrawer(); }
+ }
  if (d.phidea){ PH.idea = d.phidea; return phSearch(IDEAS[d.phidea].q[0]); }
  if (d.phterm) return phSearch(d.phterm);
  if (d.phas){ PH.as = d.phas; return renderDrawer(); }
@@ -2188,6 +2371,13 @@ $('#drawer').addEventListener('click', ev => {
 });
 $('#drawer').addEventListener('input', ev => {
  const t = ev.target, s = S0();
+ if (t.dataset.adj || t.dataset.pfi !== undefined){ const e = peEl(); if (!e) return;
+  mark('pe' + (t.dataset.adj || 'fi') + e.id);
+  if (t.dataset.adj){ e.adj = {...(e.adj || {}), [t.dataset.adj]:+t.value}; } else e.fi = +t.value;
+  const o = t.closest('label')?.querySelector('output'); if (o) o.textContent = t.value;
+  save(); renderStage(); renderThumb();
+  const L = photoLook(e), pv = $('#drawer .pev .pft'); if (pv) pv.innerHTML = `<img src="${srcOf(e.src)}" alt="" style="filter:${photoFilter(L, '0.3px')};${e.flip ? 'transform:scaleX(-1)' : ''}">${photoOver(L)}`;
+  return; }
  if (t.dataset.elsearch !== undefined){ const q = t.value.trim().toLowerCase();
   $('#drawer').querySelectorAll('[data-elq]').forEach(b => b.hidden = !!q && !b.dataset.elq.includes(q));
   $('#drawer').querySelectorAll('h4').forEach(h4 => { const g = h4.nextElementSibling?.classList.contains('tip') ? h4.nextElementSibling.nextElementSibling : h4.nextElementSibling;
@@ -2197,6 +2387,13 @@ $('#drawer').addEventListener('input', ev => {
  if (t.dataset.blur !== undefined){ mark('blur'); s.bg.blur = num(t.value, 0, 0, 20); save(); renderStage(); }
 });
 $('#drawer').addEventListener('change', ev => { if (ev.target.dataset.bgcolor !== undefined) { renderDrawer(); renderCtx(); } });
+$('#drawer').addEventListener('pointerdown', ev => {
+ const h = ev.target.closest('[data-crh]'); if (!h || !PE.crop) return;
+ ev.preventDefault(); PE.drag = {h:h.dataset.crh, px:ev.clientX, py:ev.clientY, c0:{...PE.crop}}; h.setPointerCapture?.(ev.pointerId);
+});
+$('#drawer').addEventListener('pointermove', ev => { if (PE.drag) peCropMove(ev); });
+$('#drawer').addEventListener('pointerup', () => { if (PE.drag && PE.drag.h !== 'move' && PE.ar !== 'free' && !PE.rr) PE.ar = 'free'; PE.drag = null; });
+$('#drawer').addEventListener('pointercancel', () => { PE.drag = null; });
 $('#drawer').addEventListener('dragstart', ev => { const b = ev.target.closest('[data-asset]'); if (b) ev.dataTransfer.setData('text/x-ds-asset', b.dataset.asset); });
 
 /* ---- toolbar events ---- */
@@ -2236,6 +2433,7 @@ $('#ctx').addEventListener('click', ev => {
   <h5 style="margin-top:12px">Move photo up or down</h5><input type="range" data-pp="fy" min="0" max="100" value="${f.fy}" style="width:100%" aria-label="Move photo up or down">
   <h5 style="margin-top:12px">Zoom</h5><input type="range" data-pp="zm" min="1" max="3" step="0.05" value="${f.zm}" style="width:100%" aria-label="Zoom">`);
  if (a === 'cdata') return openPop(b, cdataHTML(f));
+ if (a === 'pedit') return openPhotoEd(f.id);
  if (a === 'dup') return dupSel();
  if (a === 'del') return delSel();
  if (a === 'asbg'){ mark(); S0().bg.img = f.src; S0().els = S0().els.filter(e => e.id !== f.id); sel = []; commit(); renderDrawer(); return; }
@@ -3986,6 +4184,8 @@ const VOTD = [[25,36,26,26,"I will give you a new heart and put a new spirit wit
 let UILANG = (() => { try { return localStorage.getItem('designslide.lang') || 'en'; } catch(e) { return 'en'; } })();
 /* ---- Filipino screens: the words of the app (never the slides or the Bible text) ---- */
 const TL = {
+// photo editor
+"Edit photo":"I-edit ang larawan","Move and zoom":"Iusog at palakihin","‹ Uploads":"‹ Mga upload","Adjust":"Ayusin","Filters":"Mga filter","Crop":"I-crop","Brightness":"Liwanag","Contrast":"Contrast","Saturation":"Tingkad ng kulay","Warmth":"Init ng kulay","Vignette":"Vignette","Blur":"Labo","Reset adjustments":"Ibalik ang mga pagsasaayos","Strength":"Lakas","Golden hour":"Golden hour","Dreamy":"Parang panaginip","Drama":"Drama","Noir":"Noir","Dawn":"Bukang-liwayway","Ocean":"Dagat","Retro":"Retro","Film":"Pelikula","Free":"Malaya","Original":"Orihinal","Apply crop":"Ilapat ang crop","Show whole photo":"Ipakita ang buong larawan","Flip":"Baligtarin","Drag the box or its corners, then apply. The photo keeps all its pixels, so you can crop again later.":"I-drag ang kahon o ang mga sulok nito, saka ilapat. Buo pa rin ang larawan, kaya puwede mo itong i-crop muli mamaya.","Remove background":"Alisin ang background","Remove background again":"Alisin muli ang background","Restore the original photo":"Ibalik ang orihinal na larawan","Works best on photos of people. Plain backdrops, like a wall or a studio sheet, are removed too. It runs on this device, so the photo is not uploaded anywhere.":"Pinakamainam sa mga larawan ng tao. Naaalis din ang payak na backdrop, gaya ng pader o tela sa studio. Sa device na ito ito tumatakbo, kaya hindi ina-upload ang larawan kahit saan.","Finding the background… The first time takes a little longer.":"Hinahanap ang background… Medyo matagal sa unang beses.","Background removed.":"Naalis ang background.","Plain background removed.":"Naalis ang payak na background.","This photo has no plain background to remove. For photos of people, connect to the internet once so the people finder can load.":"Walang payak na background na maaalis sa larawang ito. Para sa mga larawan ng tao, kumonekta sa internet kahit minsan para ma-load ang panghanap ng tao.","Could not remove the background. Try again.":"Hindi maalis ang background. Subukan muli.","Cropped.":"Na-crop na.","Edit the selected photo":"I-edit ang napiling larawan","To adjust a photo, add a filter, crop it or remove its background, select it on the slide and click":"Para ayusin ang larawan, lagyan ng filter, i-crop o alisin ang background nito, piliin ito sa slide at i-click ang",
 // elements
 'Search elements':'Maghanap ng elemento','Graphics':'Mga graphic','Frames':'Mga frame','Photo grids':'Mga grid ng larawan','Charts':'Mga chart','Add a frame, then drop a photo on it, or click a photo in Uploads or Photos while the frame is selected.':'Magdagdag ng frame, saka maglagay ng larawan dito, o pumili ng larawan sa Uploads o Photos habang napili ang frame.',"Elements take the slide's theme colours, so they change when the theme does. Select a chart to change its numbers.":'Sinusunod ng mga elemento ang kulay ng tema ng slide, kaya nagbabago sila kapag nagbago ang tema. Piliin ang chart para baguhin ang mga numero nito.','Columns':'Mga column','Bars':'Mga bar','Line':'Linya','Area':'Area','Pie':'Pie','Donut':'Donut','Progress ring':'Singsing ng progreso','Chart':'Chart','Labels':'Mga label','Numbers':'Mga numero','Edit data':'Baguhin ang datos','Frame':'Frame','Adjust photo':'Ayusin ang larawan','Add a photo':'Magdagdag ng larawan','Chart data':'Datos ng chart','Progress':'Progreso','+ Add a row':'+ Magdagdag ng hilera','A number from 0 to 100, shown as a percentage.':'Numero mula 0 hanggang 100, ipinapakita bilang porsiyento.','Or paste rows from a spreadsheet into the first label box.':'O mag-paste ng mga hilera mula sa spreadsheet sa unang kahon ng label.','Move photo across':'Iusog ang larawan pakaliwa o pakanan','Move photo up or down':'Iusog ang larawan pataas o pababa','Zoom':'Palakihin',
 // ask a question
@@ -4660,11 +4860,13 @@ async function rasterEl(e, t){
    g.beginPath(); g.roundRect ? g.roundRect(x0, y0, iw, ih, pol ? 0 : Math.max(0, r0 - px)) : g.rect(x0, y0, iw, ih); g.clip();
   } else if (F0.d){ g.scale(w / 100, h / 100); g.clip(new Path2D(F0.d)); g.setTransform(1, 0, 0, 1, 0, 0); }
   else { g.beginPath(); if (g.roundRect) g.roundRect(0, 0, w, h, Math.min(e.r * Z, w / 2, h / 2)); else g.rect(0, 0, w, h); g.clip(); }
-  g.filter = FILTERS[e.filter];
+  const PLx = photoLook(e); g.filter = photoFilter(PLx, `${(0.192 * Z).toFixed(4)}px`);
   const k = Math.max(iw / im.naturalWidth, ih / im.naturalHeight), dw = im.naturalWidth * k, dh = im.naturalHeight * k;
   const ox = x0 + iw * e.fx / 100, oy = y0 + ih * e.fy / 100;
   g.translate(ox, oy); g.scale(e.zm * (e.flip ? -1 : 1), e.zm); g.translate(-ox, -oy);
   g.drawImage(im, x0 + (iw - dw) * e.fx / 100, y0 + (ih - dh) * e.fy / 100, dw, dh);
+  g.setTransform(1, 0, 0, 1, 0, 0); g.filter = 'none';
+  if (PLx.vig > 0 && !PLx.cut){ const gr = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, Math.hypot(w, h) / 2); gr.addColorStop(.52, 'rgba(0,0,0,0)'); gr.addColorStop(1, `rgba(0,0,0,${PLx.vig / 100 * .75})`); g.fillStyle = gr; g.fillRect(0, 0, w, h); }
   return {data:c.toDataURL('image/png'), pad:0};
  }
  const S1 = SHAPES[e.shape], fill = e.fill === 'none' ? 'none' : hexOf(e.fill, t), stroke = e.stroke === 'none' ? 'none' : hexOf(e.stroke, t);
