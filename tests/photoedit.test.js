@@ -72,3 +72,35 @@ test('remove a plain background, restore it, and export the edited photo', async
   assert.ok(await dl.path());
   assert.deepEqual(errs, []); await c.close();
 });
+
+test('straighten and turn a photo, soften and outline a cut-out, and use one look on every photo', async () => {
+  const { c, p, errs } = await withPhoto();
+  // a second photo on the slide, to receive the look
+  await p.click('#drawer button[data-asset]'); await p.waitForFunction(() => JSON.parse(localStorage.getItem('designslide.v2')).slides[0].els.length === 2);
+  const el = p => p.evaluate(() => JSON.parse(localStorage.getItem('designslide.v2')).slides[0].els[1]);   // the new one is selected
+  await p.click('#ctx [data-act="pedit"]'); await p.click('#drawer [data-pesec="crop"]'); await p.waitForSelector('#drawer [data-perot]');
+  await p.fill('#drawer [data-perot]', '10');
+  let e = await el(p); assert.equal(e.rot, 10);
+  assert.match(await p.$eval('#cv .el:last-child img', n => n.style.transform), /rotate\(10deg\) scale\(1\.1[0-9]*\)/, 'turned and enlarged so no corners show');
+  const src0 = e.src;
+  await p.click('#drawer [data-car="w169"]'); await p.click('#drawer [data-crapply]'); e = await el(p); const w0 = e.w, h0 = e.h;
+  await p.click('#drawer [data-perot90]'); await p.waitForFunction(s => JSON.parse(localStorage.getItem('designslide.v2')).slides[0].els[1].src !== s, src0);
+  e = await el(p); assert.ok(Math.abs(e.w - h0) <= 1 && Math.abs(e.h - w0) <= 1, `box turned: ${w0}x${h0} -> ${e.w}x${e.h}`); assert.equal(e.zm, 1);
+  // cut-out edges
+  await p.click('#drawer [data-pesec="bg"]'); await p.click('#drawer [data-pbg]');
+  await p.waitForFunction(() => !document.querySelector('#drawer .pebusy'), null, { timeout: 30000 });
+  e = await el(p); assert.ok(e.cut && e.src === e.cut);
+  await p.fill('#drawer [data-pol]', '12'); await p.click('#drawer [data-polc="#111111"]'); await p.fill('#drawer [data-pds]', '60');
+  const f = await p.$eval('#cv .el:last-child img', n => n.style.filter); assert.match(f, /drop-shadow/);
+  const soft = await p.$('#drawer [data-pedge]'); await soft.fill('60'); await soft.dispatchEvent('change');
+  await p.waitForFunction(() => { const e = JSON.parse(localStorage.getItem('designslide.v2')).slides[0].els[1]; return e.edge === 60 && e.src !== e.cut; });
+  e = await el(p); assert.equal(e.ol, 12); assert.equal(e.olc, '#111111'); assert.equal(e.ds, 60);
+  // the look goes to the other photo
+  await p.click('#drawer [data-pesec="flt"]'); await p.click('#drawer [data-pflt="golden"]'); await p.click('#drawer [data-peall]');
+  assert.match(await p.textContent('#toast'), /1 more photo/);
+  const other = await p.evaluate(() => JSON.parse(localStorage.getItem('designslide.v2')).slides[0].els[0]);
+  assert.equal(other.filter, 'golden');
+  await p.click('#exp'); const [dl] = await Promise.all([p.waitForEvent('download', { timeout: 120000 }), p.click('#xPptx')]);
+  assert.ok(await dl.path());
+  assert.deepEqual(errs, []); await c.close();
+});

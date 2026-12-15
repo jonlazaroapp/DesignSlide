@@ -28,6 +28,7 @@ body{margin:0;background:var(--app-bg);background-attachment:fixed;color:var(--i
 button,input,textarea,select{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.sr{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 [hidden]{display:none!important}
 
 /* ---------- shell ---------- */
@@ -62,7 +63,7 @@ svg.i,.btn svg,.cb svg,.bar svg,.fbar svg{width:18px;height:18px;fill:none;strok
 .bar svg{width:22px;height:22px}
 
 .drawer{grid-area:dr;background:var(--panel);border-right:1px solid var(--line);overflow:auto;padding:4px 16px 24px}
-.drawer h4{font:600 14px/1.2 Inter,sans-serif;margin:18px 0 10px}
+.drawer .bsh{font:600 14px/1.2 Inter,sans-serif;margin:18px 0 10px}.drawer h4{font:600 14px/1.2 Inter,sans-serif;margin:18px 0 10px}
 .tip{font-size:13px;color:var(--mute);margin:6px 0 10px}
 .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -300,6 +301,7 @@ input[type=color]{width:44px;height:36px;border:1px solid var(--line);border-rad
 .crh-se{left:100%;top:100%;cursor:nwse-resize}.crh-s{left:50%;top:100%;cursor:ns-resize}.crh-sw{left:0;top:100%;cursor:nesw-resize}.crh-w{left:0;top:50%;cursor:ew-resize}
 .row2{display:flex;gap:8px;margin:8px 0}.row2 .btn{flex:1}
 .pebg{background:repeating-conic-gradient(#2a2a44 0 25%,#1d1d33 0 50%) 0 0/16px 16px;border-radius:12px;padding:8px;margin:0 0 10px;display:grid;place-items:center}.pebg img{max-width:100%;max-height:200px}
+.olc i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px;box-shadow:0 0 0 1px rgba(127,127,127,.6)}
 .pebusy{display:flex;align-items:center;gap:8px}.spin{width:16px;height:16px;border:2px solid var(--line);border-top-color:var(--ac,#f0c252);border-radius:50%;animation:spin .8s linear infinite;flex:none}
 .pedit{margin:6px 0}
 /* element animations */
@@ -449,7 +451,9 @@ textarea.fld{resize:vertical;line-height:1.45}
 .dc b{display:block;margin:10px 2px 2px;font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dc small{display:block;margin:0 2px;color:var(--mute);font-size:12.5px}
 .dc .now{position:absolute;left:18px;top:18px;background:var(--acc);color:var(--on-acc);font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;z-index:2}
-.dca{position:absolute;right:16px;top:16px;display:flex;gap:6px;opacity:0;transition:opacity .15s;z-index:2}
+#cv:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
+.dca{position:absolute;right:16px;top:16px;display:flex;gap:6px;opacity:0;transition:opacity .15s;z-index:3}
+.dco{position:absolute;inset:0;z-index:1;width:100%;border:0;background:none;border-radius:14px;cursor:pointer;padding:0}.dco:focus-visible{outline:3px solid var(--acc);outline-offset:2px}.dc .now{pointer-events:none}
 .dc:hover .dca,.dc:focus-within .dca{opacity:1}
 @media(pointer:coarse){.dca{opacity:1}}
 .dca button{width:32px;height:32px;border-radius:50%;border:0;background:rgb(0 0 0/.62);color:#fff;display:grid;place-items:center;cursor:pointer}
@@ -557,7 +561,8 @@ body:has(#home[hidden]) #askfab:hover span,body:has(#home[hidden]) #askfab:focus
 .gfxb{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;padding:12px 24px 22px;overflow:auto}
 .gfxp{display:grid;place-items:center;background:var(--soft);border-radius:14px;padding:12px;min-height:300px}
 #gfxc{max-width:100%;max-height:62vh;border-radius:6px;box-shadow:0 10px 30px -12px rgb(0 0 0/.4)}
-.gfxb .chip small{color:var(--mute);font-size:11px}
+.gfxb .chip small{color:var(--mute);font-size:11px}.gfxb .chip.on small{color:inherit}
+input[type=range]{min-height:24px}
 /* share a verse */
 #vsc{max-width:100%;max-height:64vh;border-radius:6px;box-shadow:0 10px 30px -12px rgb(0 0 0/.4)}
 .vsb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px;padding:12px 24px 22px;overflow:auto}
@@ -642,12 +647,14 @@ body.wzon{overflow:hidden}
  <aside class="drawer" id="drawer"></aside>
 
  <main class="main">
+  <h1 class="sr">DesignSlide: slide editor</h1>
   <div class="ctx" id="ctx"></div>
   <div class="cvwrap" id="cvwrap">
-   <div class="cv" id="cv">
+   <div class="cv" id="cv" tabindex="0" role="application" aria-roledescription="slide" aria-label="Slide. Press Tab to pick each thing on it, arrow keys to move it, Enter to edit text, Delete to remove it." aria-describedby="cvsay">
     <div class="vp" id="stage"></div>
     <div class="ov" id="ov"></div>
    </div>
+   <p class="sr" id="cvsay" aria-live="polite"></p>
   </div>
   <div class="notes" id="notesP" hidden><textarea id="f-notes" aria-label="Speaker notes" placeholder="Speaker notes. Only you see these; press N while presenting."></textarea></div>
   <div class="film">
@@ -690,8 +697,8 @@ body.wzon{overflow:hidden}
  <div class="pvb">
   <div class="pvcur" id="pvCur"><div class="vp" id="pvNow"></div></div>
   <div class="pvside">
-   <h4>Next</h4><div class="vp" id="pvNext"></div>
-   <div class="pvnh"><h4>Notes</h4><button id="pvSm" aria-label="Smaller notes" title="Smaller notes (-)">A−</button><button id="pvLg" aria-label="Larger notes" title="Larger notes (+)">A+</button></div>
+   <h4 role="heading" aria-level="3">Next</h4><div class="vp" id="pvNext"></div>
+   <div class="pvnh"><h4 role="heading" aria-level="3">Notes</h4><button id="pvSm" aria-label="Smaller notes" title="Smaller notes (-)">A−</button><button id="pvLg" aria-label="Larger notes" title="Larger notes (+)">A+</button></div>
    <div class="pvnotes" id="pvNotes" aria-live="polite"></div>
   </div>
  </div>
@@ -708,23 +715,23 @@ body.wzon{overflow:hidden}
    <button class="cb" data-wclose aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="wzb">
    <section data-broot>
-    <h4><b>1</b>Bible translation</h4><div data-bx="tr"></div>
-    <h4><b>2</b>Passage</h4>
+    <h4 role="heading" aria-level="3"><b>1</b>Bible translation</h4><div data-bx="tr"></div>
+    <h4 role="heading" aria-level="3"><b>2</b>Passage</h4>
     <div class="chips tmode" role="group" aria-label="How to choose the passage"><button class="chip on" data-tmode="ref">I know the passage</button><button class="chip" data-tmode="topic">Find by topic</button></div>
     <div id="tFind" hidden><input class="fld" id="tQ" type="search" maxlength="80" autocomplete="off" placeholder="Search any topic, e.g. anxiety, marriage, heaven" aria-label="Topic to search"><div id="tRes" aria-live="polite"></div></div>
     <input class="fld" data-bref aria-label="Bible reference">
     <div class="bnote" data-bx="note"></div><div data-bx="sel"></div><div data-bx="paste"></div>
-    <div class="vprev" data-bx="prev"></div>
+    <div class="vprev" data-bx="prev" tabindex="0" role="group" aria-label="Passage preview"></div>
    </section>
    <section>
-    <h4><b>3</b>Topic or title <small>optional</small></h4><input class="fld" id="wTopic" maxlength="160" placeholder="e.g. Love that gives everything">
+    <h4 role="heading" aria-level="3"><b>3</b>Topic or title <small>optional</small></h4><input class="fld" id="wTopic" maxlength="160" placeholder="e.g. Love that gives everything">
     <div id="wOpts"></div>
    </section>
   </div>
   <div class="wzf"><span id="wStat" class="tip0" role="status"></span><button class="btn" data-wstop hidden>Stop</button><button class="btn pri" data-wgo>Create presentation</button></div>
  </div>
 </div>
-<button id="askfab" data-hask aria-label="Ask a Bible question"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.9 3 3 6.5 3 10.8c0 2.4 1.2 4.5 3.2 5.9L5.6 21l4.3-2.4c.7.1 1.4.2 2.1.2 5.1 0 9-3.5 9-7.9S17.1 3 12 3Z"/><path class="q" d="M9.6 9.1a2.5 2.5 0 0 1 4.8.9c0 1.6-2.4 2-2.4 3.4M12 15.6v.1"/></svg><span>Ask a question</span></button>
+<button id="askfab" data-hask title="Ask a Bible question"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.9 3 3 6.5 3 10.8c0 2.4 1.2 4.5 3.2 5.9L5.6 21l4.3-2.4c.7.1 1.4.2 2.1.2 5.1 0 9-3.5 9-7.9S17.1 3 12 3Z"/><path class="q" d="M9.6 9.1a2.5 2.5 0 0 1 4.8.9c0 1.6-2.4 2-2.4 3.4M12 15.6v.1"/></svg><span>Ask a question</span></button>
 <div id="toast" role="status"></div>
 
 <script>
@@ -1206,7 +1213,8 @@ function elHTML(e, i, mode){
    : shapeSVG(S0, fill, stroke, noB ? 0 : `${e.sw / 16}cqw`, `${Math.max(e.sw, 2) / 16}cqw`);
  } else {
   const src = srcOf(e.src), PL0 = photoLook(e), F0 = FRAMES[e.frame] || FRAMES.none, mask = F0.d ? `;-webkit-mask:${maskURL(e.frame)} 0 0/100% 100% no-repeat;mask:${maskURL(e.frame)} 0 0/100% 100% no-repeat` : '';
-  const ims = `object-position:${e.fx}% ${e.fy}%;transform-origin:${e.fx}% ${e.fy}%;filter:${photoFilter(PL0, '0.012cqw')};transform:scale(${e.zm})${e.flip ? ' scaleX(-1)' : ''}`;
+  const zk = e.zm * (e.rot ? coverK(e.w, e.h, e.rot) : 1), cu = n => (n / 16 / zk).toFixed(3) + 'cqw';
+  const ims = `object-position:${e.fx}% ${e.fy}%;transform-origin:${e.fx}% ${e.fy}%;filter:${photoFilter(PL0, '0.012cqw')}${cutFx(e, cu, col)};transform:${rotCSS(e)}scale(${e.zm})${e.flip ? ' scaleX(-1)' : ''}`;
   const ph = src ? `<img src="${src}" alt="" draggable="false" style="${ims}">${photoOver(PL0)}` : `<div class="miss"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 15l5-5 4 4 3-3 4 4M15.5 8.5h.01"/></svg></div>`;
   inner = `<div class="imw${F0.kind ? ' fr-' + F0.kind : ''}" style="border-radius:${F0.d || F0.kind ? 0 : e.r / 16}cqw${mask}${e.shadow && !F0.d ? ';box-shadow:0 2cqh 5cqh -1cqh rgb(0 0 0/.5)' : ''}">${F0.kind ? `<div class="frin">${ph}</div>` : ph}</div>`;
   if (e.shadow && F0.d) inner = `<div class="frsh">${inner}</div>`;
@@ -1242,7 +1250,8 @@ function cleanEl(e){
  else if (e.type === 'shape') Object.assign(o, {shape: has(SHAPES, e.shape) ? e.shape : 'rect', fill:cc(e.fill, 'ac'), stroke:cc(e.stroke, 'none'), sw:num(e.sw, 0, 0, 200), r:num(e.r, 0, 0, 2000)});
  else if (e.type === 'chart') Object.assign(o, {kind: has(CHARTS, e.kind) ? e.kind : 'col', pal: e.pal === 'multi' ? 'multi' : cc(e.pal, 'multi'), tc:cc(e.tc, 'ink'), vals: e.vals !== false,
   data:(Array.isArray(e.data) ? e.data : []).filter(d => d && typeof d === 'object').slice(0, 12).map(d => ({l:String(d.l ?? '').slice(0, 40), v:num(d.v, 0, -1e9, 1e9)}))});
- else Object.assign(o, {src: IDRE.test(e.src || '') ? e.src : '', r:num(e.r, 0, 0, 2000), filter: has(PFX, e.filter) ? e.filter : 'none', fi:num(e.fi, 100, 0, 100), flip:!!e.flip, shadow:!!e.shadow, orig: IDRE.test(e.orig || '') ? e.orig : '',
+ else Object.assign(o, {src: IDRE.test(e.src || '') ? e.src : '', r:num(e.r, 0, 0, 2000), filter: has(PFX, e.filter) ? e.filter : 'none', fi:num(e.fi, 100, 0, 100), flip:!!e.flip, shadow:!!e.shadow, orig: IDRE.test(e.orig || '') ? e.orig : '', cut: IDRE.test(e.cut || '') ? e.cut : '',
+  rot:Math.round(num(e.rot, 0, -45, 45) * 2) / 2, edge:num(e.edge, 0, 0, 100), ol:num(e.ol, 0, 0, 30), olc:cc(e.olc, '#ffffff'), ds:num(e.ds, 0, 0, 100),
   adj:Object.fromEntries(Object.entries(ADJ).map(([k, [, lo, hi]]) => [k, num(e.adj?.[k], 0, lo, hi)]).filter(([, v]) => v)),
   frame: has(FRAMES, e.frame) ? e.frame : 'none', fx:num(e.fx, 50, 0, 100), fy:num(e.fy, 50, 0, 100), zm:num(e.zm, 1, 1, 5)});
  if (o.type === 'chart' && !o.data.length) o.data = [{l:'A', v:1}];
@@ -1648,7 +1657,7 @@ new ResizeObserver(fit).observe($('#cvwrap'));
 /* ---- filmstrip ---- */
 const fthumbs = $('#fthumbs');
 function renderFilm(){
- fthumbs.innerHTML = deck.slides.map((s, i) => `<button class="ft${i === cur ? ' on' : ''}" data-i="${i}" draggable="true" aria-label="Slide ${i + 1}"><div class="tv">${slideHTML(s, 'static')}</div><span class="n">${i + 1}</span></button>`).join('')
+ fthumbs.innerHTML = deck.slides.map((s, i) => `<button class="ft${i === cur ? ' on' : ''}" data-i="${i}" draggable="true"><div class="tv" aria-hidden="true">${slideHTML(s, 'static')}</div><span class="sr">Slide </span><span class="n">${i + 1}</span></button>`).join('')
   + `<button class="ft add" id="fadd" title="Add a blank slide" aria-label="Add a blank slide">+</button>`;
  fthumbs.querySelector('.on')?.scrollIntoView({block:'nearest', inline:'nearest'});
  $('#fdel').disabled = deck.slides.length < 2;
@@ -1668,7 +1677,7 @@ function selectSlide(i){
 
 /* ---- icons ---- */
 const ic = p => `<svg viewBox="0 0 24 24">${p}</svg>`;
-const IC = {
+const IC = {rot:'<path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5"/>',
  mark:'<path d="m14.5 4.5 5 5L10 19H5v-5z"/><path d="M3 22h18"/>',
  tpl:'<rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/>',
  text:'<path d="M5 6V4h14v2M12 4v16M9 20h6"/>',
@@ -1713,33 +1722,33 @@ function renderDrawer(){
  if (tab === 'bible') h = bibleDrawer();
  else if (tab === 'tpl'){
   const tb = g => TPLS.map((t, i) => [t, i]).filter(([t]) => (t.g || 'gen') === g).map(([t, i]) => `<button class="tt" data-tpl="${i}"><div class="tv">${slideHTML(tplSlide(i, th), 'static')}</div>${t.n}</button>`).join('');
-  h = `<h4>For church</h4><p class="tip">Adds a new slide after this one, in this slide's colours. Replace the [BRACKETS] with your own details.</p><div class="g2">${tb('church')}</div><h4>Creative styles</h4><div class="g2">${tb('creative')}</div><h4>General</h4><div class="g2">${tb('gen')}</div>
-   <h4>Colour theme for the whole deck</h4><div class="sw">${Object.entries(THEMES).map(([k, t]) => `<button class="swb" data-deck-theme="${k}" style="background:${t.bg};color:${t.ink}">${t.name}<i style="background:${t.ac}"></i></button>`).join('')}</div>`;
+  h = `<h4 role="heading" aria-level="3">For church</h4><p class="tip">Adds a new slide after this one, in this slide's colours. Replace the [BRACKETS] with your own details.</p><div class="g2">${tb('church')}</div><h4 role="heading" aria-level="3">Creative styles</h4><div class="g2">${tb('creative')}</div><h4 role="heading" aria-level="3">General</h4><div class="g2">${tb('gen')}</div>
+   <h4 role="heading" aria-level="3">Colour theme for the whole deck</h4><div class="sw">${Object.entries(THEMES).map(([k, t]) => `<button class="swb" data-deck-theme="${k}" style="background:${t.bg};color:${t.ink}">${t.name}<i style="background:${t.ac}"></i></button>`).join('')}</div>`;
  } else if (tab === 'text'){
-  h = `<h4>Add text</h4>
+  h = `<h4 role="heading" aria-level="3">Add text</h4>
    <button class="tadd" data-add="h" style="font:800 26px/1.1 Syne,sans-serif">Add a heading</button>
    <button class="tadd" data-add="s" style="font:600 18px Inter,sans-serif">Add a subheading</button>
    <button class="tadd" data-add="b" style="font:400 14px Inter,sans-serif">Add a little bit of body text</button>
    <button class="tadd" data-add="l" style="font:500 14px Inter,sans-serif">• Add a bulleted list</button>
-   <h4>Font pairings</h4><div class="g2">${COMBOS.map(([a, b, n], i) => `<button class="combo" data-combo="${i}" style="font-family:'${b}'"><b style="font-family:'${a}'">${n.split(' ')[0]}</b><span>${n}</span></button>`).join('')}</div>
+   <h4 role="heading" aria-level="3">Font pairings</h4><div class="g2">${COMBOS.map(([a, b, n], i) => `<button class="combo" data-combo="${i}" style="font-family:'${b}'"><b style="font-family:'${a}'">${n.split(' ')[0]}</b><span>${n}</span></button>`).join('')}</div>
    <p class="tip">Select text on the slide to change its font, size and colour from the toolbar.</p>`;
  } else if (tab === 'el'){
   const t = THEMES[th], tv = ['bg','c1','c2','c3','ac','ink'].map(k => `--${k}:${k === 'bg' && s.bg.color ? s.bg.color : t[k]}`).join(';');
   const sb = k => `<button class="shb" data-shape="${k}" data-elq="${esc(trUI(SHAPES[k].n).toLowerCase())} ${SHAPES[k].n.toLowerCase()}" title="${trUI(SHAPES[k].n)}" aria-label="${trUI(SHAPES[k].n)}">${shapeIcon(k)}</button>`;
   h = `<input class="fld elq" type="search" data-elsearch placeholder="Search elements" aria-label="Search elements">
-   <h4>Shapes</h4><div class="g3">${Object.keys(SHAPES).filter(k => !SHAPES[k].g).map(sb).join('')}</div>
-   <h4>Graphics</h4><div class="g4">${Object.keys(GRAPHICS).map(sb).join('')}</div>
-   <h4>Frames</h4><p class="tip">Add a frame, then drop a photo on it, or click a photo in Uploads or Photos while the frame is selected.</p>
+   <h4 role="heading" aria-level="3">Shapes</h4><div class="g3">${Object.keys(SHAPES).filter(k => !SHAPES[k].g).map(sb).join('')}</div>
+   <h4 role="heading" aria-level="3">Graphics</h4><div class="g4">${Object.keys(GRAPHICS).map(sb).join('')}</div>
+   <h4 role="heading" aria-level="3">Frames</h4><p class="tip">Add a frame, then drop a photo on it, or click a photo in Uploads or Photos while the frame is selected.</p>
    <div class="g4 frs">${Object.keys(FRAMES).filter(k => k !== 'none').map(k => `<button class="shb frb" data-frame="${k}" data-elq="${esc(trUI(FRAMES[k].n).toLowerCase())} ${FRAMES[k].n.toLowerCase()} frame" title="${trUI(FRAMES[k].n)}" aria-label="${trUI(FRAMES[k].n)}"><i class="${FRAMES[k].kind ? 'fr-' + FRAMES[k].kind : ''}" style="${FRAMES[k].d ? `-webkit-mask:${maskURL(k)} 0 0/100% 100%;mask:${maskURL(k)} 0 0/100% 100%` : ''}"><b></b></i></button>`).join('')}</div>
-   <h4>Photo grids</h4><div class="g4">${Object.entries(GRIDS).map(([k, g]) => `<button class="shb grb" data-grid="${k}" data-elq="${esc(trUI(g.n).toLowerCase())} grid collage" title="${trUI(g.n)}" aria-label="${trUI(g.n)}"><svg viewBox="0 0 1600 900" aria-hidden="true">${g.b.map(([x, y, w, hh]) => `<rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="30"/>`).join('')}</svg></button>`).join('')}</div>
-   <h4>Charts</h4><div class="g2 chs" style="${tv}">${Object.entries(CHARTS).map(([k, n]) => `<button class="chb" data-chart="${k}" data-elq="${esc(trUI(n).toLowerCase())} ${n.toLowerCase()} chart graph"><svg viewBox="0 0 400 260" aria-hidden="true">${chartSVG(cleanEl({type:'chart', kind:k, w:400, h:260, pal: k === 'line' || k === 'area' || k === 'prog' ? 'ac' : 'multi', vals:false, data:CSAMPLE[k].map(([l, v]) => ({l, v}))}), {...t, ...(s.bg.color ? {bg:s.bg.color} : {})})}</svg><span>${n}</span></button>`).join('')}</div>
+   <h4 role="heading" aria-level="3">Photo grids</h4><div class="g4">${Object.entries(GRIDS).map(([k, g]) => `<button class="shb grb" data-grid="${k}" data-elq="${esc(trUI(g.n).toLowerCase())} grid collage" title="${trUI(g.n)}" aria-label="${trUI(g.n)}"><svg viewBox="0 0 1600 900" aria-hidden="true">${g.b.map(([x, y, w, hh]) => `<rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="30"/>`).join('')}</svg></button>`).join('')}</div>
+   <h4 role="heading" aria-level="3">Charts</h4><div class="g2 chs" style="${tv}">${Object.entries(CHARTS).map(([k, n]) => `<button class="chb" data-chart="${k}" data-elq="${esc(trUI(n).toLowerCase())} ${n.toLowerCase()} chart graph"><svg viewBox="0 0 400 260" aria-hidden="true">${chartSVG(cleanEl({type:'chart', kind:k, w:400, h:260, pal: k === 'line' || k === 'area' || k === 'prog' ? 'ac' : 'multi', vals:false, data:CSAMPLE[k].map(([l, v]) => ({l, v}))}), {...t, ...(s.bg.color ? {bg:s.bg.color} : {})})}</svg><span>${n}</span></button>`).join('')}</div>
    <p class="tip">Elements take the slide's theme colours, so they change when the theme does. Select a chart to change its numbers.</p>`;
  } else if (tab === 'up' && peEl()){
   h = peHTML(peEl());
  } else if (tab === 'up'){
   PE.id = '';
   const ids = Object.keys(deck.assets);
-  h = `${window.claude ? '' : photosHTML()}<h4>Your uploads</h4><button class="btn pri wide" data-upload="lib">Upload images</button>
+  h = `${window.claude ? '' : photosHTML()}<h4 role="heading" aria-level="3">Your uploads</h4><button class="btn pri wide" data-upload="lib">Upload images</button>
    <p class="tip">Or drop images straight onto the slide, or paste one with Ctrl+V.</p>
    ${(() => { const im = selEls().find(x => x.type === 'image' && x.src); return im ? `<button class="btn wide pedit" data-peopen="${im.id}">${ic(IC.spacing)}Edit the selected photo</button>` : '<p class="tip">To adjust a photo, add a filter, crop it or remove its background, select it on the slide and click <b>Edit photo</b>.</p>'; })()}
    ${ids.length ? `<div class="g2">${ids.map(id => `<div class="ast"><button class="ast" style="width:100%" data-asset="${id}" draggable="true" aria-label="Add this image"><img src="${deck.assets[id]}" alt=""></button><button class="x" data-del-asset="${id}" aria-label="Delete upload">×</button></div>`).join('')}</div>` : '<div class="drop">Your uploaded images appear here.</div>'}`;
@@ -1747,20 +1756,20 @@ function renderDrawer(){
   const ids = Object.keys(deck.assets);
   const swb = list => `<div class="sw">${list.map(([k, t]) => `<button class="swb${th === k ? ' on' : ''}" data-theme="${k}" style="background:${t.bg};color:${t.ink}">${t.name}<i style="background:${t.ac}"></i></button>`).join('')}</div>`;
   const all = Object.entries(THEMES);
-  h = `<h4>Theme</h4>${swb(all.filter(([k]) => !SEASONS.includes(k)))}<h4>Seasons and occasions</h4>${swb(all.filter(([k]) => SEASONS.includes(k)))}
+  h = `<h4 role="heading" aria-level="3">Theme</h4>${swb(all.filter(([k]) => !SEASONS.includes(k)))}<h4 role="heading" aria-level="3">Seasons and occasions</h4>${swb(all.filter(([k]) => SEASONS.includes(k)))}
    <div class="rowl">Background colour <input type="color" data-bgcolor value="${s.bg.color || THEMES[th].bg}" aria-label="Background colour">${s.bg.color ? '<button class="chip" data-bgreset>Use theme</button>' : ''}</div>
-   <h4>Parallax scene</h4>${chipRow('data-scene', SCENES_L, s.bg.scene)}
-   <h4>Finish</h4><div class="chips"><button class="chip${s.bg.plain ? '' : ' on'}" data-bgfx aria-pressed="${!s.bg.plain}">Grain, gradient and soft focus</button></div>
-   <h4>Background photo</h4>
+   <h4 role="heading" aria-level="3">Parallax scene</h4>${chipRow('data-scene', SCENES_L, s.bg.scene)}
+   <h4 role="heading" aria-level="3">Finish</h4><div class="chips"><button class="chip${s.bg.plain ? '' : ' on'}" data-bgfx aria-pressed="${!s.bg.plain}">Grain, gradient and soft focus</button></div>
+   <h4 role="heading" aria-level="3">Background photo</h4>
    <div class="chips"><button class="chip" data-upload="bg">Upload photo</button>${s.bg.img ? '<button class="chip" data-bgrm>Remove photo</button>' : ''}</div>
    ${s.bg.img ? `<div class="rowl">Darken <input type="range" min="0" max="0.9" step="0.05" value="${s.bg.dim}" data-dim aria-label="Darken photo"></div>
    <div class="rowl">Soften <input type="range" min="0" max="16" step="1" value="${s.bg.blur || 0}" data-blur aria-label="Blur photo"></div>` : ''}
    ${ids.length ? `<p class="tip">Or pick one of your uploads:</p><div class="g3">${ids.map(id => `<button class="ast" data-bgasset="${id}" aria-label="Use as background"><img src="${deck.assets[id]}" alt=""></button>`).join('')}</div>` : ''}
    <button class="btn wide" data-all-bg>Apply this background to all slides</button>`;
  } else {
-  h = `<h4>Slide transition</h4>${chipRow('data-trans', TRANS, s.trans)}
+  h = `<h4 role="heading" aria-level="3">Slide transition</h4>${chipRow('data-trans', TRANS, s.trans)}
    <button class="btn wide" data-all-trans>Use this transition on every slide</button>
-   <h4>Animate everything on this slide</h4>${chipRow('data-animall', ANIMS, '')}
+   <h4 role="heading" aria-level="3">Animate everything on this slide</h4>${chipRow('data-animall', ANIMS, '')}
    <p class="tip">Elements appear one after another, in layer order. Set one element's animation and parallax depth from the toolbar when it is selected.</p>
    <button class="btn pri wide" data-preview>${ic(IC.play)}Preview this slide</button>`;
  }
@@ -1797,7 +1806,7 @@ function renderCtx(){
   <button class="cb" data-act="spacing" title="Letter and line spacing" aria-label="Spacing">${ic(IC.spacing)}</button>
   <button class="cb${f.hl !== 'none' ? ' on' : ''}" data-color="hl" title="Highlight" aria-label="Highlight">${ic(IC.hl)}</button>
   <button class="cb${f.shadow ? ' on' : ''}" data-t="shadow" title="Text shadow" aria-label="Text shadow">${ic(IC.shadow)}</button>
-  <button class="cb${ss.some(x => x.marks?.length) ? ' on' : ''}" data-act="emph" title="Emphasise words: circle, highlight, underline, cross out" aria-label="Emphasise words">${ic(IC.mark)}<span class="lbl">Emphasis</span></button>`;
+  <button class="cb${ss.some(x => x.marks?.length) ? ' on' : ''}" data-act="emph" title="Emphasise words: circle, highlight, underline, cross out" aria-label="Emphasis">${ic(IC.mark)}<span class="lbl">Emphasis</span></button>`;
  if (one === 'shape'){
   const line = ss.every(e => SHAPES[e.shape].line);
   h += `<button class="cb" data-color="fill"><span class="cdot" style="background:${dotCol(f.fill)}"></span>${line ? 'Colour' : 'Fill'}</button>`;
@@ -2143,6 +2152,19 @@ function photoFilter(L, blurU){
 }
 const photoOver = L => (L.vig > 0 && !L.cut ? `<i class="pov" style="background:radial-gradient(ellipse at center,transparent 52%,rgb(0 0 0/${f1(L.vig / 100 * .75)}) 100%)"></i>` : '');
 
+// straighten: how much bigger a w×h photo must be, turned by deg, to still cover its box
+function coverK(w, h, deg){ const a = Math.abs(deg) * Math.PI / 180, r = Math.max(w / h, h / w); return Math.cos(a) + Math.sin(a) * r; }
+// the turn for the photo inside its box, around the box centre, applied before zoom (zoom stays around the focus point)
+function rotCSS(e){ return e.rot ? `translate(${+(50 - e.fx).toFixed(1)}%,${+(50 - e.fy).toFixed(1)}%) rotate(${e.rot}deg) scale(${coverK(e.w, e.h, e.rot).toFixed(4)}) translate(${+(e.fx - 50).toFixed(1)}%,${+(e.fy - 50).toFixed(1)}%) ` : ''; }
+// cut-out edges: an outline and a soft shadow around the subject. U turns slide units into a length, C a colour into CSS.
+function cutFx(e, U, C){
+ if (!e.orig) return '';
+ let f = '';
+ if (e.ol > 0){ const w = U(e.ol * .5), c = C(e.olc); f += ` drop-shadow(${w} 0 0 ${c}) drop-shadow(-${w} 0 0 ${c}) drop-shadow(0 ${w} 0 ${c}) drop-shadow(0 -${w} 0 ${c})`; }
+ if (e.ds > 0) f += ` drop-shadow(0 ${U(e.ds * .12)} ${U(e.ds * .3)} rgb(0 0 0/${(.25 + e.ds / 100 * .4).toFixed(2)}))`;
+ return f;
+}
+const OLC = {'#ffffff':'White', '#111111':'Black', ac:'Accent', '#f5c542':'Gold'};
 const PE = {id:'', sec:'adj', crop:null, ar:'free', rr:0, nw:0, nh:0, busy:'', drag:null};
 const CROP_AR = {free:['Free', 0], orig:['Original', -1], sq:['Square', 1], p45:['4:5', 4 / 5], w169:['16:9', 16 / 9], t916:['9:16', 9 / 16], w32:['3:2', 3 / 2]};
 function openPhotoEd(id, sec){
@@ -2169,24 +2191,71 @@ function peHTML(e){
  const src = srcOf(e.src), L = photoLook(e), tabs = [['adj', 'Adjust'], ['flt', 'Filters'], ['crop', 'Crop'], ['bg', 'Background']];
  let b = '';
  if (PE.sec === 'adj') b = Object.entries(ADJ).map(([k, [n, lo, hi]]) => `<label class="pes"><span>${n}<output>${Math.round(e.adj?.[k] || 0)}</output></span><input type="range" data-adj="${k}" min="${lo}" max="${hi}" value="${e.adj?.[k] || 0}" aria-label="${n}"></label>`).join('')
-  + `<button class="btn wide" data-adjreset>Reset adjustments</button>`;
+  + `<button class="btn wide" data-adjreset>Reset adjustments</button><button class="btn wide" data-peall>Use this look on every photo</button>`;
  else if (PE.sec === 'flt') b = `<div class="g3 pfl">${Object.entries(PFX_L).map(([k, n]) => { const l = photoLook({filter:k, fi:100});
    return `<button class="pfb${e.filter === k ? ' on' : ''}" data-pflt="${k}"><span class="pft"><img src="${src}" alt="" style="filter:${photoFilter(l, '0.3px')}">${photoOver(l)}</span>${n}</button>`; }).join('')}</div>
-  ${e.filter !== 'none' ? `<label class="pes"><span>Strength<output>${e.fi}</output></span><input type="range" data-pfi min="0" max="100" value="${e.fi}" aria-label="Filter strength"></label>` : ''}`;
+  ${e.filter !== 'none' ? `<label class="pes"><span>Strength<output>${e.fi}</output></span><input type="range" data-pfi min="0" max="100" value="${e.fi}" aria-label="Filter strength"></label>` : ''}
+  <button class="btn wide" data-peall>Use this look on every photo</button>`;
  else if (PE.sec === 'crop'){
   const c = PE.crop || {x:0, y:0, w:1, h:1};
   b = `<div class="crst" data-crst${PE.nw ? '' : ' hidden'}><img src="${src}" alt="" draggable="false" style="${e.flip ? 'transform:scaleX(-1)' : ''}"><div class="crdim"><div class="crhole" style="left:${c.x * 100}%;top:${c.y * 100}%;width:${c.w * 100}%;height:${c.h * 100}%"></div></div><div class="crbox" data-crh="move" style="left:${c.x * 100}%;top:${c.y * 100}%;width:${c.w * 100}%;height:${c.h * 100}%">${['nw','n','ne','e','se','s','sw','w'].map(k => `<i data-crh="${k}" class="crh-${k}"></i>`).join('')}</div></div>
    <div class="chips">${Object.entries(CROP_AR).map(([k, [n]]) => `<button class="chip${PE.ar === k ? ' on' : ''}" data-car="${k}">${n}</button>`).join('')}</div>
    <p class="tip">Drag the box or its corners, then apply. The photo keeps all its pixels, so you can crop again later.</p>
    <div class="row2"><button class="btn pri" data-crapply>Apply crop</button><button class="btn" data-crreset>Show whole photo</button></div>
-   <div class="row2"><button class="btn" data-peflip>${ic(IC.flip)}Flip</button></div>`;
+   <label class="pes"><span>Straighten<output>${e.rot || 0}°</output></span><input type="range" data-perot min="-45" max="45" step="0.5" value="${e.rot || 0}" aria-label="Straighten"></label>
+   <div class="row2"><button class="btn" data-perot90>${ic(IC.rot)}Rotate</button><button class="btn" data-peflip>${ic(IC.flip)}Flip</button></div>`;
  } else b = `<div class="pebg"><img src="${src}" alt=""></div>
    ${PE.busy ? `<p class="tip pebusy"><span class="spin"></span>${esc(PE.busy)}</p>` : `<button class="btn pri wide" data-pbg>${e.orig ? 'Remove background again' : 'Remove background'}</button>`}
    ${e.orig && !PE.busy ? '<button class="btn wide" data-pbgundo>Restore the original photo</button>' : ''}
+   ${e.orig && !PE.busy ? `<h4 role="heading" aria-level="3">Cut-out edges</h4>
+    <label class="pes"><span>Soft edge<output>${e.edge}</output></span><input type="range" data-pedge min="0" max="100" value="${e.edge}" aria-label="Soft edge"></label>
+    <label class="pes"><span>Outline<output>${e.ol}</output></span><input type="range" data-pol min="0" max="30" value="${e.ol}" aria-label="Outline"></label>
+    <div class="chips" role="group" aria-label="Outline colour">${Object.entries(OLC).map(([k, n]) => `<button class="chip olc${e.olc === k ? ' on' : ''}" data-polc="${k}" aria-pressed="${e.olc === k}"><i style="background:${col(k)}"></i>${n}</button>`).join('')}</div>
+    <label class="pes"><span>Shadow<output>${e.ds}</output></span><input type="range" data-pds min="0" max="100" value="${e.ds}" aria-label="Shadow"></label>` : ''}
    <p class="tip">Works best on photos of people. Plain backdrops, like a wall or a studio sheet, are removed too. It runs on this device, so the photo is not uploaded anywhere.</p>`;
  return `<div class="pe"><div class="peh"><button class="cb" data-pedone aria-label="Back to uploads">‹ Uploads</button><b>Edit photo</b></div>
-  <div class="pev"><span class="pft"><img src="${src}" alt="" style="filter:${photoFilter(L, '0.3px')};${e.flip ? 'transform:scaleX(-1)' : ''}">${photoOver(L)}</span></div>
+  <div class="pev"><span class="pft"><img src="${src}" alt="" style="filter:${photoFilter(L, '0.3px')};transform:${e.rot ? `rotate(${e.rot}deg) ` : ''}${e.flip ? 'scaleX(-1)' : 'none'}">${photoOver(L)}</span></div>
   <div class="chips pet">${tabs.map(([k, n]) => `<button class="chip${PE.sec === k ? ' on' : ''}" data-pesec="${k}">${n}</button>`).join('')}</div>${b}</div>`;
+}
+// turn the photo a quarter to the right: a new picture, so crops, frames and exports all see it upright
+async function turnAsset(id){
+ const im = await loadImg(srcOf(id)), c = document.createElement('canvas'); c.width = im.naturalHeight; c.height = im.naturalWidth;
+ const g = c.getContext('2d'); g.translate(c.width, 0); g.rotate(Math.PI / 2); g.drawImage(im, 0, 0);
+ const png = /^data:image\/(png|webp|gif)/.test(deck.assets[id] || '');
+ let d = png ? c.toDataURL('image/webp', .92) : c.toDataURL('image/jpeg', .92); if (png && !/^data:image\/webp/.test(d)) d = c.toDataURL('image/png');
+ const aid = uid(); deck.assets[aid] = d; return aid;
+}
+async function peTurn(e){
+ if (PE.busy) return;
+ try {
+  const ids = {}; for (const k of ['src', 'orig', 'cut']) if (e[k] && deck.assets[e[k]]) ids[k] = ids[e[k]] || (ids[e[k]] = await turnAsset(e[k]));
+  mark(); for (const k of ['src', 'orig', 'cut']) if (e[k] && ids[e[k]]) e[k] = ids[e[k]];
+  if (e.frame === 'none'){ const w = e.w, h = e.h, cx = e.x + w / 2, cy = e.y + h / 2; e.w = h; e.h = w; e.x = Math.round(cx - e.w / 2); e.y = Math.round(cy - e.h / 2); }
+  e.fx = e.fy = 50; e.zm = 1; commit(); PE.crop = null; renderDrawer(); if (PE.sec === 'crop') peCropStart(e);
+ } catch(err){ toast('Could not turn this photo. Try again.'); }
+}
+// soft edge for a cut-out: fade the outer edge inward, made from the sharp cut-out each time
+async function peSoft(e, v){
+ if (!e.cut || !deck.assets[e.cut]) return;
+ const old = e.src !== e.cut ? e.src : '';
+ let id = e.cut;
+ if (v > 0){
+  const im = await loadImg(srcOf(e.cut)), W = im.naturalWidth, H = im.naturalHeight, r = Math.max(1, Math.max(W, H) * v / 100 * .025);
+  const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'); g.drawImage(im, 0, 0);
+  const m = document.createElement('canvas'); m.width = W; m.height = H; const gm = m.getContext('2d'); gm.filter = `blur(${r.toFixed(1)}px)`; gm.drawImage(im, 0, 0);
+  g.globalCompositeOperation = 'destination-in'; g.drawImage(m, 0, 0);
+  let d = c.toDataURL('image/webp', .9); if (!/^data:image\/webp/.test(d)) d = c.toDataURL('image/png');
+  id = uid(); deck.assets[id] = d;
+ }
+ mark('pedge' + e.id); e.src = id; e.edge = v;
+ if (old && !deck.slides.some(x => x.bg.img === old || x.els.some(y => y.src === old || y.orig === old || y.cut === old))) delete deck.assets[old];
+ save(); renderStage(); renderThumb();
+}
+function peAll(e){
+ let n = 0; mark();
+ for (const x of deck.slides) for (const y of x.els) if (y.type === 'image' && y.src && y !== e){ y.filter = e.filter; y.fi = e.fi; y.adj = {...(e.adj || {})}; n++; }
+ if (!n){ toast('There are no other photos in this presentation yet.'); return; }
+ commit(); renderFilm(); toast(n === 1 ? 'Look used on 1 more photo.' : `Look used on ${n} more photos.`);
 }
 async function peCropStart(e){
  const im = await loadImg(srcOf(e.src)); PE.nw = im.naturalWidth; PE.nh = im.naturalHeight;
@@ -2260,12 +2329,12 @@ async function removeBg(e){
  og.globalCompositeOperation = 'source-in'; og.drawImage(cv, 0, 0);
  let d = out.toDataURL('image/webp', .9); if (!/^data:image\/webp/.test(d)) d = out.toDataURL('image/png');
  const aid = uid(); deck.assets[aid] = d;
- mark(); if (!e.orig) e.orig = e.src; e.src = aid; commit();
+ mark(); if (!e.orig) e.orig = e.src; e.src = e.cut = aid; e.edge = 0; commit();
  return how;
 }
 function photosHTML(){
  const I = IDEAS[PH.idea];
- return `<h4>Free photos</h4>
+ return `<h4 role="heading" aria-level="3">Free photos</h4>
   <form class="phs" data-phform><input class="fld" type="search" data-phq placeholder="Search, e.g. sunrise" value="${esc(PH.q)}" aria-label="Search free photos"><button class="btn" data-phgo>Search</button></form>
   <div class="chips">${Object.entries(IDEAS).map(([k, v]) => `<button class="chip${k === PH.idea ? ' on' : ''}" data-phidea="${k}">${v.n}</button>`).join('')}</div>
   <div class="chips">${I.q.map(t => `<button class="chip${t === PH.q ? ' on' : ''}" data-phterm="${esc(t)}">${esc(t)}</button>`).join('')}</div>
@@ -2348,7 +2417,10 @@ $('#drawer').addEventListener('click', ev => {
     .catch(() => { PE.busy = ''; renderDrawer(); toast('Could not remove the background. Try again.'); });
    return;
   }
-  if (e && d.pbgundo !== undefined){ mark(); e.src = e.orig; e.orig = ''; commit(); return renderDrawer(); }
+  if (e && d.pbgundo !== undefined){ mark(); e.src = e.orig; e.orig = e.cut = ''; e.edge = e.ol = e.ds = 0; commit(); return renderDrawer(); }
+  if (e && d.perot90 !== undefined){ peTurn(e); return; }
+  if (e && d.polc){ mark(); e.olc = d.polc; commit(); return renderDrawer(); }
+  if (e && d.peall !== undefined){ peAll(e); return; }
  }
  if (d.phidea){ PH.idea = d.phidea; return phSearch(IDEAS[d.phidea].q[0]); }
  if (d.phterm) return phSearch(d.phterm);
@@ -2377,7 +2449,14 @@ $('#drawer').addEventListener('input', ev => {
   if (t.dataset.adj){ e.adj = {...(e.adj || {}), [t.dataset.adj]:+t.value}; } else e.fi = +t.value;
   const o = t.closest('label')?.querySelector('output'); if (o) o.textContent = t.value;
   save(); renderStage(); renderThumb();
-  const L = photoLook(e), pv = $('#drawer .pev .pft'); if (pv) pv.innerHTML = `<img src="${srcOf(e.src)}" alt="" style="filter:${photoFilter(L, '0.3px')};${e.flip ? 'transform:scaleX(-1)' : ''}">${photoOver(L)}`;
+  const L = photoLook(e), pv = $('#drawer .pev .pft'); if (pv) pv.innerHTML = `<img src="${srcOf(e.src)}" alt="" style="filter:${photoFilter(L, '0.3px')};transform:${e.rot ? `rotate(${e.rot}deg) ` : ''}${e.flip ? 'scaleX(-1)' : 'none'}">${photoOver(L)}`;
+  return; }
+ if (t.dataset.perot !== undefined || t.dataset.pol !== undefined || t.dataset.pds !== undefined || t.dataset.pedge !== undefined){ const e = peEl(); if (!e) return;
+  const k = t.dataset.perot !== undefined ? 'rot' : t.dataset.pol !== undefined ? 'ol' : t.dataset.pds !== undefined ? 'ds' : 'edge';
+  const o = t.closest('label')?.querySelector('output'); if (o) o.textContent = t.value + (k === 'rot' ? '°' : '');
+  if (k === 'edge') return; // made when the slider is let go
+  mark('pe' + k + e.id); e[k] = +t.value; save(); renderStage(); renderThumb();
+  if (k === 'rot'){ const im = $('#drawer .pev img'); if (im) im.style.transform = `${e.rot ? `rotate(${e.rot}deg) ` : ''}${e.flip ? 'scaleX(-1)' : ''}` || 'none'; }
   return; }
  if (t.dataset.elsearch !== undefined){ const q = t.value.trim().toLowerCase();
   $('#drawer').querySelectorAll('[data-elq]').forEach(b => b.hidden = !!q && !b.dataset.elq.includes(q));
@@ -2387,7 +2466,8 @@ $('#drawer').addEventListener('input', ev => {
  if (t.dataset.dim !== undefined){ mark('dim'); s.bg.dim = num(t.value, .5, 0, .95); save(); renderStage(); }
  if (t.dataset.blur !== undefined){ mark('blur'); s.bg.blur = num(t.value, 0, 0, 20); save(); renderStage(); }
 });
-$('#drawer').addEventListener('change', ev => { if (ev.target.dataset.bgcolor !== undefined) { renderDrawer(); renderCtx(); } });
+$('#drawer').addEventListener('change', ev => { if (ev.target.dataset.bgcolor !== undefined) { renderDrawer(); renderCtx(); }
+ if (ev.target.dataset.pedge !== undefined){ const e = peEl(); if (e) peSoft(e, +ev.target.value).catch(() => toast('Could not soften the edge. Try again.')); } });
 $('#drawer').addEventListener('pointerdown', ev => {
  const h = ev.target.closest('[data-crh]'); if (!h || !PE.crop) return;
  ev.preventDefault(); PE.drag = {h:h.dataset.crh, px:ev.clientX, py:ev.clientY, c0:{...PE.crop}}; h.setPointerCapture?.(ev.pointerId);
@@ -2829,6 +2909,15 @@ document.addEventListener('keydown', ev => {
  if (!wiz.hidden){ if (k === 'Escape') closeWiz(); return; }
  if (editingId){ if (k === 'Escape') ev.target.blur?.(); return; }
  if (ev.target.closest?.('input,textarea,select,[contenteditable]')) return;
+ // keyboard picking: with the slide focused, Tab goes through the things on it; past the last one, Tab moves on as usual
+ if (k === 'Tab' && !mod && ev.target === $('#cv')){
+  const els = S0().els, i = sel.length === 1 ? els.findIndex(e => e.id === sel[0]) : -1, j = sel.length !== 1 ? (ev.shiftKey ? els.length - 1 : 0) : i + (ev.shiftKey ? -1 : 1);
+  if (j < 0 || j >= els.length){ sel = []; renderCtx(); drawOv(); $('#cvsay').textContent = ''; return; }
+  ev.preventDefault(); sel = [els[j].id]; renderCtx(); drawOv();
+  const e = els[j], what = e.type === 'text' ? `Text: ${plainText(e).slice(0, 60)}` : e.type === 'image' ? 'Photo' : e.type === 'chart' ? 'Chart' : 'Shape';
+  $('#cvsay').textContent = trUI(what.startsWith('Text: ') ? 'Text' : what) + (what.startsWith('Text: ') ? ': ' + what.slice(6) : '') + ` (${j + 1}/${els.length})`;
+  return;
+ }
  if (k === 'Escape'){ if (!pop.hidden) closePop(); else if (playing) stopPlay(); else { sel = []; renderCtx(); drawOv(); } return; }
  if (mod && lk === 'z'){ ev.preventDefault(); ev.shiftKey ? restore(redoS, undoS) : restore(undoS, redoS); return; }
  if (mod && lk === 'y'){ ev.preventDefault(); restore(redoS, undoS); return; }
@@ -3442,15 +3531,15 @@ async function bibleReady(){ await loadIndex(); if (B.id !== 'PASTE') await load
 
 /* ---- Scripture tab actions ---- */
 function bibleDrawer(){
- return `<div data-bside><h4>Bible passage</h4><div data-broot>
+ return `<div data-bside><h3 class="bsh">Bible passage</h3><div data-broot>
   <div data-bx="tr"></div>
   <input class="fld" data-bref aria-label="Bible reference" style="margin-top:8px">
   <div class="bnote" data-bx="note"></div><div data-bx="sel"></div><div data-bx="paste"></div>
-  <div class="vprev" data-bx="prev"></div></div>
+  <div class="vprev" data-bx="prev" tabindex="0" role="group" aria-label="Passage preview"></div></div>
   <button class="btn pri wide" data-bslides>Add as scripture slides</button>
   <button class="btn wide" data-btext>Add as text on this slide</button>
   <button class="btn wide" data-bshare>Share as a picture or video…</button>
-  <h4>Whole presentation</h4><p class="tip">Make a full message or Bible study draft from a passage: title, reading, key verse, points, questions, prayer.</p>
+  <h4 role="heading" aria-level="3">Whole presentation</h4><p class="tip">Make a full message or Bible study draft from a passage: title, reading, key verse, points, questions, prayer.</p>
   <button class="btn wide" data-bdraft>${ic(IC.bible)}New message or study…</button></div>`;
 }
 $('#drawer').addEventListener('click', ev => {
@@ -3483,7 +3572,7 @@ function serUse(id){
  if (x){ W.theme = x.theme; W.sty = x.sty; W.kind = x.kind === 'study' ? 'study' : 'sermon'; W.nums = x.nums !== false; W.sq = typeof x.sq === 'boolean' ? x.sq : null; }
 }
 function serHTML(){
- let h = `<h4>Series <small>optional</small></h4><div class="chips sers"><button class="chip${W.series ? '' : ' on'}" data-wser="">None</button>${SER.map(x => `<span class="serc${W.series === x.id ? ' on' : ''}"><button class="chip${W.series === x.id ? ' on' : ''}" data-wser="${x.id}"><i style="background:${x.theme === 'auto' ? 'conic-gradient(#24123f,#f3d9b1,#0e6b70,#24123f)' : THEMES[x.theme].ac}"></i>${esc(x.name)}</button><button class="serx" data-wserdel="${x.id}" aria-label="Delete the series ${esc(x.name)}">×</button></span>`).join('')}</div>`;
+ let h = `<h4 role="heading" aria-level="3">Series <small>optional</small></h4><div class="chips sers"><button class="chip${W.series ? '' : ' on'}" data-wser="">None</button>${SER.map(x => `<span class="serc${W.series === x.id ? ' on' : ''}"><button class="chip${W.series === x.id ? ' on' : ''}" data-wser="${x.id}"><i style="background:${x.theme === 'auto' ? 'conic-gradient(#24123f,#f3d9b1,#0e6b70,#24123f)' : THEMES[x.theme].ac}"></i>${esc(x.name)}</button><button class="serx" data-wserdel="${x.id}" aria-label="Delete the series ${esc(x.name)}">×</button></span>`).join('')}</div>`;
  h += W.naming ? `<div class="sern"><input class="fld" data-wsername maxlength="60" placeholder="Series name, e.g. Faith That Works" aria-label="Series name"><button class="btn pri" data-wsersave>Save</button><button class="btn" data-wsercancel>Cancel</button></div>
   <p class="tip">Saves the kind, colours, lettering and options chosen below${W.theme === 'auto' ? '. Pick colours instead of “Match the passage” so every week looks the same' : ''}.</p>`
   : `<p class="tip">${W.series ? 'Every presentation in this series gets the same look, and its title slide shows the series name.' : 'A series keeps the same look for every week.'} <button class="lnk" data-wsernew>Save these choices as a series</button></p>`;
@@ -3973,16 +4062,16 @@ let wCtl = null;
 const wiz = $('#wiz');
 function wOpts(){
  const th = ['auto','grace','royal','dawn','parch','olive','dusk','midnight','forest','lagoon','ink','paper'];
- $('#wOpts').innerHTML = `${serHTML()}<h4>Kind of presentation</h4>${chipRow('data-wkind', {sermon:'Message', study:'Bible study'}, W.kind)}
-  <h4>Colours</h4><div class="sw">${th.map(k => k === 'auto' ? `<button class="swb auto${W.theme === k ? ' on' : ''}" data-wtheme="auto">Match the passage</button>`
+ $('#wOpts').innerHTML = `${serHTML()}<h4 role="heading" aria-level="3">Kind of presentation</h4>${chipRow('data-wkind', {sermon:'Message', study:'Bible study'}, W.kind)}
+  <h4 role="heading" aria-level="3">Colours</h4><div class="sw">${th.map(k => k === 'auto' ? `<button class="swb auto${W.theme === k ? ' on' : ''}" data-wtheme="auto">Match the passage</button>`
    : `<button class="swb${W.theme === k ? ' on' : ''}" data-wtheme="${k}" style="background:${THEMES[k].bg};color:${THEMES[k].ink}">${THEMES[k].name}<i style="background:${THEMES[k].ac}"></i></button>`).join('')}</div>
-  <h4>Seasons and occasions</h4><div class="sw">${SEASONS.map(k => `<button class="swb${W.theme === k ? ' on' : ''}" data-wtheme="${k}" style="background:${THEMES[k].bg};color:${THEMES[k].ink}">${THEMES[k].name}<i style="background:${THEMES[k].ac}"></i></button>`).join('')}</div>
-  <h4>Lettering</h4><div class="chips">${Object.entries(STY).map(([k, s]) => `<button class="chip${W.sty === k ? ' on' : ''}" data-wsty="${k}" style="font-family:'${s.h}'">${s.n}</button>`).join('')}</div>
+  <h4 role="heading" aria-level="3">Seasons and occasions</h4><div class="sw">${SEASONS.map(k => `<button class="swb${W.theme === k ? ' on' : ''}" data-wtheme="${k}" style="background:${THEMES[k].bg};color:${THEMES[k].ink}">${THEMES[k].name}<i style="background:${THEMES[k].ac}"></i></button>`).join('')}</div>
+  <h4 role="heading" aria-level="3">Lettering</h4><div class="chips">${Object.entries(STY).map(([k, s]) => `<button class="chip${W.sty === k ? ' on' : ''}" data-wsty="${k}" style="font-family:'${s.h}'">${s.n}</button>`).join('')}</div>
   <label class="ck"><input type="checkbox" data-wnums${W.nums ? ' checked' : ''}> Show verse numbers</label>
   <label class="ck"><input type="checkbox" data-wsq${wSq() ? ' checked' : ''}> Add study questions before the end</label>
   <p class="tip">One question per slide, grouped Observe, Understand, Apply, with a hint for the leader in the notes. It goes before the prayer.</p>
   ${wWriterHTML()}
-  ${isSample ? '' : `<h4>Where to put it</h4>${chipRow('data-wmode', {new:'New presentation', append:'Add to this one'}, W.mode)}
+  ${isSample ? '' : `<h4 role="heading" aria-level="3">Where to put it</h4>${chipRow('data-wmode', {new:'New presentation', append:'Add to this one'}, W.mode)}
   ${W.mode === 'new' ? '<p class="tip">Your current presentation stays in Presentations.</p>' : ''}`}`;
 }
 function openWiz(){
@@ -4046,7 +4135,7 @@ const WRITERS = () => ({none:'The passage alone', ...(SAMPLE ? {claude:'Claude'}
 const wWriter = () => { const w = W.writer || (SAMPLE && W.ai ? 'claude' : 'none'); return (w === 'claude' && !SAMPLE) || (w === 'openai' && window.claude) ? 'none' : w; };
 function wWriterHTML(){
  const w = wWriter(), locked = passage()?.note;
- let h = `<h4>Who writes the message</h4>${chipRow('data-wwriter', WRITERS(), w)}`;
+ let h = `<h4 role="heading" aria-level="3">Who writes the message</h4>${chipRow('data-wwriter', WRITERS(), w)}`;
  if (locked && w !== 'none') return h + `<p class="tip">This translation's publisher doesn't allow its text to be sent to an AI, so this draft is built from the passage alone. Choose a public-domain translation such as the BSB or KJV to have an AI write it.</p>`;
  if (w === 'none') h += `<p class="tip">The draft uses the passage itself: reading slides, a key verse, points taken from the verses, questions and a prayer, all ready for you to edit.</p>`;
  else if (w === 'claude') h += `<p class="tip">Claude reads the passage and drafts the title, big idea, points, questions and prayer. The first time, you'll be asked to allow it; it uses your Claude account.</p>`;
@@ -4188,6 +4277,7 @@ let UILANG = (() => { try { return localStorage.getItem('designslide.lang') || '
 /* ---- Filipino screens: the words of the app (never the slides or the Bible text) ---- */
 const TL = {
 "Paste my own text (NIV, ESV, NLT…)":"Idikit ang sarili kong teksto (NIV, ESV, NLT…)",// dropdowns and newer panels
+"Slide. Press Tab to pick each thing on it, arrow keys to move it, Enter to edit text, Delete to remove it.":"Slide. Pindutin ang Tab para piliin ang bawat bagay dito, ang mga arrow key para iusog ito, Enter para i-edit ang teksto, Delete para alisin ito.","Photo":"Larawan","Chart":"Chart","Shape":"Hugis","Emphasis":"Diin","Passage preview":"Silip sa talata","DesignSlide: slide editor":"DesignSlide: editor ng slide","Use this look on every photo":"Gamitin ang hitsurang ito sa lahat ng larawan","Straighten":"Ituwid","Rotate":"Iikot","Cut-out edges":"Mga gilid ng cut-out","Soft edge":"Malambot na gilid","Outline":"Balangkas","Outline colour":"Kulay ng balangkas","Shadow":"Anino","White":"Puti","Black":"Itim","Gold":"Ginto","There are no other photos in this presentation yet.":"Wala pang ibang larawan sa presentasyong ito.","Look used on 1 more photo.":"Nagamit ang hitsura sa 1 pang larawan.","Could not turn this photo. Try again.":"Hindi maikot ang larawang ito. Subukan ulit.","Could not soften the edge. Try again.":"Hindi mapalambot ang gilid. Subukan ulit.",
 "On a phone, Share opens Instagram, Facebook, WhatsApp and more. On a computer, download the picture and post it from there.":"Sa telepono, binubuksan ng Ibahagi ang Instagram, Facebook, WhatsApp at iba pa. Sa computer, i-download ang larawan at i-post mula roon.","Check the copyright terms of your translation before posting; the public-domain ones (KJV, WEB, and others) are free to share.":"Tingnan ang copyright ng iyong salin bago mag-post; malayang maibabahagi ang mga public domain (KJV, WEB, at iba pa).","The video is made as it plays, so it takes about 10 seconds. Keep this tab open while it records. Add music in Instagram or TikTok when you post it.":"Ginagawa ang video habang tumatakbo ito, kaya mga 10 segundo ito. Huwag isara ang tab na ito habang nagre-record. Magdagdag ng musika sa Instagram o TikTok kapag ipo-post mo na.",
 "Open audience window":"Buksan ang window ng manonood","Square and portrait suit Facebook and Instagram posts, story suits Stories and Status, wide suits YouTube and websites.":"Bagay ang parisukat at patayo sa mga post sa Facebook at Instagram, ang story sa Stories at Status, at ang malapad sa YouTube at mga website.","Portrait 4:5, the size that fills the feed":"Patayong 4:5, ang sukat na pumupuno sa feed","On a phone, Share opens Instagram, Facebook, WhatsApp and more. On a computer, download the picture and post it from there. Check the copyright terms of your translation before posting; the public-domain ones (KJV, WEB, and others) are free to share.":"Sa telepono, binubuksan ng Ibahagi ang Instagram, Facebook, WhatsApp at iba pa. Sa computer, i-download ang larawan at i-post mula roon. Tingnan ang copyright ng iyong salin bago mag-post; malayang maibabahagi ang mga public domain (KJV, WEB, at iba pa).","Text size":"Laki ng teksto",
 "for Windows, Mac or Linux. It runs in its own window and works offline.":"para sa Windows, Mac o Linux. Tumatakbo ito sa sarili nitong window at gumagana kahit offline.","Parallax":"Parallax","Slide":"Pag-slide","Curtain":"Kurtina","Wipe":"Pagpunas","Fade":"Paglaho","Adds a new slide after this one, in this slide's colours. Replace the [BRACKETS] with your own details.":"Nagdadagdag ng bagong slide pagkatapos nito, sa mga kulay ng slide na ito. Palitan ang [BRACKETS] ng sarili mong detalye.","Bold and modern":"Matapang at moderno","Warm and elegant":"Mainit at elegante","Heavy and clean":"Makapal at malinis","Open Bible":"Bukas na Biblia","Instant photo":"Instant na larawan","Three in a row":"Tatlo sa isang hanay","New beginnings":"Bagong simula","Pick an idea above, or search. Photos with soft light and plain areas keep text easy to read.":"Pumili ng ideya sa itaas, o maghanap. Ang mga larawang may malambot na liwanag at payak na bahagi ay nagpapadali sa pagbasa ng teksto.","Free photos from Openverse: public domain, CC0, CC BY and CC BY-SA. Photos marked CC BY get a small credit line on the slide. Needs an internet connection.":"Libreng larawan mula sa Openverse: public domain, CC0, CC BY at CC BY-SA. May maliit na credit sa slide ang mga larawang may markang CC BY. Kailangan ng internet.","Star of Bethlehem":"Bituin ng Betlehem","Crown of thorns":"Koronang tinik","Blur in":"Lumilinaw","Slide in":"Dumudulas papasok","Rise":"Umaangat","Scale":"Lumalaki","Pop":"Sumusulpot","Letters":"Bawat titik","Elements appear one after another, in layer order. Set one element's animation and parallax depth from the toolbar when it is selected.":"Isa-isang lumalabas ang mga elemento, ayon sa pagkakapatong. Itakda ang animation at lalim ng parallax ng isang elemento mula sa toolbar kapag napili ito.","How far it drifts with the parallax. Negative drifts the other way.":"Gaano kalayo ito gumagalaw sa parallax. Ang negatibo ay gumagalaw sa kabilang direksyon.","Circle":"Bilog","Arch":"Arko","Soft square":"Malambot na parisukat","Leaf":"Dahon","Blob":"Patak","Heart":"Puso","Hexagon":"Heksagono","Diamond":"Diyamante","Star":"Bituin","Triangle":"Tatsulok","Stamp":"Selyo","Torn paper":"Punit na papel","Phone":"Telepono","Mono":"Itim at puti","Warm":"Mainit","Cool":"Malamig","Vivid":"Matingkad","Faded":"Kupas","Theme mix":"Halo ng tema","Accent":"Accent","Soft":"Malambot","Deep":"Malalim","Light":"Maliwanag","Text colour":"Kulay ng teksto","Letter and line spacing":"Pagitan ng titik at linya","Text shadow":"Anino ng teksto","Added to Uploads. Click it to place it on the slide.":"Naidagdag sa Mga upload. I-click ito para ilagay sa slide.","Add this image":"Idagdag ang larawang ito","Delete upload":"Burahin ang upload","Back to uploads":"Bumalik sa mga upload",
@@ -4344,7 +4434,7 @@ const TLRE = [
  [/^just now$/, 'ngayon lang'], [/^(\d+) minutes? ago$/, '$1 minuto na ang nakalipas'], [/^(\d+) hours? ago$/, '$1 oras na ang nakalipas'], [/^yesterday$/, 'kahapon'], [/^(\d+) days ago$/, '$1 araw na ang nakalipas'],
  [/^(\d+) verses?$/, '$1 talata'], [/^(.+) \(your (ESV|API\.Bible) key\)$/, '$1 (sarili mong $2 key)'], [/^Only the first (\d+) verses are used\.$/, 'Ang unang $1 talata lang ang gagamitin.'],
  [/^(\d+) weeks? ago$/, '$1 linggo na ang nakalipas'], [/^(\d+) months? ago$/, '$1 buwan na ang nakalipas'],
- [/^(\d+) mins? ago$/, '$1 minuto na ang nakalipas'], [/^Open (.+)$/, 'Buksan ang $1'], [/^Download a backup of (.+)$/, 'I-download ang backup ng $1'],
+ [/^Look used on (\d+) more photos\.$/, 'Nagamit ang hitsura sa $1 pang larawan.'], [/^(\d+) mins? ago$/, '$1 minuto na ang nakalipas'], [/^Open (.+)$/, 'Buksan ang $1'], [/^Download a backup of (.+)$/, 'I-download ang backup ng $1'],
  [/^Send (.+) to another leader$/, 'Ipadala ang $1 sa ibang lider'], [/^Delete (.+)$/, 'Burahin ang $1'],
  [/^Slide (\d+), laid out for the shape you choose\. Change the slide first if you want different words\.$/, 'Slide $1, inayos para sa hugis na pipiliin mo. Baguhin muna ang slide kung gusto mo ng ibang salita.'],
 ];
@@ -4414,6 +4504,8 @@ function votdHTML(){
 }
 function votdUse(){ if (!VOTD) return; const v = votdToday(); Object.assign(B, {id:v.tr, b:v.b, c:v.c, v1:v.v1, c2:v.c, v2:v.v2}); }
 const APP_VER = '2026.12';
+// turn on once the first desktop release is published on GitHub, so the link leads to a download
+const DESKTOP_READY = false;
 const APP_URL = 'https://jonlazaroapp.github.io/DesignSlide/';
 const COFFEE_QR = 'icons/support-qr.jpg';   // the developer's InstaPay QR
 const ext = (u, t) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
@@ -4440,7 +4532,7 @@ function aboutHTML(){
    <p>Preparing to teach God's Word takes time, and making slides shouldn't take it away. DesignSlide turns a Bible passage into a clear, beautiful presentation in moments, so pastors, small-group leaders, youth workers, Sunday school teachers and anyone who shares the good news can spend less time on design and more time on the message and the people they are serving.</p>
    <p>It is free to use, works in any browser, and is ready for the pulpit, a living room Bible study or a screen shared across the world.</p>
    <p><b>Made by Jon Lazaro</b></p>
-   ${location.protocol === 'app:' ? '' : `<p>${ext('https://github.com/jonlazaroapp/DesignSlide/releases/latest', 'Get the desktop app')} for Windows, Mac or Linux. It runs in its own window and works offline.</p>`}
+   ${location.protocol === 'app:' || !DESKTOP_READY ? '' : `<p>${ext('https://github.com/jonlazaroapp/DesignSlide/releases/latest', 'Get the desktop app')} for Windows, Mac or Linux. It runs in its own window and works offline.</p>`}
    <p class="ver">Version ${APP_VER} · ${ext('https://github.com/jonlazaroapp/DesignSlide#credits', 'Credits')}</p>
   </section>
   <section aria-labelledby="hab2"><h2 id="hab2">Support DesignSlide</h2>
@@ -4539,7 +4631,7 @@ function qaPassages(list){
  const tr = qaTr(); if (!tr || !list.length) return '';
  const xs = list.map(r => typeof r === 'string' ? parseRef(r.replace('–', '-'), tr) : r).filter(Boolean);
  if (!xs.length) return '';
- return `<div class="qps"><h4>Passages to read</h4>${xs.map(x => { const code = `${x.b}.${x.c}.${x.v1}.${x.c2}.${x.v2}`;
+ return `<div class="qps"><h4 role="heading" aria-level="3">Passages to read</h4>${xs.map(x => { const code = `${x.b}.${x.c}.${x.v1}.${x.c2}.${x.v2}`;
   return `<button class="tp" data-qref="${code}"><b>${esc(qaLabel(x))}</b><small>${esc(tSnip(qaText(x).map(v => v[1]).join(' ')))}</small></button>`; }).join('')}</div>`;
 }
 function qaMsgHTML(m, i){
@@ -4674,7 +4766,7 @@ async function renderHome(){
   ${list.length > 4 ? `<div class="hmf" style="margin-bottom:14px"><input class="fld" type="search" data-hq placeholder="Find a presentation" value="${esc(HM.q)}" aria-label="Find a presentation"></div>` : ''}
   <div class="hmg">
    ${q ? '' : `<button class="dc new" data-hnew="wiz"><i>+</i>New presentation</button>`}
-   ${shown.map(m => `<div class="dc" role="button" tabindex="0" data-hopen="${m.id}" aria-label="Open ${esc(m.name)}">
+   ${shown.map(m => `<div class="dc" data-hopen="${m.id}"><button class="dco" data-hopen="${m.id}" aria-label="Open ${esc(m.name)}"></button>
      ${m.id === deck.id && !isSample ? '<span class="now">Open now</span>' : ''}
      <div class="dca"><button data-hbk="${m.id}" title="Download a backup" aria-label="Download a backup of ${esc(m.name)}">${svgI('<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>')}</button>
       <button data-hsend="${m.id}" title="Send to another leader" aria-label="Send ${esc(m.name)} to another leader">${svgI('<path d="M4 12l16-8-6 16-3-7z"/><path d="M11 13l9-9"/>')}</button>
@@ -4871,7 +4963,8 @@ async function rasterEl(e, t){
    g.beginPath(); g.roundRect ? g.roundRect(x0, y0, iw, ih, pol ? 0 : Math.max(0, r0 - px)) : g.rect(x0, y0, iw, ih); g.clip();
   } else if (F0.d){ g.scale(w / 100, h / 100); g.clip(new Path2D(F0.d)); g.setTransform(1, 0, 0, 1, 0, 0); }
   else { g.beginPath(); if (g.roundRect) g.roundRect(0, 0, w, h, Math.min(e.r * Z, w / 2, h / 2)); else g.rect(0, 0, w, h); g.clip(); }
-  const PLx = photoLook(e); g.filter = photoFilter(PLx, `${(0.192 * Z).toFixed(4)}px`);
+  const PLx = photoLook(e); g.filter = photoFilter(PLx, `${(0.192 * Z).toFixed(4)}px`) + cutFx(e, n => (n * Z).toFixed(2) + 'px', c => hexOf(c, t, '#ffffff'));
+  if (e.rot){ const cx = x0 + iw / 2, cy = y0 + ih / 2, rk = coverK(iw, ih, e.rot); g.translate(cx, cy); g.rotate(e.rot * Math.PI / 180); g.scale(rk, rk); g.translate(-cx, -cy); }
   const k = Math.max(iw / im.naturalWidth, ih / im.naturalHeight), dw = im.naturalWidth * k, dh = im.naturalHeight * k;
   const ox = x0 + iw * e.fx / 100, oy = y0 + ih * e.fy / 100;
   g.translate(ox, oy); g.scale(e.zm * (e.flip ? -1 : 1), e.zm); g.translate(-ox, -oy);
@@ -5020,7 +5113,7 @@ async function openGfx(){
    if (d.gclose !== undefined) m.hidden = true; else if (d.gfmt){ gfxFmt = d.gfmt; gfxDraw(); } else if (d.gsave !== undefined) gfxSave(); }); }
  m.innerHTML = `<div class="mdw" role="dialog" aria-modal="true" aria-label="Image for social media"><div class="wzh"><div><h2>Image for social media</h2><p>Slide ${cur + 1}, laid out for the shape you choose. Change the slide first if you want different words.</p></div>
   <button class="cb" data-gclose aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-  <div class="gfxb"><div class="gfxp"><canvas id="gfxc"></canvas></div><div><h4>Shape</h4><div class="chips">${Object.entries(GFX).map(([k, v]) => `<button class="chip${k === gfxFmt ? ' on' : ''}" data-gfmt="${k}">${v[2]}<small> ${v[0]}×${v[1]}</small></button>`).join('')}</div>
+  <div class="gfxb"><div class="gfxp"><canvas id="gfxc"></canvas></div><div><h4 role="heading" aria-level="3">Shape</h4><div class="chips">${Object.entries(GFX).map(([k, v]) => `<button class="chip${k === gfxFmt ? ' on' : ''}" data-gfmt="${k}">${v[2]}<small class="gfsz"> ${v[0]}×${v[1]}</small></button>`).join('')}</div>
   <p class="tip">Square and portrait suit Facebook and Instagram posts, story suits Stories and Status, wide suits YouTube and websites.</p>
   <button class="btn pri" data-gsave>Download picture</button></div></div></div>`;
  m.hidden = false; gfxDraw();
@@ -5262,23 +5355,23 @@ function vsSync(){
 function vsPanel(){
  const f = VFMT[VS.fmt], vid = f.video, sharable = !!navigator.canShare && (() => { try { return navigator.canShare({files:[new File([''], 'v.png', {type:'image/png'})]}); } catch(e) { return false; } })();
  const sw = (k, t) => `<button class="swb${VS.theme === k ? ' on' : ''}" data-vtheme="${k}" style="background:${t.bg};color:${t.ink}">${t.name}<i style="background:${t.ac}"></i></button>`;
- return `<h4>1. Verse</h4><div data-broot><div data-bx="tr"></div><input class="fld" data-bref aria-label="Bible reference" style="margin-top:8px">
+ return `<h4 role="heading" aria-level="3">1. Verse</h4><div data-broot><div data-bx="tr"></div><input class="fld" data-bref aria-label="Bible reference" style="margin-top:8px">
    <div class="bnote" data-bx="note"></div><div data-bx="sel"></div><div data-bx="paste"></div></div>
   <label class="rowl" style="display:block;margin-top:8px">Words on the picture <button class="lnk" data-vreset${VS.edited ? '' : ' hidden'}>Use the verse again</button>
    <textarea class="fld" data-vtext rows="4" aria-label="Words on the picture"></textarea></label><p class="tip" data-vlen></p>
   <label class="rowl">Reference <input class="fld" data-vref aria-label="Reference" style="flex:1"></label>
   <label class="ck"><input type="checkbox" data-vnums${VS.nums ? ' checked' : ''}> Show verse numbers</label>
-  <h4>2. Where you'll share it</h4><div class="vsf">${Object.entries(VFMT).map(([k, v]) => { const r = v.W / v.H, h = 30, w = Math.round(h * r);
+  <h4 role="heading" aria-level="3">2. Where you'll share it</h4><div class="vsf">${Object.entries(VFMT).map(([k, v]) => { const r = v.W / v.H, h = 30, w = Math.round(h * r);
    return `<button class="${k === VS.fmt ? 'on' : ''}" data-vfmt="${k}"><i style="width:${Math.min(w, 44)}px;height:${Math.round(Math.min(w, 44) / r)}px"></i><span><b>${v.n}${v.video ? ' (video)' : ''}</b><small>${v.d}</small></span></button>`; }).join('')}</div>
-  <h4>3. Look</h4>
+  <h4 role="heading" aria-level="3">3. Look</h4>
   <div class="sw"><button class="swb auto${VS.theme === 'auto' ? ' on' : ''}" data-vtheme="auto">Match the verse</button>${Object.entries(THEMES).map(([k, t]) => sw(k, t)).join('')}</div>
-  <h4>Background</h4>${chipRow('data-vscene', {auto:'Match the verse', ...SCENES_L}, VS.scene)}
+  <h4 role="heading" aria-level="3">Background</h4>${chipRow('data-vscene', {auto:'Match the verse', ...SCENES_L}, VS.scene)}
   <div class="chips" style="margin-top:8px"><button class="chip" data-vphoto>${VS.photo ? 'Change photo' : 'Use my photo'}</button>${VS.photo ? '<button class="chip" data-vphotorm>Remove photo</button>' : ''}</div>
   ${VS.photo ? `<div class="rowl">Darken <input type="range" min="0" max="0.85" step="0.05" value="${VS.dim}" data-vdim aria-label="Darken photo"></div>` : ''}
-  <h4>Lettering</h4><div class="chips">${Object.entries(STY).map(([k, v]) => `<button class="chip${VS.sty === k ? ' on' : ''}" data-vsty="${k}" style="font-family:'${v.h}'">${v.n}</button>`).join('')}</div>
+  <h4 role="heading" aria-level="3">Lettering</h4><div class="chips">${Object.entries(STY).map(([k, v]) => `<button class="chip${VS.sty === k ? ' on' : ''}" data-vsty="${k}" style="font-family:'${v.h}'">${v.n}</button>`).join('')}</div>
   <div class="rowl">Size <input type="range" min="0.7" max="1.3" step="0.05" value="${VS.size}" data-vsize aria-label="Text size"></div>
   ${chipRow('data-valign', {center:'Centred', left:'Left'}, VS.align)}
-  <h4>Branding</h4>${chipRow('data-vbrand', {logo:'Logo and name', link:'With web address', off:'None'}, VS.brand)}
+  <h4 role="heading" aria-level="3">Branding</h4>${chipRow('data-vbrand', {logo:'Logo and name', link:'With web address', off:'None'}, VS.brand)}
   <div class="vsact">
    ${vid ? `<button class="btn pri" data-vvideo>Make the video</button><button class="btn" data-vplay>Play preview</button><button class="btn" data-vsave>Cover picture</button>` : `<button class="btn pri" data-vsave>Download picture</button>`}
    ${sharable ? `<button class="btn" data-vshare>Share…</button>` : ''}
@@ -5600,8 +5693,8 @@ async function openSend(d){
  SEND.d = d; delete m.dataset.link;
  m.innerHTML = `<div class="mdw" role="dialog" aria-modal="true" aria-label="Send to another leader" style="max-width:560px"><div class="wzh"><div><h2>Send to another leader</h2><p>“${esc(d.name)}” goes to them as their own copy. Changes they make don't change yours.</p></div>
   <button class="cb" data-sclose aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-  <div class="sdb"><div class="sdo"><h4>Send a link</h4><p data-sinfo>Making the link…</p><button class="btn pri" data-slink disabled>Copy the link</button><textarea class="fld" readonly hidden rows="3" aria-label="Link"></textarea></div>
-  <div class="sdo"><h4>Send a file</h4><p>Works for every presentation, photos and all. They open it with “Open a backup” on the DesignSlide home screen.</p><button class="btn" data-sfile>${navigator.canShare ? 'Share the file' : 'Download the file'}</button></div></div></div>`;
+  <div class="sdb"><div class="sdo"><h4 role="heading" aria-level="3">Send a link</h4><p data-sinfo>Making the link…</p><button class="btn pri" data-slink disabled>Copy the link</button><textarea class="fld" readonly hidden rows="3" aria-label="Link"></textarea></div>
+  <div class="sdo"><h4 role="heading" aria-level="3">Send a file</h4><p>Works for every presentation, photos and all. They open it with “Open a backup” on the DesignSlide home screen.</p><button class="btn" data-sfile>${navigator.canShare ? 'Share the file' : 'Download the file'}</button></div></div></div>`;
  m.hidden = false;
  const u = await deckLink(d).catch(() => ''), info = m.querySelector('[data-sinfo]'), lb = m.querySelector('[data-slink]');
  if (u && u.length <= LINK_MAX){ m.dataset.link = u; m.querySelector('textarea').value = u; lb.disabled = false;

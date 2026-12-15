@@ -124,16 +124,16 @@ it in Share a verse; **Make slides from it** starts a new message or study on th
 
 ## Filipino screens
 
-The **English | Filipino** switch at the top of the home screen puts the buttons, panels, menus and messages in
-Filipino. Slides and Bible text are never changed. The verse of the day then comes from Ang Biblia (1905). The choice
+The **English | Filipino** switch at the top of the home screen puts the buttons, panels, menus, dropdown choices and
+messages in Filipino. Bible book names stay as the chosen translation has them. Slides and Bible text are never changed. The verse of the day then comes from Ang Biblia (1905). The choice
 is remembered on that device.
 
 ## Desktop app
 
-DesignSlide also comes as its own app for Windows, Mac and Linux, from the
-[latest release](https://github.com/jonlazaroapp/DesignSlide/releases/latest). It works offline, keeps presentations on
-the computer, and opens Presenter view in a second window for the projector. See [desktop/README.md](desktop/README.md)
-for installing and building it.
+DesignSlide can also run as its own app for Windows, Mac and Linux. It works offline, keeps presentations on the
+computer, and opens Presenter view in a second window for the projector. It is not released yet, so the app's About
+section doesn't offer it; once a release is published, set `DESKTOP_READY` to `true` in `index.html` and the
+**Get the desktop app** link appears. See [desktop/README.md](desktop/README.md) for building it.
 
 ## Install it and use it offline
 
@@ -272,11 +272,15 @@ Select a picture on a slide and click **Edit photo** (or double-click it). The e
 
 - **Adjust**: brightness, contrast, saturation, warmth, vignette and blur, each with its own reset.
 - **Filters**: 14 looks with a strength slider. The look is applied on top of your adjustments.
-- **Crop**: drag the box or its corners, or pick a shape (free, original, square, 16:9, 4:5, 9:16), then flip if needed.
-  The original is kept, so **Reset** brings the whole photo back.
+- **Crop**: drag the box or its corners, or pick a shape (free, original, square, 16:9, 4:5, 9:16). **Straighten** tilts
+  the photo up to 45° either way and enlarges it just enough that no corners show; **Rotate** turns it a quarter, and
+  **Flip** mirrors it. The original is kept, so **Show whole photo** brings it all back.
 - **Remove background**: photos of people use a small model that runs on your computer; nothing is uploaded. It
   downloads once on first use, so that first time needs an internet connection. Photos on a plain backdrop are cut out
-  by colour and work offline. **Restore background** undoes it.
+  by colour and work offline. **Restore the original photo** undoes it.
+- **Cut-out edges**: once the background is gone, soften the edge, add an outline (white, black, accent or gold) and a
+  shadow, the way stickers look.
+- **Use this look on every photo** copies the filter and adjustments to all the other photos in the presentation.
 
 Edits show on the slide straight away, and PowerPoint gets the photo as you see it.
 
@@ -316,6 +320,13 @@ the same backdrop as the coffee card. The top bar is a darker navy band with a g
 - **PowerPoint export** uses [PptxGenJS](https://github.com/gitbrent/PptxGenJS) by Brent Ely (MIT License).
 - **Drafting with Claude.** Inside Claude, [Anthropic](https://www.anthropic.com)'s Claude can write the message for you.
 - **The logo** is the ichthys, the fish early Christians drew as a sign of faith.
+
+## Keyboard and screen readers
+
+Every button has a name a screen reader can read out, and the slide works from the keyboard: click or Tab to the
+slide, then press **Tab** to pick each thing on it in turn (it is read out), the **arrow keys** to move it (Shift for
+bigger steps), **Enter** to edit text and **Delete** to remove it. Tab after the last thing moves on to the rest of the
+app. Presentations on the home screen open with Tab and Enter.
 
 ## Running it
 
