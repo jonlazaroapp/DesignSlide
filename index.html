@@ -512,6 +512,7 @@ body.wzon{overflow:hidden}
     <button id="xGfx">Image for social media (.png)<small>This slide as a square, portrait, story or wide picture</small></button>
     <button id="xVerse">Share a Bible verse<small>A verse as a picture for Stories, Instagram and Facebook, or a video for Reels</small></button>
     <button id="xHand">Handout (print or PDF)<small>Points and questions on paper, with fill-in blanks if you like</small></button>
+    <button id="xSend">Send to another leader<small>A link or a file they can open in DesignSlide and change as their own copy</small></button>
     <button id="xNotes">Message notes<small>Your outline with Bible text and speaker notes, to read or print for the pulpit</small></button>
    </div>
   </div>
@@ -3668,6 +3669,7 @@ async function renderHome(){
    ${shown.map(m => `<div class="dc" role="button" tabindex="0" data-hopen="${m.id}" aria-label="Open ${esc(m.name)}">
      ${m.id === deck.id && !isSample ? '<span class="now">Open now</span>' : ''}
      <div class="dca"><button data-hbk="${m.id}" title="Download a backup" aria-label="Download a backup of ${esc(m.name)}">${svgI('<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>')}</button>
+      <button data-hsend="${m.id}" title="Send to another leader" aria-label="Send ${esc(m.name)} to another leader">${svgI('<path d="M4 12l16-8-6 16-3-7z"/><path d="M11 13l9-9"/>')}</button>
       <button data-hdup="${m.id}" title="Duplicate" aria-label="Duplicate ${esc(m.name)}">${svgI('<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>')}</button>
       <button data-hdel="${m.id}" title="Delete" aria-label="Delete ${esc(m.name)}">${svgI('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>')}</button></div>
      <div class="tv">${slideWith(m.first.slide, m.first.assets)}</div>
@@ -3723,6 +3725,7 @@ $('#home').addEventListener('click', async ev => {
  if (ev.target.closest('[data-hbkall]')) return backupDecks();
  if (ev.target.closest('[data-hrestore]')){ $('#bkfile').value = ''; $('#bkfile').click(); return; }
  const bk = ev.target.closest('[data-hbk]'); if (bk) return backupDecks([bk.dataset.hbk]);
+ const sd = ev.target.closest('[data-hsend]'); if (sd){ await libNow(); let d = null; try { d = cleanDeck(await LIBX.get(sd.dataset.hsend)); } catch(e) {} return d && openSend(d); }
  const b = ev.target.closest('[data-hnew],[data-hdup],[data-hdel],[data-hopen]'); if (!b) return;
  const d = b.dataset;
  if (d.hnew === 'blank'){ await newDeck('Untitled presentation', [tplSlide(TPLS.length - 1, 'grace')]); closeHome(); return; }
@@ -3750,8 +3753,8 @@ if (!PLAYER){
  // keep the open presentation in the library, and start on the dashboard when there is more than one
  if (!isSample) try { localStorage.setItem(KEY, JSON.stringify(deck)); } catch(e) {}   // fixes the id of a deck saved before ids existed
  // the dashboard is the home screen
- (async () => { if (!isSample) await libNow(); if (wiz.hidden) openHome(); })();
- window.addEventListener('hashchange', () => { if (location.hash === '#presentations'){ if ($('#home').hidden) openHome(); } else if (!$('#home').hidden && !isSample) closeHome(); });
+ (async () => { if (!isSample) await libNow(); if (/^#open=/.test(location.hash) && await openShared()) return; if (wiz.hidden) openHome(); })();
+ window.addEventListener('hashchange', () => { if (/^#open=/.test(location.hash)) return openShared(); if (location.hash === '#presentations'){ if ($('#home').hidden) openHome(); } else if (!$('#home').hidden && !isSample) closeHome(); });
 }
 
 /* ================= export ================= */
@@ -4424,7 +4427,65 @@ const MNCSS = `.mn{font:var(--mnfs,17px)/1.55 Inter,Arial,sans-serif;color:#1a1a
 .mn blockquote{margin:4px 0 8px;font:italic 1em/1.55 Georgia,serif;border-left:3px solid #c9a227;padding-left:12px}.mn sup{font-size:.55em;color:#999;margin-right:2px;font-style:normal}
 .mn .nt{margin-top:6px;background:#fff7e0;border-radius:8px;padding:8px 12px;font-size:.95em}.mn .nt b{display:block;font-size:.65em;letter-spacing:.12em;text-transform:uppercase;color:#a07a10;margin-bottom:2px}
 .mn .mt{color:#999;font-style:italic}
-#mnm .mdw{max-width:880px}.mnbar{display:flex;gap:8px;justify-content:flex-end;padding:0 22px 10px}.mnpv{background:#fff;border-radius:12px;padding:22px 26px;margin:0 22px 22px;overflow:auto;flex:1;min-height:0}`;
+#mnm .mdw{max-width:880px}.sdb{display:grid;gap:12px;padding:0 22px 22px}.sdo{border:1px solid var(--line);border-radius:14px;padding:14px 16px}.sdo h4{margin:0 0 4px;font:600 15px Inter,sans-serif}.sdo p{margin:0 0 10px;color:var(--mute);font-size:13.5px;line-height:1.5}.sdo textarea{width:100%;margin-top:10px;font:12px ui-monospace,Menlo,monospace}
+.mnbar{display:flex;gap:8px;justify-content:flex-end;padding:0 22px 10px}.mnpv{background:#fff;border-radius:12px;padding:22px 26px;margin:0 22px 22px;overflow:auto;flex:1;min-height:0}`;
+/* ---- send a presentation to another leader: as a link (the presentation travels inside it) or as a file ---- */
+const LINK_MAX = 30000;
+function b64u(bytes){ let s = ''; for (let i = 0; i < bytes.length; i += 32768) s += String.fromCharCode(...bytes.subarray(i, i + 32768)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+function unb64u(t){ return Uint8Array.from(atob(t.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)); }
+async function zipText(x, dir){
+ const cs = dir === 'in' ? new CompressionStream('deflate-raw') : new DecompressionStream('deflate-raw');
+ const out = new Blob([x]).stream().pipeThrough(cs);
+ return dir === 'in' ? new Uint8Array(await new Response(out).arrayBuffer()) : await new Response(out).text();
+}
+function sendable(d){ const c = JSON.parse(JSON.stringify(d)); c.edits = []; return c; }
+async function deckLink(d){
+ if (typeof CompressionStream === 'undefined') return '';
+ return APP_URL + '#open=' + b64u(await zipText(JSON.stringify({app:'DesignSlide', kind:'share', version:1, deck:sendable(d)}), 'in'));
+}
+async function openShared(){
+ const t = location.hash.replace(/^#open=/, '');
+ try { history.replaceState(null, '', location.pathname + location.search); } catch(e) {}
+ let d = null;
+ try { const o = JSON.parse(await zipText(unb64u(t), 'out')); if (o.app === 'DesignSlide') d = cleanDeck(o.deck); } catch(e) {}
+ if (!d){ toast('That link is not complete. Ask for the presentation again, or for the file.', 7000); return false; }
+ const now = Date.now(); Object.assign(d, {id:uid(), created:now, updated:now, edits:[{at:now, s:0}]});
+ await libNow(); try { await LIBX.put(libMeta(d), d); } catch(e) {}
+ if (!wiz.hidden){ wiz.hidden = true; document.body.classList.remove('wzon'); }
+ isSample = false; useDeck(d, 0); closeHome();
+ toast(`Opened “${d.name}”. It is your own copy now, so change anything you like.`, 7000);
+ return true;
+}
+const SEND = {d:null};
+async function openSend(d){
+ let m = $('#sdm');
+ if (!m){ m = document.createElement('div'); m.id = 'sdm'; m.className = 'mdl'; document.body.append(m);
+  m.addEventListener('click', async ev => { if (ev.target === m) return m.hidden = true; const b = ev.target.closest('button'); if (!b) return;
+   if (b.dataset.sclose !== undefined) return m.hidden = true;
+   if (b.dataset.slink !== undefined){ const u = m.dataset.link;
+    try { if (navigator.share && matchMedia('(pointer:coarse)').matches){ await navigator.share({title:SEND.d.name, text:`${SEND.d.name}, a presentation made in DesignSlide. Open it to get your own copy:`, url:u}); return; } } catch(e) { if (e?.name === 'AbortError') return; }
+    try { await navigator.clipboard.writeText(u); toast('Link copied. Paste it in a message or email.'); } catch(e) { const ta = m.querySelector('textarea'); ta.hidden = false; ta.select(); toast('Copy the link from the box.'); } }
+   if (b.dataset.sfile !== undefined) sendFile(SEND.d); }); }
+ SEND.d = d; delete m.dataset.link;
+ m.innerHTML = `<div class="mdw" role="dialog" aria-modal="true" aria-label="Send to another leader" style="max-width:560px"><div class="wzh"><div><h2>Send to another leader</h2><p>“${esc(d.name)}” goes to them as their own copy. Changes they make don't change yours.</p></div>
+  <button class="cb" data-sclose aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="sdb"><div class="sdo"><h4>Send a link</h4><p data-sinfo>Making the link…</p><button class="btn pri" data-slink disabled>Copy the link</button><textarea class="fld" readonly hidden rows="3" aria-label="Link"></textarea></div>
+  <div class="sdo"><h4>Send a file</h4><p>Works for every presentation, photos and all. They open it with “Open a backup” on the DesignSlide home screen.</p><button class="btn" data-sfile>${navigator.canShare ? 'Share the file' : 'Download the file'}</button></div></div></div>`;
+ m.hidden = false;
+ const u = await deckLink(d).catch(() => ''), info = m.querySelector('[data-sinfo]'), lb = m.querySelector('[data-slink]');
+ if (u && u.length <= LINK_MAX){ m.dataset.link = u; m.querySelector('textarea').value = u; lb.disabled = false;
+  info.textContent = 'The presentation travels inside the link. They open it in any browser and it is saved in their DesignSlide.'; }
+ else info.textContent = u ? 'This presentation is too big for a link (photos take a lot of room). Send it as a file instead.' : 'This browser cannot make links. Send it as a file instead.';
+}
+async function sendFile(d){
+ const name = fileNameOf(d.name, 'designslide.json'), now = Date.now();
+ const blob = new Blob([JSON.stringify({app:'DesignSlide', kind:'backup', version:1, exported:now, decks:[sendable(d)]})], {type:'application/json'});
+ try { const f = new File([blob], name, {type:'application/json'});
+  if (matchMedia('(pointer:coarse)').matches && navigator.canShare?.({files:[f]})){ await navigator.share({files:[f], title:d.name}); return; } } catch(e) { if (e?.name === 'AbortError') return; }
+ if (!DL){ toast('This app cannot save files here. Open DesignSlide in a browser to send a file.', 6000); return; }
+ try { if (!DL.local) toast('Ready. Confirm the download to save it.'); await DL.save({filename:name, data:blob}); toast(`Saved ${name}. Send it by email or chat.`, 6000); }
+ catch(e) { toast(e?.code === 'declined' ? 'Download cancelled.' : 'Could not save the file. Please try again.', 5000); }
+}
 async function exportAs(kind){
  $('#menu').hidden = true; $('#exp').setAttribute('aria-expanded', 'false');
  if (!DL || busy) return;
@@ -4448,6 +4509,7 @@ $('#xVerse').onclick = () => { $('#menu').hidden = true; $('#exp').setAttribute(
 $('#xHand').onclick = openHandout;
 document.head.insertAdjacentHTML('beforeend', `<style>${HOCSS}${MNCSS}</style>`);
 $('#xNotes').onclick = openNotes;
+$('#xSend').onclick = () => { $('#menu').hidden = true; $('#exp').setAttribute('aria-expanded', 'false'); endEdit(true); openSend(cleanDeck(JSON.parse(JSON.stringify(deck)))); };
 const LOCAL_DL = {local:true, save: async ({filename, data}) => {
  const blob = data instanceof Blob ? data : new Blob([data], {type:'text/html'});
  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename; document.body.append(a); a.click();
@@ -4463,7 +4525,7 @@ const bkLast = () => +localStorage.getItem(BK_KEY) || 0;
 function bkBar(list){
  if (PLAYER) return '';
  const last = bkLast(), due = list.length && (!last || Date.now() - last > 14 * 864e5);
- const msg = !list.length ? 'Have a backup from another computer? Open it here.'
+ const msg = !list.length ? 'Have a backup, or a presentation someone sent you? Open it here.'
   : last ? `Last backup <b>${ago(last)}</b>. Presentations are kept in this browser only, so download a backup now and then.`
   : '<b>Not backed up yet.</b> Presentations are kept in this browser only. Download a backup to keep them safe or to move them to another computer.';
  return `<div class="hbk${due ? ' due' : ''}"><p>${msg}</p>
