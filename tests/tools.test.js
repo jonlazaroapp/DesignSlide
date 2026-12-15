@@ -1,0 +1,116 @@
+// Verse of the day, message notes, sending to another leader, the Instagram carousel,
+// the readability check, Filipino screens, and working offline.
+const { test, before, after } = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('fs');
+const path = require('path');
+const { OUT, serve, launch, watchErrors, deck } = require('./helpers');
+
+let srv, browser;
+before(async () => { srv = await serve(); browser = await launch(); });
+after(async () => { await browser?.close(); await srv?.close(); });
+
+const page = async (o = {}) => {
+  const c = await browser.newContext({ viewport: { width: 1300, height: 860 }, ...o });
+  const p = await c.newPage(); const errs = []; watchErrors(p, errs);
+  return { c, p, errs };
+};
+async function draft(p, ref) {
+  await p.click('#home [data-hnew="wiz"] >> nth=0'); await p.waitForSelector('#wiz [data-btr]');
+  await p.selectOption('#wiz [data-btr]', 'KJV'); await p.waitForTimeout(400);
+  if (ref) { await p.fill('#wiz [data-bref]', ref); await p.waitForTimeout(500); }
+  await p.waitForFunction(() => document.querySelector('#wiz .vh'), null, { timeout: 20000 });
+  await p.click('#wiz [data-wgo]'); await p.waitForSelector('#wiz', { state: 'hidden', timeout: 30000 }); await p.waitForTimeout(600);
+}
+
+test('verse of the day: shows on home, shares, and makes slides', async () => {
+  const { c, p, errs } = await page();
+  await p.goto(srv.url); await p.waitForSelector('#home .votd');
+  const cite = (await p.locator('#home .votd cite').textContent()).split(' · ')[0];
+  assert.match(cite, /\d+:\d+/);
+  await p.click('[data-hvotd="share"]'); await p.waitForSelector('#vsm:not([hidden])');
+  assert.ok((await p.inputValue('#vsm [data-vref]')).startsWith(cite.replace(/ \w+$/, '').split('-')[0].slice(0, 4)));
+  await p.click('#vsm [data-vclose]');
+  await p.click('[data-hvotd="wiz"]'); await p.waitForSelector('#wiz [data-bref]');
+  assert.equal(await p.inputValue('#wiz [data-bref]'), cite);
+  assert.deepEqual(errs, []); await c.close();
+});
+
+test('message notes, a send link that opens as the other leader\'s own copy, and the readability check', async () => {
+  const { c, p, errs } = await page();
+  await c.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: srv.url.replace(/\/$/, '') });
+  await p.goto(srv.url); await draft(p, 'Romans 8:28-39');
+  const d1 = await deck(p);
+
+  await p.click('#exp'); await p.click('#xNotes'); await p.waitForSelector('#mnm:not([hidden])');
+  assert.equal(await p.locator('#mnm section').count(), d1.slides.length, 'one section per slide');
+  assert.match(await p.locator('#mnm .mnh').textContent(), new RegExp(`${d1.slides.length} slides · about \\d+ minutes?`));
+  assert.ok(await p.locator('#mnm blockquote sup').count() > 0, 'Bible text keeps verse numbers');
+  await p.keyboard.press('Escape'); assert.ok(await p.locator('#mnm').isHidden(), 'Esc closes the notes');
+
+  await p.click('#exp'); await p.click('#xSend'); await p.waitForSelector('#sdm [data-slink]:not([disabled])');
+  await p.click('#sdm [data-slink]'); const link = await p.evaluate(() => navigator.clipboard.readText());
+  assert.match(link, /^https:\/\/jonlazaroapp\.github\.io\/DesignSlide\/#open=/);
+  const o = await page(); await o.p.goto(link.replace(/^https:\/\/jonlazaroapp\.github\.io\/DesignSlide\//, srv.url)); await o.p.waitForTimeout(1500);
+  const d2 = await deck(o.p);
+  assert.equal(d2.name, d1.name); assert.equal(d2.slides.length, d1.slides.length); assert.notEqual(d2.id, d1.id);
+  assert.equal(await o.p.evaluate(() => location.hash), '', 'the link is cleared once opened');
+  assert.deepEqual(o.errs, []); await o.c.close();
+  await p.keyboard.press('Escape');
+
+  await p.click('#presMore'); await p.click('#pCheck'); await p.waitForSelector('#rdm:not([hidden])');
+  const split = p.locator('#rdm [data-rfix]', { hasText: 'Split' });
+  assert.ok(await split.count() >= 1, 'a crowded slide is found');
+  await split.first().click(); await p.waitForTimeout(400);
+  if (await p.locator('#rdm [data-rall]').count()) { await p.click('#rdm [data-rall]'); await p.waitForTimeout(400); }
+  assert.equal(await p.locator('#rdm [data-rfix]').count(), 0, 'nothing left to fix');
+  assert.ok((await deck(p)).slides.length > d1.slides.length, 'the crowded slide was split');
+  assert.deepEqual(errs, []); await c.close();
+});
+
+test('Instagram carousel downloads one picture per slide in a zip', async () => {
+  const { c, p, errs } = await page({ acceptDownloads: true });
+  await p.goto(srv.url); await draft(p);
+  const n = (await deck(p)).slides.length;
+  await p.click('#exp'); await p.click('#xCar');
+  await p.waitForFunction(k => document.querySelectorAll('#carm .cim img').length >= k, n, { timeout: 60000 });
+  const [dl] = await Promise.all([p.waitForEvent('download', { timeout: 60000 }), p.click('#carm [data-csave]')]);
+  assert.match(dl.suggestedFilename(), /\.zip$/);
+  const f = path.join(OUT, 'carousel.zip'); await dl.saveAs(f);
+  const buf = fs.readFileSync(f); let files = 0;
+  for (let i = buf.indexOf('PK\x03\x04'); i >= 0; i = buf.indexOf('PK\x03\x04', i + 4)) files++;
+  assert.equal(files, Math.min(n, 20));
+  assert.deepEqual(errs, []); await c.close();
+});
+
+test('Filipino screens leave slides and Bible text as they are, and stay on after a reload', async () => {
+  const { c, p, errs } = await page();
+  await p.goto(srv.url); await draft(p, 'John 3:16');
+  const slideText = await p.locator('#stage').textContent();
+  await p.click('header a.logo'); await p.waitForSelector('#home:not([hidden])');
+  await p.click('[data-hlang="tl"]'); await p.waitForTimeout(400);
+  assert.equal(await p.evaluate(() => document.documentElement.lang), 'fil');
+  assert.match(await p.locator('#home').textContent(), /Tungkol sa DesignSlide/);
+  assert.match(await p.locator('#toast').textContent(), /Filipino na ang mga screen/);
+  await p.keyboard.press('Escape'); await p.waitForTimeout(300);
+  assert.equal(await p.locator('#stage').textContent(), slideText, 'slides untouched');
+  assert.match(await p.locator('#bar').textContent(), /Kasulatan/);
+  await p.reload(); await p.waitForSelector('#home:not([hidden])');
+  assert.match(await p.locator('#home').textContent(), /Tungkol sa DesignSlide/);
+  await Promise.all([p.waitForEvent('load'), p.click('[data-hlang="en"]')]); await p.waitForSelector('#home:not([hidden])');
+  assert.match(await p.locator('#home').textContent(), /About DesignSlide/);
+  assert.deepEqual(errs, []); await c.close();
+});
+
+test('installed app works offline: home, the app and a Bible already used', async () => {
+  const { c, p, errs } = await page({ serviceWorkers: 'allow' });
+  await p.goto(srv.url); await p.evaluate(() => navigator.serviceWorker.ready); await p.reload();
+  assert.ok(await p.evaluate(() => !!navigator.serviceWorker.controller));
+  assert.equal(await p.evaluate(async () => (await (await fetch('manifest.webmanifest')).json()).name), 'DesignSlide');
+  await p.click('#home [data-hnew="wiz"] >> nth=0'); await p.selectOption('#wiz [data-btr]', 'KJV');
+  await p.waitForFunction(() => /loved the world/.test(document.querySelector('#wiz').textContent), null, { timeout: 20000 });
+  await c.setOffline(true); await p.reload(); await p.waitForSelector('#home .votd');
+  await p.click('#home [data-hnew="wiz"] >> nth=0');
+  await p.waitForFunction(() => /loved the world/.test(document.querySelector('#wiz').textContent), null, { timeout: 20000 });
+  assert.deepEqual(errs.filter(e => !/net::|Failed to load|fonts/.test(e)), []); await c.close();
+});

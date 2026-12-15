@@ -117,6 +117,47 @@ Presentations are kept in the browser on that device (in IndexedDB, which has ro
   unchanged is skipped; if it has changed since, the backup comes in as a copy named "(restored)", so nothing is overwritten.
   A presentation exported as `.html` can be opened the same way.
 
+## Verse of the day
+
+The top of the home screen shows a verse for today, a different one each day from a list of 240. **Share it** opens
+it in Share a verse; **Make slides from it** starts a new message or study on that verse.
+
+## Filipino screens
+
+The **English | Filipino** switch at the top of the home screen puts the buttons, panels, menus and messages in
+Filipino. Slides and Bible text are never changed. The verse of the day then comes from Ang Biblia (1905). The choice
+is remembered on that device.
+
+## Install it and use it offline
+
+On the website, the home screen shows **Install app** where the browser allows it (Chrome, Edge, Android; on iPhone and
+iPad, use Share, then Add to Home Screen). Once opened, the app keeps working without the internet: your presentations,
+and every Bible translation you have already opened. ESV, NIV and NLT, photos and AI drafting still need a connection.
+
+## Message notes
+
+**Export → Message notes** shows your whole outline, slide by slide: each point, the Bible text with verse numbers, and
+your speaker notes, with an estimate of how long it takes to say. Make the text larger or smaller, then read it on a
+tablet or print it (or save it as a PDF) for the pulpit.
+
+## Send to another leader
+
+**Export → Send to another leader** (or the send icon on a dashboard card) gives a link or a file. When they open it,
+the presentation is added to their own dashboard as their copy, so their changes never touch yours. Large
+presentations with photos go as a file.
+
+## Instagram carousel
+
+**Export → Instagram carousel** turns your slides into a swipeable set of up to 20 pictures for one post, portrait (4:5)
+or square, numbered, with "Swipe" on the first. Untick any you don't want, then share them straight from a phone or
+download them all in a .zip.
+
+## Readability check
+
+**Present → Check readability** looks for text too small to read from the back row, colours too close together, text
+that runs off the slide, and slides with too many words. **Fix** repairs one; **Fix size and colour on all** repairs the
+rest. A crowded slide can be split in two at a sentence.
+
 ## Presenter view
 
 Choose the arrow next to **Present**, then **Presenter view**. The slides open in a second window: drag it to the
