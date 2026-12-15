@@ -41,7 +41,7 @@ Bible Study Presentation Maker: preaching and Bible study slides with animated t
    general questions in English, Spanish or Tagalog; with Claude the questions are written for the passage and name their verses.
 5. Edit anything: drag, resize and rotate text, shapes and your own photos; change fonts, colours,
    animations and transitions; add verses from the **Scripture** tab.
-6. Present full screen with speaker notes, or **Export**:
+6. Present full screen with speaker notes, use **Presenter view** (the arrow next to Present), or **Export**:
    - **PowerPoint (.pptx)**, or a single **.html** file that plays anywhere.
    - **Image for social media**: the current slide as a square (1080×1080) or portrait (1080×1350) post, a story
      (1080×1920) or a wide picture (1920×1080), with its background and words laid out for that shape.
@@ -106,8 +106,32 @@ passage. A new draft from the **New presentation**
 dialog becomes its own presentation; choose **Add to this one** to add its slides to the open presentation instead.
 At the bottom of the home screen, **About DesignSlide** says why the app exists (to make sharing the gospel easier) and who made it (Jon Lazaro), and
 **Support DesignSlide** shows how to help: give, pray, share the app, or send an idea or a problem on GitHub.
-Presentations are kept in the browser on that device (in IndexedDB, which has room for photos). Export one to keep a copy
-or to move it to another computer.
+Presentations are kept in the browser on that device (in IndexedDB, which has room for photos).
+
+### Backups and moving to another computer
+
+- **Back up all** saves every presentation, photos included, in one file (`DesignSlide backup 2026-12-15.json`).
+  The dashboard shows when you last did it, and reminds you when it has been more than two weeks.
+- The download button on a presentation's card saves just that one (`Psalm 23.designslide.json`).
+- **Open a backup** on any computer or browser adds the presentations in the file. One that is already there
+  unchanged is skipped; if it has changed since, the backup comes in as a copy named "(restored)", so nothing is overwritten.
+  A presentation exported as `.html` can be opened the same way.
+
+## Presenter view
+
+Choose the arrow next to **Present**, then **Presenter view**. The slides open in a second window: drag it to the
+projector or TV, click it and press **F** for full screen. Your own screen shows:
+
+- the current slide, large, and the next slide;
+- your speaker notes, with **A−** and **A+** (or the − and + keys) to change their size;
+- a timer since you started (**T** or Pause to stop it, Reset to start again) and the time now;
+- **Previous**, **Next**, and **Black screen** (**B**), which turns the projector black and back.
+
+Arrow keys, Space, Page Up/Down (so a clicker works), Home and End move both screens together, and the presenter
+screen follows if someone clicks through on the projector window. **End presentation** closes the projector window
+and returns to the editor at the last slide shown. If the browser blocks the second window, allow pop-ups for the
+page and choose **Open audience window**; until then it works as a rehearsal on one screen. **B** also works in the
+ordinary full-screen Present.
 
 ## Photos
 
