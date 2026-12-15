@@ -3697,7 +3697,7 @@ const TL = {
 "Preparing to teach God's Word takes time, and making slides shouldn't take it away. DesignSlide turns a Bible passage into a clear, beautiful presentation in moments, so pastors, small-group leaders, youth workers, Sunday school teachers and anyone who shares the good news can spend less time on design and more time on the message and the people they are serving.":
  'Matagal maghanda sa pagtuturo ng Salita ng Diyos, at hindi dapat maubos ang oras sa paggawa ng slides. Ginagawa ng DesignSlide na malinaw at magandang presentasyon ang isang talata ng Biblia sa ilang saglit, para ang mga pastor, small-group leader, youth worker, guro sa Sunday school at sinumang nagbabahagi ng mabuting balita ay gumugol ng mas kaunting oras sa disenyo at mas maraming oras sa mensahe at sa mga taong pinaglilingkuran nila.',
 'It is free to use, works in any browser, and is ready for the pulpit, a living room Bible study or a screen shared across the world.':'Libre itong gamitin, gumagana sa kahit anong browser, at handa para sa pulpito, Bible study sa sala, o screen na ibinabahagi kahit saan sa mundo.',
-'Made by Jon Lazaro':'Gawa ni Jon Lazaro','Credits':'Pagkilala','Source code on GitHub':'Source code sa GitHub','Support DesignSlide':'Suportahan ang DesignSlide',
+'Made by Jon Lazaro':'Gawa ni Jon Lazaro','Get the desktop app':'Kunin ang desktop app',' for Windows, Mac or Linux. It runs in its own window and works offline.':' para sa Windows, Mac o Linux. Tumatakbo ito sa sarili nitong window at gumagana kahit offline.','Credits':'Pagkilala','Source code on GitHub':'Source code sa GitHub','Support DesignSlide':'Suportahan ang DesignSlide',
 "DesignSlide is free, and it will stay free. You don't owe anything to use it, and it is a joy to make it for you. If you'd ever like to be part of it, here are a few simple ways:":
  'Libre ang DesignSlide, at mananatili itong libre. Wala kang utang para gamitin ito, at kagalakan kong gawin ito para sa iyo. Kung gusto mong makibahagi, narito ang ilang simpleng paraan:',
 'Pray':'Ipanalangin','for this work, and for everyone who uses it to teach God\'s Word.':'ang gawaing ito, at ang lahat ng gumagamit nito sa pagtuturo ng Salita ng Diyos.',
@@ -3906,6 +3906,7 @@ function aboutHTML(){
    <p>Preparing to teach God's Word takes time, and making slides shouldn't take it away. DesignSlide turns a Bible passage into a clear, beautiful presentation in moments, so pastors, small-group leaders, youth workers, Sunday school teachers and anyone who shares the good news can spend less time on design and more time on the message and the people they are serving.</p>
    <p>It is free to use, works in any browser, and is ready for the pulpit, a living room Bible study or a screen shared across the world.</p>
    <p><b>Made by Jon Lazaro</b></p>
+   ${location.protocol === 'app:' ? '' : `<p>${ext('https://github.com/jonlazaroapp/DesignSlide/releases/latest', 'Get the desktop app')} for Windows, Mac or Linux. It runs in its own window and works offline.</p>`}
    <p class="ver">Version ${APP_VER} · ${ext('https://github.com/jonlazaroapp/DesignSlide#credits', 'Credits')} · ${ext('https://github.com/jonlazaroapp/DesignSlide', 'Source code on GitHub')}</p>
   </section>
   <section aria-labelledby="hab2"><h2 id="hab2">Support DesignSlide</h2>

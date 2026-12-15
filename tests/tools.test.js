@@ -29,9 +29,11 @@ test('verse of the day: shows on home, shares, and makes slides', async () => {
   const cite = (await p.locator('#home .votd cite').textContent()).split(' · ')[0];
   assert.match(cite, /\d+:\d+/);
   await p.click('[data-hvotd="share"]'); await p.waitForSelector('#vsm:not([hidden])');
+  await p.waitForFunction(() => /\d:\d/.test(document.querySelector('#vsm [data-vref]')?.value || ''), null, { timeout: 20000 });
   assert.ok((await p.inputValue('#vsm [data-vref]')).startsWith(cite.replace(/ \w+$/, '').split('-')[0].slice(0, 4)));
   await p.click('#vsm [data-vclose]');
   await p.click('[data-hvotd="wiz"]'); await p.waitForSelector('#wiz [data-bref]');
+  await p.waitForFunction(() => /\d:\d/.test(document.querySelector('#wiz [data-bref]')?.value || ''), null, { timeout: 20000 });
   assert.equal(await p.inputValue('#wiz [data-bref]'), cite);
   assert.deepEqual(errs, []); await c.close();
 });

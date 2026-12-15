@@ -1,0 +1,89 @@
+{
+  "name": "designslide",
+  "productName": "DesignSlide",
+  "version": "1.0.0",
+  "description": "Make presentations for preaching and Bible study from a Bible passage.",
+  "author": "Jon Lazaro",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "main.js",
+  "homepage": "https://jonlazaroapp.github.io/DesignSlide/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jonlazaroapp/DesignSlide.git"
+  },
+  "desktopName": "designslide.desktop",
+  "scripts": {
+    "prepare-app": "node prepare.js",
+    "start": "node prepare.js && electron .",
+    "dist": "node prepare.js && electron-builder --publish never",
+    "dist:win": "node prepare.js && electron-builder --win --publish never",
+    "dist:mac": "node prepare.js && electron-builder --mac --publish never",
+    "dist:linux": "node prepare.js && electron-builder --linux --publish never"
+  },
+  "dependencies": {
+    "pptxgenjs": "3.12.0"
+  },
+  "devDependencies": {
+    "electron": "^39.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "io.github.jonlazaroapp.designslide",
+    "productName": "DesignSlide",
+    "copyright": "Made by Jon Lazaro",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "app/**/*",
+      "node_modules/pptxgenjs/dist/pptxgen.bundle.js",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "DesignSlide",
+      "artifactName": "DesignSlide-Setup-${version}-${arch}.${ext}"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "category": "public.app-category.productivity",
+      "icon": "build/icon.png",
+      "artifactName": "DesignSlide-${version}-mac.${ext}"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Office",
+      "icon": "build/icon.png",
+      "artifactName": "DesignSlide-${version}-${arch}.${ext}",
+      "maintainer": "Jon Lazaro"
+    },
+    "publish": null
+  }
+}

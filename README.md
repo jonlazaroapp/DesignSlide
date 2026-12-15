@@ -128,6 +128,13 @@ The **English | Filipino** switch at the top of the home screen puts the buttons
 Filipino. Slides and Bible text are never changed. The verse of the day then comes from Ang Biblia (1905). The choice
 is remembered on that device.
 
+## Desktop app
+
+DesignSlide also comes as its own app for Windows, Mac and Linux, from the
+[latest release](https://github.com/jonlazaroapp/DesignSlide/releases/latest). It works offline, keeps presentations on
+the computer, and opens Presenter view in a second window for the projector. See [desktop/README.md](desktop/README.md)
+for installing and building it.
+
 ## Install it and use it offline
 
 On the website, the home screen shows **Install app** where the browser allows it (Chrome, Edge, Android; on iPhone and
