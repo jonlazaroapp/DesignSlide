@@ -510,6 +510,7 @@ body.wzon{overflow:hidden}
     <button id="xPptx">PowerPoint (.pptx)<small>Editable text, opens in Keynote and Google Slides</small></button>
     <button id="xHtml">Presentation file (.html)<small>Plays with every animation in any browser</small></button>
     <button id="xGfx">Image for social media (.png)<small>This slide as a square, portrait, story or wide picture</small></button>
+    <button id="xCar">Instagram carousel<small>Your slides as a swipeable set of pictures for one post</small></button>
     <button id="xVerse">Share a Bible verse<small>A verse as a picture for Stories, Instagram and Facebook, or a video for Reels</small></button>
     <button id="xHand">Handout (print or PDF)<small>Points and questions on paper, with fill-in blanks if you like</small></button>
     <button id="xSend">Send to another leader<small>A link or a file they can open in DesignSlide and change as their own copy</small></button>
@@ -4000,6 +4001,85 @@ async function gfxSave(){
  } catch(e) { toast(e?.code === 'declined' ? 'Download cancelled.' : 'Could not save the picture. Please try again.', 5000); }
  finally { busy = false; }
 }
+/* ---- an Instagram carousel: several slides as one swipeable post ---- */
+const CAR = {fmt:'pt', pick:null, urls:[], n:0};
+const CAR_MAX = 20;
+function crc32(b){ let c, crc = -1; for (let i = 0; i < b.length; i++){ c = (crc ^ b[i]) & 255; for (let k = 0; k < 8; k++) c = c & 1 ? (c >>> 1) ^ 0xEDB88320 : c >>> 1; crc = (crc >>> 8) ^ c; } return (crc ^ -1) >>> 0; }
+async function zipStore(files){   // files: [{name, blob}] -> a .zip (stored, the pictures are compressed already)
+ const enc = new TextEncoder(), parts = [], cen = []; let off = 0;
+ for (const f of files){
+  const data = new Uint8Array(await f.blob.arrayBuffer()), nm = enc.encode(f.name), crc = crc32(data);
+  const h = new DataView(new ArrayBuffer(30)); h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint32(14, crc, true); h.setUint32(18, data.length, true); h.setUint32(22, data.length, true); h.setUint16(26, nm.length, true);
+  parts.push(h, nm, data);
+  const c = new DataView(new ArrayBuffer(46)); c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true); c.setUint32(16, crc, true); c.setUint32(20, data.length, true); c.setUint32(24, data.length, true); c.setUint16(28, nm.length, true); c.setUint32(42, off, true);
+  cen.push(c, nm); off += 30 + nm.length + data.length;
+ }
+ const cl = cen.reduce((a, x) => a + x.byteLength, 0), e = new DataView(new ArrayBuffer(22));
+ e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, cl, true); e.setUint32(16, off, true);
+ return new Blob([...parts, ...cen, e], {type:'application/zip'});
+}
+const hasWords = s => s.els.some(e => e.type === 'text' && plainText(e).trim().length > 1);
+async function carCanvas(i, k, n){
+ const s = deck.slides[i], c = await gfxCanvas(s, CAR.fmt), g = c.getContext('2d'), t = themeOf(s), W = c.width, H = c.height;
+ g.save(); g.fillStyle = hexOf('ink', t, t.ink); g.globalAlpha = .62; g.font = '600 26px Inter, sans-serif'; g.textBaseline = 'alphabetic';
+ g.textAlign = 'right'; g.fillText(`${k + 1}/${n}`, W - 44, H - 40);
+ if (k === 0 && n > 1){ g.textAlign = 'left'; g.fillText('Swipe  ›', 44, H - 40); }
+ g.restore(); return c;
+}
+const carSel = () => CAR.pick.map((on, i) => on ? i : -1).filter(i => i >= 0);
+async function carRender(){
+ const m = $('#carm'), grid = m?.querySelector('.carg'); if (!grid) return;
+ const run = ++CAR.n, sel = carSel();
+ CAR.urls.forEach(u => URL.revokeObjectURL(u)); CAR.urls = [];
+ grid.innerHTML = deck.slides.map((s, i) => `<button class="carc${CAR.pick[i] ? ' on' : ''}" data-cpick="${i}" aria-pressed="${CAR.pick[i]}" aria-label="Slide ${i + 1}"><span class="cn">${CAR.pick[i] ? sel.indexOf(i) + 1 : ''}</span><div class="cim" style="aspect-ratio:${GFX[CAR.fmt][0]}/${GFX[CAR.fmt][1]}"></div><small>Slide ${i + 1}</small></button>`).join('');
+ m.querySelector('[data-cinfo]').textContent = sel.length ? `${sel.length} picture${sel.length === 1 ? '' : 's'} in this post` : 'Choose at least one slide';
+ m.querySelectorAll('[data-csave],[data-cshare]').forEach(b => b.disabled = !sel.length);
+ for (let i = 0; i < deck.slides.length; i++){
+  if (run !== CAR.n) return;
+  const c = await carCanvas(i, Math.max(0, sel.indexOf(i)), sel.length), u = URL.createObjectURL(await new Promise(r => c.toBlob(r, 'image/jpeg', .8)));
+  if (run !== CAR.n){ URL.revokeObjectURL(u); return; }
+  CAR.urls.push(u); const box = grid.querySelector(`[data-cpick="${i}"] .cim`); if (box) box.innerHTML = `<img src="${u}" alt="">`;
+ }
+}
+async function carFiles(){
+ const sel = carSel(), base = fileName('png').replace(/\.png$/, ''), out = [];
+ for (const [k, i] of sel.entries()){
+  toast(`Making picture ${k + 1} of ${sel.length}…`, 0);
+  const c = await carCanvas(i, k, sel.length), blob = await new Promise(r => c.toBlob(r, 'image/jpeg', .92));
+  out.push({name:`${base}-${String(k + 1).padStart(2, '0')}.jpg`, blob});
+ }
+ return out;
+}
+async function openCarousel(){
+ $('#menu').hidden = true; $('#exp').setAttribute('aria-expanded', 'false'); endEdit(true);
+ let m = $('#carm');
+ if (!m){ m = document.createElement('div'); m.id = 'carm'; m.className = 'mdl'; document.body.append(m);
+  m.addEventListener('click', async ev => { if (ev.target === m) return m.hidden = true; const b = ev.target.closest('button'); if (!b) return; const d = b.dataset;
+   if (d.cclose !== undefined) return m.hidden = true;
+   if (d.cfmt){ CAR.fmt = d.cfmt; m.querySelectorAll('[data-cfmt]').forEach(x => x.classList.toggle('on', x === b)); return carRender(); }
+   if (d.cpick !== undefined){ const i = +d.cpick; if (!CAR.pick[i] && carSel().length >= CAR_MAX){ toast(`A post holds up to ${CAR_MAX} pictures.`); return; } CAR.pick[i] = !CAR.pick[i]; return carRender(); }
+   if (d.cshare !== undefined || d.csave !== undefined){
+    if (busy) return; busy = true;
+    try {
+     const files = await carFiles();
+     if (d.cshare !== undefined){ const fs = files.map(f => new File([f.blob], f.name, {type:'image/jpeg'}));
+      try { await navigator.share({files:fs, title:deck.name}); toast('Shared. Pick Instagram, then Next to post them together.'); } catch(e) { if (e?.name !== 'AbortError') toast('This browser could not share the pictures. Download them instead.', 6000); else toast(''); }
+      return; }
+     if (!DL){ toast('This app cannot save files here. Open DesignSlide in a browser to download.', 6000); return; }
+     const zip = await zipStore(files), name = fileName('png').replace(/\.png$/, '-carousel.zip');
+     if (!DL.local) toast('Ready. Confirm the download to save it.');
+     await DL.save({filename:name, data:zip}); toast(`Saved ${name}: ${files.length} pictures in order. Unzip, then pick them all in Instagram.`, 7000);
+    } catch(e) { toast(e?.code === 'declined' ? 'Download cancelled.' : 'Could not make the pictures. Please try again.', 5000); }
+    finally { busy = false; } } }); }
+ CAR.pick = deck.slides.map((s, i) => hasWords(s) && i < CAR_MAX);
+ let canShare = false; try { canShare = !!navigator.canShare?.({files:[new File([''], 'a.jpg', {type:'image/jpeg'})]}); } catch(e) {}
+ m.innerHTML = `<div class="mdw" role="dialog" aria-modal="true" aria-label="Instagram carousel"><div class="wzh"><div><h2>Instagram carousel</h2><p>Your slides as a set of pictures people swipe through in one post. Tap a slide to leave it out or put it back.</p></div>
+  <button class="cb" data-cclose aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="carbar"><div class="chips"><button class="chip${CAR.fmt === 'pt' ? ' on' : ''}" data-cfmt="pt">Portrait 4:5</button><button class="chip${CAR.fmt === 'sq' ? ' on' : ''}" data-cfmt="sq">Square</button></div>
+  <span class="tip0" data-cinfo></span>${canShare ? '<button class="btn" data-cshare>Share…</button>' : ''}<button class="btn pri" data-csave>Download all (.zip)</button></div>
+  <div class="carg"></div></div>`;
+ m.hidden = false; carRender();
+}
 /* ---- share a Bible verse: a picture for Stories, feeds and Facebook, or a short video for Reels ---- */
 const VFMT = {
  story:{W:1080, H:1920, n:'Story', d:'Instagram and Facebook Stories, WhatsApp Status', safe:[.15, .78]},
@@ -4428,6 +4508,12 @@ const MNCSS = `.mn{font:var(--mnfs,17px)/1.55 Inter,Arial,sans-serif;color:#1a1a
 .mn .nt{margin-top:6px;background:#fff7e0;border-radius:8px;padding:8px 12px;font-size:.95em}.mn .nt b{display:block;font-size:.65em;letter-spacing:.12em;text-transform:uppercase;color:#a07a10;margin-bottom:2px}
 .mn .mt{color:#999;font-style:italic}
 #mnm .mdw{max-width:880px}.sdb{display:grid;gap:12px;padding:0 22px 22px}.sdo{border:1px solid var(--line);border-radius:14px;padding:14px 16px}.sdo h4{margin:0 0 4px;font:600 15px Inter,sans-serif}.sdo p{margin:0 0 10px;color:var(--mute);font-size:13.5px;line-height:1.5}.sdo textarea{width:100%;margin-top:10px;font:12px ui-monospace,Menlo,monospace}
+.carbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:0 22px 12px}.carbar .chips{margin-right:auto}
+.carg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;padding:0 22px 22px;overflow:auto;min-height:0;flex:1;align-content:start}
+.carc{position:relative;border:2px solid transparent;border-radius:12px;background:none;padding:4px;cursor:pointer;opacity:.45;text-align:center;color:var(--mute)}
+.carc.on{border-color:var(--acc);opacity:1}.carc .cim{background:var(--line);border-radius:8px;overflow:hidden}.carc img{width:100%;height:100%;object-fit:cover;display:block}
+.carc .cn{position:absolute;top:10px;left:10px;z-index:1;min-width:24px;height:24px;border-radius:99px;background:var(--acc);color:#fff;font:700 12px/24px Inter,sans-serif}.carc:not(.on) .cn{display:none}
+.carc small{display:block;margin-top:4px;font-size:12px}
 .mnbar{display:flex;gap:8px;justify-content:flex-end;padding:0 22px 10px}.mnpv{background:#fff;border-radius:12px;padding:22px 26px;margin:0 22px 22px;overflow:auto;flex:1;min-height:0}`;
 /* ---- send a presentation to another leader: as a link (the presentation travels inside it) or as a file ---- */
 const LINK_MAX = 30000;
@@ -4509,6 +4595,7 @@ $('#xVerse').onclick = () => { $('#menu').hidden = true; $('#exp').setAttribute(
 $('#xHand').onclick = openHandout;
 document.head.insertAdjacentHTML('beforeend', `<style>${HOCSS}${MNCSS}</style>`);
 $('#xNotes').onclick = openNotes;
+$('#xCar').onclick = openCarousel;
 $('#xSend').onclick = () => { $('#menu').hidden = true; $('#exp').setAttribute('aria-expanded', 'false'); endEdit(true); openSend(cleanDeck(JSON.parse(JSON.stringify(deck)))); };
 const LOCAL_DL = {local:true, save: async ({filename, data}) => {
  const blob = data instanceof Blob ? data : new Blob([data], {type:'text/html'});
