@@ -106,8 +106,9 @@ test('the dashboard is the home screen, and the logo links to it', async () => {
   await p.evaluate(() => { delete Navigator.prototype.share; });
   await p.click('#home [data-hshare]'); await p.waitForTimeout(200);
   assert.match(await p.evaluate(() => navigator.clipboard.readText()), /jonlazaroapp\.github\.io\/DesignSlide/, 'Share copies the app link');
-  for (const t of ['Credits', 'Send an idea or report a problem', 'Source code on GitHub'])
+  for (const t of ['Credits', 'Send an idea or report a problem'])
     assert.equal(await p.getAttribute(`#home .hab a:text-is("${t}")`, 'target'), '_blank', t + ' opens in a new tab');
+  assert.equal(await p.locator('#home .hab a:text-is("Source code on GitHub")').count(), 0, 'no source code link');
   // buy me a coffee: no QR on the page until asked for; it opens, saves and closes
   assert.match(await p.textContent('#home .coffee'), /only if you feel led to/);
   assert.equal(await p.locator('#home img[alt*="QR"]').count(), 0, 'the QR is not shown on the page');
