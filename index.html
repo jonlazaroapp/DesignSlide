@@ -434,7 +434,7 @@ textarea.fld{resize:vertical;line-height:1.45}
 .qrbtn{display:flex;gap:8px}
 .qrbtn button{background:#f2b33d;color:#121226;border:0;font-weight:600}.qrbtn button+button{background:rgba(255,255,255,.12);color:#eceef3}
 @media(max-width:760px){.hab{grid-template-columns:1fr;gap:0}}
-.reef{position:relative;height:210px;pointer-events:none;margin:30px -24px -10px;overflow:hidden;container-type:inline-size;--mx:0;--my:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(transparent,#000 14%,#000 86%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-composite:intersect}
+.reef{position:relative;height:168px;pointer-events:none;margin:30px -24px -10px;overflow:hidden;container-type:inline-size;--mx:0;--my:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(transparent,#000 14%,#000 86%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-composite:intersect}
 .reef svg{display:block;width:100%;height:auto;overflow:visible}
 .reef .fz-t{transform-box:view-box;transform-origin:96px 30px;animation:rtail .45s ease-in-out infinite alternate}
 .fz-l{position:absolute;inset:0;transform:translate(calc(var(--mx) * var(--px) * -1px),calc(var(--my) * var(--px) * -.6px));transition:transform .6s cubic-bezier(.2,.7,.2,1)}
@@ -3941,9 +3941,9 @@ function aboutHTML(){
 // home footer: DesignSlide fish swim left while schools of navy fish swim right, in three layers of depth (parallax)
 const REEF = [
  // depth, gold fish size, navy sizes, seconds to cross (gold, navy), how far it follows the pointer
- {k:'far', gold:42, navy:[17, 20, 18, 22, 19, 17, 21, 18, 20, 16], tg:34, tn:44, top:[6, 184], px:6},
- {k:'mid', gold:64, navy:[26, 30, 28, 33, 27, 29, 31, 26, 32, 28], tg:24, tn:32, top:[10, 176], px:14},
- {k:'near', gold:92, navy:[36, 42, 38, 46, 40, 37, 44, 39, 43, 37], tg:16, tn:22, top:[16, 166], px:26},
+ {k:'far', gold:42, navy:[17, 20, 18, 22, 19, 17, 21, 18, 20, 16], tg:34, tn:44, top:[5, 147], px:6},
+ {k:'mid', gold:64, navy:[26, 30, 28, 33, 27, 29, 31, 26, 32, 28], tg:24, tn:32, top:[8, 141], px:14},
+ {k:'near', gold:92, navy:[36, 42, 38, 46, 40, 37, 44, 39, 43, 37], tg:16, tn:22, top:[13, 128], px:26},
 ];
 function reefHTML(){
  const body = 'M6 30C30 6 72 6 98 30 72 54 30 54 6 30Z', tail = 'M96 30 116 13V47Z';
@@ -3955,7 +3955,7 @@ function reefHTML(){
    const y = Math.round(y0 + ((i * 37 + li * 19) % 100) / 100 * (y1 - y0)), d = (L.tn / n * i + li * 3.3).toFixed(2), b = ((i * .53 + li * .4) % 2.4).toFixed(2);
    return `<i class="fz-n" style="--i:${((i / n + li * .11) % 1).toFixed(3)};top:${y}px;width:${w}px;animation-duration:${L.tn}s;animation-delay:-${d}s"><span style="animation-delay:-${b}s">${svg(navyEye)}</span></i>`;
   }).join('');
-  const gold = `<i class="fz-g" style="--i:${(.25 + li * .27).toFixed(2)};top:${Math.round((y0 + y1) / 2 - L.gold / 4 + (li - 1) * 22)}px;width:${L.gold}px;animation-duration:${L.tg}s;animation-delay:-${(L.tg * (.15 + li * .31)).toFixed(2)}s"><span>${svg(goldEye)}</span></i>`;
+  const gold = `<i class="fz-g" style="--i:${(.25 + li * .27).toFixed(2)};top:${Math.round((y0 + y1) / 2 - L.gold / 4 + (li - 1) * 18)}px;width:${L.gold}px;animation-duration:${L.tg}s;animation-delay:-${(L.tg * (.15 + li * .31)).toFixed(2)}s"><span>${svg(goldEye)}</span></i>`;
   return `<div class="fz-l fz-${L.k}" style="--px:${L.px}">${navy}${gold}</div>`;
  }).join('')}</div>`;
 }
