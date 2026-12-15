@@ -153,17 +153,32 @@ tablet or print it (or save it as a PDF) for the pulpit.
 the presentation is added to their own dashboard as their copy, so their changes never touch yours. Large
 presentations with photos go as a file.
 
-## Instagram carousel
+## Social media recap
 
-**Export → Instagram carousel** turns your slides into a swipeable set of up to 20 pictures for one post, portrait (4:5)
+**Export → Social media recap** turns your slides into a swipeable set of up to 20 pictures for one post, portrait (4:5)
 or square, numbered, with "Swipe" on the first. Untick any you don't want, then share them straight from a phone or
 download them all in a .zip.
 
-## Readability check
+Under the pictures is a ready caption: the Message's title, its main points, the passages to read, the study questions,
+a closing line and a few hashtags (Filipino ones when the app is in Filipino). Edit it freely, untick the hashtags if you
+don't want them, or press **Make again** to start over. Share and download copy the caption for you, so you only paste it.
 
-**Present → Check readability** looks for text too small to read from the back row, colours too close together, text
-that runs off the slide, and slides with too many words. **Fix** repairs one; **Fix size and colour on all** repairs the
-rest. A crowded slide can be split in two at a sentence.
+## QR code for the notes
+
+**Export → QR slide for the notes** adds a last slide with a QR code. Anyone who scans it with a phone gets a clean page
+of the Message's points and passages, with a box for their own notes (kept on their phone) and a print button. Bible
+text is not included, only the references, and your speaker notes stay private. The notes travel inside the link itself,
+so nothing is uploaded anywhere; opening the page does need internet. Changed the slides? Choose it again and the same
+QR slide is updated.
+
+## Check slides
+
+**Present → Check slides** looks for spelling mistakes in English and Filipino, text too small to read from the back
+row, colours too close together, text that runs off the slide, and slides with too many words. For a misspelled word,
+pick a suggestion to fix it everywhere, **Add to my words** for names and church words (kept on this device), or
+**Ignore**. Bible text, references and links are not checked. **Fix** repairs a readability problem; **Fix size and
+colour on all** repairs the rest. A crowded slide can be split in two at a sentence. The word lists load the first time
+you check.
 
 ## Elements: graphics, frames and charts
 
@@ -317,6 +332,8 @@ the same backdrop as the coffee card. The top bar is a darker navy band with a g
   notes, and CC BY photos get a credit line on the slide.
 - **Fonts.** Inter, Syne, Montserrat, Poppins, Outfit, Space Grotesk, Playfair Display, DM Serif Display, Fraunces, Lora,
   Bebas Neue, Anton, Archivo Black, Caveat and Cinzel, from [Google Fonts](https://fonts.google.com) under the SIL Open Font License.
+- **Spelling.** English words come from [SCOWL](http://wordlist.aspell.net/) by Kevin Atkinson (licence in
+  `bible/words-LICENSE.txt`) plus the public-domain Bibles; Filipino words come from Ang Biblia 1905.
 - **PowerPoint export** uses [PptxGenJS](https://github.com/gitbrent/PptxGenJS) by Brent Ely (MIT License).
 - **Drafting with Claude.** Inside Claude, [Anthropic](https://www.anthropic.com)'s Claude can write the message for you.
 - **The logo** is the ichthys, the fish early Christians drew as a sign of faith.

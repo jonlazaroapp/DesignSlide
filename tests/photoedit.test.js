@@ -80,7 +80,7 @@ test('straighten and turn a photo, soften and outline a cut-out, and use one loo
   const el = p => p.evaluate(() => JSON.parse(localStorage.getItem('designslide.v2')).slides[0].els[1]);   // the new one is selected
   await p.click('#ctx [data-act="pedit"]'); await p.click('#drawer [data-pesec="crop"]'); await p.waitForSelector('#drawer [data-perot]');
   await p.fill('#drawer [data-perot]', '10');
-  let e = await el(p); assert.equal(e.rot, 10);
+  let e = await el(p); assert.equal(e.st, 10); assert.equal(e.rot, 0, 'the box itself stays level');
   assert.match(await p.$eval('#cv .el:last-child img', n => n.style.transform), /rotate\(10deg\) scale\(1\.1[0-9]*\)/, 'turned and enlarged so no corners show');
   const src0 = e.src;
   await p.click('#drawer [data-car="w169"]'); await p.click('#drawer [data-crapply]'); e = await el(p); const w0 = e.w, h0 = e.h;
