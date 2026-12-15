@@ -9,7 +9,7 @@ const ROOT = path.resolve(__dirname, '..');
 const OUT = path.join(__dirname, 'out');
 fs.mkdirSync(OUT, { recursive: true });
 
-const TYPES = { '.html': 'text/html; charset=utf-8', '.json': 'application/json', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png' };
+const TYPES = { '.webmanifest': 'application/manifest+json', '.html': 'text/html; charset=utf-8', '.json': 'application/json', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png' };
 
 function serve() {
   return new Promise(res => {
@@ -29,7 +29,12 @@ function serve() {
 }
 
 // CHROMIUM_PATH lets you point at a browser you already have.
-const launch = () => chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
+// Service workers are blocked unless a test asks for them, so routed requests (the local PptxGenJS) always reach the test.
+const launch = async () => {
+  const b = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
+  const nc = b.newContext.bind(b); b.newContext = (o = {}) => nc({ serviceWorkers: 'block', ...o });
+  return b;
+};
 
 // The app loads PptxGenJS from jsDelivr; serve the local copy so the tests also run offline.
 async function localPptx(ctx) {
