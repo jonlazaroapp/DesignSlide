@@ -133,6 +133,22 @@ and returns to the editor at the last slide shown. If the browser blocks the sec
 page and choose **Open audience window**; until then it works as a rehearsal on one screen. **B** also works in the
 ordinary full-screen Present.
 
+## Seasons and occasions
+
+Colour themes with their own parallax backgrounds, in the **Background** tab and in the New presentation dialog:
+
+| Occasion | Colours | Background |
+|---|---|---|
+| Christmas | Christmas (red and gold), Silent Night (navy), Evergreen | Star of Bethlehem over the stable; Snowy pines with falling snow |
+| Lent | Lent (purple), Ashes (light grey) | Crown of thorns over the wilderness |
+| Giving and money | Stewardship (light), Treasure (dark green and gold) | Coins, stacked and falling |
+| Love and Valentine's | Love (wine), Valentine (light pink) | Hearts |
+| Baptism | Baptism (deep water), Jordan (light) | River baptism: the dove coming down in light over rippling water |
+
+Choose one of these colours in the dialog and the title slide gets that background, and the other slides share it.
+With **Match the passage**, words like manger and Bethlehem, fasting and wilderness, money and treasure, love and
+marriage, or baptize and Jordan pick the matching season (in English, Spanish and Tagalog), and Claude can choose them too.
+
 ## Photos
 
 The **Photos** tab has free photos from [Openverse](https://openverse.org) (public domain, CC0, CC BY and CC BY-SA),
