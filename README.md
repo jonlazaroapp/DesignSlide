@@ -105,7 +105,7 @@ preview of each. From there you can open, duplicate or delete a presentation, or
 passage. A new draft from the **New presentation**
 dialog becomes its own presentation; choose **Add to this one** to add its slides to the open presentation instead.
 At the bottom of the home screen, **About DesignSlide** says why the app exists (to make sharing the gospel easier) and who made it (Jon Lazaro), and
-**Support DesignSlide** shows how to help: give, pray, share the app, or send an idea or a problem on GitHub.
+**Support DesignSlide** shows how to help: buy the developer a coffee (an InstaPay QR code you can scan with GCash, Maya or a bank app, tap to enlarge or save), pray, share the app, or send an idea or a problem on GitHub.
 Presentations are kept in the browser on that device (in IndexedDB, which has room for photos).
 
 ### Backups and moving to another computer
