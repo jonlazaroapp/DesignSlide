@@ -113,7 +113,7 @@ test('the dashboard is the home screen, and the logo links to it', async () => {
   assert.match(await p.textContent('#home .coffee'), /only if you feel led to/);
   assert.equal(await p.locator('#home img[alt*="QR"]').count(), 0, 'the QR is not shown on the page');
   await p.click('#home [data-hcoffee]'); assert.ok(await p.locator('.qrbig img').isVisible());
-  assert.ok(await p.evaluate(() => { const i = document.querySelector('.qrbig img'); return i.complete && i.naturalWidth > 500; }), 'the QR picture loads');
+  await p.waitForFunction(() => { const i = document.querySelector('.qrbig img'); return i.complete && i.naturalWidth > 500; }, null, {timeout:5000}); // the QR picture loads
   const [qr] = await Promise.all([p.waitForEvent('download'), p.click('.qrbig [data-qsave]')]);
   assert.equal(qr.suggestedFilename(), 'DesignSlide coffee QR.jpg');
   await p.keyboard.press('Escape'); assert.equal(await p.locator('.qrbig').count(), 0);

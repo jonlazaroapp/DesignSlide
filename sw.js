@@ -2,7 +2,7 @@
 // The app page is fetched fresh when there is a connection (so updates arrive) and kept for offline use.
 // Bibles, topic lists, fonts and the PowerPoint library are kept the first time they are used.
 const APP = 'designslide-app-v1', DATA = 'designslide-data-v1';
-const SHELL = ['./', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './bible/index.json'];
+const SHELL = ['./', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './bible/index.json', './bible/votd.json'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(APP).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -36,7 +36,7 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const u = new URL(req.url);
   if (u.origin === location.origin){
-    if (/\/bible\/(?!index\.json)[^/]+$/.test(u.pathname)) return e.respondWith(kept(req, DATA));
+    if (/\/bible\/(?!index\.json|votd\.json)[^/]+$/.test(u.pathname)) return e.respondWith(kept(req, DATA));
     return e.respondWith(fresh(req, APP));
   }
   if (u.hostname === 'fonts.googleapis.com' || u.hostname === 'fonts.gstatic.com' || (u.hostname === 'cdn.jsdelivr.net' && u.pathname.includes('pptxgenjs')))

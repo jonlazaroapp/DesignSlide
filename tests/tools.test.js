@@ -97,6 +97,12 @@ test('Filipino screens leave slides and Bible text as they are, and stay on afte
   await p.keyboard.press('Escape'); await p.waitForTimeout(300);
   assert.equal(await p.locator('#stage').textContent(), slideText, 'slides untouched');
   assert.match(await p.locator('#bar').textContent(), /Kasulatan/);
+  // dropdowns are in Filipino too, while Bible book names stay as the translation has them
+  await p.click('#bar [data-tab="el"]'); await p.click('#drawer [data-frame="circle"]'); await p.waitForSelector('#ctx [data-p="frame"]');
+  assert.equal(await p.$eval('#ctx [data-p="frame"]', s => s.selectedOptions[0].textContent), 'Bilog');
+  assert.match(await p.locator('#ctx [data-p="anim"]').textContent(), /Umaangat/);
+  await p.click('#bar [data-tab="bible"]'); await p.waitForSelector('#drawer [data-bbook]');
+  assert.equal(await p.$eval('#drawer [data-bbook] option[value="42"]', o => o.textContent), 'John');
   await p.reload(); await p.waitForSelector('#home:not([hidden])');
   assert.match(await p.locator('#home').textContent(), /Tungkol sa DesignSlide/);
   await Promise.all([p.waitForEvent('load'), p.click('[data-hlang="en"]')]); await p.waitForSelector('#home:not([hidden])');
