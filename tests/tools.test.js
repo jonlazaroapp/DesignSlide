@@ -126,7 +126,7 @@ RELATED: What is the unforgivable sin? | How do I know God has forgiven me?`;
 
 test('Ask a question: passages without AI, then a streamed answer with linked verses, follow-ups and slides', async () => {
   const { c, p, errs } = await page();
-  await p.goto(srv.url); await p.click('#home [data-hask]'); await p.waitForSelector('#qam:not([hidden]) .qwel');
+  await p.goto(srv.url); await p.click('#askfab'); await p.waitForSelector('#qam:not([hidden]) .qwel');
   await p.fill('#qam [data-qin]', 'What does the Bible say about anxiety?'); await p.press('#qam [data-qin]', 'Enter');
   await p.waitForSelector('#qam .qn .tp', { timeout: 20000 });
   assert.ok((await p.locator('#qam .qn .tp').count()) >= 2);

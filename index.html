@@ -468,6 +468,21 @@ textarea.fld{resize:vertical;line-height:1.45}
 .qkey{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.qkey .fld{flex:1 1 220px}
 .qbar{display:flex;gap:8px;align-items:flex-end;padding:12px 18px 16px;border-top:1px solid var(--line);background:var(--panel)}.qbar textarea{flex:1;resize:none;min-height:44px;max-height:140px;line-height:1.4;padding:11px 14px}
 @media(max-width:560px){#qam{padding:0}#qam .mdw{height:100dvh;max-height:none;border-radius:0}.qlog{padding:6px 14px 14px}.qu{max-width:92%}}
+#askfab{position:fixed;right:22px;bottom:22px;z-index:58;display:flex;align-items:center;gap:10px;padding:12px 20px 12px 14px;border:0;cursor:pointer;
+ font:700 15px/1 Inter,sans-serif;color:#121226;background:linear-gradient(135deg,#f6d77a,var(--gold) 55%,#d9a93a);border-radius:26px 26px 6px 26px;
+ box-shadow:0 0 0 1px rgb(255 255 255/.25) inset,0 10px 28px -6px rgb(0 0 0/.6),0 0 26px 4px rgb(240 194 82/.45);animation:askglow 2.6s ease-in-out infinite;transition:transform .2s}
+#askfab:hover{transform:translateY(-2px) scale(1.03)}#askfab:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#askfab svg{width:26px;height:26px;fill:#121226;flex:none}#askfab svg .q{fill:none;stroke:var(--gold);stroke-width:1.9;stroke-linecap:round}
+#askfab::before{content:'';position:absolute;inset:-6px;border-radius:inherit;border:2px solid rgb(240 194 82/.7);animation:askring 2.6s ease-out infinite;pointer-events:none}
+@keyframes askglow{0%,100%{box-shadow:0 0 0 1px rgb(255 255 255/.25) inset,0 10px 28px -6px rgb(0 0 0/.6),0 0 22px 3px rgb(240 194 82/.35)}50%{box-shadow:0 0 0 1px rgb(255 255 255/.25) inset,0 10px 28px -6px rgb(0 0 0/.6),0 0 40px 10px rgb(240 194 82/.6)}}
+@keyframes askring{0%{transform:scale(.96);opacity:.9}70%,100%{transform:scale(1.18);opacity:0}}
+body:has(#home[hidden]) #askfab{padding:13px;right:16px;bottom:16px;border-radius:50% 50% 8px 50%}
+body:has(#home[hidden]) #askfab span{max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .25s}
+body:has(#home[hidden]) #askfab:hover,body:has(#home[hidden]) #askfab:focus-visible{border-radius:26px 26px 6px 26px;padding:12px 20px 12px 14px}
+body:has(#home[hidden]) #askfab:hover span,body:has(#home[hidden]) #askfab:focus-visible span{max-width:160px}
+#pres.on~#askfab,body:has(#qam:not([hidden])) #askfab,body:has(#pv:not([hidden])) #askfab,body:has(#wiz:not([hidden])) #askfab{display:none}
+@media(max-width:560px){#askfab{right:14px;bottom:14px;padding:13px}#askfab span{display:none}}
+@media(prefers-reduced-motion:reduce){#askfab,#askfab::before{animation:none}}
 @keyframes rtail{from{transform:rotate(-11deg)}to{transform:rotate(11deg)}}
 @media(prefers-reduced-motion:reduce){.reef *{animation:none!important}.reef i{transform:translateX(calc(var(--i) * (100cqw - 80px)))}}
 @media(max-width:560px){.dc.new{min-height:84px;grid-auto-flow:column}.hm{padding:18px 16px 48px}}
@@ -663,6 +678,7 @@ body.wzon{overflow:hidden}
   <div class="wzf"><span id="wStat" class="tip0" role="status"></span><button class="btn" data-wstop hidden>Stop</button><button class="btn pri" data-wgo>Create presentation</button></div>
  </div>
 </div>
+<button id="askfab" data-hask aria-label="Ask a Bible question"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.9 3 3 6.5 3 10.8c0 2.4 1.2 4.5 3.2 5.9L5.6 21l4.3-2.4c.7.1 1.4.2 2.1.2 5.1 0 9-3.5 9-7.9S17.1 3 12 3Z"/><path class="q" d="M9.6 9.1a2.5 2.5 0 0 1 4.8.9c0 1.6-2.4 2-2.4 3.4M12 15.6v.1"/></svg><span>Ask a question</span></button>
 <div id="toast" role="status"></div>
 
 <script>
@@ -4187,7 +4203,7 @@ async function renderHome(){
  const recent = list.flatMap(m => m.edits.map(e => ({m, ...e}))).sort((a, b) => b.at - a.at).slice(0, 8);
  $('#hmIn').innerHTML = `<div class="hmh"><div class="logo"><svg viewBox="0 0 120 60" aria-hidden="true"><path d="M6 30C30 6 72 6 98 30 72 54 30 54 6 30ZM96 30 116 13V47Z" fill="#f2b33d"/><path class="eye" d="M42 21 58 30 42 39Z"/></svg><span>DesignSlide</span></div>
    <div class="lng" role="group" aria-label="Language"><button data-hlang="en" class="${UILANG === 'en' ? 'on' : ''}" aria-pressed="${UILANG === 'en'}">English</button><button data-hlang="tl" class="${UILANG === 'tl' ? 'on' : ''}" aria-pressed="${UILANG === 'tl'}">Filipino</button></div>
-   ${installBtn()}<button class="btn" data-hask>Ask a question</button><button class="btn" data-hverse>Share a verse</button><button class="btn" data-hnew="blank">Blank presentation</button><button class="btn pri" data-hnew="wiz">New from a passage</button></div>
+   ${installBtn()}<button class="btn" data-hverse>Share a verse</button><button class="btn" data-hnew="blank">Blank presentation</button><button class="btn pri" data-hnew="wiz">New from a passage</button></div>
   ${votdHTML()}
   ${recent.length ? `<h2>Recent edits</h2><div class="rl">${recent.map(r => { const sl = r.m.peeks?.[r.s] || (r.s === 0 ? r.m.first.slide : null);
     return `<button class="re" data-hopen="${r.m.id}" data-hs="${r.s}">${sl ? `<div class="tv">${slideWith(sl, r.s === 0 ? r.m.first.assets : {})}</div>` : ''}<span><b>${esc(r.m.name)}</b><small>Slide ${r.s + 1} · edited ${ago(r.at)}</small></span></button>`; }).join('')}</div>` : ''}
@@ -4240,6 +4256,7 @@ async function newDeck(name, slides){
  isSample = false; useDeck(d, 0); await libNow();
 }
 $('#logoBtn').addEventListener('click', ev => { ev.preventDefault(); openHome(); });
+$('#askfab').addEventListener('click', () => openAsk());
 $('#home').addEventListener('input', ev => { if (ev.target.matches('[data-hq]')){ HM.q = ev.target.value; HM.focus = true; renderHome(); } });
 $('#home').addEventListener('keydown', ev => { const c = ev.target.closest?.('.dc[data-hopen]'); if (c && ev.target === c && (ev.key === 'Enter' || ev.key === ' ')){ ev.preventDefault(); openDeck(c.dataset.hopen); } });
 $('#home').addEventListener('click', async ev => {
@@ -4253,7 +4270,6 @@ $('#home').addEventListener('click', async ev => {
  if (ev.target.closest('[data-hcoffee]')) return showCoffee();
  const lg = ev.target.closest('[data-hlang]'); if (lg) return setLang(lg.dataset.hlang);
  if (ev.target.closest('[data-hinstall]')) return installApp();
- if (ev.target.closest('[data-hask]')) return openAsk();
  if (ev.target.closest('[data-hverse]')) return openVerse();
  const vd = ev.target.closest('[data-hvotd]');
  if (vd){ votdUse(); if (vd.dataset.hvotd === 'share'){ VS.edited = false; return openVerse(); } closeHome(); W.mode = 'new'; openWiz(); return; }

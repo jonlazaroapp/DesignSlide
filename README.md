@@ -167,7 +167,7 @@ rest. A crowded slide can be split in two at a sentence.
 
 ## Ask a Bible question
 
-**Ask a question** on the home screen opens a chat for Bible questions. Each answer starts with a short, direct reply, then explains what Scripture says in a few paragraphs, with the references in brackets. Where Christians who hold to the Bible disagree, it gives each view fairly. Questions about pain, grief or danger get a gentle answer and a pointer to real help.
+The glowing **Ask a question** bubble in the bottom-right corner opens a chat for Bible questions. It is there on every screen; while you edit it shrinks to a round icon and shows its label when you point at it. Each answer starts with a short, direct reply, then explains what Scripture says in a few paragraphs, with the references in brackets. Where Christians who hold to the Bible disagree, it gives each view fairly. Questions about pain, grief or danger get a gentle answer and a pointer to real help.
 
 - Click any reference to read the verse under it, in your chosen translation from the app's own Bibles. ESV, NIV and NLT text is never sent to an AI.
 - Each answer ends with **Passages to read** and a few follow-up questions to tap.
