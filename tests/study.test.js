@@ -12,7 +12,7 @@ const texts = s => s.els.map(e => e.text || '').join(' | ');
 const idx = (d, re) => d.slides.findIndex(s => re.test(texts(s)));
 
 async function build(p, { kind, tr = 'KJV', ref = 'John 3:16-21', tick, again }) {
-  if (again) await p.click('#sermon'); else await p.goto(srv.url);
+  if (again) await p.click('#mbFile').then(() => p.click('#sermon')); else await p.goto(srv.url);
   await wizardReady(p);
   await p.click(`#wiz [data-wkind="${kind}"]`);
   await p.selectOption('#wiz [data-btr]', tr); await p.waitForTimeout(600);

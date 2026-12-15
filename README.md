@@ -102,18 +102,37 @@ The app opens on this dashboard, its home screen. From the editor, click the **D
 back; it is a link to `#presentations`, so the browser's Back button returns to the editor. The dashboard shows everything you've made: **Recent edits** (which slide of which presentation
 you changed, and when; click one to jump straight back to that slide) and **Your presentations**, newest first, with a
 preview of each. From there you can open, duplicate or delete a presentation, or start a blank one or a new one from a
-passage. A new draft from the **New presentation**
-dialog becomes its own presentation; choose **Add to this one** to add its slides to the open presentation instead.
+passage. A new draft from **File → New message or study** becomes its own presentation; choose **Add to this one** to add its slides to the open presentation instead.
 At the bottom of the home screen, **About DesignSlide** says why the app exists (to make sharing the gospel easier) and who made it (Jon Lazaro), and
 **Support DesignSlide** shows how to help: and, only if someone wants to, buy the developer a coffee (a button opens a DesignSlide card with an InstaPay QR code to scan or save), pray, share the app, or send an idea or a problem on GitHub.
 Presentations are kept in the browser on that device (in IndexedDB, which has room for photos).
 
+### The menu bar
+
+The editor's top bar has a menu bar, like other desktop apps:
+
+- **File**: a new message or study from a passage, a new blank presentation, your presentations, save to this computer,
+  back up all, open a backup, download as PowerPoint or a presentation file, the handout, send to another leader, and
+  more ways to share.
+- **Edit**: undo, redo, cut, copy, paste, duplicate, delete, select all, and Check slides.
+- **Insert**: a heading, subheading, body text or bulleted list, a photo from your computer or from the photo search,
+  shapes, frames and charts, a Bible passage, and the QR slide for the notes.
+- **Slide**: new slide, duplicate or delete the slide, layout and style, background, animation and transition, and
+  speaker notes.
+- **Present**: present full screen, presenter view, and Message notes.
+
+Menus open with a click or with Enter, and the arrow keys move through them. Shortcuts are shown beside each item.
+Your work saves by itself in the browser as you go; **Save to this computer** gives you a file to keep or to open on
+another computer. On the home screen, the same backup choices are under **File**.
+
 ### Backups and moving to another computer
 
-- **Back up all** saves every presentation, photos included, in one file (`DesignSlide backup 2026-12-15.json`).
-  The dashboard shows when you last did it, and reminds you when it has been more than two weeks.
-- The download button on a presentation's card saves just that one (`Psalm 23.designslide.json`).
-- **Open a backup** on any computer or browser adds the presentations in the file. One that is already there
+- **File → Back up all presentations** saves every presentation, photos included, in one file
+  (`DesignSlide backup 2026-12-15.json`). The File menu shows when you last did it, and a dot on File reminds you when it
+  has been more than two weeks.
+- **File → Save to this computer** (Ctrl+S, or ⌘S on a Mac) in the editor, or the download button on a presentation's
+  card, saves just that one (`Psalm 23.designslide.json`).
+- **File → Open a backup** (Ctrl+O) on any computer or browser adds the presentations in the file. One that is already there
   unchanged is skipped; if it has changed since, the backup comes in as a copy named "(restored)", so nothing is overwritten.
   A presentation exported as `.html` can be opened the same way.
 

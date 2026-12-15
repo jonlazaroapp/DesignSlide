@@ -72,7 +72,7 @@ test('presentations are kept, listed with recent edits, and can be reopened', as
   await home(p); assert.equal((await cards(p)).length, 3);
 
   // "Add to this one" still appends to the open presentation
-  await p.keyboard.press('Escape'); await p.click('#sermon'); await wizardReady(p);
+  await p.keyboard.press('Escape'); await p.click('#mbFile').then(() => p.click('#sermon')); await wizardReady(p);
   await p.click('#wiz [data-wmode="append"]');
   await p.selectOption('#wiz [data-btr]', 'KJV'); await p.waitForTimeout(400); await p.fill('#wiz [data-bref]', 'Ps 23:1'); await p.waitForTimeout(300);
   await p.click('[data-wgo]'); await p.waitForSelector('#wiz', { state: 'hidden' }); await p.waitForTimeout(400);

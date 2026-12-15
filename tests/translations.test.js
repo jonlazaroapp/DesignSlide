@@ -73,7 +73,7 @@ test('NIV, NLT and ESV load with keys, show notices and report FUMS', async () =
   assert.ok(fums.some(f => f[0] === 'trackView'), 'FUMS trackView reported');
 
   // ESV still works
-  await p.click('#sermon'); await p.selectOption('#wiz [data-btr]', 'ESV'); await p.waitForSelector('#wiz [data-rkey]');
+  await p.click('#mbFile').then(() => p.click('#sermon')); await p.selectOption('#wiz [data-btr]', 'ESV'); await p.waitForSelector('#wiz [data-rkey]');
   await p.fill('#wiz [data-rkey]', ESVK); await p.click('#wiz [data-rsave]'); await vh(p, 'ESV');
   assert.deepEqual(errs, []);
   await c.close();

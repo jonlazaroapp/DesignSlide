@@ -17,7 +17,8 @@ async function draft(p, kind, ref) {
   await p.click('[data-wgo]'); await p.waitForSelector('#wiz', { state: 'hidden' }); await p.waitForTimeout(500);
 }
 const cards = p => p.$$eval('#home .dc[data-hopen] b', a => a.map(x => x.textContent).sort());
-const home = async p => { await p.click('header a.logo'); await p.waitForSelector('#home:not([hidden]) .hbk'); };
+const home = async p => { await p.click('header a.logo'); await p.waitForSelector('#home:not([hidden]) .hmm'); };
+const fileMenu = async p => { if (await p.locator('#home .hmm .menu').isHidden()) await p.click('#home [data-hfile]'); return p.textContent('#home .hmm .menu'); };
 async function save(p, click) {
   const [dl] = await Promise.all([p.waitForEvent('download'), click()]);
   const f = path.join(OUT, dl.suggestedFilename()); await dl.saveAs(f); return f;
@@ -42,8 +43,9 @@ test('back up every presentation, then open the backup on another computer', asy
   await draft(p, 'study', 'Psalm 23:1-6');
   const ps = await deck(p);
   await home(p);
-  assert.match(await p.textContent('#home .hbk'), /Not backed up yet/);
-  assert.ok(await p.locator('#home .hbk.due').count(), 'the nudge stands out before the first backup');
+  assert.equal(await p.locator('#home .hbk').count(), 0, 'no backup banner on the home screen');
+  assert.ok(await p.locator('#home [data-hfile] .dot').count(), 'a dot on File before the first backup');
+  assert.match(await fileMenu(p), /Not backed up yet/);
 
   const all = await save(p, () => p.click('#home [data-hbkall]'));
   assert.match(path.basename(all), /^DesignSlide backup \d{4}-\d\d-\d\d\.json$/);
@@ -51,8 +53,10 @@ test('back up every presentation, then open the backup on another computer', asy
   assert.equal(bk.app, 'DesignSlide'); assert.equal(bk.kind, 'backup');
   assert.deepEqual(bk.decks.map(d => d.name).sort(), ['John 3:16–21', 'Psalm 23']);
   await p.waitForTimeout(300);
-  assert.match(await p.textContent('#home .hbk'), /Last backup just now/);
-  assert.equal(await p.locator('#home .hbk.due').count(), 0);
+  assert.match(await fileMenu(p), /Last backup just now/);
+  assert.equal(await p.locator('#home [data-hfile] .dot').count(), 0);
+  await p.keyboard.press('Escape'); assert.ok(await p.locator('#home .hmm .menu').isHidden(), 'Escape closes the File menu');
+  assert.ok(await p.locator('#home').isVisible(), 'and leaves the home screen open');
 
   // one presentation from its card
   const card = p.locator('#home .dc', { hasText: 'Psalm 23' }); await card.hover();
@@ -90,4 +94,42 @@ test('back up every presentation, then open the backup on another computer', asy
   assert.match(await restore(h.p, html), /Restored “Psalm 23”/, 'an exported .html presentation opens too');
   assert.deepEqual(await cards(h.p), ['Psalm 23']);
   await h.c.close();
+});
+
+test('the menu bar: save, open, new slide, insert, edit and present', async () => {
+  const c = await browser.newContext({ viewport: { width: 1280, height: 860 }, acceptDownloads: true });
+  const errs = []; const p = await c.newPage(); watchErrors(p, errs);
+  await p.goto(srv.url); await p.waitForSelector('#home:not([hidden]) .hmh');
+  await p.click('#home .hmh [data-hnew="blank"]'); await p.waitForSelector('#home', { state: 'hidden' });
+  assert.equal(await p.locator('header #sermon:visible').count(), 0, 'no New presentation button in the top bar');
+  assert.deepEqual(await p.$$eval('#mb .mbb', a => a.map(b => b.textContent)), ['File', 'Edit', 'Insert', 'Slide', 'Present']);
+  const pick = async (m, a) => { await p.click('#mb' + m); await p.click(`#mb [data-mb="${a}"]`); await p.waitForTimeout(150); };
+  const thumbs = () => p.locator('#fthumbs .ft:not(.add)').count();
+  // Slide → New slide, Insert → Heading, Edit → Duplicate, Undo
+  await pick('Slide', 'new'); assert.equal(await thumbs(), 2);
+  await pick('Insert', 't:h'); const n = await p.evaluate(() => document.querySelectorAll('#stage [data-id]').length);
+  await p.click('#mbEdit'); assert.ok(await p.locator('#mb [data-mb="dup"]').isEnabled(), 'Duplicate is on with something picked');
+  await p.click('#mb [data-mb="dup"]'); await p.waitForTimeout(150);
+  assert.equal(await p.evaluate(() => document.querySelectorAll('#stage [data-id]').length), n + 1);
+  await pick('Edit', 'undo'); assert.equal(await p.evaluate(() => document.querySelectorAll('#stage [data-id]').length), n);
+  await p.keyboard.press('Escape'); await p.click('#mbEdit');
+  assert.ok(await p.locator('#mb [data-mb="dup"]').isDisabled(), 'Duplicate is off with nothing picked');
+  await p.keyboard.press('Escape'); assert.equal(await p.locator('#mb .mbm:not([hidden])').count(), 0);
+  // File → Save to this computer, and Ctrl+S, give this presentation as a file
+  await p.fill('#deckName', 'Menu test'); await p.press('#deckName', 'Enter'); await p.waitForTimeout(300);
+  const [d1] = await Promise.all([p.waitForEvent('download'), pick('File', 'save')]);
+  assert.equal(d1.suggestedFilename(), 'Menu test.designslide.json');
+  await p.click('#cv', { position: { x: 5, y: 5 } });
+  const [d2] = await Promise.all([p.waitForEvent('download'), p.keyboard.press('Control+s')]);
+  assert.equal(d2.suggestedFilename(), 'Menu test.designslide.json');
+  // the keyboard: Enter opens a menu on its first item, arrows move across menus, Escape goes back to the button
+  await p.focus('#mbFile'); await p.keyboard.press('Enter');
+  assert.equal(await p.evaluate(() => document.activeElement.id), 'sermon');
+  await p.keyboard.press('ArrowRight'); assert.equal(await p.evaluate(() => document.activeElement.closest('.mbm')?.getAttribute('aria-label')), 'Edit');
+  await p.keyboard.press('Escape'); assert.equal(await p.evaluate(() => document.activeElement.id), 'mbEdit');
+  // File → New message or study opens the passage picker
+  await pick('File', 'home'); assert.ok(await p.locator('#home').isVisible()); await p.keyboard.press('Escape');
+  await p.click('#mbFile'); await p.click('#sermon'); await p.waitForSelector('#wiz:not([hidden])');
+  assert.deepEqual(errs, []);
+  await c.close();
 });

@@ -45,7 +45,7 @@ test('searching a topic suggests passages; picking one fills the passage and the
   await p.click('[data-wgo]'); await p.waitForSelector('#wiz', { state: 'hidden' }); await p.waitForTimeout(600);
   const d = await deck(p);
   assert.ok(JSON.stringify(d).includes('1 Thessalonians 4:13'), 'the draft uses the chosen passage');
-  await p.click('#sermon'); await wizardReady(p);
+  await p.click('#mbFile').then(() => p.click('#sermon')); await wizardReady(p);
   await p.click('#wiz [data-tmode="topic"]'); await p.fill('#tQ', 'xyzzy'); await p.waitForTimeout(300);
   assert.match(await p.locator('#tRes').innerText(), /Nothing matches/);
   assert.equal(await p.locator('#tRes [data-tai]').count(), 0, 'no Claude button without Claude');

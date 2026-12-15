@@ -27,7 +27,7 @@ test('a series keeps its look and puts its name on the title slide', async () =>
   assert.match(words(d)[0], /Faith That Works · Bible study/);
   assert.equal(d.slides[0].bg.theme, 'olive');
   // next week: a fresh page picks the saved series
-  await p.reload(); await p.click('#sermon').catch(() => {}); await wizardReady(p); await go(p, 'James 2:14-26');
+  await p.reload(); await p.click('#mbFile').then(() => p.click('#sermon')).catch(() => {}); await wizardReady(p); await go(p, 'James 2:14-26');
   await p.click('#wiz [data-wkind="sermon"]'); await p.click('#wiz [data-wtheme="dawn"]');
   await p.click('#wiz .sers [data-wser]:not([data-wser=""])');
   assert.equal(await p.locator('#wiz [data-wkind="study"].on').count(), 1, 'the series brings back its kind');

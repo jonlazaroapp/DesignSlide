@@ -41,6 +41,21 @@ header .btn:not(.pri),.hmh .btn:not(.pri){background:transparent;border-color:rg
 header .btn:not(.pri):hover,.hmh .btn:not(.pri):hover{background:rgba(255,255,255,.08)}
 header .btn.pri,.hmh .btn.pri{background:var(--gold);border-color:var(--gold);color:#121226}
 header #presMore{border-left:1px solid rgba(18,18,38,.25)}
+.mb{display:flex;align-items:center;gap:2px}.mbw{position:relative}
+.mbb{background:none;border:0;color:#d9d8ea;font:500 14px Inter,sans-serif;padding:7px 10px;border-radius:8px;cursor:pointer}
+.mbb:hover,.mbb[aria-expanded=true]{background:rgba(255,255,255,.1);color:#fff}.mbb:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.mb .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gold);margin-left:5px;vertical-align:2px}
+.mb .mbm{left:0;right:auto;top:40px;width:320px;max-height:calc(100dvh - 70px);overflow:auto;color:var(--ink)}
+.mb .mbm button{display:flex;align-items:center;gap:12px;padding:8px 12px;color:inherit;font:inherit;font-size:14px;cursor:pointer}
+.mbm button>span{flex:1}.mbm button:focus-visible{outline:none;background:var(--soft)}
+.mbm small{font-size:12.5px}
+.mbm kbd{font:12px Inter,sans-serif;color:var(--mute);white-space:nowrap}
+.mbm button:disabled{opacity:.45;cursor:default}.mbm button:disabled:hover{background:none}
+.mbm hr{border:0;border-top:1px solid var(--line);margin:5px 8px}
+.mbs{font-size:12.5px;color:rgba(238,237,246,.55);white-space:nowrap}
+@media (max-width:1180px){.mbs{display:none}}
+.hmm{position:relative}.hmm .menu{top:46px;width:300px;color:var(--ink)}
+.hmm .menu button{color:inherit;font:inherit;font-size:14px;cursor:pointer}
 .logo{display:flex;align-items:center;gap:10px;font:400 19px/1 'Archivo Black',sans-serif;letter-spacing:-.01em;white-space:nowrap}
 .logo svg{width:44px;height:22px;flex:none}
 a.logo{color:inherit;text-decoration:none;border-radius:10px;padding:4px 6px;margin:-4px -6px}
@@ -466,9 +481,7 @@ textarea.fld{resize:vertical;line-height:1.45}
 .re .tv{width:112px;flex:none}
 .re span{flex:1;min-width:0}.re b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.re small{color:var(--mute)}
 .hme{color:var(--mute);padding:18px 0}
-.hbk{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:-4px 0 16px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);font-size:14px}
-.hbk p{margin:0 auto 0 0;color:var(--mute);flex:1 1 260px}.hbk p b{color:inherit}
-.hbk.due{border-color:var(--acc)}
+.hmh .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-left:7px}.hmm small.due{color:var(--acc)}
 .hab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px;margin-top:44px;padding-top:6px;border-top:1px solid var(--line)}
 .hab h2{margin-top:24px}
 .hab p,.hab li{font-size:14px;line-height:1.6;color:var(--mute)}
@@ -613,11 +626,12 @@ body.wzon{overflow:hidden}
 <div class="app" id="app">
  <header>
   <a class="logo" href="#presentations" id="logoBtn" title="Your presentations" aria-label="DesignSlide: your presentations"><svg viewBox="0 0 120 60" aria-hidden="true"><path d="M6 30C30 6 72 6 98 30 72 54 30 54 6 30ZM96 30 116 13V47Z" fill="#f2b33d"/><path class="eye" d="M42 21 58 30 42 39Z"/></svg><span>DesignSlide</span></a>
+  <nav class="mb" id="mb" aria-label="Menu"><div class="mbw"><button class="mbb" id="mbFile" aria-haspopup="menu" aria-expanded="false">File</button><div class="menu mbm" role="menu" aria-label="File" hidden><button role="menuitem" id="sermon"><span>New message or study…<small>From a Bible passage</small></span></button><button role="menuitem" data-mb="blank"><span>New blank presentation</span></button><button role="menuitem" data-mb="home"><span>Your presentations…<small>Open, duplicate or delete</small></span></button><hr role="separator"><button role="menuitem" data-mb="save"><span>Save to this computer<small>A file you can open on another computer</small></span><kbd data-k="S"></kbd></button><button role="menuitem" data-mb="saveall"><span>Back up all presentations<small><span data-mbbk></span></small></span></button><button role="menuitem" data-mb="open"><span>Open a backup…<small>A backup or a presentation someone sent you</small></span><kbd data-k="O"></kbd></button><hr role="separator"><button role="menuitem" data-mb="x:xPptx"><span>Download as PowerPoint (.pptx)</span></button><button role="menuitem" data-mb="x:xHtml"><span>Download as presentation file (.html)</span></button><button role="menuitem" data-mb="x:xHand"><span>Handout (print or PDF)</span></button><button role="menuitem" data-mb="x:xSend"><span>Send to another leader…</span></button><button role="menuitem" data-mb="export"><span>More ways to share…<small>Social media, a verse picture, the QR slide</small></span></button></div></div><div class="mbw"><button class="mbb" id="mbEdit" aria-haspopup="menu" aria-expanded="false">Edit</button><div class="menu mbm" role="menu" aria-label="Edit" hidden><button role="menuitem" data-mb="undo"><span>Undo</span><kbd data-k="Z"></kbd></button><button role="menuitem" data-mb="redo"><span>Redo</span><kbd data-k="⇧Z"></kbd></button><hr role="separator"><button role="menuitem" data-mb="cut"><span>Cut</span><kbd data-k="X"></kbd></button><button role="menuitem" data-mb="copy"><span>Copy</span><kbd data-k="C"></kbd></button><button role="menuitem" data-mb="paste"><span>Paste</span><kbd data-k="V"></kbd></button><button role="menuitem" data-mb="dup"><span>Duplicate</span><kbd data-k="D"></kbd></button><button role="menuitem" data-mb="del"><span>Delete</span><kbd data-k="Del"></kbd></button><hr role="separator"><button role="menuitem" data-mb="all"><span>Select all on this slide</span><kbd data-k="A"></kbd></button><button role="menuitem" data-mb="x:pCheck"><span>Check slides…<small>Spelling, small text and colours</small></span></button></div></div><div class="mbw"><button class="mbb" id="mbInsert" aria-haspopup="menu" aria-expanded="false">Insert</button><div class="menu mbm" role="menu" aria-label="Insert" hidden><button role="menuitem" data-mb="t:h"><span>Heading</span></button><button role="menuitem" data-mb="t:s"><span>Subheading</span></button><button role="menuitem" data-mb="t:b"><span>Body text</span></button><button role="menuitem" data-mb="t:l"><span>Bulleted list</span></button><hr role="separator"><button role="menuitem" data-mb="photo"><span>Photo from this computer…</span></button><button role="menuitem" data-mb="tab:up"><span>Find a photo…</span></button><button role="menuitem" data-mb="tab:el"><span>Shapes, frames and charts…</span></button><button role="menuitem" data-mb="tab:bible"><span>Bible passage…</span></button><button role="menuitem" data-mb="x:xQr"><span>QR slide for the notes</span></button></div></div><div class="mbw"><button class="mbb" id="mbSlide" aria-haspopup="menu" aria-expanded="false">Slide</button><div class="menu mbm" role="menu" aria-label="Slide" hidden><button role="menuitem" data-mb="new"><span>New slide<small>After this one</small></span></button><button role="menuitem" data-mb="x:fdup"><span>Duplicate slide</span></button><button role="menuitem" data-mb="x:fdel"><span>Delete slide</span></button><hr role="separator"><button role="menuitem" data-mb="tab:tpl"><span>Layout and style…</span></button><button role="menuitem" data-mb="tab:bg"><span>Background…</span></button><button role="menuitem" data-mb="tab:anim"><span>Animation and transition…</span></button><button role="menuitem" data-mb="x:notesBtn"><span>Speaker notes</span></button></div></div><div class="mbw"><button class="mbb" id="mbPresent" aria-haspopup="menu" aria-expanded="false">Present</button><div class="menu mbm" role="menu" aria-label="Present" hidden><button role="menuitem" data-mb="x:present"><span>Present<small>Full screen on this screen</small></span></button><button role="menuitem" data-mb="x:pPv"><span>Presenter view<small>Notes, next slide and a timer for you</small></span></button><button role="menuitem" data-mb="x:xNotes"><span>Message notes<small>Your outline to read or print</small></span></button></div></div></nav>
   <input id="deckName" aria-label="Deck name" value="Untitled deck">
   <div class="sp"></div>
+  <span class="mbs" title="Changes save by themselves in this browser. For a file to open on another computer, use File, then Save to this computer.">Saved on this device</span>
   <button class="btn" id="undo" title="Undo (Ctrl+Z)" aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></button>
   <button class="btn" id="redo" title="Redo (Ctrl+Shift+Z)" aria-label="Redo"><svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/></svg></button>
-  <button class="btn" id="sermon" title="Make a message or Bible study from a passage"><svg viewBox="0 0 24 24"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5zM5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/><path d="M12 6.5v7M9.5 9h5"/></svg><span class="lbl">New presentation</span></button>
   <div class="expw" id="expw" hidden>
    <button class="btn" id="exp" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span class="lbl">Export</span></button>
    <div class="menu" id="menu" hidden>
@@ -2947,7 +2961,7 @@ document.addEventListener('keydown', ev => {
  const k = ev.key, mod = ev.metaKey || ev.ctrlKey, lk = k.toLowerCase();
  const tm = ['#qam', '#rdm', '#carm', '#sdm', '#mnm'].map(q => $(q)).find(m => m && !m.hidden);
  if (tm){ if (k === 'Escape'){ ev.preventDefault(); tm.hidden = true; } return; }
- if (!$('#home').hidden){ if (k === 'Escape' && !isSample) closeHome(); return; }
+ if (!$('#home').hidden){ const hm = $('#hmIn .hmm .menu'); if (k === 'Escape' && hm && !hm.hidden){ hm.hidden = true; hm.previousElementSibling.setAttribute('aria-expanded', 'false'); hm.previousElementSibling.focus(); return; } if (k === 'Escape' && !isSample) closeHome(); return; }
  if (PV.on){
   if (ev.target.closest?.('input,textarea,select') || ((k === ' ' || k === 'Enter') && ev.target.closest?.('#pv button'))) return;
   if (['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(k)){ ev.preventDefault(); pvGo(1); }
@@ -2973,6 +2987,7 @@ document.addEventListener('keydown', ev => {
   return;
  }
  if (!wiz.hidden){ if (k === 'Escape') closeWiz(); return; }
+ if (mod && !ev.shiftKey && (lk === 's' || lk === 'o')){ ev.preventDefault(); mbDo(lk === 's' ? 'save' : 'open'); return; }
  if (editingId){ if (k === 'Escape') ev.target.blur?.(); return; }
  if (ev.target.closest?.('input,textarea,select,[contenteditable]')) return;
  // keyboard picking: with the slide focused, Tab goes through the things on it; past the last one, Tab moves on as usual
@@ -4147,7 +4162,7 @@ function openWiz(){
  wOpts(); tRender(); refreshPick(); bibleReady();
  setTimeout(() => wiz.querySelector('[data-bref]')?.focus(), 60);
 }
-function closeWiz(){ if (wCtl){ wCtl.abort(); wCtl = null; } wiz.hidden = true; document.body.classList.remove('wzon'); if (isSample) openHome(); else $('#sermon').focus(); }
+function closeWiz(){ if (wCtl){ wCtl.abort(); wCtl = null; } wiz.hidden = true; document.body.classList.remove('wzon'); if (isSample) openHome(); else $('#mbFile').focus(); }
 const wStat = (t, busyNow) => { $('#wStat').textContent = t || ''; wiz.querySelector('[data-wgo]').disabled = !!busyNow; wiz.querySelector('[data-wstop]').hidden = !busyNow; };
 wiz.addEventListener('click', ev => {
  if (ev.target === wiz) return closeWiz();
@@ -4280,7 +4295,80 @@ async function wGo(){
  wStat(''); closeWiz(); sel = []; renderAll();
  toast(`Your ${o.kind === 'study' ? 'study' : 'message'} draft is ready: ${d.slides.length} slides. Click anything to change it.`, 5500);
 }
-$('#sermon').onclick = openWiz;
+$('#sermon').onclick = () => { closeHome(); W.mode = 'new'; openWiz(); };
+/* ---- the menu bar: File, Edit, Insert, Slide and Present ---- */
+const MAC = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+document.querySelectorAll('#mb kbd[data-k]').forEach(k => { const v = k.dataset.k; k.textContent = v === 'Del' ? (MAC ? '⌫' : 'Del') : MAC ? '⌘' + v : 'Ctrl+' + v.replace('⇧', 'Shift+'); });
+let mbOpen = null;
+function mbClose(focus){
+ if (!mbOpen) return; const b = mbOpen; mbOpen = null;
+ b.setAttribute('aria-expanded', 'false'); b.nextElementSibling.hidden = true; if (focus) b.focus();
+}
+function mbShow(b, first){
+ if (mbOpen && mbOpen !== b) mbClose();
+ const m = b.nextElementSibling, dis = (a, off) => { const x = m.querySelector(`[data-mb="${a}"]`); if (x) x.disabled = off; };
+ const has = sel.length > 0;
+ dis('undo', !undoS.length); dis('redo', !redoS.length); ['cut', 'copy', 'dup', 'del'].forEach(a => dis(a, !has)); dis('paste', !clip);
+ dis('x:fdel', deck.slides.length < 2); dis('all', !S0().els.length);
+ const dl = !DL; ['save', 'saveall', 'x:xPptx', 'x:xHtml', 'x:xSend', 'x:xHand', 'export', 'x:xQr'].forEach(a => dis(a, dl));
+ const bk = m.querySelector('[data-mbbk]'); if (bk) bk.textContent = trUI(bkNote());
+ m.querySelector('[data-mb="x:notesBtn"] span')?.firstChild && (m.querySelector('[data-mb="x:notesBtn"] span').firstChild.textContent = trUI($('#notesP').hidden ? 'Speaker notes' : 'Hide speaker notes'));
+ b.setAttribute('aria-expanded', 'true'); m.hidden = false; mbOpen = b;
+ if (first) mbItems(m)[first === 'last' ? mbItems(m).length - 1 : 0]?.focus();
+}
+const mbItems = m => [...m.querySelectorAll('button:not(:disabled)')];
+const mbBtns = () => [...document.querySelectorAll('#mb .mbb')];
+async function mbDo(a){
+ endEdit(true);
+ if (a.startsWith('x:')) return $('#' + a.slice(2))?.click();
+ if (a.startsWith('t:')) return addText(a.slice(2));
+ if (a.startsWith('tab:')){ tab = a.slice(4); app.classList.remove('closed'); renderDrawer(); renderBar(); return $('#drawer').querySelector('button,input,select')?.focus(); }
+ switch (a){
+  case 'blank': await newDeck('Untitled presentation', [tplSlide(TPLS.length - 1, 'grace')]); return;
+  case 'home': return openHome();
+  case 'save': return backupDecks([deck.id]);
+  case 'saveall': return backupDecks();
+  case 'open': $('#bkfile').value = ''; return $('#bkfile').click();
+  case 'export': { const m = $('#menu'); m.hidden = false; $('#exp').setAttribute('aria-expanded', 'true'); return m.querySelector('button')?.focus(); }
+  case 'undo': return restore(undoS, redoS);
+  case 'redo': return restore(redoS, undoS);
+  case 'cut': return copySel(true);
+  case 'copy': return copySel(false);
+  case 'paste': return pasteClip();
+  case 'dup': return dupSel();
+  case 'del': return delSel();
+  case 'all': stopPlay(true); sel = S0().els.map(e => e.id); renderCtx(); drawOv(); return;
+  case 'photo': $('#file').value = ''; return $('#file').click();
+  case 'new': mark(); deck.slides.splice(cur + 1, 0, tplSlide(TPLS.length - 1, S0().bg.theme)); deck.slides[cur + 1].bg.scene = S0().bg.scene; save(); return selectSlide(cur + 1);
+ }
+}
+$('#mb').addEventListener('click', ev => {
+ const b = ev.target.closest('.mbb');
+ if (b){ mbOpen === b ? mbClose() : mbShow(b, ev.detail === 0 ? 'first' : ''); return; }
+ const it = ev.target.closest('.mbm button'); if (!it || it.disabled) return;
+ mbClose(); if (it.dataset.mb) mbDo(it.dataset.mb);
+});
+$('#mb').addEventListener('pointerover', ev => { const b = ev.target.closest('.mbb'); if (b && mbOpen && b !== mbOpen) mbShow(b); });
+$('#mb').addEventListener('keydown', ev => {
+ if (!ev.ctrlKey && !ev.metaKey) ev.stopPropagation();   // keys in the menus are for the menus, not the slide
+ const k = ev.key, bs = mbBtns(), b = ev.target.closest('.mbw')?.querySelector('.mbb'), i = bs.indexOf(b);
+ if (ev.target.classList.contains('mbb')){
+  if (k === 'ArrowDown' || k === 'Enter' || k === ' '){ ev.preventDefault(); mbShow(b, 'first'); }
+  else if (k === 'ArrowUp'){ ev.preventDefault(); mbShow(b, 'last'); }
+  else if (k === 'ArrowRight' || k === 'ArrowLeft'){ ev.preventDefault(); const n = bs[(i + (k === 'ArrowRight' ? 1 : bs.length - 1)) % bs.length]; mbOpen ? mbShow(n, 'first') : n.focus(); }
+  else if (k === 'Escape' && mbOpen){ ev.preventDefault(); ev.stopPropagation(); mbClose(true); }
+  return;
+ }
+ const m = ev.target.closest('.mbm'); if (!m) return;
+ const its = mbItems(m), j = its.indexOf(ev.target);
+ if (k === 'ArrowDown' || k === 'ArrowUp'){ ev.preventDefault(); its[(j + (k === 'ArrowDown' ? 1 : its.length - 1)) % its.length]?.focus(); }
+ else if (k === 'Home' || k === 'End'){ ev.preventDefault(); its[k === 'Home' ? 0 : its.length - 1]?.focus(); }
+ else if (k === 'ArrowRight' || k === 'ArrowLeft'){ ev.preventDefault(); mbShow(bs[(i + (k === 'ArrowRight' ? 1 : bs.length - 1)) % bs.length], 'first'); }
+ else if (k === 'Escape'){ ev.preventDefault(); ev.stopPropagation(); mbClose(true); }
+ else if (k === 'Tab') mbClose();
+}, true);
+document.addEventListener('pointerdown', ev => { if (mbOpen && !ev.target.closest('#mb')) mbClose(); });
+
 if (!PLAYER){
  (async () => { try { const s = await window.claude?.use?.('sample'); if (s){ SAMPLE = s; if (!wiz.hidden) wOpts(); } } catch(e) {} })();
  loadIndex().then(() => { refreshPick(); if (tab === 'bible' || FRESH) bibleReady(); });
@@ -4343,6 +4431,15 @@ let UILANG = (() => { try { return localStorage.getItem('designslide.lang') || '
 /* ---- Filipino screens: the words of the app (never the slides or the Bible text) ---- */
 const TL = {
 "Paste my own text (NIV, ESV, NLT…)":"Idikit ang sarili kong teksto (NIV, ESV, NLT…)",// dropdowns and newer panels
+'File':'File','Edit':'I-edit','Insert':'Ilagay','Menu':'Menu','New message or study…':'Bagong mensahe o pag-aaral…','From a Bible passage':'Mula sa isang talata sa Biblia','New blank presentation':'Bagong blangkong presentasyon','Your presentations…':'Mga presentasyon mo…','Open, duplicate or delete':'Buksan, kopyahin o burahin',
+'Save to this computer':'I-save sa computer na ito','A file you can open on another computer':'File na mabubuksan mo sa ibang computer','Back up all presentations':'I-backup lahat ng presentasyon','Open a backup…':'Magbukas ng backup…','A backup or a presentation someone sent you':'Backup o presentasyong ipinadala sa iyo',
+'Download as PowerPoint (.pptx)':'I-download bilang PowerPoint (.pptx)','Download as presentation file (.html)':'I-download bilang presentation file (.html)','Send to another leader…':'Ipadala sa ibang lider…','More ways to share…':'Iba pang paraan ng pagbabahagi…','Social media, a verse picture, the QR slide':'Social media, larawan ng talata, ang QR slide',
+'Undo':'I-undo','Redo':'I-redo','Cut':'I-cut','Copy':'Kopyahin','Paste':'I-paste','Select all on this slide':'Piliin lahat sa slide na ito','Check slides…':'Suriin ang slides…','Spelling, small text and colours':'Baybay, maliit na teksto at kulay',
+'Heading':'Heading','Subheading':'Subheading','Body text':'Body text','Bulleted list':'Listahang may bullet','Photo from this computer…':'Larawan mula sa computer na ito…','Find a photo…':'Maghanap ng larawan…','Shapes, frames and charts…':'Mga hugis, frame at chart…','Bible passage…':'Talata sa Biblia…',
+'New slide':'Bagong slide','After this one':'Kasunod nito','Duplicate slide':'Kopyahin ang slide','Delete slide':'Burahin ang slide','Layout and style…':'Layout at istilo…','Background…':'Background…','Animation and transition…':'Animation at transition…','Speaker notes':'Speaker notes','Hide speaker notes':'Itago ang speaker notes',
+'Notes, next slide and a timer for you':'Notes, susunod na slide at timer para sa iyo','Your outline to read or print':'Ang outline mo para basahin o i-print','Saved on this device':'Naka-save sa device na ito',
+'Changes save by themselves in this browser. For a file to open on another computer, use File, then Save to this computer.':'Kusang nase-save ang mga pagbabago sa browser na ito. Para sa file na mabubuksan sa ibang computer, piliin ang File, tapos I-save sa computer na ito.',
+'A message or Bible study':'Mensahe o pag-aaral ng Biblia','Not backed up yet':'Wala pang backup','. Presentations are kept in this browser only.':'. Sa browser na ito lang nakatago ang mga presentasyon.',
 "QR slide for the notes":"QR slide para sa notes","A last slide people scan with their phones to take the Message notes home":"Huling slide na isa-scan ng mga tao sa telepono para maiuwi ang notes ng Mensahe","Take the Message home":"Iuwi ang Mensahe","Point your phone camera at the code to open today’s notes: the main points, the passages and the questions.":"Itapat ang camera ng telepono sa code para mabuksan ang notes ngayong araw: ang mga pangunahing punto, ang mga talata at ang mga tanong.","People scan the code with their phone camera to open the Message notes.":"Isa-scan ng mga tao ang code gamit ang camera ng telepono para mabuksan ang notes ng Mensahe.","Added a last slide with the notes code. If you change the Message, choose this again to update it.":"Nagdagdag ng huling slide na may code ng notes. Kapag binago mo ang Mensahe, piliin ulit ito para ma-update.","The notes code is up to date with your slides.":"Tugma na ang code ng notes sa iyong mga slide.","This browser cannot make the notes code. Try Chrome, Edge or Safari.":"Hindi makagawa ng code ng notes ang browser na ito. Subukan ang Chrome, Edge o Safari.","Questions to think about":"Mga tanong na pag-iisipan","Your notes":"Ang iyong notes","Write what God is saying to you. It stays on this phone.":"Isulat ang sinasabi ng Diyos sa iyo. Mananatili ito sa teleponong ito.","Save or print":"I-save o i-print","Made with DesignSlide":"Ginawa gamit ang DesignSlide","That code did not come through whole. Try scanning it again.":"Hindi buo ang dating ng code. Subukang i-scan ulit.","Social media recap":"Recap para sa social media","Your slides as a swipeable set of pictures, with a caption ready to paste":"Ang iyong mga slide bilang set ng larawang isi-swipe, may caption na handang idikit","Caption":"Caption","Made from your slides. Change anything you like.":"Ginawa mula sa iyong mga slide. Baguhin ang anumang gusto mo.","Make it again":"Gawin ulit","Hashtags":"Mga hashtag","Select the caption and copy it.":"Piliin ang caption at kopyahin ito.","Read":"Basahin","Think about it":"Pag-isipan","Swipe through the slides, and share this with someone who needs it today.":"I-swipe ang mga slide, at ibahagi ito sa taong nangangailangan nito ngayon.","Check slides":"Suriin ang mga slide","Spelling, small text, crowded slides and hard-to-read colours, before Sunday":"Baybay, maliit na teksto, siksik na slide at mahirap basahing kulay, bago mag-Linggo","Spelling":"Baybay","Checking the spelling…":"Sinusuri ang baybay…","The word lists could not load. Connect to the internet once, then check again.":"Hindi ma-load ang listahan ng mga salita. Kumonekta sa internet kahit minsan, saka suriin ulit.","✓ No spelling mistakes found. Bible text is left as its translation has it.":"✓ Walang nakitang mali sa baybay. Hindi ginagalaw ang teksto ng Biblia.","Words that are not in the English or Filipino word lists. Names and new words can be right, so add them to your words.":"Mga salitang wala sa listahan ng Ingles o Filipino. Maaaring tama ang mga pangalan at bagong salita, kaya idagdag sila sa iyong mga salita.","Add to my words":"Idagdag sa aking mga salita","Ignore":"Huwag pansinin","No suggestion":"Walang mungkahi",
 "Slide. Press Tab to pick each thing on it, arrow keys to move it, Enter to edit text, Delete to remove it.":"Slide. Pindutin ang Tab para piliin ang bawat bagay dito, ang mga arrow key para iusog ito, Enter para i-edit ang teksto, Delete para alisin ito.","Photo":"Larawan","Chart":"Chart","Shape":"Hugis","Emphasis":"Diin","Passage preview":"Silip sa talata","DesignSlide: slide editor":"DesignSlide: editor ng slide","Use this look on every photo":"Gamitin ang hitsurang ito sa lahat ng larawan","Straighten":"Ituwid","Rotate":"Iikot","Cut-out edges":"Mga gilid ng cut-out","Soft edge":"Malambot na gilid","Outline":"Balangkas","Outline colour":"Kulay ng balangkas","Shadow":"Anino","White":"Puti","Black":"Itim","Gold":"Ginto","There are no other photos in this presentation yet.":"Wala pang ibang larawan sa presentasyong ito.","Look used on 1 more photo.":"Nagamit ang hitsura sa 1 pang larawan.","Could not turn this photo. Try again.":"Hindi maikot ang larawang ito. Subukan ulit.","Could not soften the edge. Try again.":"Hindi mapalambot ang gilid. Subukan ulit.",
 "On a phone, Share opens Instagram, Facebook, WhatsApp and more. On a computer, download the picture and post it from there.":"Sa telepono, binubuksan ng Ibahagi ang Instagram, Facebook, WhatsApp at iba pa. Sa computer, i-download ang larawan at i-post mula roon.","Check the copyright terms of your translation before posting; the public-domain ones (KJV, WEB, and others) are free to share.":"Tingnan ang copyright ng iyong salin bago mag-post; malayang maibabahagi ang mga public domain (KJV, WEB, at iba pa).","The video is made as it plays, so it takes about 10 seconds. Keep this tab open while it records. Add music in Instagram or TikTok when you post it.":"Ginagawa ang video habang tumatakbo ito, kaya mga 10 segundo ito. Huwag isara ang tab na ito habang nagre-record. Magdagdag ng musika sa Instagram o TikTok kapag ipo-post mo na.",
@@ -4495,7 +4592,7 @@ const TLRE = [
  [/^Answers by ChatGPT \((.+)\)$/, 'Ang ChatGPT ($1) ang sumasagot'],
  [/^Slide (\d+)$/, 'Slide $1'], [/^Slide (\d+) · edited (.+)$/, (m, n, w) => 'Slide ' + n + ' · binago ' + trStr(w)], [/^(\d+) slides? · edited (.+)$/, (m, n, w) => n + ' slide · binago ' + trStr(w)],
  [/^(\d+) slides? · about (\d+) minutes? to say aloud$/, '$1 slide · mga $2 minutong sasabihin'], [/^(\d+) pictures? in this post$/, '$1 larawan sa post na ito'],
- [/^(\d+) things? to look at on (\d+) slides?\.$/, '$1 dapat tingnan sa $2 slide.'], [/^Saved (.+)$/, 'Na-save ang $1'], [/^Opened “(.+)”\. It is your own copy now, so change anything you like\.$/, 'Nabuksan ang “$1”. Sarili mo na itong kopya, kaya baguhin mo ang kahit ano.'],
+ [/^(\d+) things? to look at on (\d+) slides?\.$/, '$1 dapat tingnan sa $2 slide.'], [/^Last backup (.+)$/, 'Huling backup $1'], [/^Saved (.+)\. On another computer, open DesignSlide and choose File, then Open a backup\.$/, 'Na-save ang $1. Sa ibang computer, buksan ang DesignSlide at piliin ang File, tapos Magbukas ng backup.'], [/^Saved (.+)$/, 'Na-save ang $1'], [/^Opened “(.+)”\. It is your own copy now, so change anything you like\.$/, 'Nabuksan ang “$1”. Sarili mo na itong kopya, kaya baguhin mo ang kahit ano.'],
  [/^“(.+)” goes to them as their own copy\. Changes they make don't change yours\.$/, 'Mapupunta sa kanila ang “$1” bilang sarili nilang kopya. Hindi magbabago ang sa iyo kapag binago nila.'],
  [/^Making picture (\d+) of (\d+)…$/, 'Ginagawa ang larawan $1 ng $2…'], [/^Building slide (\d+) of (\d+)…$/, 'Ginagawa ang slide $1 ng $2…'],
  [/^just now$/, 'ngayon lang'], [/^(\d+) minutes? ago$/, '$1 minuto na ang nakalipas'], [/^(\d+) hours? ago$/, '$1 oras na ang nakalipas'], [/^yesterday$/, 'kahapon'], [/^(\d+) days ago$/, '$1 araw na ang nakalipas'],
@@ -4823,12 +4920,11 @@ async function renderHome(){
  const recent = list.flatMap(m => m.edits.map(e => ({m, ...e}))).sort((a, b) => b.at - a.at).slice(0, 8);
  $('#hmIn').innerHTML = `<div class="hmh"><div class="logo"><svg viewBox="0 0 120 60" aria-hidden="true"><path d="M6 30C30 6 72 6 98 30 72 54 30 54 6 30ZM96 30 116 13V47Z" fill="#f2b33d"/><path class="eye" d="M42 21 58 30 42 39Z"/></svg><span>DesignSlide</span></div>
    <div class="lng" role="group" aria-label="Language"><button data-hlang="en" class="${UILANG === 'en' ? 'on' : ''}" aria-pressed="${UILANG === 'en'}">English</button><button data-hlang="tl" class="${UILANG === 'tl' ? 'on' : ''}" aria-pressed="${UILANG === 'tl'}">Filipino</button></div>
-   ${installBtn()}<button class="btn" data-hverse>Share a verse</button><button class="btn" data-hnew="blank">Blank presentation</button><button class="btn pri" data-hnew="wiz">New from a passage</button></div>
+   ${installBtn()}<button class="btn" data-hverse>Share a verse</button><button class="btn" data-hnew="blank">Blank presentation</button><button class="btn pri" data-hnew="wiz">New from a passage</button>${homeFile(list)}</div>
   ${votdHTML()}
   ${recent.length ? `<h2>Recent edits</h2><div class="rl">${recent.map(r => { const sl = r.m.peeks?.[r.s] || (r.s === 0 ? r.m.first.slide : null);
     return `<button class="re" data-hopen="${r.m.id}" data-hs="${r.s}">${sl ? `<div class="tv">${slideWith(sl, r.s === 0 ? r.m.first.assets : {})}</div>` : ''}<span><b>${esc(r.m.name)}</b><small>Slide ${r.s + 1} · edited ${ago(r.at)}</small></span></button>`; }).join('')}</div>` : ''}
   <h2>Your presentations<small>${list.length || ''}</small></h2>
-  ${bkBar(list)}
   ${list.length ? '' : '<p class="hme" style="padding-top:0">No presentations yet. Make one from a Bible passage, or start with a blank one.</p>'}
   ${list.length > 4 ? `<div class="hmf" style="margin-bottom:14px"><input class="fld" type="search" data-hq placeholder="Find a presentation" value="${esc(HM.q)}" aria-label="Find a presentation"></div>` : ''}
   <div class="hmg">
@@ -4893,6 +4989,9 @@ $('#home').addEventListener('click', async ev => {
  if (ev.target.closest('[data-hverse]')) return openVerse();
  const vd = ev.target.closest('[data-hvotd]');
  if (vd){ votdUse(); if (vd.dataset.hvotd === 'share'){ VS.edited = false; return openVerse(); } closeHome(); W.mode = 'new'; openWiz(); return; }
+ const hf = ev.target.closest('[data-hfile]');
+ if (hf){ const m = hf.nextElementSibling, on = m.hidden; m.hidden = !on; hf.setAttribute('aria-expanded', String(on)); if (on) m.querySelector('button')?.focus(); return; }
+ const hm = $('#hmIn .hmm .menu'); if (hm && !hm.hidden){ hm.hidden = true; hm.previousElementSibling.setAttribute('aria-expanded', 'false'); }
  if (ev.target.closest('[data-hbkall]')) return backupDecks();
  if (ev.target.closest('[data-hrestore]')){ $('#bkfile').value = ''; $('#bkfile').click(); return; }
  const bk = ev.target.closest('[data-hbk]'); if (bk) return backupDecks([bk.dataset.hbk]);
@@ -6022,14 +6121,19 @@ if (!PLAYER){
 /* ---- backups: presentations in one file, to keep safe or to move to another computer ---- */
 const BK_KEY = 'designslide.lastbackup';
 const bkLast = () => +localStorage.getItem(BK_KEY) || 0;
-function bkBar(list){
+const bkDue = n => n && (!bkLast() || Date.now() - bkLast() > 14 * 864e5);
+const bkNote = () => bkLast() ? `Last backup ${ago(bkLast())}` : 'Not backed up yet';
+// the home screen's File menu: new, open a backup and back up all, with a dot when a backup is due
+function homeFile(list){
  if (PLAYER) return '';
- const last = bkLast(), due = list.length && (!last || Date.now() - last > 14 * 864e5);
- const msg = !list.length ? 'Have a backup, or a presentation someone sent you? Open it here.'
-  : last ? `Last backup <b>${ago(last)}</b>. Presentations are kept in this browser only, so download a backup now and then.`
-  : '<b>Not backed up yet.</b> Presentations are kept in this browser only. Download a backup to keep them safe or to move them to another computer.';
- return `<div class="hbk${due ? ' due' : ''}"><p>${msg}</p>
-  ${list.length ? `<button class="btn${due ? ' pri' : ''}" data-hbkall>Back up all</button>` : ''}<button class="btn" data-hrestore>Open a backup</button></div>`;
+ const due = bkDue(list.length);
+ return `<div class="hmm"><button class="btn" data-hfile aria-haspopup="menu" aria-expanded="false">File${due ? '<i class="dot" aria-hidden="true"></i>' : ''}</button>
+  <div class="menu" role="menu" aria-label="File" hidden>
+   <button role="menuitem" data-hnew="wiz">New from a passage<small>A message or Bible study</small></button>
+   <button role="menuitem" data-hnew="blank">Blank presentation</button>
+   <button role="menuitem" data-hrestore>Open a backup…<small>A backup or a presentation someone sent you</small></button>
+   ${list.length ? `<button role="menuitem" data-hbkall>Back up all presentations<small${due ? ' class="due"' : ''}><span>${bkNote()}</span><span>. Presentations are kept in this browser only.</span></small></button>` : ''}
+  </div></div>`;
 }
 async function backupDecks(ids){
  if (!DL){ toast('This app cannot save files here. Open DesignSlide in a browser to back up.', 6000); return; }
@@ -6047,7 +6151,7 @@ async function backupDecks(ids){
   if (!DL.local) toast('Ready. Confirm the download to save it.');
   await DL.save({filename:name, data});
   if (!ids) try { localStorage.setItem(BK_KEY, String(now)); } catch(e) {}
-  toast(one ? `Saved ${name}. Open it on any computer from Your presentations.` : `Saved ${decks.length} presentation${decks.length === 1 ? '' : 's'} in ${name}.`, 5000);
+  toast(one ? `Saved ${name}. On another computer, open DesignSlide and choose File, then Open a backup.` : `Saved ${decks.length} presentation${decks.length === 1 ? '' : 's'} in ${name}.`, 5000);
   if (!$('#home').hidden) renderHome();
  } catch(e) {
   const c = e && e.code;
