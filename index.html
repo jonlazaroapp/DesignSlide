@@ -434,23 +434,24 @@ textarea.fld{resize:vertical;line-height:1.45}
 .qrbtn{display:flex;gap:8px}
 .qrbtn button{background:#f2b33d;color:#121226;border:0;font-weight:600}.qrbtn button+button{background:rgba(255,255,255,.12);color:#eceef3}
 @media(max-width:760px){.hab{grid-template-columns:1fr;gap:0}}
-.reef{position:relative;height:120px;margin:34px 0 -10px;overflow:hidden;container-type:inline-size;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.reef{position:relative;height:210px;margin:30px -24px -10px;overflow:hidden;container-type:inline-size;--mx:0;--my:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(transparent,#000 14%,#000 86%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-composite:intersect}
 .reef svg{display:block;width:100%;height:auto;overflow:visible}
 .reef .rt{transform-box:view-box;transform-origin:96px 30px;animation:rtail .45s ease-in-out infinite alternate}
-.rgold{position:absolute;left:0;top:26px;width:66px;animation:rleft 17s linear infinite}
-.rgold span{display:block;animation:rbob 2.8s ease-in-out infinite alternate}
-.rgold .rb,.rgold .rt{fill:var(--gold)}.rgold .re{fill:var(--night)}
-.rgold svg{filter:drop-shadow(0 0 10px rgba(242,179,61,.35))}
-.rschool{position:absolute;left:0;top:14px;width:230px;height:90px;animation:rright 23s linear infinite;animation-delay:-9s}
-.rn{position:absolute;animation:rbob 2.4s ease-in-out infinite alternate}
+.rl{position:absolute;inset:0;transform:translate(calc(var(--mx) * var(--px) * -1px),calc(var(--my) * var(--px) * -.6px));transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.rl-far{opacity:.45;filter:blur(.8px)}.rl-mid{opacity:.75}
+.reef i{position:absolute;left:0;font-style:normal;animation:rright linear infinite}
+.reef i>span{display:block;animation:rbob 2.4s ease-in-out infinite alternate}
+.reef .rg{animation-name:rleft}.reef .rg>span{animation-duration:2.9s}
+.rg .rb,.rg .rt{fill:var(--gold)}.rg .re{fill:var(--night)}
+.rl-near .rg svg{filter:drop-shadow(0 0 12px rgba(242,179,61,.4))}.rl-mid .rg svg{filter:drop-shadow(0 0 8px rgba(242,179,61,.25))}
 .rn svg{transform:scaleX(-1)}
-.rn .rb,.rn .rt{fill:#1e1e4d;stroke:rgba(164,156,255,.55);stroke-width:1.2px;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.rn .rb,.rn .rt{fill:#1e1e4d;stroke:rgba(164,156,255,.6);stroke-width:1.2px;vector-effect:non-scaling-stroke;stroke-linejoin:round}
 .rn .rt{animation-duration:.35s}.rn .re{fill:rgba(238,237,246,.75)}
-@keyframes rleft{from{transform:translateX(calc(100cqw + 20px))}to{transform:translateX(-90px)}}
-@keyframes rright{from{transform:translateX(-250px)}to{transform:translateX(calc(100cqw + 20px))}}
+@keyframes rleft{from{transform:translateX(calc(100cqw + 10px))}to{transform:translateX(-90px)}}
+@keyframes rright{from{transform:translateX(-50px)}to{transform:translateX(calc(100cqw + 10px))}}
 @keyframes rbob{from{translate:0 -4px}to{translate:0 4px}}
 @keyframes rtail{from{transform:rotate(-11deg)}to{transform:rotate(11deg)}}
-@media(prefers-reduced-motion:reduce){.reef *{animation:none!important}.rgold{transform:translateX(calc(100cqw - 160px))}.rschool{transform:translateX(40px)}}
+@media(prefers-reduced-motion:reduce){.reef *{animation:none!important}.reef i{transform:translateX(calc(var(--i) * (100cqw - 80px)))}}
 @media(max-width:560px){.dc.new{min-height:84px;grid-auto-flow:column}.hm{padding:18px 16px 48px}}
 #wiz{position:fixed;inset:0;z-index:60;background:rgb(10 10 16/.55);backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px}
 .wz{background:var(--panel);border-radius:20px;width:min(1040px,100%);max-height:calc(100dvh - 40px);display:flex;flex-direction:column;box-shadow:0 30px 80px -20px rgb(0 0 0/.5);overflow:hidden}
@@ -3937,17 +3938,34 @@ function aboutHTML(){
   </section>
  </div>`;
 }
-// home footer: the DesignSlide fish swims left while a school of navy fish swims right, on a loop
+// home footer: DesignSlide fish swim left while schools of navy fish swim right, in three layers of depth (parallax)
+const REEF = [
+ // depth, gold fish size, navy sizes, seconds to cross (gold, navy), how far it follows the pointer
+ {k:'far', gold:42, navy:[17, 20, 18, 22, 19, 17, 21, 18, 20, 16], tg:34, tn:44, top:[6, 184], px:6},
+ {k:'mid', gold:64, navy:[26, 30, 28, 33, 27, 29, 31, 26, 32, 28], tg:24, tn:32, top:[10, 176], px:14},
+ {k:'near', gold:92, navy:[36, 42, 38, 46, 40, 37, 44, 39, 43, 37], tg:16, tn:22, top:[16, 166], px:26},
+];
 function reefHTML(){
  const body = 'M6 30C30 6 72 6 98 30 72 54 30 54 6 30Z', tail = 'M96 30 116 13V47Z';
- const fish = (cls, eye) => `<svg class="${cls}" viewBox="0 0 120 60" aria-hidden="true"><path class="rt" d="${tail}"/><path class="rb" d="${body}"/>${eye}</svg>`;
- const school = [[0, 34, 30, 0], [44, 12, 24, .7], [52, 58, 26, 1.4], [96, 30, 36, .3], [140, 8, 22, 1.1], [150, 56, 28, 1.8], [196, 30, 30, .9]]
-  .map(([x, y, w, d]) => `<span class="rn" style="left:${x}px;top:${y}px;width:${w}px;animation-delay:-${d}s">${fish('', '<circle cx="30" cy="27" r="4.5" class="re"/>')}</span>`).join('');
- return `<div class="reef" aria-hidden="true">
-  <div class="rschool">${school}</div>
-  <div class="rgold"><span>${fish('', '<path class="re" d="M42 21 58 30 42 39Z"/>')}</span></div>
- </div>`;
+ const svg = eye => `<svg viewBox="0 0 120 60" aria-hidden="true"><path class="rt" d="${tail}"/><path class="rb" d="${body}"/>${eye}</svg>`;
+ const goldEye = '<path class="re" d="M42 21 58 30 42 39Z"/>', navyEye = '<circle cx="30" cy="27" r="4.5" class="re"/>';
+ return `<div class="reef" aria-hidden="true">${REEF.map((L, li) => {
+  const [y0, y1] = L.top, n = L.navy.length;
+  const navy = L.navy.map((w, i) => {
+   const y = Math.round(y0 + ((i * 37 + li * 19) % 100) / 100 * (y1 - y0)), d = (L.tn / n * i + li * 3.3).toFixed(2), b = ((i * .53 + li * .4) % 2.4).toFixed(2);
+   return `<i class="rn" style="--i:${((i / n + li * .11) % 1).toFixed(3)};top:${y}px;width:${w}px;animation-duration:${L.tn}s;animation-delay:-${d}s"><span style="animation-delay:-${b}s">${svg(navyEye)}</span></i>`;
+  }).join('');
+  const gold = `<i class="rg" style="--i:${(.25 + li * .27).toFixed(2)};top:${Math.round((y0 + y1) / 2 - L.gold / 4 + (li - 1) * 22)}px;width:${L.gold}px;animation-duration:${L.tg}s;animation-delay:-${(L.tg * (.15 + li * .31)).toFixed(2)}s"><span>${svg(goldEye)}</span></i>`;
+  return `<div class="rl rl-${L.k}" style="--px:${L.px}">${navy}${gold}</div>`;
+ }).join('')}</div>`;
 }
+// the layers follow the pointer a little, the near ones more than the far ones
+(() => {
+ const home = document.getElementById('home'); if (!home || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+ let raf = 0, x = 0, y = 0;
+ home.addEventListener('pointermove', ev => { x = ev.clientX / innerWidth - .5; y = ev.clientY / innerHeight - .5;
+  if (!raf) raf = requestAnimationFrame(() => { raf = 0; const r = home.querySelector('.reef'); if (r){ r.style.setProperty('--mx', x.toFixed(3)); r.style.setProperty('--my', y.toFixed(3)); } }); }, {passive:true});
+})();
 const HM = {q:''};
 const svgI = p => `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
 async function renderHome(){
