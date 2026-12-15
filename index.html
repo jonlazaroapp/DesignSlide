@@ -638,7 +638,7 @@ const ANIMS = {none:'None',rise:'Rise',blur:'Blur in',scale:'Scale',pop:'Pop',sl
 const TRANS = {parallax:'Parallax',slide:'Slide',zoom:'Zoom',flip:'Flip',curtain:'Curtain',wipe:'Wipe',fade:'Fade',none:'None'};
 const FILTERS = {none:'none',mono:'grayscale(1) contrast(1.1)',warm:'sepia(.35) saturate(1.3)',cool:'hue-rotate(-12deg) saturate(1.1) brightness(1.05)',vivid:'saturate(1.6) contrast(1.1)',fade:'contrast(.85) brightness(1.1) saturate(.75)'};
 const FILTERS_L = {none:'Original',mono:'Mono',warm:'Warm',cool:'Cool',vivid:'Vivid',fade:'Faded'};
-const SCENES_L = {rays:'Sunrise',cross:'Cross',dove:'Dove',wheat:'Harvest',stars:'Starry night',sea:'Sea',fire:'Fire',path:'Path',olive:'Olive branch',clouds:'Clouds',book:'Open Bible',peaks:'Mountains',nativity:'Star of Bethlehem',pines:'Snowy pines',thorns:'Crown of thorns',coins:'Coins',hearts:'Hearts',river:'River baptism',waves:'Waves',orbs:'Orbs',rings:'Rings',grid:'Grid',none:'None'};
+const SCENES_L = {waveblur:'Wave blur',rays:'Sunrise',cross:'Cross',dove:'Dove',wheat:'Harvest',stars:'Starry night',sea:'Sea',fire:'Fire',path:'Path',olive:'Olive branch',clouds:'Clouds',book:'Open Bible',peaks:'Mountains',nativity:'Star of Bethlehem',pines:'Snowy pines',thorns:'Crown of thorns',coins:'Coins',hearts:'Hearts',river:'River baptism',waves:'Waves',orbs:'Orbs',rings:'Rings',grid:'Grid',none:'None'};
 function starPath(){ let d = ''; for (let k = 0; k < 10; k++){ const r = k % 2 ? 21 : 50, a = -Math.PI / 2 + k * Math.PI / 5; d += (k ? 'L' : 'M') + (50 + r * Math.cos(a)).toFixed(1) + ' ' + (50 + r * Math.sin(a)).toFixed(1); } return d + 'Z'; }
 const SHAPES = {
  rect:{n:'Square',box:1}, rounded:{n:'Rounded',box:1,r:48}, circle:{n:'Circle',box:1,round:1}, ring:{n:'Ring',box:1,round:1,ring:1},
@@ -667,9 +667,24 @@ function wave(y, amp, n){
  for (let k = 0; k < n; k++){ const x = -200 + k * w; d += ` C${x + w * .33} ${y - amp} ${x + w * .66} ${y + amp} ${x + w} ${y}`; }
  return d + ' L1800 1000 L-200 1000Z';
 }
+// a flowing ribbon across the slide: its top edge at y, `th` thick, waving by amp
+function ribbon(y, amp, th, ph){
+ const pt = (x, o) => Math.round(y + o + Math.sin(x / 1600 * Math.PI * 2 + ph) * amp + Math.sin(x / 700 + ph * 2) * amp * .25);
+ let top = '', bot = '';
+ for (let x = -300; x <= 1900; x += 100) top += `${x === -300 ? 'M' : 'L'}${x} ${pt(x, 0)} `;
+ for (let x = 1900; x >= -300; x -= 100) bot += `L${x} ${pt(x + 260, th)} `;
+ return top + bot + 'Z';
+}
+// wave-blur gradient: soft ribbons of the theme's colours; k is how strong
+const waveBlur = k => [
+ [.08, `<g class="fl"><path d="${ribbon(120, 150, 300, .4)}" ${F('c1', .95 * k)}/><path d="${ribbon(560, 120, 340, 2.2)}" ${F('c2', .9 * k)}/></g>`, 'blur'],
+ [.18, `<g class="fl f2"><path d="${ribbon(330, 170, 190, 1.3)}" ${F('ac', .55 * k)}/><path d="${ribbon(470, 130, 120, 3.6)}" ${F('c3', .3 * k)}/></g>`, 'blur']];
 const dots = (pts, c, o) => pts.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" ${F(c, o)}/>`).join('');
 const SCENES = {
  none: () => [],
+ waveblur: () => [...waveBlur(1),
+  [.45, `<g class="fl"><path d="${ribbon(400, 140, 60, 1.9)}" ${F('c3', .22)}/></g>`, 'blur2'],
+  [1, `<path d="${ribbon(610, 120, 3, 2.6)}" ${S('c3', 2, .35)}/><path d="${ribbon(640, 110, 3, 2.9)}" ${S('c3', 1.5, .22)}/>` + dots([[1320,220,5],[260,700,4],[980,140,3]], 'c3', .6), '']],
  peaks: () => [
   [.15, `<circle class="fl" cx="1160" cy="250" r="105" ${F('c3', .9)}/>` + dots([[300,140,3],[520,90,2],[760,200,3],[1420,120,2],[960,80,2]], 'c3', .8), ''],
   [.35, `<path d="${ridge(600, 210, 7, 90)}" ${F('c1', .6)}/>`, ''],
@@ -915,7 +930,8 @@ function slideHTML(s, mode){
  const vars = ['bg','c1','c2','c3','ac','ink'].map(k => `--${k}:${k === 'bg' && s.bg.color ? s.bg.color : t[k]}`).join(';');
  const img = srcOf(s.bg.img);
  const photo = img ? `<div class="layer" style="--d:.12"><div class="inner"><img class="ph" src="${img}" alt=""${s.bg.blur ? ` style="filter:blur(${(s.bg.blur / 16).toFixed(3)}cqw);transform:scale(1.04)"` : ''}></div></div><div class="scrim" style="opacity:${s.bg.dim}"></div>` : '';
- const layers = (SCENES[s.bg.scene] || SCENES.none)().map(([d, svg, cls]) =>
+ const fx0 = !s.bg.plain && s.bg.scene !== 'waveblur';
+ const layers = [...(fx0 ? waveBlur(img ? .35 : .55) : []), ...(SCENES[s.bg.scene] || SCENES.none)()].map(([d, svg, cls]) =>
   `<div class="layer ${cls}" style="--d:${d}"><div class="inner"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${svg}</svg></div></div>`).join('');
  let i = 0;
  const els = s.els.map(e => elHTML(e, e.anim === 'none' ? 0 : i++, mode)).join('');
@@ -2516,7 +2532,7 @@ function moodRank(text){
   for (const w of words) for (const s of stems) if (s[0] === '=' ? w === s.slice(1) : w.startsWith(s)) n++;
   sc[m] = n; }
  const order = Object.keys(MOODS).filter(m => sc[m] > 0).sort((a, b) => sc[b] - sc[a]);
- for (const m of ['rays','clouds','book','path','stars','olive']) if (!order.includes(m)) order.push(m);
+ for (const m of ['waveblur','rays','clouds','book','path','stars','olive']) if (!order.includes(m)) order.push(m);
  return order;
 }
 
@@ -3708,7 +3724,7 @@ async function bgCanvas(s, W, H){
   g.fillStyle = gr; g.fillRect(-3, -3, 6, 6); g.restore(); };
  if (fx){ const k = img ? .55 : 1;
   radial(.15, .08, 1.1, .85, t.c1, .75 * k, .62); radial(.92, 1, .95, .8, t.c2, .7 * k, .66); radial(.7, .3, .6, .5, t.c3, .12 * k, .7); }
- for (const [, svg, cls] of SCENES[s.bg.scene]()){
+ for (const [, svg, cls] of [...(fx && s.bg.scene !== 'waveblur' ? waveBlur(img ? .35 : .55) : []), ...SCENES[s.bg.scene]()]){
   const src = svg.replace(/var\(--(\w+)\)/g, (m, k) => t[k] || '#000');
   const doc = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">${src}</svg>`;
   const im = await loadImg('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(doc));

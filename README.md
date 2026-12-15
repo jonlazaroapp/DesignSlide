@@ -133,6 +133,18 @@ and returns to the editor at the last slide shown. If the browser blocks the sec
 page and choose **Open audience window**; until then it works as a rehearsal on one screen. **B** also works in the
 ordinary full-screen Present.
 
+## The finish on every background
+
+Every background gets a soft finish, in the editor, when presenting, and in PowerPoint and social media pictures:
+
+- **Wave blur gradients**: soft, blurred ribbons of the theme's colours drifting behind the scene. The **Wave blur**
+  background makes them the whole picture, and new drafts use it when the passage doesn't suggest a scene of its own.
+- A **gradient** of the theme's colours, a gentle **vignette** and slight **soft focus** on the scene's shapes.
+- **Film grain** (a paper texture on light themes).
+
+To turn it off for one slide, open the **Background** tab and click **Grain, gradient and soft focus** under Finish.
+Words stay sharp either way.
+
 ## Seasons and occasions
 
 Colour themes with their own parallax backgrounds, in the **Background** tab and in the New presentation dialog:

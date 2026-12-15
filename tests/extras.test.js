@@ -103,7 +103,7 @@ test('a slide as a picture for social media, and a handout with fill-in blanks',
   await p.click('#gfxm [data-gfmt="sq"]'); await p.waitForTimeout(500);
   const url = await p.evaluate(() => gfxc.toDataURL('image/png'));
   fs.writeFileSync(path.join(OUT, 'social-square.png'), Buffer.from(url.split(',')[1], 'base64'));
-  await p.click('#gfxm [data-gsave]'); await p.waitForTimeout(600);
+  await p.click('#gfxm [data-gsave]'); await p.waitForFunction(() => window.__dl, null, { timeout: 15000 });
   const g = await p.evaluate(() => window.__dl);
   assert.match(g.filename, /^Love That Gives-slide\d+-square-post\.png$/); assert.equal(g.type, 'image/png'); assert.ok(g.size > 50000);
   await p.click('#gfxm [data-gclose]');
