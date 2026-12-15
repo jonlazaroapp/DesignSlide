@@ -434,6 +434,21 @@ textarea.fld{resize:vertical;line-height:1.45}
 .gfxp{display:grid;place-items:center;background:var(--soft);border-radius:14px;padding:12px;min-height:300px}
 #gfxc{max-width:100%;max-height:62vh;border-radius:6px;box-shadow:0 10px 30px -12px rgb(0 0 0/.4)}
 .gfxb .chip small{color:var(--mute);font-size:11px}
+/* share a verse */
+#vsc{max-width:100%;max-height:64vh;border-radius:6px;box-shadow:0 10px 30px -12px rgb(0 0 0/.4)}
+.vsb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px;padding:12px 24px 22px;overflow:auto}
+.vsb .gfxp{position:sticky;top:0;align-self:start}
+.vsb h4{margin:16px 0 8px}.vsb h4:first-child{margin-top:0}
+.vsb .sw{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}
+.vsb .swb{min-height:44px;font-size:12px}
+.vsf{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.vsf button{display:flex;align-items:center;gap:10px;text-align:left;padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:inherit;font:inherit;cursor:pointer}
+.vsf button.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}
+.vsf i{flex:none;background:var(--soft);border:2px solid currentColor;border-radius:4px;opacity:.7}
+.vsf b{display:block;font-size:14px}.vsf small{display:block;color:var(--mute);font-size:11.5px;line-height:1.3}
+.vsact{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;position:sticky;bottom:0;background:var(--panel);padding:10px 0 2px}
+.vsprog{height:6px;border-radius:9px;background:var(--soft);overflow:hidden;margin-top:10px}.vsprog i{display:block;height:100%;width:0;background:var(--acc);transition:width .2s linear}
+@media(max-width:760px){.vsb{grid-template-columns:1fr}.vsb .gfxp{position:static}#vsc{max-height:46vh}}
 .hopv{background:#fff;border-radius:12px;padding:22px 26px;max-height:62vh;overflow:auto;box-shadow:inset 0 0 0 1px var(--line)}
 @media(max-width:760px){.gfxb{grid-template-columns:1fr}.mdl{padding:0}.mdw{max-height:100dvh;height:100dvh;border-radius:0}}
 #hoprint{display:none}
@@ -480,6 +495,7 @@ body.wzon{overflow:hidden}
     <button id="xPptx">PowerPoint (.pptx)<small>Editable text, opens in Keynote and Google Slides</small></button>
     <button id="xHtml">Presentation file (.html)<small>Plays with every animation in any browser</small></button>
     <button id="xGfx">Image for social media (.png)<small>This slide as a square, portrait, story or wide picture</small></button>
+    <button id="xVerse">Share a Bible verse<small>A verse as a picture for Stories, Instagram and Facebook, or a video for Reels</small></button>
     <button id="xHand">Handout (print or PDF)<small>Points and questions on paper, with fill-in blanks if you like</small></button>
    </div>
   </div>
@@ -517,6 +533,7 @@ body.wzon{overflow:hidden}
  </main>
 </div>
 <input type="file" id="file" accept="image/*" multiple hidden>
+<input type="file" id="vsfile" accept="image/*" hidden>
 <input type="file" id="bkfile" accept=".json,.html,.htm,application/json,text/html" hidden>
 <div id="pop" hidden></div>
 
@@ -2776,6 +2793,7 @@ function refreshPick(){
   set('prev', p ? `<div class="vh"><b>${esc(p.label)}</b>${p.trId ? ' · ' + esc(p.trId) : ''} <span>${p.verses.length} verse${p.verses.length === 1 ? '' : 's'}</span></div>
    ${p.verses.map(v => `<p>${v.v ? `<sup>${v.v}</sup>` : ''}${esc(v.t)}</p>`).join('')}${p.cut ? `<p class="tip">Only the first ${MAXV} verses are used.</p>` : ''}` : paste ? '<p class="tip">The passage appears here once you paste it.</p>' : '');
  });
+ if (VS.on) vsSync();
 }
 document.addEventListener('click', ev => {
  const b = ev.target.closest?.('[data-broot] button'); if (!b) return;
@@ -2825,6 +2843,7 @@ function bibleDrawer(){
   <div class="vprev" data-bx="prev"></div></div>
   <button class="btn pri wide" data-bslides>Add as scripture slides</button>
   <button class="btn wide" data-btext>Add as text on this slide</button>
+  <button class="btn wide" data-bshare>Share as a picture or video…</button>
   <h4>Whole presentation</h4><p class="tip">Make a full message or Bible study draft from a passage: title, reading, key verse, points, questions, prayer.</p>
   <button class="btn wide" data-bdraft>${ic(IC.bible)}New message or study…</button></div>`;
 }
@@ -2832,6 +2851,7 @@ $('#drawer').addEventListener('click', ev => {
  const b = ev.target.closest('[data-bside] button'); if (!b) return;
  const d = b.dataset;
  if (d.bdraft !== undefined) return openWiz();
+ if (d.bshare !== undefined) return openVerse();
  const p = passage(); if (!p || !p.verses.length){ toast('Pick a passage first.'); return; }
  if (d.bslides !== undefined){
   const ss = verseSlides(p, S0().bg.theme, true); mark();
@@ -3588,7 +3608,7 @@ async function renderHome(){
  const q = HM.q.trim().toLowerCase(), shown = q ? list.filter(m => m.name.toLowerCase().includes(q)) : list;
  const recent = list.flatMap(m => m.edits.map(e => ({m, ...e}))).sort((a, b) => b.at - a.at).slice(0, 8);
  $('#hmIn').innerHTML = `<div class="hmh"><div class="logo"><svg viewBox="0 0 120 60" aria-hidden="true"><path d="M6 30C30 6 72 6 98 30 72 54 30 54 6 30ZM96 30 116 13V47Z" fill="#f2b33d"/><path class="eye" d="M42 21 58 30 42 39Z"/></svg><span>DesignSlide</span></div>
-   <button class="btn" data-hnew="blank">Blank presentation</button><button class="btn pri" data-hnew="wiz">New from a passage</button></div>
+   <button class="btn" data-hverse>Share a verse</button><button class="btn" data-hnew="blank">Blank presentation</button><button class="btn pri" data-hnew="wiz">New from a passage</button></div>
   ${recent.length ? `<h2>Recent edits</h2><div class="rl">${recent.map(r => { const sl = r.m.peeks?.[r.s] || (r.s === 0 ? r.m.first.slide : null);
     return `<button class="re" data-hopen="${r.m.id}" data-hs="${r.s}">${sl ? `<div class="tv">${slideWith(sl, r.s === 0 ? r.m.first.assets : {})}</div>` : ''}<span><b>${esc(r.m.name)}</b><small>Slide ${r.s + 1} · edited ${ago(r.at)}</small></span></button>`; }).join('')}</div>` : ''}
   <h2>Your presentations<small>${list.length || ''}</small></h2>
@@ -3648,6 +3668,7 @@ $('#home').addEventListener('click', async ev => {
   catch(e) { toast(`Share this link: ${APP_URL}`, 8000); }
   return;
  }
+ if (ev.target.closest('[data-hverse]')) return openVerse();
  if (ev.target.closest('[data-hbkall]')) return backupDecks();
  if (ev.target.closest('[data-hrestore]')){ $('#bkfile').value = ''; $('#bkfile').click(); return; }
  const bk = ev.target.closest('[data-hbk]'); if (bk) return backupDecks([bk.dataset.hbk]);
@@ -3907,6 +3928,232 @@ async function gfxSave(){
  } catch(e) { toast(e?.code === 'declined' ? 'Download cancelled.' : 'Could not save the picture. Please try again.', 5000); }
  finally { busy = false; }
 }
+/* ---- share a Bible verse: a picture for Stories, feeds and Facebook, or a short video for Reels ---- */
+const VFMT = {
+ story:{W:1080, H:1920, n:'Story', d:'Instagram and Facebook Stories, WhatsApp Status', safe:[.15, .78]},
+ reel:{W:1080, H:1920, n:'Reel', d:'A 10-second video for Instagram and Facebook Reels, TikTok, Shorts', safe:[.16, .72], video:true},
+ feed:{W:1080, H:1350, n:'Instagram post', d:'Portrait 4:5, the size that fills the feed', safe:[.1, .9]},
+ square:{W:1080, H:1080, n:'Square post', d:'Instagram or Facebook feed', safe:[.1, .9]},
+ fb:{W:1200, H:630, n:'Facebook (wide)', d:'Facebook posts and link pictures, Twitter/X', safe:[.12, .88]}
+};
+const VS = {on:false, fmt:'story', theme:'auto', scene:'auto', sty:'elegant', align:'center', size:1, nums:false, photo:'', dim:.45, mark:false, text:'', ref:'', edited:false, rec:false};
+try { const v = JSON.parse(localStorage.getItem('designslide.verse') || 'null'); if (v && typeof v === 'object'){
+ if (has(VFMT, v.fmt)) VS.fmt = v.fmt; if (v.theme === 'auto' || has(THEMES, v.theme)) VS.theme = v.theme; if (v.scene === 'auto' || has(SCENES, v.scene)) VS.scene = v.scene;
+ if (has(STY, v.sty)) VS.sty = v.sty; if (v.align === 'left') VS.align = 'left'; if (Number.isFinite(v.size)) VS.size = Math.max(.7, Math.min(1.3, v.size)); VS.nums = !!v.nums; VS.mark = !!v.mark; } } catch(e) {}
+const vsKeep = () => { try { localStorage.setItem('designslide.verse', JSON.stringify({fmt:VS.fmt, theme:VS.theme, scene:VS.scene, sty:VS.sty, align:VS.align, size:VS.size, nums:VS.nums, mark:VS.mark})); } catch(e) {} };
+// what the picture shows: the chosen colours and background, or ones that match the words
+function vsLook(){
+ const ranks = moodRank(VS.text), scene = VS.scene !== 'auto' ? VS.scene : ranks[0] === 'waveblur' || !ranks[0] ? 'waveblur' : ranks[0];
+ const theme = VS.theme !== 'auto' ? VS.theme : MOOD_THEME[scene] || 'grace';
+ return {bg:{theme, scene, color:'', img:VS.photo ? 'vsphoto' : '', dim:VS.dim, blur:VS.photo ? 2 : 0}};
+}
+async function vsBg(look, W, H){
+ const keep = deck.assets; deck.assets = VS.photo ? {...keep, vsphoto:VS.photo} : keep;
+ try { return await bgCanvas(look, W, H); } finally { deck.assets = keep; }
+}
+// lay out the words: returns the lines with their place, so a video can bring them in one by one
+async function vsLayout(g, W, H, f, t){
+ const st = STY[VS.sty] || STY.elegant, text = VS.text.trim(), short = text.length < 150;
+ const vf = {font: short ? st.h : st.b, w: short ? st.hw : 500, it: !short && VS.sty === 'elegant', up:false};
+ try { await Promise.all([document.fonts.load(`${vf.w} 40px "${vf.font}"`), document.fonts.load('700 40px Inter')]); } catch(e) {}
+ const boxW = W * (f.H < f.W ? .78 : .82), top = H * f.safe[0], avail = H * (f.safe[1] - f.safe[0]);
+ const base = Math.min(W, H * 1.1) * (short ? .095 : .07) * VS.size;
+ let px = base, lines = [], lh = 0;
+ const refPx = Math.max(18, Math.min(W, H) * .032), gap = refPx * 2.6;
+ for (let n = 0; n < 30; n++){
+  g.font = `${vf.it ? 'italic ' : ''}${vf.w} ${px}px "${vf.font}", serif`; g.letterSpacing = `${short ? st.ls * px : 0}px`;
+  lines = gfxWrap(g, text, boxW); lh = px * (short ? 1.18 : 1.4);
+  if (lines.length * lh + gap + refPx <= avail || px < 18) break;
+  px *= .92;
+ }
+ const total = lines.length * lh + gap + refPx;
+ let y = top + Math.max(0, (avail - total) / 2);
+ const x = VS.align === 'left' ? (W - boxW) / 2 : W / 2;
+ const L = lines.map(l => { const o = {l, y, px}; y += lh; return o; });
+ return {L, vf, short, st, x, refY:y + gap - refPx * .4, refPx, ruleY:y + gap * .45, boxW};
+}
+function vsText(g, lay, W, t, dark, a = () => 1){
+ const {L, vf, short, st, x} = lay;
+ g.textBaseline = 'top'; g.textAlign = VS.align === 'left' ? 'left' : 'center';
+ L.forEach((o, i) => { const k = a(i); if (k <= 0) return; g.save(); g.globalAlpha = k;
+  g.font = `${vf.it ? 'italic ' : ''}${vf.w} ${o.px}px "${vf.font}", serif`; g.letterSpacing = `${short ? st.ls * o.px : 0}px`;
+  g.fillStyle = t.ink; if (dark || VS.photo){ g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = o.px * .3; g.shadowOffsetY = o.px * .05; }
+  g.fillText(o.l, x, o.y + (1 - k) * o.px * .35); g.restore(); });
+ const k = a(L.length); if (k <= 0) return;
+ g.save(); g.globalAlpha = k;
+ const rw = lay.refPx * 2.2, rx = VS.align === 'left' ? x : x - rw / 2;
+ g.fillStyle = t.ac; g.fillRect(rx, lay.ruleY, rw, Math.max(3, lay.refPx * .14));
+ g.font = `700 ${lay.refPx}px Inter, sans-serif`; g.letterSpacing = `${lay.refPx * .16}px`; g.fillStyle = t.ac;
+ if (dark || VS.photo){ g.shadowColor = 'rgba(0,0,0,.4)'; g.shadowBlur = 8; }
+ g.fillText(VS.ref.toUpperCase(), x, lay.refY);
+ if (VS.mark){ g.font = `600 ${lay.refPx * .62}px Inter, sans-serif`; g.letterSpacing = '0px'; g.globalAlpha = k * .7; g.fillStyle = t.ink; g.textAlign = 'center';
+  g.fillText('Made with DesignSlide', W / 2, lay.markY); }
+ g.restore();
+}
+async function vsCanvas(fmt = VS.fmt){
+ const f = VFMT[fmt], look = vsLook(), t = themeOf(look), dark = lum(t.bg) < 128;
+ const c = await vsBg(look, f.W, f.H), g = c.getContext('2d');
+ const lay = await vsLayout(g, f.W, f.H, f, t); lay.markY = f.H * (f.video || fmt === 'story' ? .8 : .94);
+ vsText(g, lay, f.W, t, dark);
+ return c;
+}
+let vsT = 0, vsN = 0;
+function vsDraw(){ clearTimeout(vsT); vsT = setTimeout(async () => {
+ const n = ++vsN, c = await vsCanvas(), v = $('#vsc'); if (!v || n !== vsN) return;
+ v.width = c.width; v.height = c.height; v.getContext('2d').drawImage(c, 0, 0); }, 120); }
+function vsSync(){
+ const p = passage();
+ if (p && !VS.edited){ VS.text = vText(p.verses, VS.nums).slice(0, 900); VS.ref = `${p.label}${p.trId ? ' ' + p.trId : ''}`; }
+ else if (!p && !VS.edited){ VS.text = ''; VS.ref = ''; }
+ const ta = $('#vsm [data-vtext]'); if (ta && document.activeElement !== ta) ta.value = VS.text;
+ const rf = $('#vsm [data-vref]'); if (rf && document.activeElement !== rf) rf.value = VS.ref;
+ const ln = $('#vsm [data-vlen]'); if (ln) ln.textContent = VS.text.length > 420 ? 'Long passages are hard to read on a phone. Try one or two verses.' : '';
+ vsDraw();
+}
+function vsPanel(){
+ const f = VFMT[VS.fmt], vid = f.video, sharable = !!navigator.canShare && (() => { try { return navigator.canShare({files:[new File([''], 'v.png', {type:'image/png'})]}); } catch(e) { return false; } })();
+ const sw = (k, t) => `<button class="swb${VS.theme === k ? ' on' : ''}" data-vtheme="${k}" style="background:${t.bg};color:${t.ink}">${t.name}<i style="background:${t.ac}"></i></button>`;
+ return `<h4>1. Verse</h4><div data-broot><div data-bx="tr"></div><input class="fld" data-bref aria-label="Bible reference" style="margin-top:8px">
+   <div class="bnote" data-bx="note"></div><div data-bx="sel"></div><div data-bx="paste"></div></div>
+  <label class="rowl" style="display:block;margin-top:8px">Words on the picture <button class="lnk" data-vreset${VS.edited ? '' : ' hidden'}>Use the verse again</button>
+   <textarea class="fld" data-vtext rows="4" aria-label="Words on the picture"></textarea></label><p class="tip" data-vlen></p>
+  <label class="rowl">Reference <input class="fld" data-vref aria-label="Reference" style="flex:1"></label>
+  <label class="ck"><input type="checkbox" data-vnums${VS.nums ? ' checked' : ''}> Show verse numbers</label>
+  <h4>2. Where you'll share it</h4><div class="vsf">${Object.entries(VFMT).map(([k, v]) => { const r = v.W / v.H, h = 30, w = Math.round(h * r);
+   return `<button class="${k === VS.fmt ? 'on' : ''}" data-vfmt="${k}"><i style="width:${Math.min(w, 44)}px;height:${Math.round(Math.min(w, 44) / r)}px"></i><span><b>${v.n}${v.video ? ' (video)' : ''}</b><small>${v.d}</small></span></button>`; }).join('')}</div>
+  <h4>3. Look</h4>
+  <div class="sw"><button class="swb auto${VS.theme === 'auto' ? ' on' : ''}" data-vtheme="auto">Match the verse</button>${Object.entries(THEMES).map(([k, t]) => sw(k, t)).join('')}</div>
+  <h4>Background</h4>${chipRow('data-vscene', {auto:'Match the verse', ...SCENES_L}, VS.scene)}
+  <div class="chips" style="margin-top:8px"><button class="chip" data-vphoto>${VS.photo ? 'Change photo' : 'Use my photo'}</button>${VS.photo ? '<button class="chip" data-vphotorm>Remove photo</button>' : ''}</div>
+  ${VS.photo ? `<div class="rowl">Darken <input type="range" min="0" max="0.85" step="0.05" value="${VS.dim}" data-vdim aria-label="Darken photo"></div>` : ''}
+  <h4>Lettering</h4><div class="chips">${Object.entries(STY).map(([k, v]) => `<button class="chip${VS.sty === k ? ' on' : ''}" data-vsty="${k}" style="font-family:'${v.h}'">${v.n}</button>`).join('')}</div>
+  <div class="rowl">Size <input type="range" min="0.7" max="1.3" step="0.05" value="${VS.size}" data-vsize aria-label="Text size"></div>
+  ${chipRow('data-valign', {center:'Centred', left:'Left'}, VS.align)}
+  <label class="ck"><input type="checkbox" data-vmark${VS.mark ? ' checked' : ''}> Add “Made with DesignSlide”</label>
+  <div class="vsact">
+   ${vid ? `<button class="btn pri" data-vvideo>Make the video</button><button class="btn" data-vsave>Cover picture</button>` : `<button class="btn pri" data-vsave>Download picture</button>`}
+   ${sharable ? `<button class="btn" data-vshare>Share…</button>` : ''}
+   <button class="btn" data-vcopy>Copy caption</button>
+  </div>
+  <div class="vsprog" data-vprog hidden><i></i></div>
+  <p class="tip">${vid ? 'The video is made as it plays, so it takes about 10 seconds. Keep this tab open while it records. Add music in Instagram or TikTok when you post it.' : 'On a phone, Share opens Instagram, Facebook, WhatsApp and more. On a computer, download the picture and post it from there.'}
+   Check the copyright terms of your translation before posting; the public-domain ones (KJV, WEB, and others) are free to share.</p>`;
+}
+async function openVerse(){
+ if (PLAYER) return;
+ endEdit?.(true);
+ let m = $('#vsm');
+ if (!m){ m = document.createElement('div'); m.id = 'vsm'; m.className = 'mdl'; document.body.append(m);
+  m.addEventListener('click', vsClick); m.addEventListener('input', vsInput); m.addEventListener('change', vsInput); }
+ m.innerHTML = `<div class="mdw" role="dialog" aria-modal="true" aria-label="Share a verse"><div class="wzh"><div><h2>Share a verse</h2><p>A Bible verse as a picture or a short video, sized for where you'll post it.</p></div>
+  <button class="cb" data-vclose aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="vsb"><div class="gfxp"><canvas id="vsc" width="1080" height="1920"></canvas></div><div data-vpanel>${vsPanel()}</div></div></div>`;
+ m.hidden = false; VS.on = true;
+ await bibleReady(); vsSync();
+}
+function vsRe(){ const pn = $('#vsm [data-vpanel]'); if (!pn) return; const sc = pn.parentElement.scrollTop; pn.innerHTML = vsPanel(); refreshPick(); pn.parentElement.scrollTop = sc; }
+function vsClose(){ if (VS.rec) return; $('#vsm').hidden = true; VS.on = false; }
+async function vsClick(ev){
+ const m = $('#vsm'); if (ev.target === m) return vsClose();
+ const b = ev.target.closest('button'); if (!b) return; const d = b.dataset;
+ if (d.vclose !== undefined) return vsClose();
+ if (d.vfmt){ VS.fmt = d.vfmt; vsKeep(); vsRe(); return vsDraw(); }
+ if (d.vtheme){ VS.theme = d.vtheme; vsKeep(); m.querySelectorAll('[data-vtheme]').forEach(x => x.classList.toggle('on', x === b)); return vsDraw(); }
+ if (d.vscene){ VS.scene = d.vscene; vsKeep(); m.querySelectorAll('[data-vscene]').forEach(x => x.classList.toggle('on', x === b)); return vsDraw(); }
+ if (d.vsty){ VS.sty = d.vsty; vsKeep(); m.querySelectorAll('[data-vsty]').forEach(x => x.classList.toggle('on', x === b)); return vsDraw(); }
+ if (d.valign){ VS.align = d.valign; vsKeep(); m.querySelectorAll('[data-valign]').forEach(x => x.classList.toggle('on', x === b)); return vsDraw(); }
+ if (d.vreset !== undefined){ VS.edited = false; b.hidden = true; return vsSync(); }
+ if (d.vphoto !== undefined) return $('#vsfile').click();
+ if (d.vphotorm !== undefined){ VS.photo = ''; vsRe(); return vsDraw(); }
+ if (d.vsave !== undefined) return vsSave();
+ if (d.vvideo !== undefined) return vsVideo();
+ if (d.vshare !== undefined) return vsShare();
+ if (d.vcopy !== undefined){ const cap = `“${VS.text.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+ ?/g, '').trim()}”\n— ${VS.ref}`;
+  try { await navigator.clipboard.writeText(cap); toast('Caption copied. Paste it when you post.'); } catch(e) { toast('Could not copy here. Select the words and copy them yourself.', 5000); } }
+}
+function vsInput(ev){
+ const t = ev.target, d = t.dataset;
+ if (d.vtext !== undefined){ VS.text = t.value.slice(0, 900); VS.edited = true; const r = $('#vsm [data-vreset]'); if (r) r.hidden = false; vsDraw(); }
+ else if (d.vref !== undefined){ VS.ref = t.value.slice(0, 80); VS.edited = true; const r = $('#vsm [data-vreset]'); if (r) r.hidden = false; vsDraw(); }
+ else if (d.vnums !== undefined && ev.type === 'change'){ VS.nums = t.checked; vsKeep(); vsSync(); }
+ else if (d.vmark !== undefined && ev.type === 'change'){ VS.mark = t.checked; vsKeep(); vsDraw(); }
+ else if (d.vsize !== undefined){ VS.size = +t.value; vsKeep(); vsDraw(); }
+ else if (d.vdim !== undefined){ VS.dim = +t.value; vsDraw(); }
+}
+const vsName = ext => `${(VS.ref || 'Verse').replace(/:/g, '.').replace(/[\\/*?"<>|]+/g, '').replace(/[^\x20-\x7e]+/g, '-').trim()} ${VFMT[VS.fmt].n.toLowerCase()}.${ext}`;
+const vsErr = e => toast(e?.code === 'declined' ? 'Download cancelled.' : e?.code === 'rate_limited' ? 'A download is already waiting for you. Try again in a moment.' : 'Could not save it. Please try again.', 5000);
+async function vsSave(){
+ if (!VS.text.trim()){ toast('Choose a verse first.'); return; }
+ if (!DL){ toast('This app cannot save files here. Open DesignSlide in a browser to download.', 6000); return; }
+ if (busy) return; busy = true;
+ try { const c = await vsCanvas(), blob = await new Promise(r => c.toBlob(r, 'image/png')), name = vsName('png');
+  if (!DL.local) toast('Ready. Confirm the download to save it.');
+  await DL.save({filename:name, data:blob}); toast('Saved ' + name);
+ } catch(e) { vsErr(e); } finally { busy = false; }
+}
+async function vsShare(){
+ if (!VS.text.trim()){ toast('Choose a verse first.'); return; }
+ try {
+  const vid = VFMT[VS.fmt].video, blob = vid ? await vsRecord() : await new Promise(async r => (await vsCanvas()).toBlob(r, 'image/png'));
+  if (!blob) return;
+  const ext = blob.type.includes('mp4') ? 'mp4' : blob.type.includes('webm') ? 'webm' : 'png', file = new File([blob], vsName(ext), {type:blob.type});
+  if (!navigator.canShare?.({files:[file]})){ toast('This device cannot share that file. Download it instead.', 5000); return; }
+  await navigator.share({files:[file], text:`${VS.ref}`});
+ } catch(e) { if (e?.name !== 'AbortError') toast('Sharing did not work here. Download it instead.', 5000); }
+}
+// the video: the background drifts slowly while the words come in line by line
+async function vsRecord(){
+ if (VS.rec) return null;
+ const f = VFMT[VS.fmt], look = vsLook(), t = themeOf(look), dark = lum(t.bg) < 128, Z = 1.1;
+ const types = ['video/mp4;codecs=avc1.42E01E', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm'];
+ const type = typeof MediaRecorder !== 'undefined' ? types.find(x => MediaRecorder.isTypeSupported?.(x)) : null;
+ const cv = document.createElement('canvas'); cv.width = f.W; cv.height = f.H;
+ if (!type || !cv.captureStream){ toast('This browser cannot make videos. Try Chrome, Edge or Safari, or use the Story picture.', 6000); return null; }
+ VS.rec = true; const pr = $('#vsm [data-vprog]'); if (pr){ pr.hidden = false; pr.firstElementChild.style.width = '0'; }
+ try {
+  const bg = await vsBg(look, Math.round(f.W * Z), Math.round(f.H * Z)), g = cv.getContext('2d');
+  const lay = await vsLayout(g, f.W, f.H, f, t); lay.markY = f.H * .8;
+  const DUR = 10, n = lay.L.length, t0w = .5, step = Math.min(.45, 3.2 / Math.max(1, n)), fade = .7;
+  const frame = s => {
+   const z = 1 + (Z - 1) * (s / DUR), w = f.W * z, h = f.H * z, ox = (bg.width - w) / 2, oy = (bg.height - h) / 2;
+   g.globalAlpha = 1; g.drawImage(bg, ox, oy, w, h, 0, 0, f.W, f.H);
+   vsText(g, lay, f.W, t, dark, i => Math.max(0, Math.min(1, (s - t0w - i * step - (i === n ? .4 : 0)) / fade)));
+   if (s < .35){ g.fillStyle = `rgba(0,0,0,${1 - s / .35})`; g.fillRect(0, 0, f.W, f.H); }
+  };
+  frame(0);
+  const stream = cv.captureStream(30), rec = new MediaRecorder(stream, {mimeType:type, videoBitsPerSecond:8e6}), parts = [];
+  rec.ondataavailable = e => { if (e.data.size) parts.push(e.data); };
+  const done = new Promise(r => rec.onstop = r);
+  rec.start(250); const start = performance.now();
+  await new Promise(res => { const tick = () => { const s = (performance.now() - start) / 1000; frame(Math.min(s, DUR));
+   if (pr) pr.firstElementChild.style.width = `${Math.min(100, s / DUR * 100)}%`;
+   if (s >= DUR) res(); else requestAnimationFrame(tick); }; requestAnimationFrame(tick); });
+  rec.stop(); await done; stream.getTracks().forEach(x => x.stop());
+  return new Blob(parts, {type:type.split(';')[0]});
+ } finally { VS.rec = false; if (pr) pr.hidden = true; }
+}
+async function vsVideo(){
+ if (!VS.text.trim()){ toast('Choose a verse first.'); return; }
+ if (!DL){ toast('This app cannot save files here. Open DesignSlide in a browser to download.', 6000); return; }
+ if (busy || VS.rec) return; busy = true;
+ try {
+  toast('Making the video. Keep this tab open…', 11000);
+  const blob = await vsRecord(); if (!blob) return;
+  const mp4 = blob.type.includes('mp4'), name = vsName(mp4 ? 'mp4' : 'webm');
+  if (!DL.local) toast('Ready. Confirm the download to save it.');
+  await DL.save({filename:name, data:blob});
+  toast(mp4 ? 'Saved ' + name : `Saved ${name}. This browser makes WebM videos; if Instagram won't take it, make it in Chrome or Safari for an MP4.`, 7000);
+ } catch(e) { vsErr(e); } finally { busy = false; }
+}
+$('#vsfile').addEventListener('change', async ev => {
+ const f = ev.target.files[0]; ev.target.value = ''; if (!f || !/^image\//.test(f.type)) return;
+ try { const url = URL.createObjectURL(f), im = await loadImg(url), k = Math.min(1, 2200 / Math.max(im.naturalWidth, im.naturalHeight));
+  const c = document.createElement('canvas'); c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
+  c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+  VS.photo = c.toDataURL('image/jpeg', .88); vsRe(); vsDraw();
+ } catch(e) { toast('That picture could not be opened.'); }
+});
+
 /* ---- a handout: the words of the presentation on paper, with blanks for the emphasised words if wanted ---- */
 const HO = {blanks:true, scripture:false, notes:false, lines:true};
 const isScripture = s => s.els.some(e => e.type === 'text' && /[⁰¹²³⁴⁵⁶⁷⁸⁹]/.test(e.text || ''));
@@ -4004,6 +4251,7 @@ $('#exp').onclick = () => { const m = $('#menu'); m.hidden = !m.hidden; $('#exp'
 $('#xPptx').onclick = () => exportAs('pptx');
 $('#xHtml').onclick = () => exportAs('html');
 $('#xGfx').onclick = openGfx;
+$('#xVerse').onclick = () => { $('#menu').hidden = true; $('#exp').setAttribute('aria-expanded', 'false'); openVerse(); };
 $('#xHand').onclick = openHandout;
 document.head.insertAdjacentHTML('beforeend', `<style>${HOCSS}</style>`);
 const LOCAL_DL = {local:true, save: async ({filename, data}) => {

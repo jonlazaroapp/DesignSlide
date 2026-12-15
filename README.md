@@ -133,6 +133,28 @@ and returns to the editor at the last slide shown. If the browser blocks the sec
 page and choose **Open audience window**; until then it works as a rehearsal on one screen. **B** also works in the
 ordinary full-screen Present.
 
+## Share a verse
+
+**Share a verse** (on the dashboard, in the Export menu, and in the Scripture tab) turns a Bible verse into a picture
+or a short video for social media:
+
+| Choice | Size | For |
+|---|---|---|
+| Story | 1080×1920 picture | Instagram and Facebook Stories, WhatsApp Status |
+| Reel | 1080×1920, 10-second video | Instagram and Facebook Reels, TikTok, YouTube Shorts |
+| Instagram post | 1080×1350 picture | The Instagram feed (4:5 fills the most room) |
+| Square post | 1080×1080 picture | Instagram or Facebook feed |
+| Facebook (wide) | 1200×630 picture | Facebook posts and link pictures, X |
+
+Pick the translation and verse, then change the words if you want only part of it, choose the colours, a background
+(or **Match the verse**), your own photo, the lettering, size and alignment. Words stay clear of the parts of a
+Story or Reel that Instagram covers with its buttons. The Reel video drifts slowly through the background while the
+words come in line by line; it is recorded as it plays (about 10 seconds), as MP4 in Chrome, Edge and Safari and as
+WebM in Firefox. Add music in Instagram or TikTok when you post it. **Share…** opens the phone's share sheet (Instagram,
+Facebook, WhatsApp…) where the browser allows it, and **Copy caption** copies the verse and reference for the post.
+The look you choose is remembered for next time. Public-domain translations are free to share; check the terms of
+any other translation first.
+
 ## The finish on every background
 
 Every background gets a soft finish, in the editor, when presenting, and in PowerPoint and social media pictures:
