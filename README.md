@@ -148,8 +148,10 @@ or a short video for social media:
 
 Pick the translation and verse, then change the words if you want only part of it, choose the colours, a background
 (or **Match the verse**), your own photo, the lettering, size and alignment. Words stay clear of the parts of a
-Story or Reel that Instagram covers with its buttons. The Reel video drifts slowly through the background while the
-words come in line by line; it is recorded as it plays (about 10 seconds), as MP4 in Chrome, Edge and Safari and as
+Story or Reel that Instagram covers with its buttons. In the Reel video the background moves: the camera pushes in and
+drifts, nearer layers move more than far ones (parallax), wave ribbons and shapes float, snow falls and the grain
+flickers like film. The words come in one at a time, rising and sharpening into focus, then the accent line grows and
+the reference slides in. **Play preview** shows it in the window first. It is recorded as it plays (about 10 seconds), as MP4 in Chrome, Edge and Safari and as
 WebM in Firefox. Add music in Instagram or TikTok when you post it. **Share…** opens the phone's share sheet (Instagram,
 Facebook, WhatsApp…) where the browser allows it, and **Copy caption** copies the verse and reference for the post.
 The look you choose is remembered for next time. Public-domain translations are free to share; check the terms of

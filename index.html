@@ -3717,6 +3717,7 @@ async function measure(s){
  box.remove(); return m;
 }
 async function bgImage(s){ return (await bgCanvas(s, 1920, 1080)).toDataURL('image/jpeg', .9); }
+const rgba = (h, a) => `rgba(${parseInt(h.slice(1, 3), 16)},${parseInt(h.slice(3, 5), 16)},${parseInt(h.slice(5, 7), 16)},${a})`;
 const lum = h => parseInt(h.slice(1, 3), 16) * .299 + parseInt(h.slice(3, 5), 16) * .587 + parseInt(h.slice(5, 7), 16) * .114;
 let grainC = null;
 function grainTile(){
@@ -3726,7 +3727,7 @@ function grainTile(){
  for (let i = 0; i < d.data.length; i += 4){ const v = 128 + (Math.random() + Math.random() - 1) * 150; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; }
  x.putImageData(d, 0, 0); return grainC;
 }
-async function bgCanvas(s, W, H){
+async function bgCanvas(s, W, H, parts){
  const t = themeOf(s);
  const c = document.createElement('canvas'); c.width = W; c.height = H;
  const g = c.getContext('2d');
@@ -3739,20 +3740,38 @@ async function bgCanvas(s, W, H){
   g.filter = 'none';
   g.globalAlpha = s.bg.dim; g.fillRect(0, 0, W, H); g.globalAlpha = 1;
  }
- const fx = !s.bg.plain, rgba = (h, a) => `rgba(${parseInt(h.slice(1, 3), 16)},${parseInt(h.slice(3, 5), 16)},${parseInt(h.slice(5, 7), 16)},${a})`;
+ const fx = !s.bg.plain;
  const radial = (fx0, fy0, rx, ry, col, a, stop) => { g.save(); g.translate(fx0 * W, fy0 * H); g.scale(rx * W, ry * H);
   const gr = g.createRadialGradient(0, 0, 0, 0, 0, 1); gr.addColorStop(0, rgba(col, a)); gr.addColorStop(stop, rgba(col, 0)); gr.addColorStop(1, rgba(col, 0));
   g.fillStyle = gr; g.fillRect(-3, -3, 6, 6); g.restore(); };
  if (fx){ const k = img ? .55 : 1;
   radial(.15, .08, 1.1, .85, t.c1, .75 * k, .62); radial(.92, 1, .95, .8, t.c2, .7 * k, .66); radial(.7, .3, .6, .5, t.c3, .12 * k, .7); }
- for (const [, svg, cls] of [...(fx && s.bg.scene !== 'waveblur' ? waveBlur(img ? .35 : .55) : []), ...SCENES[s.bg.scene]()]){
-  const src = svg.replace(/var\(--(\w+)\)/g, (m, k) => t[k] || '#000');
-  const doc = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">${src}</svg>`;
-  const im = await loadImg('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(doc));
-  g.filter = cls === 'blur' ? `blur(${W * .035}px)` : cls === 'blur2' ? `blur(${W * .012}px)` : fx ? `blur(${W * .0009}px)` : 'none';
-  g.drawImage(im, -W * .07, -H * .07, W * 1.14, H * 1.14);
+ if (parts){ Object.assign(parts, {t, fx, img, layers:[]}); parts.base = document.createElement('canvas'); parts.base.width = W; parts.base.height = H; parts.base.getContext('2d').drawImage(c, 0, 0); }
+ for (const L of await sceneImgs(s, t, W, H)){
+  g.filter = layerBlur(L.cls, W, fx);
+  if (parts){ const P = .1, lc = document.createElement('canvas'); lc.width = Math.round(W * (1.14 + 2 * P)); lc.height = Math.round(H * (1.14 + 2 * P));
+   const lg = lc.getContext('2d'); lg.filter = g.filter; lg.drawImage(L.im, W * P, H * P, W * 1.14, H * 1.14);
+   parts.layers.push({c:lc, d:L.d, fl:L.fl, snow:L.snow, off:-(.07 + P)}); g.filter = 'none'; continue; }
+  g.drawImage(L.im, -W * .07, -H * .07, W * 1.14, H * 1.14);
   g.filter = 'none';
  }
+ if (parts) return c;
+ bgTop(g, t, W, H, fx, img);
+ return c;
+}
+const layerBlur = (cls, W, fx) => cls === 'blur' ? `blur(${W * .035}px)` : cls === 'blur2' ? `blur(${W * .012}px)` : fx ? `blur(${W * .0009}px)` : 'none';
+// each parallax layer as a picture, with what moves in it
+async function sceneImgs(s, t, W, H){
+ const img = srcOf(s.bg.img), fx = !s.bg.plain, out = [];
+ for (const [d, svg, cls] of [...(fx && s.bg.scene !== 'waveblur' ? waveBlur(img ? .35 : .55) : []), ...SCENES[s.bg.scene]()]){
+  const src = svg.replace(/var\(--(\w+)\)/g, (m, k) => t[k] || '#000');
+  const doc = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">${src}</svg>`;
+  out.push({im:await loadImg('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(doc)), cls, d, fl:/class="fl/.test(svg), snow:/class="snow"/.test(svg)});
+ }
+ return out;
+}
+// vignette and film grain over the background; jx/jy shift the grain so it lives in a video
+function bgTop(g, t, W, H, fx, img, jx = 0, jy = 0){
  if (fx){
   // vignette
   g.save(); g.translate(W / 2, H * .45); g.scale(1.3 * W, H);
@@ -3760,10 +3779,9 @@ async function bgCanvas(s, W, H){
   g.fillStyle = v; g.fillRect(-1, -1, 2, 2); g.restore();
   // film grain
   g.save(); const lite = !img && lum(t.bg) > 150; g.globalCompositeOperation = lite ? 'multiply' : 'overlay'; g.globalAlpha = lite ? .08 : .2;
-  const pat = g.createPattern(grainTile(), 'repeat'), z = Math.max(1, W / 1600); pat.setTransform?.(new DOMMatrix().scale(z, z));
+  const pat = g.createPattern(grainTile(), 'repeat'), z = Math.max(1, W / 1600); pat.setTransform?.(new DOMMatrix().translate(jx, jy).scale(z, z));
   g.fillStyle = pat; g.fillRect(0, 0, W, H); g.restore();
  }
- return c;
 }
 // shapes and images drawn to pictures, so corners, filters and odd shapes survive
 async function rasterEl(e, t){
@@ -3947,9 +3965,54 @@ function vsLook(){
  const theme = VS.theme !== 'auto' ? VS.theme : MOOD_THEME[scene] || 'grace';
  return {bg:{theme, scene, color:'', img:VS.photo ? 'vsphoto' : '', dim:VS.dim, blur:VS.photo ? 2 : 0}};
 }
-async function vsBg(look, W, H){
+async function vsBg(look, W, H, parts){
  const keep = deck.assets; deck.assets = VS.photo ? {...keep, vsphoto:VS.photo} : keep;
- try { return await bgCanvas(look, W, H); } finally { deck.assets = keep; }
+ try { return await bgCanvas(look, W, H, parts); } finally { deck.assets = keep; }
+}
+const ease = x => x <= 0 ? 0 : x >= 1 ? 1 : 1 - Math.pow(1 - x, 3);
+// one frame of the moving background: the camera pushes in and drifts, near layers move more, floating shapes bob, snow falls
+function vsBgFrame(g, P, W, H, s, DUR){
+ const k = s / DUR, zb = 1 + .06 * k;
+ g.save(); g.translate(W / 2, H / 2); g.scale(zb, zb); g.drawImage(P.base, -W / 2, -H / 2); g.restore();
+ for (const L of P.layers){
+  const z = 1 + .06 * k * (.5 + L.d), a = Math.PI * 2 * k * .9;
+  let dx = (.5 - k) * L.d * .06 * W, dy = (.5 - k) * L.d * .02 * H;
+  if (L.fl){ dx += Math.sin(a) * .014 * W; dy -= Math.sin(a) * .018 * H; }
+  const dw = L.c.width * z, dh = L.c.height * z, x = W / 2 + dx - dw / 2, y = H / 2 + dy - dh / 2;
+  if (L.snow){ const span = H * 1.14 * z, sy = (s * .08 * H) % span; g.drawImage(L.c, x, y + sy, dw, dh); g.drawImage(L.c, x, y + sy - span, dw, dh); }
+  else g.drawImage(L.c, x, y, dw, dh);
+ }
+ bgTop(g, P.t, W, H, P.fx, P.img, Math.floor(Math.random() * 256), Math.floor(Math.random() * 256));
+}
+// the words come in one by one, rising and sharpening; then the line grows and the reference follows
+function vsTextIn(g, lay, W, t, dark, s, T){
+ const {L, vf, short, st, x} = lay, font = px => `${vf.it ? 'italic ' : ''}${vf.w} ${px}px "${vf.font}", serif`;
+ g.textBaseline = 'top'; g.textAlign = 'left';
+ let n = 0;
+ for (const o of L){
+  g.font = font(o.px); g.letterSpacing = `${short ? st.ls * o.px : 0}px`;
+  const lw = g.measureText(o.l).width, x0 = VS.align === 'left' ? x : x - lw / 2;
+  let at = 0;
+  for (const w of o.l.split(' ')){
+   const i = o.l.indexOf(w, at), px0 = g.measureText(o.l.slice(0, i)).width; at = i + w.length;
+   const a = ease((s - T.start - n++ * T.step) / T.dur); if (a <= 0) continue;
+   g.save(); g.font = font(o.px); g.letterSpacing = `${short ? st.ls * o.px : 0}px`; g.globalAlpha = a; g.fillStyle = t.ink;
+   if (a < 1) g.filter = `blur(${((1 - a) * o.px * .12).toFixed(1)}px)`;
+   if (dark || VS.photo){ g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = o.px * .3; g.shadowOffsetY = o.px * .05; }
+   g.fillText(w, x0 + px0, o.y + (1 - a) * o.px * .5); g.restore();
+  }
+ }
+ const r = ease((s - T.ref) / .7); if (r <= 0) return;
+ g.save();
+ const rw = lay.refPx * 2.2 * r, rx = VS.align === 'left' ? x : x - rw / 2;
+ g.fillStyle = t.ac; g.fillRect(rx, lay.ruleY, rw, Math.max(3, lay.refPx * .14));
+ const r2 = ease((s - T.ref - .25) / .7);
+ g.globalAlpha = r2; g.textAlign = VS.align === 'left' ? 'left' : 'center';
+ g.font = `700 ${lay.refPx}px Inter, sans-serif`; g.letterSpacing = `${lay.refPx * (.16 + (1 - r2) * .25)}px`; g.fillStyle = t.ac;
+ if (dark || VS.photo){ g.shadowColor = 'rgba(0,0,0,.4)'; g.shadowBlur = 8; }
+ g.fillText(VS.ref.toUpperCase(), x, lay.refY + (1 - r2) * lay.refPx * .6);
+ if (VS.mark){ g.font = `600 ${lay.refPx * .62}px Inter, sans-serif`; g.letterSpacing = '0px'; g.globalAlpha = r2 * .7; g.fillStyle = t.ink; g.textAlign = 'center'; g.fillText('Made with DesignSlide', W / 2, lay.markY); }
+ g.restore();
 }
 // lay out the words: returns the lines with their place, so a video can bring them in one by one
 async function vsLayout(g, W, H, f, t){
@@ -4031,7 +4094,7 @@ function vsPanel(){
   ${chipRow('data-valign', {center:'Centred', left:'Left'}, VS.align)}
   <label class="ck"><input type="checkbox" data-vmark${VS.mark ? ' checked' : ''}> Add “Made with DesignSlide”</label>
   <div class="vsact">
-   ${vid ? `<button class="btn pri" data-vvideo>Make the video</button><button class="btn" data-vsave>Cover picture</button>` : `<button class="btn pri" data-vsave>Download picture</button>`}
+   ${vid ? `<button class="btn pri" data-vvideo>Make the video</button><button class="btn" data-vplay>Play preview</button><button class="btn" data-vsave>Cover picture</button>` : `<button class="btn pri" data-vsave>Download picture</button>`}
    ${sharable ? `<button class="btn" data-vshare>Share…</button>` : ''}
    <button class="btn" data-vcopy>Copy caption</button>
   </div>
@@ -4067,6 +4130,7 @@ async function vsClick(ev){
  if (d.vphotorm !== undefined){ VS.photo = ''; vsRe(); return vsDraw(); }
  if (d.vsave !== undefined) return vsSave();
  if (d.vvideo !== undefined) return vsVideo();
+ if (d.vplay !== undefined) return vsPlay();
  if (d.vshare !== undefined) return vsShare();
  if (d.vcopy !== undefined){ const cap = `“${VS.text.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+ ?/g, '').trim()}”\n— ${VS.ref}`;
   try { await navigator.clipboard.writeText(cap); toast('Caption copied. Paste it when you post.'); } catch(e) { toast('Could not copy here. Select the words and copy them yourself.', 5000); } }
@@ -4101,31 +4165,47 @@ async function vsShare(){
   await navigator.share({files:[file], text:`${VS.ref}`});
  } catch(e) { if (e?.name !== 'AbortError') toast('Sharing did not work here. Download it instead.', 5000); }
 }
+// the Reel's frames, drawn on a canvas of its size
+async function vsReel(cv){
+ const f = VFMT[VS.fmt], look = vsLook(), t = themeOf(look), dark = lum(t.bg) < 128;
+  const P = {}; await vsBg(look, f.W, f.H, P); const g = cv.getContext('2d');
+ const lay = await vsLayout(g, f.W, f.H, f, t); lay.markY = f.H * .8;
+ const DUR = 10, words = lay.L.reduce((a, o) => a + o.l.split(' ').length, 0), step = Math.min(.17, 4.2 / Math.max(1, words));
+ const T = {start:.7, step, dur:.8}; T.ref = T.start + (words - 1) * step + .6;
+ const frame = s => {
+  g.save(); vsBgFrame(g, P, f.W, f.H, s, DUR); g.restore();
+  vsTextIn(g, lay, f.W, t, dark, s, T);
+  if (s < .5){ g.fillStyle = `rgba(0,0,0,${1 - ease(s / .5)})`; g.fillRect(0, 0, f.W, f.H); }
+ };
+ return {frame, DUR};
+}
+// play the Reel in the preview, without recording
+async function vsPlay(){
+ if (VS.rec || VS.play) return; const v = $('#vsc'); if (!v) return;
+ VS.play = true; const b = $('#vsm [data-vplay]'); if (b) b.disabled = true;
+ try {
+  const n0 = vsN, {frame, DUR} = await vsReel(v), start = performance.now();
+  await new Promise(res => { const tick = () => { const s = (performance.now() - start) / 1000; if (!VS.on || !$('#vsc') || vsN !== n0) return res();
+   frame(Math.min(s, DUR)); if (s >= DUR) res(); else requestAnimationFrame(tick); }; requestAnimationFrame(tick); });
+ } finally { VS.play = false; if (b) b.disabled = false; }
+}
 // the video: the background drifts slowly while the words come in line by line
 async function vsRecord(){
  if (VS.rec) return null;
- const f = VFMT[VS.fmt], look = vsLook(), t = themeOf(look), dark = lum(t.bg) < 128, Z = 1.1;
+ const f = VFMT[VS.fmt];
  const types = ['video/mp4;codecs=avc1.42E01E', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm'];
  const type = typeof MediaRecorder !== 'undefined' ? types.find(x => MediaRecorder.isTypeSupported?.(x)) : null;
  const cv = document.createElement('canvas'); cv.width = f.W; cv.height = f.H;
  if (!type || !cv.captureStream){ toast('This browser cannot make videos. Try Chrome, Edge or Safari, or use the Story picture.', 6000); return null; }
  VS.rec = true; const pr = $('#vsm [data-vprog]'); if (pr){ pr.hidden = false; pr.firstElementChild.style.width = '0'; }
  try {
-  const bg = await vsBg(look, Math.round(f.W * Z), Math.round(f.H * Z)), g = cv.getContext('2d');
-  const lay = await vsLayout(g, f.W, f.H, f, t); lay.markY = f.H * .8;
-  const DUR = 10, n = lay.L.length, t0w = .5, step = Math.min(.45, 3.2 / Math.max(1, n)), fade = .7;
-  const frame = s => {
-   const z = 1 + (Z - 1) * (s / DUR), w = f.W * z, h = f.H * z, ox = (bg.width - w) / 2, oy = (bg.height - h) / 2;
-   g.globalAlpha = 1; g.drawImage(bg, ox, oy, w, h, 0, 0, f.W, f.H);
-   vsText(g, lay, f.W, t, dark, i => Math.max(0, Math.min(1, (s - t0w - i * step - (i === n ? .4 : 0)) / fade)));
-   if (s < .35){ g.fillStyle = `rgba(0,0,0,${1 - s / .35})`; g.fillRect(0, 0, f.W, f.H); }
-  };
+  const {frame, DUR} = await vsReel(cv);
   frame(0);
   const stream = cv.captureStream(30), rec = new MediaRecorder(stream, {mimeType:type, videoBitsPerSecond:8e6}), parts = [];
   rec.ondataavailable = e => { if (e.data.size) parts.push(e.data); };
   const done = new Promise(r => rec.onstop = r);
-  rec.start(250); const start = performance.now();
-  await new Promise(res => { const tick = () => { const s = (performance.now() - start) / 1000; frame(Math.min(s, DUR));
+  rec.start(250); const start = performance.now(), v = $('#vsc'), vg = v?.getContext('2d'); if (v){ v.width = f.W; v.height = f.H; }
+  await new Promise(res => { const tick = () => { const s = (performance.now() - start) / 1000; frame(Math.min(s, DUR)); vg?.drawImage(cv, 0, 0);
    if (pr) pr.firstElementChild.style.width = `${Math.min(100, s / DUR * 100)}%`;
    if (s >= DUR) res(); else requestAnimationFrame(tick); }; requestAnimationFrame(tick); });
   rec.stop(); await done; stream.getTracks().forEach(x => x.stop());
