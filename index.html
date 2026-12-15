@@ -54,7 +54,9 @@ header #presMore{border-left:1px solid rgba(18,18,38,.25)}
 .mbm hr{border:0;border-top:1px solid var(--line);margin:5px 8px}
 .mbs{font-size:12.5px;color:rgba(238,237,246,.55);white-space:nowrap}
 @media (max-width:1180px){.mbs{display:none}}
-.hmm{position:relative}.hmm .menu{top:46px;width:300px;color:var(--ink)}
+.hmm{position:relative}.hmm .menu{top:46px;left:0;right:auto;width:300px;color:var(--ink)}
+.hmm [data-hcreate]{display:inline-flex;align-items:center;gap:6px}.hmm [data-hcreate] svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2}
+.hmm .menu hr{border:0;border-top:1px solid var(--line);margin:5px 8px}
 .hmm .menu button{color:inherit;font:inherit;font-size:14px;cursor:pointer}
 .logo{display:flex;align-items:center;gap:10px;font:400 19px/1 'Archivo Black',sans-serif;letter-spacing:-.01em;white-space:nowrap}
 .logo svg{width:44px;height:22px;flex:none}
@@ -475,13 +477,11 @@ textarea.fld{resize:vertical;line-height:1.45}
 .dca svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .dc.new{display:grid;place-items:center;align-content:center;gap:8px;min-height:190px;border-style:dashed;color:var(--mute);font-weight:600}
 .dc.new i{font-style:normal;font-size:34px;line-height:1;color:var(--acc)}
-.rl{display:grid;gap:6px}
-.re{display:flex;align-items:center;gap:14px;width:100%;padding:8px;border:0;border-radius:12px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .re:hover{background:var(--soft)}
 .re .tv{width:112px;flex:none}
 .re span{flex:1;min-width:0}.re b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.re small{color:var(--mute)}
 .hme{color:var(--mute);padding:18px 0}
-.hmh .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-left:7px}.hmm small.due{color:var(--acc)}
+.hmh .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#121226;margin-left:2px}.hmm small.due{color:var(--acc)}
 .hab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px;margin-top:44px;padding-top:6px;border-top:1px solid var(--line)}
 .hab h2{margin-top:24px}
 .hab p,.hab li{font-size:14px;line-height:1.6;color:var(--mute)}
@@ -4431,6 +4431,7 @@ let UILANG = (() => { try { return localStorage.getItem('designslide.lang') || '
 /* ---- Filipino screens: the words of the app (never the slides or the Bible text) ---- */
 const TL = {
 "Paste my own text (NIV, ESV, NLT…)":"Idikit ang sarili kong teksto (NIV, ESV, NLT…)",// dropdowns and newer panels
+'Create slide':'Gumawa ng slide','Start from an empty slide':'Magsimula sa blangkong slide','Generate from a passage':'Gumawa mula sa isang talata','A message or Bible study, drafted for you':'Mensahe o pag-aaral ng Biblia na ihahanda para sa iyo','Open file…':'Magbukas ng file…','Save':'I-save','All your presentations in one file. ':'Lahat ng presentasyon mo sa iisang file. ','Export…':'I-export…',': PowerPoint, handout, social media and more':': PowerPoint, handout, social media at iba pa',
 'File':'File','Edit':'I-edit','Insert':'Ilagay','Menu':'Menu','New message or study…':'Bagong mensahe o pag-aaral…','From a Bible passage':'Mula sa isang talata sa Biblia','New blank presentation':'Bagong blangkong presentasyon','Your presentations…':'Mga presentasyon mo…','Open, duplicate or delete':'Buksan, kopyahin o burahin',
 'Save to this computer':'I-save sa computer na ito','A file you can open on another computer':'File na mabubuksan mo sa ibang computer','Back up all presentations':'I-backup lahat ng presentasyon','Open a backup…':'Magbukas ng backup…','A backup or a presentation someone sent you':'Backup o presentasyong ipinadala sa iyo',
 'Download as PowerPoint (.pptx)':'I-download bilang PowerPoint (.pptx)','Download as presentation file (.html)':'I-download bilang presentation file (.html)','Send to another leader…':'Ipadala sa ibang lider…','More ways to share…':'Iba pang paraan ng pagbabahagi…','Social media, a verse picture, the QR slide':'Social media, larawan ng talata, ang QR slide',
@@ -4917,13 +4918,10 @@ async function renderHome(){
  try { list = await LIBX.all(); } catch(e) {}
  list.sort((a, b) => b.updated - a.updated);
  const q = HM.q.trim().toLowerCase(), shown = q ? list.filter(m => m.name.toLowerCase().includes(q)) : list;
- const recent = list.flatMap(m => m.edits.map(e => ({m, ...e}))).sort((a, b) => b.at - a.at).slice(0, 8);
  $('#hmIn').innerHTML = `<div class="hmh"><div class="logo"><svg viewBox="0 0 120 60" aria-hidden="true"><path d="M6 30C30 6 72 6 98 30 72 54 30 54 6 30ZM96 30 116 13V47Z" fill="#f2b33d"/><path class="eye" d="M42 21 58 30 42 39Z"/></svg><span>DesignSlide</span></div>
-   <div class="lng" role="group" aria-label="Language"><button data-hlang="en" class="${UILANG === 'en' ? 'on' : ''}" aria-pressed="${UILANG === 'en'}">English</button><button data-hlang="tl" class="${UILANG === 'tl' ? 'on' : ''}" aria-pressed="${UILANG === 'tl'}">Filipino</button></div>
-   ${installBtn()}<button class="btn" data-hverse>Share a verse</button><button class="btn" data-hnew="blank">Blank presentation</button><button class="btn pri" data-hnew="wiz">New from a passage</button>${homeFile(list)}</div>
+   ${homeCreate(list)}<button class="btn" data-hverse>Share a verse</button>
+   <div class="lng" role="group" aria-label="Language"><button data-hlang="en" class="${UILANG === 'en' ? 'on' : ''}" aria-pressed="${UILANG === 'en'}">English</button><button data-hlang="tl" class="${UILANG === 'tl' ? 'on' : ''}" aria-pressed="${UILANG === 'tl'}">Filipino</button></div>${installBtn()}</div>
   ${votdHTML()}
-  ${recent.length ? `<h2>Recent edits</h2><div class="rl">${recent.map(r => { const sl = r.m.peeks?.[r.s] || (r.s === 0 ? r.m.first.slide : null);
-    return `<button class="re" data-hopen="${r.m.id}" data-hs="${r.s}">${sl ? `<div class="tv">${slideWith(sl, r.s === 0 ? r.m.first.assets : {})}</div>` : ''}<span><b>${esc(r.m.name)}</b><small>Slide ${r.s + 1} · edited ${ago(r.at)}</small></span></button>`; }).join('')}</div>` : ''}
   <h2>Your presentations<small>${list.length || ''}</small></h2>
   ${list.length ? '' : '<p class="hme" style="padding-top:0">No presentations yet. Make one from a Bible passage, or start with a blank one.</p>'}
   ${list.length > 4 ? `<div class="hmf" style="margin-bottom:14px"><input class="fld" type="search" data-hq placeholder="Find a presentation" value="${esc(HM.q)}" aria-label="Find a presentation"></div>` : ''}
@@ -4949,7 +4947,7 @@ async function openHome(){
  endEdit(true); stopPlay(true); closePop?.();
  await renderHome();
  $('#home').hidden = false; document.body.classList.add('wzon'); $('#home').scrollTop = 0;
- $('#hmIn [data-hnew="wiz"]')?.focus({preventScroll:true});
+ $('#hmIn [data-hcreate]')?.focus({preventScroll:true});
 }
 function closeHome(){
  if (location.hash === '#presentations') try { history.replaceState(null, '', location.pathname + location.search); } catch(e) {}
@@ -4989,10 +4987,11 @@ $('#home').addEventListener('click', async ev => {
  if (ev.target.closest('[data-hverse]')) return openVerse();
  const vd = ev.target.closest('[data-hvotd]');
  if (vd){ votdUse(); if (vd.dataset.hvotd === 'share'){ VS.edited = false; return openVerse(); } closeHome(); W.mode = 'new'; openWiz(); return; }
- const hf = ev.target.closest('[data-hfile]');
+ const hf = ev.target.closest('[data-hcreate]');
  if (hf){ const m = hf.nextElementSibling, on = m.hidden; m.hidden = !on; hf.setAttribute('aria-expanded', String(on)); if (on) m.querySelector('button')?.focus(); return; }
  const hm = $('#hmIn .hmm .menu'); if (hm && !hm.hidden){ hm.hidden = true; hm.previousElementSibling.setAttribute('aria-expanded', 'false'); }
  if (ev.target.closest('[data-hbkall]')) return backupDecks();
+ if (ev.target.closest('[data-hexport]')){ closeHome(); const m = $('#menu'); m.hidden = false; $('#exp').setAttribute('aria-expanded', 'true'); return m.querySelector('button')?.focus(); }
  if (ev.target.closest('[data-hrestore]')){ $('#bkfile').value = ''; $('#bkfile').click(); return; }
  const bk = ev.target.closest('[data-hbk]'); if (bk) return backupDecks([bk.dataset.hbk]);
  const sd = ev.target.closest('[data-hsend]'); if (sd){ await libNow(); let d = null; try { d = cleanDeck(await LIBX.get(sd.dataset.hsend)); } catch(e) {} return d && openSend(d); }
@@ -6123,16 +6122,17 @@ const BK_KEY = 'designslide.lastbackup';
 const bkLast = () => +localStorage.getItem(BK_KEY) || 0;
 const bkDue = n => n && (!bkLast() || Date.now() - bkLast() > 14 * 864e5);
 const bkNote = () => bkLast() ? `Last backup ${ago(bkLast())}` : 'Not backed up yet';
-// the home screen's File menu: new, open a backup and back up all, with a dot when a backup is due
-function homeFile(list){
- if (PLAYER) return '';
- const due = bkDue(list.length);
- return `<div class="hmm"><button class="btn" data-hfile aria-haspopup="menu" aria-expanded="false">File${due ? '<i class="dot" aria-hidden="true"></i>' : ''}</button>
-  <div class="menu" role="menu" aria-label="File" hidden>
-   <button role="menuitem" data-hnew="wiz">New from a passage<small>A message or Bible study</small></button>
-   <button role="menuitem" data-hnew="blank">Blank presentation</button>
-   <button role="menuitem" data-hrestore>Open a backup…<small>A backup or a presentation someone sent you</small></button>
-   ${list.length ? `<button role="menuitem" data-hbkall>Back up all presentations<small${due ? ' class="due"' : ''}><span>${bkNote()}</span><span>. Presentations are kept in this browser only.</span></small></button>` : ''}
+// the home screen's Create slide menu: blank, from a passage, open a file, save and export, with a dot when a backup is due
+function homeCreate(list){
+ const due = !PLAYER && bkDue(list.length), canEx = !PLAYER && !isSample && !$('#expw').hidden;
+ return `<div class="hmm"><button class="btn pri" data-hcreate aria-haspopup="menu" aria-expanded="false">Create slide${due ? '<i class="dot" aria-hidden="true"></i>' : ''}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+  <div class="menu" role="menu" aria-label="Create slide" hidden>
+   <button role="menuitem" data-hnew="blank">Blank presentation<small>Start from an empty slide</small></button>
+   <button role="menuitem" data-hnew="wiz">Generate from a passage<small>A message or Bible study, drafted for you</small></button>
+   ${PLAYER ? '' : `<hr role="separator">
+   <button role="menuitem" data-hrestore>Open file…<small>A backup or a presentation someone sent you</small></button>
+   ${list.length ? `<button role="menuitem" data-hbkall>Save<small${due ? ' class="due"' : ''}><span>All your presentations in one file. </span><span>${bkNote()}</span></small></button>` : ''}
+   ${canEx ? `<button role="menuitem" data-hexport>Export…<small><span>“${esc(deck.name)}”</span><span>: PowerPoint, handout, social media and more</span></small></button>` : ''}`}
   </div></div>`;
 }
 async function backupDecks(ids){

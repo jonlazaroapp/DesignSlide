@@ -14,7 +14,7 @@ const els = p => p.evaluate(() => JSON.parse(localStorage.getItem('designslide.v
 async function editor() {
   const c = await browser.newContext({ viewport: { width: 1440, height: 900 } }); await localPptx(c);
   const p = await c.newPage(); const errs = []; watchErrors(p, errs);
-  await p.goto(srv.url); await p.click('#home [data-hnew="blank"]'); await p.waitForSelector('#home', { state: 'hidden' });
+  await p.goto(srv.url); await p.click('#home [data-hcreate]').then(() => p.click('#home .hmm [data-hnew="blank"]')); await p.waitForSelector('#home', { state: 'hidden' });
   await p.click('#bar [data-tab="el"]'); await p.waitForSelector('#drawer [data-chart]');
   return { c, p, errs };
 }

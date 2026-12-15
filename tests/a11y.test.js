@@ -9,7 +9,7 @@ after(async () => { await browser?.close(); await srv?.close(); });
 
 test('the slide can be worked with the keyboard, and buttons have names that match what they show', async () => {
   const c = await browser.newContext({ viewport: { width: 1440, height: 900 } }); const p = await c.newPage(); const errs = []; watchErrors(p, errs);
-  await p.goto(srv.url); await p.click('#home [data-hnew="blank"]'); await p.waitForSelector('#home', { state: 'hidden' });
+  await p.goto(srv.url); await p.click('#home [data-hcreate]').then(() => p.click('#home .hmm [data-hnew="blank"]')); await p.waitForSelector('#home', { state: 'hidden' });
   assert.equal(await p.locator('h1').count(), 1, 'one main heading');
   await p.click('#bar [data-tab="text"]'); await p.click('#drawer button >> nth=0');
   await p.click('#bar [data-tab="el"]'); await p.click('#drawer [data-shape] >> nth=0');

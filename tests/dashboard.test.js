@@ -31,7 +31,7 @@ test('presentations are kept, listed with recent edits, and can be reopened', as
   assert.equal(await p.locator('#home .dc .now').count(), 1, 'marks the open presentation');
   await p.keyboard.press('Escape'); assert.ok(await p.locator('#home').isHidden());
 
-  // edit slide 3, then it shows under Recent edits
+  // edit slide 3
   await p.click('#fthumbs [data-i="2"]'); await p.click('#bar button[data-tab="bg"]'); await p.click('[data-theme="paper"]'); await p.waitForTimeout(900);
 
   // a second presentation from the dashboard
@@ -41,15 +41,14 @@ test('presentations are kept, listed with recent edits, and can be reopened', as
   assert.notEqual(a.id, b.id, 'a new presentation, not a replacement');
   await home(p);
   assert.deepEqual(await cards(p), ['Psalm 23', 'John 3:16–21'], 'most recent first');
-  const rec = await p.$$eval('#home .re small', x => x.map(e => e.textContent));
-  assert.ok(rec.some(t => /^Slide 3 · edited just now/.test(t)), 'recent edit on slide 3 is listed: ' + rec.join(' / '));
+  assert.equal(await p.locator('#home .re').count(), 0, 'no Recent edits panel');
+  assert.doesNotMatch(await p.textContent('#home'), /Recent edits/);
   await p.screenshot({ path: path.join(OUT, 'dashboard.png') });
 
-  // open the recent edit: John 3 at slide 3, with the change kept
-  await p.locator('#home .re', { hasText: 'Slide 3' }).first().click(); await p.waitForTimeout(400);
+  // open John 3 from its card, with the change kept
+  await p.click('#home .dc:has-text("John 3:16–21") .dco'); await p.waitForTimeout(400);
   let d = await deck(p);
   assert.equal(d.id, a.id); assert.equal(d.slides[2].bg.theme, 'paper');
-  assert.equal(await p.getAttribute('#fthumbs .ft.on', 'data-i'), '2');
   assert.equal(await p.inputValue('#deckName'), 'John 3:16–21');
 
   // reload: with two presentations the app starts on the dashboard; Escape goes back to the last one
@@ -67,7 +66,7 @@ test('presentations are kept, listed with recent edits, and can be reopened', as
   await p.click(`#home [data-hdel="${copyId}"]`); await p.waitForFunction(() => document.querySelectorAll('#home .dc[data-hopen]').length === 2);
 
   // blank presentation
-  await p.click('#home [data-hnew="blank"]'); await p.waitForTimeout(400);
+  await p.click('#home [data-hcreate]').then(() => p.click('#home .hmm [data-hnew="blank"]')); await p.waitForTimeout(400);
   d = await deck(p); assert.equal(d.slides.length, 1); assert.equal(d.name, 'Untitled presentation');
   await home(p); assert.equal((await cards(p)).length, 3);
 
@@ -120,7 +119,7 @@ test('the dashboard is the home screen, and the logo links to it', async () => {
   await p.keyboard.press('Escape'); assert.ok(await p.locator('#home').isVisible(), 'Escape keeps the home screen when there is no presentation');
 
   // closing the wizard without making anything returns home
-  await p.click('#home [data-hnew="wiz"] >> nth=0'); await p.waitForSelector('#wiz [data-btr]');
+  await p.click('#home [data-hcreate]').then(() => p.click('#home .hmm [data-hnew="wiz"]')); await p.waitForSelector('#wiz [data-btr]');
   await p.click('#wiz [data-wclose]'); await p.waitForSelector('#home:not([hidden])');
 
   await draft(p, 'sermon', 'John 3:16-21');

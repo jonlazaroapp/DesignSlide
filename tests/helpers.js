@@ -52,7 +52,7 @@ function watchErrors(page, errs, ignore = /403|Failed to load resource/) {
 // The app opens on the Presentations dashboard. These helpers leave it the way a person would.
 async function openWizard(p) {
   await p.waitForSelector('#home:not([hidden]), #wiz:not([hidden])', { timeout: 20000 });
-  if (await p.locator('#wiz').isHidden()) await p.click('#home [data-hnew="wiz"] >> nth=0');
+  if (await p.locator('#wiz').isHidden()) { await p.click('#home [data-hcreate]'); await p.click('#home .hmm [data-hnew="wiz"]'); }
   await p.waitForSelector('#wiz [data-btr]', { timeout: 20000 });
 }
 const wizardReady = async p => { await openWizard(p); await p.waitForFunction(() => document.querySelector('#wiz .vh'), null, { timeout: 20000 }); };
@@ -60,7 +60,7 @@ const wizardReady = async p => { await openWizard(p); await p.waitForFunction(()
 async function toEditor(p) {
   await p.waitForSelector('#home:not([hidden]) .hmh', { timeout: 20000 });
   const open = p.locator('#home .dc:has(.now)');
-  if (await open.count()) await open.click(); else await p.click('#home [data-hnew="blank"]');
+  if (await open.count()) await open.click(); else { await p.click('#home [data-hcreate]'); await p.click('#home .hmm [data-hnew="blank"]'); }
   await p.waitForSelector('#home', { state: 'hidden' });
 }
 const deck = p => p.evaluate(() => JSON.parse(localStorage.getItem('designslide.v2')));

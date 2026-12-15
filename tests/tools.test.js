@@ -16,7 +16,7 @@ const page = async (o = {}) => {
   return { c, p, errs };
 };
 async function draft(p, ref) {
-  await p.click('#home [data-hnew="wiz"] >> nth=0'); await p.waitForSelector('#wiz [data-btr]');
+  await p.click('#home [data-hcreate]').then(() => p.click('#home .hmm [data-hnew="wiz"]')); await p.waitForSelector('#wiz [data-btr]');
   await p.selectOption('#wiz [data-btr]', 'KJV'); await p.waitForTimeout(400);
   if (ref) { await p.fill('#wiz [data-bref]', ref); await p.waitForTimeout(500); }
   await p.waitForFunction(() => document.querySelector('#wiz .vh'), null, { timeout: 20000 });
@@ -115,10 +115,10 @@ test('installed app works offline: home, the app and a Bible already used', asyn
   await p.goto(srv.url); await p.evaluate(() => navigator.serviceWorker.ready); await p.reload();
   assert.ok(await p.evaluate(() => !!navigator.serviceWorker.controller));
   assert.equal(await p.evaluate(async () => (await (await fetch('manifest.webmanifest')).json()).name), 'DesignSlide');
-  await p.click('#home [data-hnew="wiz"] >> nth=0'); await p.selectOption('#wiz [data-btr]', 'KJV');
+  await p.click('#home [data-hcreate]').then(() => p.click('#home .hmm [data-hnew="wiz"]')); await p.selectOption('#wiz [data-btr]', 'KJV');
   await p.waitForFunction(() => /loved the world/.test(document.querySelector('#wiz').textContent), null, { timeout: 20000 });
   await c.setOffline(true); await p.reload(); await p.waitForSelector('#home .votd');
-  await p.click('#home [data-hnew="wiz"] >> nth=0');
+  await p.click('#home [data-hcreate]').then(() => p.click('#home .hmm [data-hnew="wiz"]'));
   await p.waitForFunction(() => /loved the world/.test(document.querySelector('#wiz').textContent), null, { timeout: 20000 });
   assert.deepEqual(errs.filter(e => !/net::|Failed to load|fonts/.test(e)), []); await c.close();
 });

@@ -15,7 +15,7 @@ async function withPhoto() {
   const c = await browser.newContext({ viewport: { width: 1440, height: 900 } }); await localPptx(c);
   await c.route('https://cdn.jsdelivr.net/npm/@mediapipe/**', r => r.abort());   // no people model here: the plain-backdrop method must do it
   const p = await c.newPage(); const errs = []; watchErrors(p, errs);
-  await p.goto(srv.url); await p.click('#home [data-hnew="blank"]'); await p.waitForSelector('#home', { state: 'hidden' });
+  await p.goto(srv.url); await p.click('#home [data-hcreate]').then(() => p.click('#home .hmm [data-hnew="blank"]')); await p.waitForSelector('#home', { state: 'hidden' });
   await p.click('#bar [data-tab="up"]');
   const [fc] = await Promise.all([p.waitForEvent('filechooser'), p.click('#drawer [data-upload="lib"]')]); await fc.setFiles(PHOTO);
   await p.waitForSelector('#drawer button[data-asset]'); await p.click('#drawer button[data-asset]');

@@ -81,10 +81,10 @@ test('marks from Claude, manual marks, and exports', async () => {
   }
   assert.deepEqual(a, { name: 'mkL', iter: Infinity }, 'circle mark loops');
   const seen = new Set();
-  for (let k = 0; k < 16; k++) {
-    await pl.waitForTimeout(500);
+  for (let k = 0; k < 48 && seen.size < 3; k++) {   // sample until each phase is seen (up to about 12 s)
+    await pl.waitForTimeout(250);
     const o = await pl.evaluate(() => parseFloat(getComputedStyle([...document.querySelectorAll('.K-circle .mkd path')].find(x => x.getAnimations().length)).strokeDashoffset));
-    seen.add(o > 0.5 ? 'drawing' : o < -0.5 ? 'wiping' : Math.abs(o) < 0.01 ? 'held' : 'between');
+    const ph = o > 0.5 ? 'drawing' : o < -0.5 ? 'wiping' : Math.abs(o) < 0.01 ? 'held' : null; if (ph) seen.add(ph);
   }
   for (const s of ['drawing', 'held', 'wiping']) assert.ok(seen.has(s), `loop passes through ${s}`);
   assert.deepEqual(errs, []);

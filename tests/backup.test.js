@@ -18,7 +18,7 @@ async function draft(p, kind, ref) {
 }
 const cards = p => p.$$eval('#home .dc[data-hopen] b', a => a.map(x => x.textContent).sort());
 const home = async p => { await p.click('header a.logo'); await p.waitForSelector('#home:not([hidden]) .hmm'); };
-const fileMenu = async p => { if (await p.locator('#home .hmm .menu').isHidden()) await p.click('#home [data-hfile]'); return p.textContent('#home .hmm .menu'); };
+const fileMenu = async p => { if (await p.locator('#home .hmm .menu').isHidden()) await p.click('#home [data-hcreate]'); return p.textContent('#home .hmm .menu'); };
 async function save(p, click) {
   const [dl] = await Promise.all([p.waitForEvent('download'), click()]);
   const f = path.join(OUT, dl.suggestedFilename()); await dl.saveAs(f); return f;
@@ -44,7 +44,7 @@ test('back up every presentation, then open the backup on another computer', asy
   const ps = await deck(p);
   await home(p);
   assert.equal(await p.locator('#home .hbk').count(), 0, 'no backup banner on the home screen');
-  assert.ok(await p.locator('#home [data-hfile] .dot').count(), 'a dot on File before the first backup');
+  assert.ok(await p.locator('#home [data-hcreate] .dot').count(), 'a dot on Create slide before the first backup');
   assert.match(await fileMenu(p), /Not backed up yet/);
 
   const all = await save(p, () => p.click('#home [data-hbkall]'));
@@ -54,8 +54,8 @@ test('back up every presentation, then open the backup on another computer', asy
   assert.deepEqual(bk.decks.map(d => d.name).sort(), ['John 3:16–21', 'Psalm 23']);
   await p.waitForTimeout(300);
   assert.match(await fileMenu(p), /Last backup just now/);
-  assert.equal(await p.locator('#home [data-hfile] .dot').count(), 0);
-  await p.keyboard.press('Escape'); assert.ok(await p.locator('#home .hmm .menu').isHidden(), 'Escape closes the File menu');
+  assert.equal(await p.locator('#home [data-hcreate] .dot').count(), 0);
+  await p.keyboard.press('Escape'); assert.ok(await p.locator('#home .hmm .menu').isHidden(), 'Escape closes the menu');
   assert.ok(await p.locator('#home').isVisible(), 'and leaves the home screen open');
 
   // one presentation from its card
@@ -100,7 +100,12 @@ test('the menu bar: save, open, new slide, insert, edit and present', async () =
   const c = await browser.newContext({ viewport: { width: 1280, height: 860 }, acceptDownloads: true });
   const errs = []; const p = await c.newPage(); watchErrors(p, errs);
   await p.goto(srv.url); await p.waitForSelector('#home:not([hidden]) .hmh');
-  await p.click('#home .hmh [data-hnew="blank"]'); await p.waitForSelector('#home', { state: 'hidden' });
+  // the home header: Create slide (a menu), Share a verse, then the language switch
+  assert.deepEqual(await p.$$eval('#home .hmh > :not(.logo)', a => a.map(x => x.matches('.hmm') ? x.querySelector('[data-hcreate]').textContent.trim() : x.matches('.lng') ? 'language' : x.textContent.trim())).then(a => a.slice(0, 3)), ['Create slide', 'Share a verse', 'language']);
+  await p.click('#home [data-hcreate]');
+  assert.deepEqual(await p.$$eval('#home .hmm .menu button', a => a.map(b => b.firstChild.textContent.trim())), ['Blank presentation', 'Generate from a passage', 'Open file…']);
+  await p.keyboard.press('Escape');
+  await p.click('#home [data-hcreate]').then(() => p.click('#home .hmm [data-hnew="blank"]')); await p.waitForSelector('#home', { state: 'hidden' });
   assert.equal(await p.locator('header #sermon:visible').count(), 0, 'no New presentation button in the top bar');
   assert.deepEqual(await p.$$eval('#mb .mbb', a => a.map(b => b.textContent)), ['File', 'Edit', 'Insert', 'Slide', 'Present']);
   const pick = async (m, a) => { await p.click('#mb' + m); await p.click(`#mb [data-mb="${a}"]`); await p.waitForTimeout(150); };
@@ -128,7 +133,12 @@ test('the menu bar: save, open, new slide, insert, edit and present', async () =
   await p.keyboard.press('ArrowRight'); assert.equal(await p.evaluate(() => document.activeElement.closest('.mbm')?.getAttribute('aria-label')), 'Edit');
   await p.keyboard.press('Escape'); assert.equal(await p.evaluate(() => document.activeElement.id), 'mbEdit');
   // File → New message or study opens the passage picker
-  await pick('File', 'home'); assert.ok(await p.locator('#home').isVisible()); await p.keyboard.press('Escape');
+  await pick('File', 'home'); assert.ok(await p.locator('#home').isVisible());
+  // with a presentation open, Create slide also has Save and Export; Export opens the editor's export list
+  await p.click('#home [data-hcreate]');
+  assert.deepEqual(await p.$$eval('#home .hmm .menu button', a => a.map(b => b.firstChild.textContent.trim())), ['Blank presentation', 'Generate from a passage', 'Open file…', 'Save', 'Export…']);
+  await p.click('#home [data-hexport]'); assert.ok(await p.locator('#home').isHidden()); assert.ok(await p.locator('#menu').isVisible());
+  await p.keyboard.press('Escape'); await p.click('#cv', { position: { x: 5, y: 5 } });
   await p.click('#mbFile'); await p.click('#sermon'); await p.waitForSelector('#wiz:not([hidden])');
   assert.deepEqual(errs, []);
   await c.close();
