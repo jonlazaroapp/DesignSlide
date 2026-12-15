@@ -108,13 +108,14 @@ test('the dashboard is the home screen, and the logo links to it', async () => {
   assert.match(await p.evaluate(() => navigator.clipboard.readText()), /jonlazaroapp\.github\.io\/DesignSlide/, 'Share copies the app link');
   for (const t of ['Credits', 'Send an idea or report a problem', 'Source code on GitHub'])
     assert.equal(await p.getAttribute(`#home .hab a:text-is("${t}")`, 'target'), '_blank', t + ' opens in a new tab');
-  // buy me a coffee: the QR code shows, opens large, and saves
-  assert.match(await p.textContent('#home .coffee'), /Buy me a coffee/);
-  assert.ok(await p.evaluate(() => { const i = document.querySelector('#home .coffee img'); return i.complete && i.naturalWidth > 500; }), 'the QR picture loads');
-  await p.click('#home .coffee img'); assert.ok(await p.locator('.qrbig').isVisible());
-  await p.keyboard.press('Escape'); assert.equal(await p.locator('.qrbig').count(), 0);
-  const [qr] = await Promise.all([p.waitForEvent('download'), p.click('#home [data-hqr]')]);
+  // buy me a coffee: no QR on the page until asked for; it opens, saves and closes
+  assert.match(await p.textContent('#home .coffee'), /only if you feel led to/);
+  assert.equal(await p.locator('#home img[alt*="QR"]').count(), 0, 'the QR is not shown on the page');
+  await p.click('#home [data-hcoffee]'); assert.ok(await p.locator('.qrbig img').isVisible());
+  assert.ok(await p.evaluate(() => { const i = document.querySelector('.qrbig img'); return i.complete && i.naturalWidth > 500; }), 'the QR picture loads');
+  const [qr] = await Promise.all([p.waitForEvent('download'), p.click('.qrbig [data-qsave]')]);
   assert.equal(qr.suggestedFilename(), 'DesignSlide coffee QR.jpg');
+  await p.keyboard.press('Escape'); assert.equal(await p.locator('.qrbig').count(), 0);
   await p.keyboard.press('Escape'); assert.ok(await p.locator('#home').isVisible(), 'Escape keeps the home screen when there is no presentation');
 
   // closing the wizard without making anything returns home
