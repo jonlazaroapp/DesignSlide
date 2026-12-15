@@ -38,7 +38,13 @@ test('a verse as a picture in every size, then as a Reel video', async () => {
   await p.fill('#vsm [data-vtext]', 'I can do all things through Christ');
   assert.ok(await p.locator('#vsm [data-vreset]').isVisible());
   await p.click('#vsm [data-vcopy]');
+  assert.equal(await p.evaluate(() => navigator.clipboard.readText()), '“I can do all things through Christ”\n— Philippians 4:13 KJV\n\nMade with DesignSlide');
+  // branding: the web address adds the link; None leaves it out of the caption
+  await p.click('#vsm [data-vbrand="link"]'); await p.click('#vsm [data-vcopy]');
+  assert.match(await p.evaluate(() => navigator.clipboard.readText()), /\n\nMade with DesignSlide · \S+$/);
+  await p.click('#vsm [data-vbrand="off"]'); await p.click('#vsm [data-vcopy]');
   assert.equal(await p.evaluate(() => navigator.clipboard.readText()), '“I can do all things through Christ”\n— Philippians 4:13 KJV');
+  await p.click('#vsm [data-vbrand="logo"]');
   await p.click('#vsm [data-vreset]'); await p.waitForTimeout(200);
   assert.match(await p.inputValue('#vsm [data-vtext]'), /strengtheneth me\.$/);
   await p.screenshot({ path: path.join(OUT, 'verse-share.png') });

@@ -3954,11 +3954,11 @@ const VFMT = {
  square:{W:1080, H:1080, n:'Square post', d:'Instagram or Facebook feed', safe:[.1, .9]},
  fb:{W:1200, H:630, n:'Facebook (wide)', d:'Facebook posts and link pictures, Twitter/X', safe:[.12, .88]}
 };
-const VS = {on:false, fmt:'story', theme:'auto', scene:'auto', sty:'elegant', align:'center', size:1, nums:false, photo:'', dim:.45, mark:false, text:'', ref:'', edited:false, rec:false};
+const VS = {on:false, fmt:'story', theme:'auto', scene:'auto', sty:'elegant', align:'center', size:1, nums:false, photo:'', dim:.45, brand:'logo', text:'', ref:'', edited:false, rec:false};
 try { const v = JSON.parse(localStorage.getItem('designslide.verse') || 'null'); if (v && typeof v === 'object'){
  if (has(VFMT, v.fmt)) VS.fmt = v.fmt; if (v.theme === 'auto' || has(THEMES, v.theme)) VS.theme = v.theme; if (v.scene === 'auto' || has(SCENES, v.scene)) VS.scene = v.scene;
- if (has(STY, v.sty)) VS.sty = v.sty; if (v.align === 'left') VS.align = 'left'; if (Number.isFinite(v.size)) VS.size = Math.max(.7, Math.min(1.3, v.size)); VS.nums = !!v.nums; VS.mark = !!v.mark; } } catch(e) {}
-const vsKeep = () => { try { localStorage.setItem('designslide.verse', JSON.stringify({fmt:VS.fmt, theme:VS.theme, scene:VS.scene, sty:VS.sty, align:VS.align, size:VS.size, nums:VS.nums, mark:VS.mark})); } catch(e) {} };
+ if (has(STY, v.sty)) VS.sty = v.sty; if (v.align === 'left') VS.align = 'left'; if (Number.isFinite(v.size)) VS.size = Math.max(.7, Math.min(1.3, v.size)); VS.nums = !!v.nums; if (['logo', 'link', 'off'].includes(v.brand)) VS.brand = v.brand; } } catch(e) {}
+const vsKeep = () => { try { localStorage.setItem('designslide.verse', JSON.stringify({fmt:VS.fmt, theme:VS.theme, scene:VS.scene, sty:VS.sty, align:VS.align, size:VS.size, nums:VS.nums, brand:VS.brand})); } catch(e) {} };
 // what the picture shows: the chosen colours and background, or ones that match the words
 function vsLook(){
  const ranks = moodRank(VS.text), scene = VS.scene !== 'auto' ? VS.scene : ranks[0] === 'waveblur' || !ranks[0] ? 'waveblur' : ranks[0];
@@ -4011,14 +4011,13 @@ function vsTextIn(g, lay, W, t, dark, s, T){
  g.font = `700 ${lay.refPx}px Inter, sans-serif`; g.letterSpacing = `${lay.refPx * (.16 + (1 - r2) * .25)}px`; g.fillStyle = t.ac;
  if (dark || VS.photo){ g.shadowColor = 'rgba(0,0,0,.4)'; g.shadowBlur = 8; }
  g.fillText(VS.ref.toUpperCase(), x, lay.refY + (1 - r2) * lay.refPx * .6);
- if (VS.mark){ g.font = `600 ${lay.refPx * .62}px Inter, sans-serif`; g.letterSpacing = '0px'; g.globalAlpha = r2 * .7; g.fillStyle = t.ink; g.textAlign = 'center'; g.fillText('Made with DesignSlide', W / 2, lay.markY); }
  g.restore();
 }
 // lay out the words: returns the lines with their place, so a video can bring them in one by one
 async function vsLayout(g, W, H, f, t){
  const st = STY[VS.sty] || STY.elegant, text = VS.text.trim(), short = text.length < 150;
  const vf = {font: short ? st.h : st.b, w: short ? st.hw : 500, it: !short && VS.sty === 'elegant', up:false};
- try { await Promise.all([document.fonts.load(`${vf.w} 40px "${vf.font}"`), document.fonts.load('700 40px Inter')]); } catch(e) {}
+ try { await Promise.all([document.fonts.load(`${vf.w} 40px "${vf.font}"`), document.fonts.load('700 40px Inter'), document.fonts.load('800 40px Syne')]); } catch(e) {}
  const boxW = W * (f.H < f.W ? .78 : .82), top = H * f.safe[0], avail = H * (f.safe[1] - f.safe[0]);
  const base = Math.min(W, H * 1.1) * (short ? .095 : .07) * VS.size;
  let px = base, lines = [], lh = 0;
@@ -4049,15 +4048,29 @@ function vsText(g, lay, W, t, dark, a = () => 1){
  g.font = `700 ${lay.refPx}px Inter, sans-serif`; g.letterSpacing = `${lay.refPx * .16}px`; g.fillStyle = t.ac;
  if (dark || VS.photo){ g.shadowColor = 'rgba(0,0,0,.4)'; g.shadowBlur = 8; }
  g.fillText(VS.ref.toUpperCase(), x, lay.refY);
- if (VS.mark){ g.font = `600 ${lay.refPx * .62}px Inter, sans-serif`; g.letterSpacing = '0px'; g.globalAlpha = k * .7; g.fillStyle = t.ink; g.textAlign = 'center';
-  g.fillText('Made with DesignSlide', W / 2, lay.markY); }
+ g.restore();
+}
+// the app's mark on shared verses: the logo, the name, and the web address if wanted
+const LOGO_P = new Path2D('M6 30C30 6 72 6 98 30 72 54 30 54 6 30ZM96 30 116 13V47Z'), LOGO_E = new Path2D('M42 21 58 30 42 39Z');
+const BRAND_Y = {story:.87, reel:.79, feed:.94, square:.935, fb:.915};
+function vsBrand(g, W, H, t, dark, fmt, a = 1){
+ if (VS.brand === 'off' || a <= 0) return;
+ const u = Math.max(18, Math.min(W, H) * .03), lw = u * 2, cy = H * BRAND_Y[fmt];
+ g.save(); g.globalAlpha = a * .92; g.textBaseline = 'middle'; g.textAlign = 'left';
+ g.font = `800 ${u * .95}px Syne, sans-serif`; g.letterSpacing = `${-u * .01}px`;
+ const nw = g.measureText('DesignSlide').width, gap = u * .45, tw = lw + gap + nw, x = W / 2 - tw / 2;
+ const link = VS.brand === 'link', y = link ? cy - u * .45 : cy;
+ if (dark || VS.photo){ g.shadowColor = 'rgba(0,0,0,.4)'; g.shadowBlur = u * .5; }
+ g.save(); g.translate(x, y - lw / 4); g.scale(lw / 120, lw / 120); g.fillStyle = '#f2b33d'; g.fill(LOGO_P); g.shadowColor = 'transparent'; g.fillStyle = t.bg; g.fill(LOGO_E); g.restore();
+ g.fillStyle = t.ink; g.fillText('DesignSlide', x + lw + gap, y + u * .04);
+ if (link){ g.font = `500 ${u * .56}px Inter, sans-serif`; g.letterSpacing = '0px'; g.textAlign = 'center'; g.globalAlpha = a * .75; g.fillText(APP_URL.replace(/^https:\/\//, '').replace(/\/$/, ''), W / 2, cy + u * .62); }
  g.restore();
 }
 async function vsCanvas(fmt = VS.fmt){
  const f = VFMT[fmt], look = vsLook(), t = themeOf(look), dark = lum(t.bg) < 128;
  const c = await vsBg(look, f.W, f.H), g = c.getContext('2d');
- const lay = await vsLayout(g, f.W, f.H, f, t); lay.markY = f.H * (f.video || fmt === 'story' ? .8 : .94);
- vsText(g, lay, f.W, t, dark);
+ const lay = await vsLayout(g, f.W, f.H, f, t);
+ vsText(g, lay, f.W, t, dark); vsBrand(g, f.W, f.H, t, dark, fmt);
  return c;
 }
 let vsT = 0, vsN = 0;
@@ -4092,7 +4105,7 @@ function vsPanel(){
   <h4>Lettering</h4><div class="chips">${Object.entries(STY).map(([k, v]) => `<button class="chip${VS.sty === k ? ' on' : ''}" data-vsty="${k}" style="font-family:'${v.h}'">${v.n}</button>`).join('')}</div>
   <div class="rowl">Size <input type="range" min="0.7" max="1.3" step="0.05" value="${VS.size}" data-vsize aria-label="Text size"></div>
   ${chipRow('data-valign', {center:'Centred', left:'Left'}, VS.align)}
-  <label class="ck"><input type="checkbox" data-vmark${VS.mark ? ' checked' : ''}> Add “Made with DesignSlide”</label>
+  <h4>Branding</h4>${chipRow('data-vbrand', {logo:'Logo and name', link:'With web address', off:'None'}, VS.brand)}
   <div class="vsact">
    ${vid ? `<button class="btn pri" data-vvideo>Make the video</button><button class="btn" data-vplay>Play preview</button><button class="btn" data-vsave>Cover picture</button>` : `<button class="btn pri" data-vsave>Download picture</button>`}
    ${sharable ? `<button class="btn" data-vshare>Share…</button>` : ''}
@@ -4124,6 +4137,7 @@ async function vsClick(ev){
  if (d.vtheme){ VS.theme = d.vtheme; vsKeep(); m.querySelectorAll('[data-vtheme]').forEach(x => x.classList.toggle('on', x === b)); return vsDraw(); }
  if (d.vscene){ VS.scene = d.vscene; vsKeep(); m.querySelectorAll('[data-vscene]').forEach(x => x.classList.toggle('on', x === b)); return vsDraw(); }
  if (d.vsty){ VS.sty = d.vsty; vsKeep(); m.querySelectorAll('[data-vsty]').forEach(x => x.classList.toggle('on', x === b)); return vsDraw(); }
+ if (d.vbrand){ VS.brand = d.vbrand; vsKeep(); m.querySelectorAll('[data-vbrand]').forEach(x => x.classList.toggle('on', x === b)); return vsDraw(); }
  if (d.valign){ VS.align = d.valign; vsKeep(); m.querySelectorAll('[data-valign]').forEach(x => x.classList.toggle('on', x === b)); return vsDraw(); }
  if (d.vreset !== undefined){ VS.edited = false; b.hidden = true; return vsSync(); }
  if (d.vphoto !== undefined) return $('#vsfile').click();
@@ -4132,7 +4146,7 @@ async function vsClick(ev){
  if (d.vvideo !== undefined) return vsVideo();
  if (d.vplay !== undefined) return vsPlay();
  if (d.vshare !== undefined) return vsShare();
- if (d.vcopy !== undefined){ const cap = `“${VS.text.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+ ?/g, '').trim()}”\n— ${VS.ref}`;
+ if (d.vcopy !== undefined){ const cap = `“${VS.text.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+ ?/g, '').trim()}”\n— ${VS.ref}` + (VS.brand === 'off' ? '' : `\n\nMade with DesignSlide${VS.brand === 'link' ? ' · ' + APP_URL : ''}`);
   try { await navigator.clipboard.writeText(cap); toast('Caption copied. Paste it when you post.'); } catch(e) { toast('Could not copy here. Select the words and copy them yourself.', 5000); } }
 }
 function vsInput(ev){
@@ -4140,7 +4154,6 @@ function vsInput(ev){
  if (d.vtext !== undefined){ VS.text = t.value.slice(0, 900); VS.edited = true; const r = $('#vsm [data-vreset]'); if (r) r.hidden = false; vsDraw(); }
  else if (d.vref !== undefined){ VS.ref = t.value.slice(0, 80); VS.edited = true; const r = $('#vsm [data-vreset]'); if (r) r.hidden = false; vsDraw(); }
  else if (d.vnums !== undefined && ev.type === 'change'){ VS.nums = t.checked; vsKeep(); vsSync(); }
- else if (d.vmark !== undefined && ev.type === 'change'){ VS.mark = t.checked; vsKeep(); vsDraw(); }
  else if (d.vsize !== undefined){ VS.size = +t.value; vsKeep(); vsDraw(); }
  else if (d.vdim !== undefined){ VS.dim = +t.value; vsDraw(); }
 }
@@ -4169,12 +4182,12 @@ async function vsShare(){
 async function vsReel(cv){
  const f = VFMT[VS.fmt], look = vsLook(), t = themeOf(look), dark = lum(t.bg) < 128;
   const P = {}; await vsBg(look, f.W, f.H, P); const g = cv.getContext('2d');
- const lay = await vsLayout(g, f.W, f.H, f, t); lay.markY = f.H * .8;
+ const lay = await vsLayout(g, f.W, f.H, f, t);
  const DUR = 10, words = lay.L.reduce((a, o) => a + o.l.split(' ').length, 0), step = Math.min(.17, 4.2 / Math.max(1, words));
  const T = {start:.7, step, dur:.8}; T.ref = T.start + (words - 1) * step + .6;
  const frame = s => {
   g.save(); vsBgFrame(g, P, f.W, f.H, s, DUR); g.restore();
-  vsTextIn(g, lay, f.W, t, dark, s, T);
+  vsTextIn(g, lay, f.W, t, dark, s, T); vsBrand(g, f.W, f.H, t, dark, VS.fmt, ease((s - .4) / .9));
   if (s < .5){ g.fillStyle = `rgba(0,0,0,${1 - ease(s / .5)})`; g.fillRect(0, 0, f.W, f.H); }
  };
  return {frame, DUR};

@@ -154,6 +154,9 @@ flickers like film. The words come in one at a time, rising and sharpening into 
 the reference slides in. **Play preview** shows it in the window first. It is recorded as it plays (about 10 seconds), as MP4 in Chrome, Edge and Safari and as
 WebM in Firefox. Add music in Instagram or TikTok when you post it. **Share…** opens the phone's share sheet (Instagram,
 Facebook, WhatsApp…) where the browser allows it, and **Copy caption** copies the verse and reference for the post.
+**Branding** puts the DesignSlide fish and name small at the bottom of every picture and video, so people who see the
+post know where it was made. **With web address** adds the app's link under the name, and **None** leaves it off.
+The caption ends with "Made with DesignSlide" (and the link) unless branding is off.
 The look you choose is remembered for next time. Public-domain translations are free to share; check the terms of
 any other translation first.
 
