@@ -4035,7 +4035,7 @@ function vsTextIn(g, lay, W, t, dark, s, T){
 async function vsLayout(g, W, H, f, t){
  const st = STY[VS.sty] || STY.elegant, text = VS.text.trim(), short = text.length < 150;
  const vf = {font: short ? st.h : st.b, w: short ? st.hw : 500, it: !short && VS.sty === 'elegant', up:false};
- try { await Promise.all([document.fonts.load(`${vf.w} 40px "${vf.font}"`), document.fonts.load('700 40px Inter'), document.fonts.load('800 40px Syne')]); } catch(e) {}
+ try { await Promise.all([document.fonts.load(`${vf.w} 40px "${vf.font}"`), document.fonts.load('700 40px Inter'), document.fonts.load('400 40px "Archivo Black"')]); } catch(e) {}
  const boxW = W * (f.H < f.W ? .78 : .82), top = H * f.safe[0], avail = H * (f.safe[1] - f.safe[0]);
  const base = Math.min(W, H * 1.1) * (short ? .095 : .07) * VS.size;
  let px = base, lines = [], lh = 0;
@@ -4075,7 +4075,7 @@ function vsBrand(g, W, H, t, dark, fmt, a = 1){
  if (VS.brand === 'off' || a <= 0) return;
  const u = Math.max(18, Math.min(W, H) * .03), lw = u * 2, cy = H * BRAND_Y[fmt];
  g.save(); g.globalAlpha = a * .92; g.textBaseline = 'middle'; g.textAlign = 'left';
- g.font = `800 ${u * .95}px Syne, sans-serif`; g.letterSpacing = `${-u * .01}px`;
+ g.font = `400 ${u * 1.02}px "Archivo Black", sans-serif`; g.letterSpacing = `${-u * .01}px`;
  const nw = g.measureText('DesignSlide').width, gap = u * .45, tw = lw + gap + nw, x = W / 2 - tw / 2;
  const link = VS.brand === 'link', y = link ? cy - u * .45 : cy;
  if (dark || VS.photo){ g.shadowColor = 'rgba(0,0,0,.4)'; g.shadowBlur = u * .5; }
