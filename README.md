@@ -165,6 +165,16 @@ download them all in a .zip.
 that runs off the slide, and slides with too many words. **Fix** repairs one; **Fix size and colour on all** repairs the
 rest. A crowded slide can be split in two at a sentence.
 
+## Elements: graphics, frames and charts
+
+The **Elements** tab has a search box and five groups. Everything in it takes the slide's theme colours, so it changes when the theme does.
+
+- **Shapes**: squares, circles, stars, arrows, speech bubbles and lines.
+- **Graphics**: drawings for church slides (cross, dove, flame, crown, open Bible, fish, church, olive branch, laurel, wheat), plus sparkles, a sun, a badge, quote marks, a banner, a squiggle, a brush stroke and more. Pick any colour for them from the toolbar.
+- **Frames**: a photo shown through a shape, such as a circle, an arch, a heart, a stamp or torn paper, or styled as an instant photo or on a phone. Add a frame, then drop a photo on it, or click a photo in Uploads or Photos while the frame is selected. **Adjust photo** moves and zooms the picture inside the frame.
+- **Photo grids**: two, three or four frames laid out together.
+- **Charts**: columns, bars, line, area, pie, donut and a progress ring. Select one and click **Edit data** to type labels and numbers, or paste rows from a spreadsheet. You can change the chart type, colours and labels, and choose whether to show the numbers. Bars grow and rings fill in when the slide plays. In PowerPoint, the charts are real charts you can edit; the progress ring is exported as a picture.
+
 ## Ask a Bible question
 
 The glowing **Ask a question** bubble in the bottom-right corner opens a chat for Bible questions. It is there on every screen; while you edit it shrinks to a round icon and shows its label when you point at it. Each answer starts with a short, direct reply, then explains what Scripture says in a few paragraphs, with the references in brackets. Where Christians who hold to the Bible disagree, it gives each view fairly. Questions about pain, grief or danger get a gentle answer and a pointer to real help.
