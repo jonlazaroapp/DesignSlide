@@ -165,6 +165,17 @@ download them all in a .zip.
 that runs off the slide, and slides with too many words. **Fix** repairs one; **Fix size and colour on all** repairs the
 rest. A crowded slide can be split in two at a sentence.
 
+## Ask a Bible question
+
+**Ask a question** on the home screen opens a chat for Bible questions. Each answer starts with a short, direct reply, then explains what Scripture says in a few paragraphs, with the references in brackets. Where Christians who hold to the Bible disagree, it gives each view fairly. Questions about pain, grief or danger get a gentle answer and a pointer to real help.
+
+- Click any reference to read the verse under it, in your chosen translation from the app's own Bibles. ESV, NIV and NLT text is never sent to an AI.
+- Each answer ends with **Passages to read** and a few follow-up questions to tap.
+- **Make slides from this answer** starts a new presentation from its first passage, with your question as the topic.
+- Answers come in the language you ask in, so a question in Filipino gets a Filipino answer.
+
+Who answers: Claude, when DesignSlide is open in Claude; ChatGPT, with your own OpenAI key, on the website and the desktop app. Without either, you still get passages from the topic index, and **Copy for any AI** copies the question with the answering guidelines for any AI chat. Answers are written by AI, so check them against the Bible.
+
 ## Presenter view
 
 Choose the arrow next to **Present**, then **Presenter view**. The slides open in a second window: drag it to the

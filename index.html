@@ -450,6 +450,24 @@ textarea.fld{resize:vertical;line-height:1.45}
 @keyframes rleft{from{transform:translateX(calc(100cqw + 10px))}to{transform:translateX(-90px)}}
 @keyframes rright{from{transform:translateX(-50px)}to{transform:translateX(calc(100cqw + 10px))}}
 @keyframes rbob{from{translate:0 -4px}to{translate:0 4px}}
+#qam .mdw{max-width:820px;height:min(860px,calc(100dvh - 40px))}#qam .wzh{align-items:center;gap:8px}#qam .wzh>div{flex:1}#qam .wzh p{margin:2px 0 0;color:var(--mute);font-size:13px}
+.qlog{flex:1;overflow:auto;padding:6px 24px 18px;display:flex;flex-direction:column;gap:14px;scroll-behavior:smooth}
+.qwel{margin:auto 0;text-align:center;padding:20px 10px}.qwel h3{font:400 26px/1.15 'Archivo Black',sans-serif;margin:0 0 8px}.qwel p{color:var(--mute);max-width:520px;margin:0 auto 16px}
+.qrel{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.qm .qrel{justify-content:flex-start;margin-top:12px}
+.qm{max-width:100%;line-height:1.62}.qm p{margin:0 0 10px}.qm p:last-child{margin-bottom:0}
+.qu{align-self:flex-end;max-width:80%;background:var(--acc);color:var(--on-acc);padding:10px 15px;border-radius:18px 18px 4px 18px;font-weight:500}
+.qa,.qn{background:var(--soft);border:1px solid var(--line);padding:16px 18px;border-radius:4px 18px 18px 18px;font-size:15.5px}
+.qerr{border-color:var(--ember)}
+.qref{border:0;background:none;padding:0;color:var(--gold);font:inherit;font-weight:600;text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer}
+.qvs{border-left:3px solid var(--gold);background:rgb(242 179 61/.08);border-radius:0 12px 12px 0;padding:10px 14px;margin:2px 0 12px;font:16px/1.6 Lora,Georgia,serif}
+.qvs p{margin:0 0 8px}.qvs sup{color:var(--gold);font:600 10px Inter,sans-serif;margin-right:2px}.qvb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font:13px Inter,sans-serif}.qvb cite{color:var(--mute);font-style:normal;margin-right:auto}
+.qps{margin-top:14px}.qps h4{margin:0 0 8px;font:600 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}.qps .tp{width:100%;margin-bottom:6px}
+.qact{display:flex;align-items:center;gap:4px;margin-top:12px;border-top:1px solid var(--line);padding-top:8px;font-size:12.5px;color:var(--mute)}.qact span{margin-right:auto}
+.qdots{display:flex;gap:5px;height:20px;align-items:center}.qdots span{width:7px;height:7px;border-radius:50%;background:var(--mute);animation:qdot 1s infinite alternate}.qdots span:nth-child(2){animation-delay:.2s}.qdots span:nth-child(3){animation-delay:.4s}
+@keyframes qdot{to{opacity:.25;transform:translateY(-3px)}}
+.qkey{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.qkey .fld{flex:1 1 220px}
+.qbar{display:flex;gap:8px;align-items:flex-end;padding:12px 18px 16px;border-top:1px solid var(--line);background:var(--panel)}.qbar textarea{flex:1;resize:none;min-height:44px;max-height:140px;line-height:1.4;padding:11px 14px}
+@media(max-width:560px){#qam{padding:0}#qam .mdw{height:100dvh;max-height:none;border-radius:0}.qlog{padding:6px 14px 14px}.qu{max-width:92%}}
 @keyframes rtail{from{transform:rotate(-11deg)}to{transform:rotate(11deg)}}
 @media(prefers-reduced-motion:reduce){.reef *{animation:none!important}.reef i{transform:translateX(calc(var(--i) * (100cqw - 80px)))}}
 @media(max-width:560px){.dc.new{min-height:84px;grid-auto-flow:column}.hm{padding:18px 16px 48px}}
@@ -2318,7 +2336,7 @@ pres.addEventListener('pointermove', () => { pres.classList.add('cur'); clearTim
 /* ================= keyboard ================= */
 document.addEventListener('keydown', ev => {
  const k = ev.key, mod = ev.metaKey || ev.ctrlKey, lk = k.toLowerCase();
- const tm = ['#rdm', '#carm', '#sdm', '#mnm'].map(q => $(q)).find(m => m && !m.hidden);
+ const tm = ['#qam', '#rdm', '#carm', '#sdm', '#mnm'].map(q => $(q)).find(m => m && !m.hidden);
  if (tm){ if (k === 'Escape'){ ev.preventDefault(); tm.hidden = true; } return; }
  if (!$('#home').hidden){ if (k === 'Escape' && !isSample) closeHome(); return; }
  if (PV.on){
@@ -3704,6 +3722,26 @@ const VOTD = [[25,36,26,26,"I will give you a new heart and put a new spirit wit
 let UILANG = (() => { try { return localStorage.getItem('designslide.lang') || 'en'; } catch(e) { return 'en'; } })();
 /* ---- Filipino screens: the words of the app (never the slides or the Bible text) ---- */
 const TL = {
+// ask a question
+'Ask a question':'Magtanong','Ask a Bible question':'Magtanong tungkol sa Biblia','New conversation':'Bagong usapan','Ask':'Itanong',
+'Ask anything about the Bible':'Itanong ang kahit ano tungkol sa Biblia',
+'Answers explain what Scripture says, with the verses to read. They are written by AI, so check them against the Bible, as the Bereans did (Acts 17:11).':'Ipinapaliwanag ng mga sagot ang sinasabi ng Kasulatan, kasama ang mga talatang babasahin. AI ang sumusulat ng mga ito, kaya suriin sa Biblia, gaya ng ginawa ng mga taga-Berea (Gawa 17:11).',
+'What is the gospel?':'Ano ang ebanghelyo?','How can I be sure I am saved?':'Paano ako makatitiyak na ligtas ako?','What does the Bible say about anxiety?':'Ano ang sinasabi ng Biblia tungkol sa pagkabalisa?',
+'Who is the Holy Spirit?':'Sino ang Banal na Espiritu?','Why does God allow suffering?':'Bakit pinahihintulutan ng Diyos ang paghihirap?','What is grace?':'Ano ang biyaya?',
+'Ask a question, e.g. What does the Bible say about forgiveness?':'Magtanong, hal. Ano ang sinasabi ng Biblia tungkol sa pagpapatawad?',
+'Answers by Claude':'Si Claude ang sumasagot','Answered by Claude':'Sinagot ni Claude','Answered by ChatGPT':'Sinagot ng ChatGPT','Passages only. Add an AI for written answers.':'Mga talata lang. Magdagdag ng AI para sa nakasulat na sagot.',
+'Passages to read':'Mga talatang babasahin','Copy':'Kopyahin','Make slides from this answer':'Gawan ng slides ang sagot na ito','Save key':'I-save ang key','Copy for any AI':'Kopyahin para sa kahit anong AI',
+'Your OpenAI API key (sk-…)':'Ang OpenAI API key mo (sk-…)',
+'Here are passages on this from the Bible’s own words. To get a written answer as well,':'Narito ang mga talata tungkol dito mula mismo sa Biblia. Para makakuha rin ng nakasulat na sagot,',
+'I couldn’t find passages for that. Try other words, or, to get a written answer,':'Wala akong nahanap na talata para diyan. Subukan ang ibang salita, o, para makakuha ng nakasulat na sagot,',
+'open DesignSlide in Claude with Claude allowed.':'buksan ang DesignSlide sa Claude at payagan si Claude.','add your OpenAI key below, or copy the question into any AI chat.':'ilagay ang OpenAI key mo sa ibaba, o kopyahin ang tanong sa kahit anong AI chat.',
+'The key stays in this browser only. Get one at ':'Sa browser na ito lang nakatago ang key. Kumuha sa ','The key stays in this app only. Get one at ':'Sa app na ito lang nakatago ang key. Kumuha sa ',
+'Answer copied.':'Nakopya ang sagot.','Copied. Paste it into ChatGPT, Gemini, Copilot or any AI chat.':'Nakopya. I-paste sa ChatGPT, Gemini, Copilot o kahit anong AI chat.',
+'Key saved. Ask your question again.':'Na-save ang key. Itanong muli ang tanong mo.','That does not look like an OpenAI key. It starts with sk-.':'Mukhang hindi iyan OpenAI key. Nagsisimula ito sa sk-.',
+'This answer has no passage to build slides from.':'Walang talata sa sagot na ito na magagawan ng slides.',
+'OpenAI did not accept that key. Check it, or add a new one.':'Hindi tinanggap ng OpenAI ang key na iyan. Suriin ito, o magdagdag ng bago.','Too many questions at once. Wait a moment and ask again.':'Sobrang daming tanong nang sabay. Maghintay sandali at magtanong muli.',
+'That ChatGPT model is not available to your key.':'Hindi available sa key mo ang ChatGPT model na iyan.','Claude was not allowed to answer. Allow it and ask again.':'Hindi pinayagang sumagot si Claude. Payagan ito at magtanong muli.',
+'Could not reach the AI. Check your connection and try again.':'Hindi maabot ang AI. Suriin ang koneksyon mo at subukan muli.','The AI could not answer just now. Try again.':'Hindi nakasagot ang AI ngayon. Subukan muli.',
 // home
 'New presentation':'Bagong presentasyon','Export':'I-export','Present':'Ipakita','Share a verse':'Magbahagi ng talata','Blank presentation':'Blangkong presentasyon','New from a passage':'Bago mula sa isang talata',
 'Verse of the day':'Talata ngayong araw','Share it':'Ibahagi','Make slides from it':'Gawan ng slides','Your presentations':'Mga presentasyon mo','Recent edits':'Mga huling binago',
@@ -3824,6 +3862,7 @@ const TL = {
 };
 // Words that change (numbers, names, dates)
 const TLRE = [
+ [/^Answers by ChatGPT \((.+)\)$/, 'Ang ChatGPT ($1) ang sumasagot'],
  [/^Slide (\d+)$/, 'Slide $1'], [/^Slide (\d+) · edited (.+)$/, (m, n, w) => 'Slide ' + n + ' · binago ' + trStr(w)], [/^(\d+) slides? · edited (.+)$/, (m, n, w) => n + ' slide · binago ' + trStr(w)],
  [/^(\d+) slides? · about (\d+) minutes? to say aloud$/, '$1 slide · mga $2 minutong sasabihin'], [/^(\d+) pictures? in this post$/, '$1 larawan sa post na ito'],
  [/^(\d+) things? to look at on (\d+) slides?\.$/, '$1 dapat tingnan sa $2 slide.'], [/^Saved (.+)$/, 'Na-save ang $1'], [/^Opened “(.+)”\. It is your own copy now, so change anything you like\.$/, 'Nabuksan ang “$1”. Sarili mo na itong kopya, kaya baguhin mo ang kahit ano.'],
@@ -3841,7 +3880,7 @@ function trStr(t){
  return v === null ? t : t.replace(k, v);
 }
 function trUI(t){ try { return UILANG === 'tl' ? trStr(String(t)) : t; } catch(e){ return t; } }
-const NOTR = '.slide,.tv,textarea,input,select option[value],canvas,script,style,.ho,.mn,blockquote,.vprev,[data-notr],.votd cite,#vsm [data-vref]';
+const NOTR = '.qu,.qa>p,.qa .qrel,.qvs,.tp b,.slide,.tv,textarea,input,select option[value],canvas,script,style,.ho,.mn,blockquote,.vprev,[data-notr],.votd cite,#vsm [data-vref]';
 function trNode(root){
  if (UILANG !== 'tl' || !root) return;
  const els = root.nodeType === 1 ? [root, ...root.querySelectorAll('*')] : [];
@@ -3966,6 +4005,177 @@ function reefHTML(){
  home.addEventListener('pointermove', ev => { x = ev.clientX / innerWidth - .5; y = ev.clientY / innerHeight - .5;
   if (!raf) raf = requestAnimationFrame(() => { raf = 0; const r = home.querySelector('.reef'); if (r){ r.style.setProperty('--mx', x.toFixed(3)); r.style.setProperty('--my', y.toFixed(3)); } }); }, {passive:true});
 })();
+/* ---- Ask a Bible question: a chat that answers from Scripture, with references you can read ---- */
+const QA = {msgs:[], busy:false, ctl:null, tr:'', open:{}};
+const QA_RULES = `You answer questions about the Bible and the Christian faith for pastors, Bible study leaders and everyday believers. Answer like a careful, warm evangelical Bible teacher replying to a reader's question.
+How to answer:
+- Begin with a direct answer in one or two sentences.
+- Then explain in three to six short paragraphs. Ground each point in Scripture with references in parentheses, for example (Romans 5:8) or (John 3:16-18). Give chapter and verse. Do not quote long passages: the app shows the verse text.
+- Read verses in their context and let Scripture explain Scripture. Make clear what the Bible plainly teaches and what Christians disagree about. On debated questions (such as the mode of baptism, the end times or spiritual gifts) set out the main views fairly and say that faithful Christians differ.
+- Be humble and plain. No sensationalism. Never make up a verse, a quotation or a fact; if you are not sure, say so.
+- If the question is personal or painful, answer with compassion, point to Christ, and encourage the person to talk with a pastor or a trusted believer. If someone may be in danger (self-harm, abuse), urge them to contact local emergency services or a crisis line now.
+- If the question is not about the Bible, faith or Christian living, say briefly that you answer Bible questions and suggest one that is related.
+- Write in the language of the question. Use **bold** sparingly; no headings, no lists of more than five items.
+- End with exactly these two lines and nothing after them:
+PASSAGES: up to five key references, separated by semicolons, with English book names
+RELATED: three short follow-up questions, separated by |`;
+const QA_START = ['What is the gospel?', 'How can I be sure I am saved?', 'What does the Bible say about anxiety?', 'Who is the Holy Spirit?', 'Why does God allow suffering?', 'What is grace?'];
+const qaWho = () => SAMPLE ? 'claude' : !window.claude && OAI.key ? 'openai' : '';
+// the translation the verses are shown in: the one picked in the app if its text is here, Ang Biblia for Filipino screens, else the BSB
+async function qaTrLoad(){
+ const local = B.id && B.id !== 'PASTE' && !(B.list || []).find(t => t.id === B.id)?.remote ? B.id : '';
+ const id = UILANG === 'tl' && (!local || langOf() !== 'tl') ? 'ABTAG' : local || 'BSB';
+ await loadIndex(); const tr = await loadTr(id); QA.tr = tr ? id : ''; return tr;
+}
+const qaTr = () => QA.tr && B.tr[QA.tr] || null;
+function qaSplit(t){
+ t = String(t || ''); let passages = [], related = [];
+ const pm = t.match(/^\s*PASSAGES:\s*(.*)$/mi), rm = t.match(/^\s*RELATED:\s*(.*)$/mi);
+ if (pm) passages = pm[1].split(/;/).map(s => s.trim()).filter(Boolean).slice(0, 5);
+ if (rm) related = rm[1].split('|').map(s => s.trim().replace(/^["“]|["”]$/g, '')).filter(Boolean).slice(0, 3);
+ const body = t.replace(/^\s*(PASSAGES|RELATED):.*$/gmi, '').replace(/^\s*(PASSAGES|RELATED):?\s*$/gmi, '').trim();
+ return {body, passages, related};
+}
+// a reference in the answer becomes a button that shows the verse
+const QA_REF = /((?:[1-3]\s?)?(?:[A-Z][a-zé]+)(?:\s(?:of\s)?(?:ng\s)?[A-Z][a-zé]+)?)\s(\d{1,3}):(\d{1,3})(?:\s?[-–]\s?(\d{1,3})(?::(\d{1,3}))?)?/g;
+function qaLink(html){
+ const tr = qaTr(); if (!tr) return html;
+ return html.replace(QA_REF, m => { const x = parseRef(m.replace('–', '-'), tr); return x ? `<button class="qref" data-qref="${x.b}.${x.c}.${x.v1}.${x.c2}.${x.v2}">${m}</button>` : m; });
+}
+function qaText(x){
+ const tr = qaTr(); if (!tr) return '';
+ const chs = tr.books[x.b][1], vs = [];
+ for (let c = x.c; c <= x.c2; c++) for (let v = c === x.c ? x.v1 : 1; v <= (c === x.c2 ? x.v2 : chs[c - 1].length); v++) if (chs[c - 1][v - 1]) vs.push([v, chs[c - 1][v - 1]]);
+ return vs.slice(0, 30);
+}
+const qaLabel = x => { const tr = qaTr(); return `${bookName(tr, x.b, x.c === x.c2)} ${x.c}:${x.v1}` + (x.c2 !== x.c ? `–${x.c2}:${x.v2}` : x.v2 !== x.v1 ? `–${x.v2}` : ''); };
+const qaVerse = (code, open) => { const [b, c, v1, c2, v2] = code.split('.').map(Number), x = {b, c, v1, c2, v2};
+ return `<div class="qvs"><p>${qaText(x).map(([v, t]) => `<sup>${v}</sup>${esc(t)}`).join(' ')}</p><div class="qvb"><cite>${esc(qaLabel(x))} · ${esc(QA.tr)}</cite>
+  <button class="chip" data-qslides="${code}">Make slides</button><button class="chip" data-qshare="${code}">Share as a picture</button></div></div>`; };
+function qaBody(t){
+ return t.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean).map(p => {
+  let h = esc(p).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
+  return `<p>${qaLink(h)}</p>`;
+ }).join('');
+}
+function qaPassages(list){
+ const tr = qaTr(); if (!tr || !list.length) return '';
+ const xs = list.map(r => typeof r === 'string' ? parseRef(r.replace('–', '-'), tr) : r).filter(Boolean);
+ if (!xs.length) return '';
+ return `<div class="qps"><h4>Passages to read</h4>${xs.map(x => { const code = `${x.b}.${x.c}.${x.v1}.${x.c2}.${x.v2}`;
+  return `<button class="tp" data-qref="${code}"><b>${esc(qaLabel(x))}</b><small>${esc(tSnip(qaText(x).map(v => v[1]).join(' ')))}</small></button>`; }).join('')}</div>`;
+}
+function qaMsgHTML(m, i){
+ if (m.role === 'user') return `<div class="qm qu"><p>${esc(m.text)}</p></div>`;
+ if (m.role === 'note') return `<div class="qm qn">${m.html}</div>`;
+ const s = qaSplit(m.text), last = i === QA.msgs.length - 1;
+ return `<div class="qm qa${m.err ? ' qerr' : ''}" data-qi="${i}">${s.body ? qaBody(s.body) : m.err ? '' : '<p class="qdots"><span></span><span></span><span></span></p>'}
+  ${m.err ? `<p>${esc(m.err)}</p>` : ''}${m.done ? qaPassages(s.passages) : ''}
+  ${m.done && s.related.length && last ? `<div class="qrel">${s.related.map(q => `<button class="chip" data-qask="${esc(q)}">${esc(q)}</button>`).join('')}</div>` : ''}
+  ${m.done && !m.err ? `<div class="qact"><span>${m.who === 'claude' ? 'Answered by Claude' : 'Answered by ChatGPT'}</span><button class="cb" data-qcopy="${i}">Copy</button><button class="cb" data-qmake="${i}">Make slides from this answer</button></div>` : ''}</div>`;
+}
+function qaNoAI(q){
+ const en = QA_START.find(x => trUI(x) === q) || q, ts = TIX ? tixFind(en) : [], tr = qaTr(), refs = [];
+ for (const t of ts.slice(0, 2)) for (const c of t.r) { const x = tixRef(c, tr); if (x && refs.length < 6 && !refs.some(r => r.label === x.label)) refs.push(x); }
+ return `<p>${trUI(refs.length ? 'Here are passages on this from the Bible’s own words. To get a written answer as well,' : 'I couldn’t find passages for that. Try other words, or, to get a written answer,')} ${trUI(window.claude ? 'open DesignSlide in Claude with Claude allowed.' : 'add your OpenAI key below, or copy the question into any AI chat.')}</p>
+  ${qaPassages(refs)}${window.claude ? '' : `<div class="qkey"><input class="fld" type="password" data-qkey placeholder="Your OpenAI API key (sk-…)" autocomplete="off" spellcheck="false"><button class="btn" data-qkeysave>Save key</button><button class="btn" data-qpaste="${esc(q)}">Copy for any AI</button></div>
+  <p class="tip">The key stays in this ${location.protocol === 'app:' ? 'app' : 'browser'} only. Get one at <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">platform.openai.com</a>.</p>`}`;
+}
+function qaRender(stick = true){
+ const m = $('#qam'); if (!m) return; const box = m.querySelector('.qlog'), atEnd = box.scrollHeight - box.scrollTop - box.clientHeight < 80;
+ box.innerHTML = QA.msgs.length ? QA.msgs.map(qaMsgHTML).join('') : `<div class="qwel"><h3>Ask anything about the Bible</h3>
+  <p>Answers explain what Scripture says, with the verses to read. They are written by AI, so check them against the Bible, as the Bereans did (Acts 17:11).</p>
+  <div class="qrel">${QA_START.map(q => `<button class="chip" data-qask="${esc(trUI(q))}">${esc(trUI(q))}</button>`).join('')}</div></div>`;
+ if (stick && atEnd) box.scrollTop = box.scrollHeight;
+ m.querySelector('[data-qsend]').disabled = QA.busy; m.querySelector('[data-qstop]').hidden = !QA.busy;
+ m.querySelector('.qwho').textContent = trUI(qaWho() === 'claude' ? 'Answers by Claude' : qaWho() === 'openai' ? `Answers by ChatGPT (${OAI.model})` : 'Passages only. Add an AI for written answers.');
+}
+async function oaiStream(messages, sig, onText){
+ let r;
+ try { r = await fetch('https://api.openai.com/v1/chat/completions', {method:'POST', signal:sig, headers:{'content-type':'application/json', authorization:`Bearer ${OAI.key}`}, body:JSON.stringify({model:OAI.model, stream:true, messages})}); }
+ catch(e){ if (e?.name === 'AbortError') throw {code:'cancelled'}; throw {code:'network'}; }
+ if (!r.ok) throw {code: r.status === 401 ? 'bad_key' : r.status === 429 ? 'rate_limited' : r.status === 404 ? 'no_model' : 'failed'};
+ const rd = r.body.getReader(), dec = new TextDecoder(); let buf = '', text = '';
+ for (;;){ const {done, value} = await rd.read(); if (done) break; buf += dec.decode(value, {stream:true}); let i;
+  while ((i = buf.indexOf('\n')) >= 0){ const line = buf.slice(0, i).trim(); buf = buf.slice(i + 1); if (!line.startsWith('data:')) continue; const d = line.slice(5).trim(); if (d === '[DONE]') continue;
+   try { const t = JSON.parse(d).choices?.[0]?.delta?.content; if (t){ text += t; onText(text); } } catch(e) {} } }
+ return text;
+}
+const QA_ERR = {bad_key:'OpenAI did not accept that key. Check it, or add a new one.', rate_limited:'Too many questions at once. Wait a moment and ask again.', no_model:'That ChatGPT model is not available to your key.',
+ network:'Could not reach the AI. Check your connection and try again.', not_granted:'Claude was not allowed to answer. Allow it and ask again.', failed:'The AI could not answer just now. Try again.'};
+async function qaAsk(q){
+ q = String(q || '').trim().slice(0, 600); if (!q || QA.busy) return;
+ const inp = $('#qam [data-qin]'); if (inp) inp.value = '';
+ await qaTrLoad(); tixLoad();
+ const who = qaWho();
+ QA.msgs.push({role:'user', text:q});
+ if (!who){ await tixLoad(); QA.msgs.push({role:'note', html:qaNoAI(q)}); qaRender(); return; }
+ const hist = QA.msgs.filter(m => m.role === 'user' || (m.role === 'ai' && m.done && !m.err)).slice(-7);
+ const a = {role:'ai', text:'', who}; QA.msgs.push(a); QA.busy = true; qaRender();
+ QA.ctl = new AbortController(); const sig = QA.ctl.signal;
+ try {
+  if (who === 'claude'){
+   const conv = hist.map(m => ({role:m.role === 'user' ? 'user' : 'assistant', content:m.text}));
+   conv[0] = {role:'user', content:`${QA_RULES}\n\nQuestion: ${conv[0].content}`};
+   const r = await SAMPLE(conv, {signal:sig, cache:false, onText:({text}) => { a.text = text; qaRender(); }});
+   a.text = r.text || a.text;
+  } else {
+   const conv = [{role:'system', content:QA_RULES}, ...hist.map(m => ({role:m.role === 'user' ? 'user' : 'assistant', content:m.text}))];
+   a.text = await oaiStream(conv, sig, t => { a.text = t; qaRender(); });
+  }
+  if (!qaSplit(a.text).body) throw {code:'failed'};
+ } catch(e) {
+  if (e?.code === 'cancelled' || e?.name === 'AbortError' || sig.aborted){ if (!a.text) QA.msgs.splice(QA.msgs.indexOf(a), 1); }
+  else a.err = trUI(QA_ERR[e?.code] || QA_ERR.failed);
+ } finally { a.done = true; QA.busy = false; QA.ctl = null; qaRender(); }
+}
+function qaUse(code, topic){
+ const [b, c, v1, c2, v2] = code.split('.').map(Number);
+ Object.assign(B, {id:QA.tr, b, c, v1, c2, v2});
+ return topic;
+}
+function openAsk(){
+ let m = $('#qam');
+ if (!m){
+  m = document.createElement('div'); m.id = 'qam'; m.className = 'mdl'; document.body.append(m);
+  m.innerHTML = `<div class="mdw" role="dialog" aria-modal="true" aria-label="Ask a Bible question"><div class="wzh"><div><h2>Ask a Bible question</h2><p class="qwho"></p></div>
+   <button class="cb" data-qnew>New conversation</button><button class="cb" data-qclose aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+   <div class="qlog" aria-live="polite"></div>
+   <form class="qbar" data-qform><textarea class="fld" data-qin rows="1" maxlength="600" placeholder="Ask a question, e.g. What does the Bible say about forgiveness?"></textarea>
+    <button class="btn pri" data-qsend type="submit">Ask</button><button class="btn" type="button" data-qstop hidden>Stop</button></form></div>`;
+  const inp = m.querySelector('[data-qin]');
+  inp.addEventListener('keydown', ev => { if (ev.key === 'Enter' && !ev.shiftKey){ ev.preventDefault(); qaAsk(inp.value); } });
+  inp.addEventListener('input', () => { inp.style.height = 'auto'; inp.style.height = Math.min(140, inp.scrollHeight) + 'px'; });
+  m.querySelector('[data-qform]').addEventListener('submit', ev => { ev.preventDefault(); qaAsk(inp.value); });
+  m.addEventListener('click', async ev => {
+   if (ev.target === m) return m.hidden = true;
+   const t = ev.target.closest('button, a'); if (!t || t.tagName === 'A') return; const d = t.dataset;
+   if (d.qclose !== undefined) m.hidden = true;
+   else if (d.qnew !== undefined){ QA.ctl?.abort(); QA.msgs = []; qaRender(); inp.focus(); }
+   else if (d.qstop !== undefined) QA.ctl?.abort();
+   else if (d.qask) qaAsk(d.qask);
+   else if (d.qref){ const box = t.classList.contains('tp') ? t : t.closest('p'), nx = box.nextElementSibling;
+    if (nx?.classList.contains('qvs') && nx.dataset.code === d.qref){ nx.remove(); return; }
+    if (nx?.classList.contains('qvs')) nx.remove();
+    box.insertAdjacentHTML('afterend', qaVerse(d.qref)); box.nextElementSibling.dataset.code = d.qref; }
+   else if (d.qslides || d.qmake !== undefined){
+    let code = d.qslides, topic = '';
+    const i = d.qmake !== undefined ? +d.qmake : +(t.closest('[data-qi]')?.dataset.qi ?? -1), msg = QA.msgs[i], q = QA.msgs[i - 1];
+    if (q?.role === 'user') topic = q.text.slice(0, 160);
+    if (!code && msg){ const s = qaSplit(msg.text), tr = qaTr(), x = s.passages.map(r => parseRef(r.replace('–', '-'), tr)).find(Boolean); if (x) code = `${x.b}.${x.c}.${x.v1}.${x.c2}.${x.v2}`; }
+    if (!code){ toast('This answer has no passage to build slides from.'); return; }
+    qaUse(code); m.hidden = true; closeHome?.(); W.mode = 'new'; openWiz();
+    const tp = $('#wTopic'); if (tp && topic) tp.value = topic; }
+   else if (d.qshare){ qaUse(d.qshare); m.hidden = true; VS.edited = false; openVerse(); }
+   else if (d.qcopy !== undefined){ const s = qaSplit(QA.msgs[+d.qcopy]?.text); try { await navigator.clipboard.writeText(s.body + (s.passages.length ? '\n\n' + s.passages.join('; ') : '')); toast('Answer copied.'); } catch(e) { toast('Could not copy. Select the text and copy it instead.'); } }
+   else if (d.qkeysave !== undefined){ const k = m.querySelector('[data-qkey]')?.value.trim(); if (!/^sk-[\w-]{20,}$/.test(k || '')){ toast('That does not look like an OpenAI key. It starts with sk-.'); return; }
+    OAI.key = k; try { localStorage.setItem(OAI.store, k); } catch(e) {} toast('Key saved. Ask your question again.'); qaRender(); }
+   else if (d.qpaste){ const txt = `${QA_RULES}\n\nQuestion: ${d.qpaste}`; try { await navigator.clipboard.writeText(txt); toast('Copied. Paste it into ChatGPT, Gemini, Copilot or any AI chat.', 6000); } catch(e) { toast('Could not copy.'); } }
+  });
+ }
+ m.hidden = false; qaRender(); qaTrLoad().then(() => qaRender(false)); tixLoad();
+ setTimeout(() => m.querySelector('[data-qin]').focus(), 60);
+}
 const HM = {q:''};
 const svgI = p => `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
 async function renderHome(){
@@ -3977,7 +4187,7 @@ async function renderHome(){
  const recent = list.flatMap(m => m.edits.map(e => ({m, ...e}))).sort((a, b) => b.at - a.at).slice(0, 8);
  $('#hmIn').innerHTML = `<div class="hmh"><div class="logo"><svg viewBox="0 0 120 60" aria-hidden="true"><path d="M6 30C30 6 72 6 98 30 72 54 30 54 6 30ZM96 30 116 13V47Z" fill="#f2b33d"/><path class="eye" d="M42 21 58 30 42 39Z"/></svg><span>DesignSlide</span></div>
    <div class="lng" role="group" aria-label="Language"><button data-hlang="en" class="${UILANG === 'en' ? 'on' : ''}" aria-pressed="${UILANG === 'en'}">English</button><button data-hlang="tl" class="${UILANG === 'tl' ? 'on' : ''}" aria-pressed="${UILANG === 'tl'}">Filipino</button></div>
-   ${installBtn()}<button class="btn" data-hverse>Share a verse</button><button class="btn" data-hnew="blank">Blank presentation</button><button class="btn pri" data-hnew="wiz">New from a passage</button></div>
+   ${installBtn()}<button class="btn" data-hask>Ask a question</button><button class="btn" data-hverse>Share a verse</button><button class="btn" data-hnew="blank">Blank presentation</button><button class="btn pri" data-hnew="wiz">New from a passage</button></div>
   ${votdHTML()}
   ${recent.length ? `<h2>Recent edits</h2><div class="rl">${recent.map(r => { const sl = r.m.peeks?.[r.s] || (r.s === 0 ? r.m.first.slide : null);
     return `<button class="re" data-hopen="${r.m.id}" data-hs="${r.s}">${sl ? `<div class="tv">${slideWith(sl, r.s === 0 ? r.m.first.assets : {})}</div>` : ''}<span><b>${esc(r.m.name)}</b><small>Slide ${r.s + 1} · edited ${ago(r.at)}</small></span></button>`; }).join('')}</div>` : ''}
@@ -4043,6 +4253,7 @@ $('#home').addEventListener('click', async ev => {
  if (ev.target.closest('[data-hcoffee]')) return showCoffee();
  const lg = ev.target.closest('[data-hlang]'); if (lg) return setLang(lg.dataset.hlang);
  if (ev.target.closest('[data-hinstall]')) return installApp();
+ if (ev.target.closest('[data-hask]')) return openAsk();
  if (ev.target.closest('[data-hverse]')) return openVerse();
  const vd = ev.target.closest('[data-hvotd]');
  if (vd){ votdUse(); if (vd.dataset.hvotd === 'share'){ VS.edited = false; return openVerse(); } closeHome(); W.mode = 'new'; openWiz(); return; }

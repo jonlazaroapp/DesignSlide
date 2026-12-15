@@ -1,5 +1,5 @@
 // Verse of the day, message notes, sending to another leader, the Instagram carousel,
-// the readability check, Filipino screens, and working offline.
+// the readability check, Filipino screens, working offline, and Ask a question.
 const { test, before, after } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');
@@ -115,4 +115,45 @@ test('installed app works offline: home, the app and a Bible already used', asyn
   await p.click('#home [data-hnew="wiz"] >> nth=0');
   await p.waitForFunction(() => /loved the world/.test(document.querySelector('#wiz').textContent), null, { timeout: 20000 });
   assert.deepEqual(errs.filter(e => !/net::|Failed to load|fonts/.test(e)), []); await c.close();
+});
+
+const QA_ANSWER = `**Yes. Forgiveness is at the heart of the gospel.** God forgives everyone who turns to Him (1 John 1:9), and He calls those He has forgiven to forgive others (Ephesians 4:32).
+
+Jesus told Peter to forgive without limit (Matthew 18:21-22).
+
+PASSAGES: Matthew 18:21-35; Ephesians 4:31-32; Colossians 3:13
+RELATED: What is the unforgivable sin? | How do I know God has forgiven me?`;
+
+test('Ask a question: passages without AI, then a streamed answer with linked verses, follow-ups and slides', async () => {
+  const { c, p, errs } = await page();
+  await p.goto(srv.url); await p.click('#home [data-hask]'); await p.waitForSelector('#qam:not([hidden]) .qwel');
+  await p.fill('#qam [data-qin]', 'What does the Bible say about anxiety?'); await p.press('#qam [data-qin]', 'Enter');
+  await p.waitForSelector('#qam .qn .tp', { timeout: 20000 });
+  assert.ok((await p.locator('#qam .qn .tp').count()) >= 2);
+  assert.equal(await p.locator('#qam [data-qkey]').count(), 1);
+
+  const sent = [];
+  await c.route('https://api.openai.com/**', async r => {
+    sent.push(JSON.parse(r.request().postData()));
+    const body = QA_ANSWER.match(/[\s\S]{1,40}/g).map(t => `data: ${JSON.stringify({ choices: [{ delta: { content: t } }] })}\n\n`).join('') + 'data: [DONE]\n\n';
+    await r.fulfill({ status: 200, headers: { 'content-type': 'text/event-stream' }, body });
+  });
+  await p.fill('#qam [data-qkey]', 'sk-test-aaaaaaaaaaaaaaaaaaaaaaaa'); await p.click('#qam [data-qkeysave]');
+  await p.click('#qam [data-qnew]');
+  assert.match(await p.textContent('#qam .qwho'), /ChatGPT/);
+  await p.fill('#qam [data-qin]', 'Do I have to forgive?'); await p.click('#qam [data-qsend]');
+  await p.waitForSelector('#qam .qact', { timeout: 20000 });
+  assert.equal(sent[0].stream, true); assert.equal(sent[0].messages[0].role, 'system');
+  assert.deepEqual(await p.locator('#qam .qa .qref').allTextContents(), ['1 John 1:9', 'Ephesians 4:32', 'Matthew 18:21-22']);
+  assert.equal(await p.locator('#qam .qa .qps .tp').count(), 3);
+  assert.ok(!(await p.textContent('#qam .qa')).includes('PASSAGES:'));
+  await p.click('#qam .qa .qref >> nth=0'); await p.waitForSelector('#qam .qvs');
+  assert.match(await p.textContent('#qam .qvs'), /confess/i);
+  await p.click('#qam .qa .qrel .chip >> nth=0');
+  await p.waitForFunction(() => document.querySelectorAll('#qam .qact').length === 2, null, { timeout: 20000 });
+  assert.equal(sent[1].messages.length, 4); assert.equal(await p.locator('#qam .qrel').count(), 1);
+  await p.click('#qam [data-qmake="1"]'); await p.waitForSelector('#wiz:not([hidden])');
+  assert.match(await p.inputValue('#wiz [data-bref]'), /^Matthew 18:21/);
+  assert.equal(await p.inputValue('#wTopic'), 'Do I have to forgive?');
+  assert.deepEqual(errs, []); await c.close();
 });
