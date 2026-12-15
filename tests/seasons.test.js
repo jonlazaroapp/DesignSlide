@@ -56,3 +56,23 @@ test('Match the passage picks a season from the words', async () => {
   assert.deepEqual(errs, []);
   await c.close();
 });
+
+test('every background has grain, a gradient and soft focus, and it can be turned off per slide', async () => {
+  const c = await browser.newContext({ viewport: { width: 1400, height: 900 } });
+  const errs = []; const p = await c.newPage(); watchErrors(p, errs);
+  await p.goto(srv.url);
+  await draft(p, 'Psalm 23:1-6', 'paper');
+  assert.equal(await p.locator('#stage .slide.fx.lite .grad').count(), 1, 'gradient');
+  assert.equal(await p.locator('#stage .slide .grain').count(), 1, 'grain');
+  assert.equal(await p.locator('#stage .slide .vign').count(), 1, 'vignette');
+  assert.notEqual(await p.evaluate(() => getComputedStyle(document.querySelector('#stage .layer:not(.blur):not(.blur2) .inner')).filter), 'none', 'soft focus');
+  assert.ok(await p.locator('#fthumbs .slide.fx').count() > 3, 'thumbnails too');
+  await p.click('#bar button[data-tab="bg"]'); await p.click('#drawer [data-bgfx]'); await p.waitForTimeout(300);
+  assert.equal(await p.locator('#stage .slide .grain').count(), 0);
+  assert.equal((await deck(p)).slides[0].bg.plain, true);
+  await p.reload(); await p.waitForSelector('#home:not([hidden])'); await p.keyboard.press('Escape'); await p.waitForTimeout(300);
+  assert.equal((await deck(p)).slides[0].bg.plain, true, 'kept');
+  assert.equal((await deck(p)).slides[1].bg.plain, undefined, 'other slides keep it');
+  assert.deepEqual(errs, []);
+  await c.close();
+});

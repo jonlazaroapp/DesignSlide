@@ -191,6 +191,17 @@ input[type=color]{width:44px;height:36px;border:1px solid var(--line);border-rad
 .blur2 .inner{filter:blur(1.2cqw)}
 .ph{width:100%;height:100%;object-fit:cover;display:block}
 .scrim{position:absolute;inset:0;background:var(--bg)}
+/* the finish on every background: a soft gradient of the theme's colours, gentle soft focus, a vignette and film grain */
+.grad,.vign,.grain{position:absolute;inset:0;pointer-events:none}
+.grad{background:radial-gradient(110% 85% at 15% 8%,color-mix(in srgb,var(--c1) 75%,transparent),transparent 62%),
+ radial-gradient(95% 80% at 92% 100%,color-mix(in srgb,var(--c2) 70%,transparent),transparent 66%),
+ radial-gradient(60% 50% at 70% 30%,color-mix(in srgb,var(--c3) 12%,transparent),transparent 70%)}
+.ph-on .grad{opacity:.55}
+.lite .grain{mix-blend-mode:multiply;opacity:.1}
+.fx .layer:not(.blur):not(.blur2) .inner{filter:blur(.09cqw)}
+.vign{background:radial-gradient(130% 100% at 50% 45%,transparent 55%,color-mix(in srgb,var(--c2) 45%,transparent) 100%)}
+.grain{opacity:.24;mix-blend-mode:overlay;background-size:16cqw;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1.3 0 0 0 -.15 1.3 0 0 0 -.15 1.3 0 0 0 -.15 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
 .tx sup.vn{font-size:.52em;vertical-align:.75em;line-height:0;font-weight:700;opacity:.72;margin-right:.1em;letter-spacing:0}
 .fl{animation:fl 11s ease-in-out infinite alternate}
 .f2{animation-duration:14s;animation-direction:alternate-reverse}
@@ -908,7 +919,8 @@ function slideHTML(s, mode){
   `<div class="layer ${cls}" style="--d:${d}"><div class="inner"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${svg}</svg></div></div>`).join('');
  let i = 0;
  const els = s.els.map(e => elHTML(e, e.anim === 'none' ? 0 : i++, mode)).join('');
- return `<div class="slide${mode === 'anim' ? ' anim' : ''}" style="${vars}"><div class="bg">${photo}${layers}</div><div class="content">${els}</div></div>`;
+ const fx = !s.bg.plain, lite = !img && lum(s.bg.color || t.bg) > 150;
+ return `<div class="slide${mode === 'anim' ? ' anim' : ''}${fx ? ' fx' : ''}${img ? ' ph-on' : ''}${lite ? ' lite' : ''}" style="${vars}"><div class="bg">${photo}${fx ? '<div class="grad"></div>' : ''}${layers}${fx ? '<div class="vign"></div><div class="grain"></div>' : ''}</div><div class="content">${els}</div></div>`;
 }
 
 /* ================= model: cleaning, migration, templates ================= */
@@ -929,7 +941,7 @@ function cleanEl(e){
 function cleanSlide(s, assets){
  s = s || {}; const b = s.bg || {};
  return {bg:{theme: has(THEMES, b.theme) ? b.theme : 'midnight', scene: has(SCENES, b.scene) ? b.scene : 'orbs', color: HEX.test(b.color || '') ? b.color : '',
-   img: (IDRE.test(b.img || '') && has(assets, b.img)) ? b.img : '', dim:num(b.dim, .5, 0, .95), blur:num(b.blur, 0, 0, 20)},
+   img: (IDRE.test(b.img || '') && has(assets, b.img)) ? b.img : '', dim:num(b.dim, .5, 0, .95), blur:num(b.blur, 0, 0, 20), ...(b.plain === true ? {plain:true} : {})},
   trans: has(TRANS, s.trans) ? s.trans : 'fade', notes:String(s.notes ?? ''),
   els:(Array.isArray(s.els) ? s.els : []).map(cleanEl).filter(Boolean)};
 }
@@ -1415,6 +1427,7 @@ function renderDrawer(){
   h = `<h4>Theme</h4>${swb(all.filter(([k]) => !SEASONS.includes(k)))}<h4>Seasons and occasions</h4>${swb(all.filter(([k]) => SEASONS.includes(k)))}
    <div class="rowl">Background colour <input type="color" data-bgcolor value="${s.bg.color || THEMES[th].bg}" aria-label="Background colour">${s.bg.color ? '<button class="chip" data-bgreset>Use theme</button>' : ''}</div>
    <h4>Parallax scene</h4>${chipRow('data-scene', SCENES_L, s.bg.scene)}
+   <h4>Finish</h4><div class="chips"><button class="chip${s.bg.plain ? '' : ' on'}" data-bgfx aria-pressed="${!s.bg.plain}">Grain, gradient and soft focus</button></div>
    <h4>Background photo</h4>
    <div class="chips"><button class="chip" data-upload="bg">Upload photo</button>${s.bg.img ? '<button class="chip" data-bgrm>Remove photo</button>' : ''}</div>
    ${s.bg.img ? `<div class="rowl">Darken <input type="range" min="0" max="0.9" step="0.05" value="${s.bg.dim}" data-dim aria-label="Darken photo"></div>
@@ -1836,6 +1849,7 @@ $('#drawer').addEventListener('click', ev => {
  else if (d.bgasset) s.bg.img = d.bgasset;
  else if (d.bgrm !== undefined) s.bg.img = '';
  else if (d.bgreset !== undefined) s.bg.color = '';
+ else if (d.bgfx !== undefined){ if (s.bg.plain) delete s.bg.plain; else s.bg.plain = true; }
  else if (d.allBg !== undefined){ deck.slides.forEach(x => x.bg = {...s.bg}); save(); renderFilm(); toast('Background applied to every slide'); return; }
  else if (d.trans){ s.trans = d.trans; save(); renderDrawer(); renderCtx(); playSlide(); return; }
  else if (d.allTrans !== undefined){ deck.slides.forEach(x => x.trans = s.trans); save(); toast(`${TRANS[s.trans]} transition on every slide`); return; }
@@ -3666,6 +3680,15 @@ async function measure(s){
  box.remove(); return m;
 }
 async function bgImage(s){ return (await bgCanvas(s, 1920, 1080)).toDataURL('image/jpeg', .9); }
+const lum = h => parseInt(h.slice(1, 3), 16) * .299 + parseInt(h.slice(3, 5), 16) * .587 + parseInt(h.slice(5, 7), 16) * .114;
+let grainC = null;
+function grainTile(){
+ if (grainC) return grainC;
+ grainC = document.createElement('canvas'); grainC.width = grainC.height = 256;
+ const x = grainC.getContext('2d'), d = x.createImageData(256, 256);
+ for (let i = 0; i < d.data.length; i += 4){ const v = 128 + (Math.random() + Math.random() - 1) * 150; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; }
+ x.putImageData(d, 0, 0); return grainC;
+}
 async function bgCanvas(s, W, H){
  const t = themeOf(s);
  const c = document.createElement('canvas'); c.width = W; c.height = H;
@@ -3679,13 +3702,29 @@ async function bgCanvas(s, W, H){
   g.filter = 'none';
   g.globalAlpha = s.bg.dim; g.fillRect(0, 0, W, H); g.globalAlpha = 1;
  }
+ const fx = !s.bg.plain, rgba = (h, a) => `rgba(${parseInt(h.slice(1, 3), 16)},${parseInt(h.slice(3, 5), 16)},${parseInt(h.slice(5, 7), 16)},${a})`;
+ const radial = (fx0, fy0, rx, ry, col, a, stop) => { g.save(); g.translate(fx0 * W, fy0 * H); g.scale(rx * W, ry * H);
+  const gr = g.createRadialGradient(0, 0, 0, 0, 0, 1); gr.addColorStop(0, rgba(col, a)); gr.addColorStop(stop, rgba(col, 0)); gr.addColorStop(1, rgba(col, 0));
+  g.fillStyle = gr; g.fillRect(-3, -3, 6, 6); g.restore(); };
+ if (fx){ const k = img ? .55 : 1;
+  radial(.15, .08, 1.1, .85, t.c1, .75 * k, .62); radial(.92, 1, .95, .8, t.c2, .7 * k, .66); radial(.7, .3, .6, .5, t.c3, .12 * k, .7); }
  for (const [, svg, cls] of SCENES[s.bg.scene]()){
   const src = svg.replace(/var\(--(\w+)\)/g, (m, k) => t[k] || '#000');
   const doc = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">${src}</svg>`;
   const im = await loadImg('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(doc));
-  g.filter = cls === 'blur' ? 'blur(67px)' : cls === 'blur2' ? 'blur(23px)' : 'none';
+  g.filter = cls === 'blur' ? `blur(${W * .035}px)` : cls === 'blur2' ? `blur(${W * .012}px)` : fx ? `blur(${W * .0009}px)` : 'none';
   g.drawImage(im, -W * .07, -H * .07, W * 1.14, H * 1.14);
   g.filter = 'none';
+ }
+ if (fx){
+  // vignette
+  g.save(); g.translate(W / 2, H * .45); g.scale(1.3 * W, H);
+  const v = g.createRadialGradient(0, 0, 0, 0, 0, 1); v.addColorStop(0, rgba(t.c2, 0)); v.addColorStop(.55, rgba(t.c2, 0)); v.addColorStop(1, rgba(t.c2, .45));
+  g.fillStyle = v; g.fillRect(-1, -1, 2, 2); g.restore();
+  // film grain
+  g.save(); const lite = !img && lum(t.bg) > 150; g.globalCompositeOperation = lite ? 'multiply' : 'overlay'; g.globalAlpha = lite ? .08 : .2;
+  const pat = g.createPattern(grainTile(), 'repeat'), z = Math.max(1, W / 1600); pat.setTransform?.(new DOMMatrix().scale(z, z));
+  g.fillStyle = pat; g.fillRect(0, 0, W, H); g.restore();
  }
  return c;
 }
