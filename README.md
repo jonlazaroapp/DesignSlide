@@ -251,6 +251,8 @@ formatting (highlight, underline, strikethrough, or bold colour for circles and 
 DesignSlide uses the **Bold Grace** brand: a solid gold fish (the ichthys) with a play button cut into it, on night blue.
 Colours: night #121226, glory gold #F2B33D, royal #3B2BD9, ember #FF6B4A, linen #F7F3EC. Type: Syne for titles,
 Lora for scripture, Inter for the interface. A matching **Bold Grace** slide theme is the first choice in the colours list.
+The app itself sits on night blue with a soft gold glow in one corner, a violet glow in the other and a fine grain,
+the same backdrop as the coffee card. The top bar is a darker navy band with a gold **Present** button.
 
 ## Credits
 

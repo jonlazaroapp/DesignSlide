@@ -15,14 +15,16 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Syne:wght@600;700;800&family=Montserrat:wght@400;700;800&family=Poppins:wght@400;600;800&family=Outfit:wght@400;600;800&family=Space+Grotesk:wght@400;700&family=Playfair+Display:wght@400;700&family=DM+Serif+Display&family=Fraunces:wght@400;700&family=Lora:wght@400;700&family=Bebas+Neue&family=Anton&family=Archivo+Black&family=Caveat:wght@400;700&family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
+:root{color-scheme:dark;
  /* Bold Grace: night, glory gold, royal, ember, linen */
- --bg:light-dark(#efe9de,#0b0b18);--panel:light-dark(#fbf9f5,#151529);--ink:light-dark(#121226,#eeedf6);
- --mute:light-dark(#55556b,#a4a3bb);--line:light-dark(#e1dacd,#2a2a45);--acc:light-dark(#3b2bd9,#a49cff);--soft:light-dark(#f3eee5,#20203a);
- --on-acc:light-dark(#ffffff,#121226);--gold:#f2b33d;--night:#121226;--ember:#ff6b4a}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+ --bg:light-dark(#efe9de,#121226);--panel:light-dark(#fbf9f5,#17172e);--ink:light-dark(#121226,#eeedf6);
+ --mute:light-dark(#55556b,#a4a3bb);--line:light-dark(#e1dacd,#2b2b48);--acc:light-dark(#3b2bd9,#a49cff);--soft:light-dark(#f3eee5,#1f1f3a);
+ --on-acc:light-dark(#ffffff,#121226);--gold:#f2b33d;--night:#121226;--ember:#ff6b4a;
+ /* the app's backdrop: deep navy with a soft gold and violet glow and fine grain, like the coffee card */
+ --app-bg:radial-gradient(70vmax 55vmax at 6% -6%,rgba(242,179,61,.20),transparent 62%),radial-gradient(80vmax 65vmax at 104% 106%,rgba(91,70,230,.32),transparent 62%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),#121226}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--app-bg);background-attachment:fixed;color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
 button,input,textarea,select{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
@@ -32,7 +34,12 @@ button{cursor:pointer}
 .app{display:grid;height:100dvh;grid-template-columns:74px 300px minmax(0,1fr);grid-template-rows:58px minmax(0,1fr);grid-template-areas:"top top top" "bar dr main"}
 .app.closed{grid-template-columns:74px 0 minmax(0,1fr)}
 .app.closed .drawer{display:none}
-header{grid-area:top;display:flex;align-items:center;gap:10px;padding:0 14px;background:var(--panel);border-bottom:1px solid var(--line)}
+header{grid-area:top;display:flex;align-items:center;gap:10px;padding:0 14px;background:#0f0f22;color:#eeedf6;border-bottom:1px solid rgba(255,255,255,.07);box-shadow:0 6px 18px rgba(0,0,0,.25);position:relative;z-index:3}
+header #deckName{color:#fff;background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.08);border-radius:99px;padding:7px 16px}
+header .btn:not(.pri),.hmh .btn:not(.pri){background:transparent;border-color:rgba(255,255,255,.15);color:#eeedf6}
+header .btn:not(.pri):hover,.hmh .btn:not(.pri):hover{background:rgba(255,255,255,.08)}
+header .btn.pri,.hmh .btn.pri{background:var(--gold);border-color:var(--gold);color:#121226}
+header #presMore{border-left:1px solid rgba(18,18,38,.25)}
 .logo{display:flex;align-items:center;gap:10px;font:400 19px/1 'Archivo Black',sans-serif;letter-spacing:-.01em;white-space:nowrap}
 .logo svg{width:44px;height:22px;flex:none}
 a.logo{color:inherit;text-decoration:none;border-radius:10px;padding:4px 6px;margin:-4px -6px}
@@ -372,10 +379,10 @@ textarea.fld{resize:vertical;line-height:1.45}
 .ck{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:14px 0 4px}
 .ck input{margin-top:3px;width:17px;height:17px;accent-color:var(--acc);flex:none}
 .swb.auto{background:conic-gradient(from 200deg,#24123f,#f3d9b1,#2e3a20,#0e6b70,#3b1f2b,#24123f);color:#fff;text-shadow:0 1px 3px rgb(0 0 0/.6);grid-column:span 3;height:42px}
-#home{position:fixed;inset:0;z-index:55;background:var(--bg);overflow:auto}
+#home{position:fixed;inset:0;z-index:55;background:var(--app-bg);overflow:auto}
 #home[hidden]{display:none}
 .hm{max-width:1200px;margin:0 auto;padding:26px 24px 64px}
-.hmh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:26px}
+.hmh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:26px;background:#0f0f22;color:#eeedf6;border:1px solid rgba(255,255,255,.07);border-radius:20px;padding:14px 14px 14px 22px;box-shadow:0 10px 30px rgba(0,0,0,.28)}
 .hmh .logo{margin-right:auto}
 .lng{display:inline-flex;border:1px solid var(--line);border-radius:99px;padding:2px;background:var(--panel)}.lng button{border:0;background:none;border-radius:99px;padding:6px 11px;font:600 12.5px Inter,sans-serif;color:var(--mute);cursor:pointer}.lng button.on{background:var(--ink);color:var(--bg)}
 .hm h2{font:400 21px/1.2 'Archivo Black',sans-serif;letter-spacing:-.01em;margin:30px 0 14px}
