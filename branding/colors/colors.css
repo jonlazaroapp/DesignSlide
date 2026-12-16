@@ -1,0 +1,14 @@
+/* DesignSlide brand colours */
+:root{
+  --ds-night-navy:#121226;   /* backgrounds, the app bar, text on gold */
+  --ds-glory-gold:#f2b33d;   /* the logo, main buttons, highlights */
+  --ds-royal-violet:#a49cff; /* links and accents on dark */
+  --ds-deep-royal:#3b2bd9;   /* links and accents on light */
+  --ds-glow-violet:#5b46e6;  /* the soft glow in backgrounds */
+  --ds-ember:#ff6b4a;        /* rare warm accents */
+  --ds-linen:#efe9de;        /* light backgrounds */
+  --ds-mist:#eeedf6;         /* text on navy */
+  --ds-slate:#a4a3bb;        /* quiet text on navy */
+  /* the signature background: navy with a gold glow top left, a violet glow bottom right, and fine grain */
+  --ds-background:radial-gradient(70vmax 55vmax at 6% -6%,rgba(242,179,61,.20),transparent 62%),radial-gradient(80vmax 65vmax at 104% 106%,rgba(91,70,230,.32),transparent 62%),#121226;
+}

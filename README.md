@@ -351,6 +351,11 @@ The page tells search engines and link previews what DesignSlide is: a descripti
 (`icons/og-image.png`, 1200×630) with its own alt text for Facebook, X and chat apps, structured data marking it as a free
 web app in English and Filipino, and a `sitemap.xml` to submit in Google Search Console.
 
+## Branding
+
+The logo, colours, fonts, app icons and social media pictures are in [`branding/`](branding/README.md), with a
+short brand guide.
+
 ## Credits
 
 - **Bible text.** BSB (Berean Standard Bible), KJV, NHEB, ASV, BBE, Douay-Rheims, Reina-Valera 1909 and Ang Biblia 1905 are

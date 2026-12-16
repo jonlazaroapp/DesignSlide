@@ -1,0 +1,11 @@
+{
+  "Night navy":   {"hex": "#121226", "rgb": [18, 18, 38],    "use": "Backgrounds, the app bar, text on gold"},
+  "Glory gold":   {"hex": "#f2b33d", "rgb": [242, 179, 61],  "use": "The logo, main buttons, highlights"},
+  "Royal violet": {"hex": "#a49cff", "rgb": [164, 156, 255], "use": "Links and accents on dark"},
+  "Deep royal":   {"hex": "#3b2bd9", "rgb": [59, 43, 217],   "use": "Links and accents on light"},
+  "Glow violet":  {"hex": "#5b46e6", "rgb": [91, 70, 230],   "use": "The soft glow in backgrounds"},
+  "Ember":        {"hex": "#ff6b4a", "rgb": [255, 107, 74],  "use": "Rare warm accents"},
+  "Linen":        {"hex": "#efe9de", "rgb": [239, 233, 222], "use": "Light backgrounds"},
+  "Mist":         {"hex": "#eeedf6", "rgb": [238, 237, 246], "use": "Text on navy"},
+  "Slate":        {"hex": "#a4a3bb", "rgb": [164, 163, 187], "use": "Quiet text on navy"}
+}
