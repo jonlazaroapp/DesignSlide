@@ -6,6 +6,25 @@ warm and plain, "Message" and never "sermon", and an invitation, never pressure.
 **Link to share:** https://jonlazaroapp.github.io/DesignSlide/
 **Tagline:** Bible passage in, beautiful slides out.
 
+## What makes DesignSlide different
+
+**DesignSlide is the Canva for Bible study.** It's a design app made for Bible study leaders, church leaders, preachers,
+evangelists, and anyone who wants to share the Gospel.
+
+Lead with this line. It tells people in four words what the app is (an easy design tool they already understand) and
+who it's for (people sharing God's Word). Then say what makes it more than a design tool: it starts from the Bible
+passage itself and builds the slides for you.
+
+- **One line:** The Canva for Bible study.
+- **One sentence:** DesignSlide is the Canva for Bible study: a free design app for church leaders, preachers,
+  evangelists and anyone who wants to share the Gospel.
+- **With the reason:** Like Canva, but it starts from the Bible. Type a passage, and DesignSlide makes the slides,
+  verse pictures, social media posts and handouts to share it.
+
+DesignSlide isn't connected to Canva. Comparing the two in your own posts and when you talk about it is fine. Paid ads
+are different: Facebook, Instagram and Google can turn down ads that use another company's name. For paid ads, use
+pictures 1, 2, 3 or 5 and the line **"A design app made for sharing the Gospel."**
+
 ## The pictures
 
 | File | Size | Use it for |
@@ -13,8 +32,10 @@ warm and plain, "Message" and never "sermon", and an invitation, never pressure.
 | [`ads/01-square-bible-passage-in.png`](ads/01-square-bible-passage-in.png) | 1080×1080 | Facebook and Instagram feed post: the promise, with the app on screen |
 | [`ads/02-portrait-how-it-works.png`](ads/02-portrait-how-it-works.png) | 1080×1350 | Instagram and Facebook feed (portrait shows larger): the three steps |
 | [`ads/03-story-one-passage.png`](ads/03-story-one-passage.png) | 1080×1920 | Stories, Reels cover, TikTok, WhatsApp status: "You type Psalm 23, you get…" |
-| [`ads/04-square-made-for-ministry.png`](ads/04-square-made-for-ministry.png) | 1080×1080 | Feed post for ministry groups: who it's for and what's in it |
+| [`ads/04-square-made-for-ministry.png`](ads/04-square-made-for-ministry.png) | 1080×1080 | Feed post for ministry groups: made for everyone who shares the Gospel, and what's in it |
 | [`ads/05-wide-announcement-1920x1080.png`](ads/05-wide-announcement-1920x1080.png) | 1920×1080 | The church announcement screen, YouTube community post, a slide at a pastors' meeting |
+| [`ads/06-square-canva-for-bible-study.png`](ads/06-square-canva-for-bible-study.png) | 1080×1080 | **The main post:** "The Canva for Bible study", who it's for and what it makes |
+| [`ads/07-story-canva-for-bible-study.png`](ads/07-story-canva-for-bible-study.png) | 1080×1920 | Stories and Reels cover: "The Canva for Bible study", made for Bible study leaders, church leaders, preachers, evangelists and anyone sharing the Gospel |
 
 The slides in the pictures are real: Psalm 23 (BSB), made by the app with no AI and no changes. To make the pictures
 again after changing the words, run from the repo root (needs Playwright, as the tests use):
@@ -32,16 +53,19 @@ Paste these into the alt text box when posting (Facebook, Instagram and X don't 
 1. DesignSlide ad on a navy background: "Bible passage in, beautiful slides out. Type a passage. Get a full Message or Bible study, ready to present, in moments." Below, the DesignSlide editor showing a Psalm 23 title slide. "Free to use. jonlazaroapp.github.io/DesignSlide"
 2. DesignSlide ad: "Sunday's slides, done before Saturday." Three steps: 1, type a passage; 2, pick a look; 3, present or export. Six green Psalm 23 slides below. "jonlazaroapp.github.io/DesignSlide. Free, no sign-up."
 3. DesignSlide ad: "You type Psalm 23. You get" a fanned stack of slides: title, reading, key verse, a point, reflection questions and a prayer. "Try it free. jonlazaroapp.github.io/DesignSlide"
-4. DesignSlide ad: "Made for pastors, teachers and small-group leaders. Less time on design. More time on the Message and the people you serve." Features: free, no sign-up; 8 Bible translations; English, Spanish, Tagalog; PowerPoint export; works offline; presenter view; printable handouts; social media pictures; study questions; verse of the day.
-5. DesignSlide ad: "Bible passage in, beautiful slides out. A free app for preaching and Bible study slides." Two Psalm 23 slides: a key verse and a title. "Try it free. jonlazaroapp.github.io/DesignSlide"
+4. DesignSlide ad: "The Canva for Bible study. Made for everyone who shares the Gospel. Bible study and church leaders, preachers, evangelists, teachers and youth workers. Less time on design, more time on the Message." Features: free, no sign-up; 8 Bible translations; English, Spanish, Tagalog; PowerPoint export; works offline; presenter view; printable handouts; social media pictures; study questions; verse of the day.
+5. DesignSlide ad: "The Canva for Bible study. Bible passage in, beautiful slides out. Slides, posts and handouts for church leaders, preachers, evangelists and anyone who shares the Gospel. Free." Two Psalm 23 slides: a key verse and a title. "Try it free. jonlazaroapp.github.io/DesignSlide"
+6. DesignSlide ad: "The Canva for Bible study. A design app made for church leaders, preachers, evangelists and anyone who wants to share the Gospel." It makes Message slides, Bible study slides, verse pictures, social media posts, printable handouts and church templates. A Psalm 23 key verse slide. "Free to use. jonlazaroapp.github.io/DesignSlide"
+7. DesignSlide ad: "The Canva for Bible study. Made for Bible study leaders, church leaders, preachers, evangelists, anyone sharing the Gospel." Two Psalm 23 slides. "Try it free. jonlazaroapp.github.io/DesignSlide"
 
 ## Posts
 
-### Facebook (with picture 1 or 2)
+### Facebook (with picture 6, or 1 or 2)
 
 > Preparing to teach God's Word takes time, and making slides shouldn't take it away. 🙏
 >
-> DesignSlide is a free app I made for pastors, small-group leaders, youth workers and Sunday school teachers. Type a
+> DesignSlide is the Canva for Bible study: a free design app I made for Bible study leaders, church leaders, preachers,
+> evangelists, and anyone who wants to share the Gospel. Type a
 > Bible passage, like Psalm 23 or John 3:16-21, and it builds a whole presentation: the title, the reading, a key verse,
 > points, questions and a prayer, each with a background drawn from the passage.
 >
@@ -52,9 +76,11 @@ Paste these into the alt text box when posting (Facebook, Instagram and X don't 
 >
 > If it helps you, please share it with your pastor or ministry team. 💛
 
-### Instagram (with picture 2, or a carousel of 1, 2, 4)
+### Instagram (with picture 6, or a carousel of 6, 2, 4)
 
-> Sunday's slides, done before Saturday. ✨
+> The Canva for Bible study. ✨
+>
+> Made for Bible study leaders, church leaders, preachers, evangelists, and anyone who wants to share the Gospel.
 >
 > Type a Bible passage → pick a look → present.
 > DesignSlide makes a full Message or Bible study from the passage: reading, key verse, points, questions and a prayer.
@@ -62,19 +88,19 @@ Paste these into the alt text box when posting (Facebook, Instagram and X don't 
 > Free, no sign-up. English, Spanish, Tagalog.
 > Link in bio 🐟
 >
-> #ChurchMedia #BibleStudy #SmallGroups #YouthMinistry #ChurchTech #WorshipSlides #Pastors #SundaySchool
+> #ChurchMedia #BibleStudy #ShareTheGospel #Evangelism #SmallGroups #YouthMinistry #ChurchTech #WorshipSlides #Pastors #SundaySchool
 
 (Put the link in the bio; Instagram captions don't make links clickable.)
 
-### Stories, Reels cover, TikTok, WhatsApp status (picture 3)
+### Stories, Reels cover, TikTok, WhatsApp status (picture 7 or 3)
 
 Sticker or caption: **Try it free → jonlazaroapp.github.io/DesignSlide**
 
-### X / Threads (picture 1 or 5)
+### X / Threads (picture 6 or 5)
 
-> Bible passage in, beautiful slides out.
+> The Canva for Bible study.
 >
-> DesignSlide is a free app for preaching and Bible study slides. Type "Psalm 23" and get a full presentation: reading,
+> DesignSlide is a free design app for church leaders, preachers, evangelists and anyone sharing the Gospel. Type "Psalm 23" and get a full presentation: reading,
 > key verse, points, questions, prayer. Export to PowerPoint. No sign-up.
 >
 > https://jonlazaroapp.github.io/DesignSlide/
@@ -83,7 +109,8 @@ Sticker or caption: **Try it free → jonlazaroapp.github.io/DesignSlide**
 
 > Ang paghahanda sa pagtuturo ng Salita ng Diyos ay nangangailangan ng oras, at hindi dapat maubos iyon sa paggawa ng slides. 🙏
 >
-> Ang DesignSlide ay libreng app para sa mga pastor, small-group leader, youth worker at Sunday school teacher. I-type
+> Ang DesignSlide ang Canva para sa Bible study: libreng design app para sa mga Bible study leader, church leader,
+> mangangaral, ebanghelista, at sa sinumang nais magbahagi ng Ebanghelyo. I-type
 > lang ang talata sa Biblia, gaya ng Awit 23, at gagawa ito ng buong presentasyon: pamagat, pagbasa, susing talata,
 > mga punto, mga tanong at panalangin.
 >
@@ -94,8 +121,8 @@ Please have a Filipino speaker read this before posting.
 
 ### For a church bulletin or announcement screen (picture 5)
 
-> **New for our teachers and small-group leaders: DesignSlide.** Type a Bible passage and get a full set of slides for
-> your lesson or study, free. Visit jonlazaroapp.github.io/DesignSlide
+> **DesignSlide: the Canva for Bible study.** For our church leaders, preachers, small-group leaders, teachers, and anyone
+> who shares the Gospel. Type a Bible passage and get a full set of slides for your lesson or study, free. Visit jonlazaroapp.github.io/DesignSlide
 
 ## A short video (Reel, TikTok, Shorts: about 20 seconds)
 
@@ -103,7 +130,7 @@ Record the screen at the website, in portrait if you can (or crop later).
 
 | Seconds | On screen | Words on screen (or say them) |
 | --- | --- | --- |
-| 0–3 | The home screen, cursor on **Create slide** | "Making slides for Sunday?" |
+| 0–3 | The home screen, cursor on **Create slide** | "The Canva for Bible study." |
 | 3–7 | Type `Psalm 23` in the passage box | "Type a passage." |
 | 7–10 | Pick a colour and click **Create presentation** | "Pick a look." |
 | 10–15 | The editor fills in; click through a few slides | "Title, reading, key verse, points, questions, prayer. Done." |
@@ -116,7 +143,8 @@ Keep the music gentle and instrumental.
 
 > Hi Pastor [name],
 >
-> I wanted to share something that might save you some time each week. DesignSlide is a free app that turns a Bible
+> I wanted to share something that might save you some time each week. DesignSlide is like Canva, made for Bible study
+> and for sharing the Gospel. It's a free app that turns a Bible
 > passage into a full set of slides for a Message or a Bible study: the reading, a key verse, points, questions and a
 > prayer, with backgrounds drawn from the passage. You can change anything, present it full screen, or download it as
 > PowerPoint, and it can print a handout for the congregation too.

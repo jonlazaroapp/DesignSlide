@@ -73,8 +73,9 @@ ads.push(['03-story-one-passage.png', 1080, 1920, page(1080, 1920, `<div class="
 const tags = ['Free, no sign-up', '8 Bible translations', 'English · Spanish · Tagalog', 'PowerPoint export', 'Works offline', 'Presenter view', 'Printable handouts', 'Social media pictures', 'Study questions', 'Verse of the day'];
 ads.push(['04-square-made-for-ministry.png', 1080, 1080, page(1080, 1080, `<div class="bg" style="padding:80px">
   ${logo(280)}
-  <h1 style="font-size:74px;margin:46px 0 22px">Made for pastors,<br>teachers and <span class="gold" style="white-space:nowrap">small-group</span> <span class="gold">leaders.</span></h1>
-  <p class="slate" style="font-size:29px;line-height:1.4;margin:0 0 40px;width:860px">Less time on design. More time on the Message and the people you serve.</p>
+  <p class="gold" style="font-size:26px;font-weight:800;letter-spacing:.16em;margin:40px 0 14px">THE CANVA FOR BIBLE STUDY</p>
+  <h1 style="font-size:70px;margin:0 0 22px;white-space:nowrap">Made for everyone<br>who <span class="gold">shares the Gospel.</span></h1>
+  <p class="slate" style="font-size:29px;line-height:1.4;margin:0 0 36px;width:900px">Bible study and church leaders, preachers, evangelists, teachers and youth workers. Less time on design, more time on the Message.</p>
   <div style="display:flex;flex-wrap:wrap;gap:16px">${tags.map(t => `<span class="tag" style="font-size:27px;padding:13px 24px">${t}</span>`).join('')}</div>
   <div class="foot" style="bottom:64px;padding:0 80px"><span style="font-size:28px;font-weight:600">${URL_TEXT}</span><span class="pill" style="font-size:26px;padding:14px 26px">Free to use</span></div>
 </div>`)]);
@@ -82,12 +83,39 @@ ads.push(['04-square-made-for-ministry.png', 1080, 1080, page(1080, 1080, `<div 
 // 5. Wide picture: church announcement screen, Facebook or YouTube
 ads.push(['05-wide-announcement-1920x1080.png', 1920, 1080, page(1920, 1080, `<div class="bg">
   <div style="position:absolute;left:120px;top:120px;width:860px">${logo(380)}
-    <h1 style="font-size:80px;margin:56px 0 34px;white-space:nowrap">Bible passage in,<br><span class="gold">beautiful slides out.</span></h1>
-    <p style="font-size:36px;line-height:1.4;color:#c9c8dc;margin:0 0 50px">A free app for preaching and Bible study slides. Type a passage and get a full presentation, ready to present.</p>
+    <p class="gold" style="font-size:30px;font-weight:800;letter-spacing:.16em;margin:50px 0 18px">THE CANVA FOR BIBLE STUDY</p>
+    <h1 style="font-size:80px;margin:0 0 34px;white-space:nowrap">Bible passage in,<br><span class="gold">beautiful slides out.</span></h1>
+    <p style="font-size:36px;line-height:1.4;color:#c9c8dc;margin:0 0 50px">Slides, posts and handouts for church leaders, preachers, evangelists and anyone who shares the Gospel. Free.</p>
     <span class="pill" style="font-size:36px;padding:22px 44px">Try it free</span>
     <p style="font-size:34px;font-weight:600;margin:40px 0 0">${URL_TEXT}</p></div>
   <img class="shot" src="${img('slide-key-verse.jpg')}" style="position:absolute;left:1050px;top:130px;width:800px;transform:rotate(2deg)">
   <img class="shot" src="${img('slide-title.jpg')}" style="position:absolute;left:1090px;top:510px;width:800px;transform:rotate(-2deg)">
+</div>`)]);
+
+// 6. Square post: the Canva for Bible study
+const makes = ['Message slides', 'Bible study slides', 'Verse pictures', 'Social media posts', 'Printable handouts', 'Church templates'];
+ads.push(['06-square-canva-for-bible-study.png', 1080, 1080, page(1080, 1080, `<div class="bg" style="padding:80px">
+  ${logo(280)}
+  <h1 style="font-size:96px;margin:50px 0 26px">The Canva for<br><span class="gold">Bible study.</span></h1>
+  <p style="font-size:31px;line-height:1.4;color:#c9c8dc;margin:0 0 34px;width:900px">A design app made for church leaders, preachers, evangelists and anyone who wants to share the Gospel.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:14px;width:920px">${makes.map(t => `<span class="tag" style="font-size:26px;padding:12px 22px">${t}</span>`).join('')}</div>
+  <img class="shot" src="${img('slide-key-verse.jpg')}" style="position:absolute;left:500px;top:690px;width:540px;transform:rotate(-3deg);border-radius:14px">
+  <div class="foot" style="bottom:64px;padding:0 80px;justify-content:flex-start;flex-direction:column;align-items:flex-start;gap:14px">
+    <span class="pill" style="font-size:28px;padding:16px 30px">Free to use</span>
+    <span style="font-size:26px;font-weight:600">${URL_TEXT}</span></div>
+</div>`)]);
+
+// 7. Story: who it is for
+const who = ['Bible study leaders', 'Church leaders', 'Preachers', 'Evangelists', 'Anyone sharing the Gospel'];
+ads.push(['07-story-canva-for-bible-study.png', 1080, 1920, page(1080, 1920, `<div class="bg" style="text-align:center">
+  <div style="position:absolute;top:150px;left:0;right:0;display:flex;justify-content:center">${logo(340)}</div>
+  <h1 style="position:absolute;top:320px;left:0;right:0;font-size:116px">The Canva for<br><span class="gold">Bible study.</span></h1>
+  <p class="gold" style="position:absolute;top:640px;left:0;right:0;margin:0;font-size:32px;font-weight:800;letter-spacing:.18em">MADE FOR</p>
+  <div style="position:absolute;top:710px;left:90px;right:90px;display:flex;flex-direction:column;align-items:center;gap:14px">${who.map(t => `<span class="tag" style="font-size:38px;padding:14px 34px">${t}</span>`).join('')}</div>
+  <img class="shot" src="${img('slide-title.jpg')}" style="position:absolute;left:120px;top:1250px;width:520px;transform:rotate(-4deg);border-radius:14px">
+  <img class="shot" src="${img('slide-prayer.jpg')}" style="position:absolute;left:440px;top:1330px;width:520px;transform:rotate(3deg);border-radius:14px">
+  <div style="position:absolute;bottom:130px;left:0;right:0"><span class="pill" style="font-size:36px;padding:22px 44px">Try it free</span></div>
+  <p style="position:absolute;bottom:60px;left:0;right:0;margin:0;font-size:28px;font-weight:600;color:#c9c8dc">${URL_TEXT}</p>
 </div>`)]);
 
 (async () => {
