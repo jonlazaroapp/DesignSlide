@@ -104,7 +104,8 @@ preview of each. From there you can open, duplicate or delete a presentation. At
 **Blank presentation**, **Generate from a passage**, **Open file** (a backup or a presentation someone sent you),
 **Save** (all your presentations in one file) and **Export** (the open presentation). Next to it are **Share a verse**
 and the English/Filipino switch. A new draft from **File → New message or study** becomes its own presentation; choose **Add to this one** to add its slides to the open presentation instead.
-At the bottom of the home screen, **About DesignSlide** says why the app exists (to make sharing the gospel easier) and who made it (Jon Lazaro), and
+At the bottom of the home screen, **About DesignSlide** says why the app exists (to make sharing the gospel easier) and who made it (Jon Lazaro), with a link to the
+[promo page](https://jonlazaroapp.github.io/DesignSlide/about/) (`about/`), and
 **Support DesignSlide** shows how to help: and, only if someone wants to, buy the developer a coffee (a button opens a DesignSlide card with an InstaPay QR code to scan or save), pray, share the app, or send an idea or a problem on GitHub.
 Presentations are kept in the browser on that device (in IndexedDB, which has room for photos).
 
