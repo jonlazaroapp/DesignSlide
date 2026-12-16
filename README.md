@@ -354,7 +354,8 @@ web app in English and Filipino, and a `sitemap.xml` to submit in Google Search 
 ## Branding
 
 The logo, colours, fonts, app icons and social media pictures are in [`branding/`](branding/README.md), with a
-short brand guide.
+short brand guide. Ads, posts in English and Filipino, a short video plan and a letter to a pastor for sharing
+DesignSlide are in [`marketing/`](marketing/README.md).
 
 ## Credits
 
