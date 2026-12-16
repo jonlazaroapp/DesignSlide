@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- DesignSlide promo video, 1080×1920 (Reels, TikTok, Shorts). render.js sets the time with render(t) and saves each frame. -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=block" rel="stylesheet">
+<style>
+@font-face{font-family:'Archivo Black';src:url(../../branding/fonts/ArchivoBlack-Regular.ttf)}
+*{box-sizing:border-box}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#121226;font-family:Inter,sans-serif;color:#eeedf6}
+#bg{position:absolute;inset:0;background:radial-gradient(900px 700px at 5% -5%,rgba(242,179,61,.26),transparent 62%),radial-gradient(1000px 900px at 105% 105%,rgba(91,70,230,.42),transparent 62%),
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),#121226}
+.scene{position:absolute;inset:0;opacity:0}
+h1{font-family:'Archivo Black';font-weight:400;margin:0;line-height:1.04;letter-spacing:-.01em}
+.gold{color:#f2b33d}
+.cap{position:absolute;left:80px;right:80px;top:250px;font-size:96px}
+.shot{position:absolute;border-radius:24px;box-shadow:0 40px 110px rgba(0,0,0,.6),0 0 0 2px rgba(255,255,255,.10);display:block}
+.chip{display:inline-block;border:2px solid rgba(164,156,255,.6);border-radius:999px;padding:12px 26px;font-size:34px;font-weight:600;background:rgba(18,18,38,.7)}
+.pill{display:inline-block;background:#f2b33d;color:#121226;font-weight:800;border-radius:999px}
+#logo{position:absolute;top:110px;left:0;right:0;display:flex;justify-content:center}
+#logo img{height:62px}
+.w{display:inline-block;opacity:0}
+.lab{position:absolute;font-size:28px;font-weight:700;color:#f2b33d;letter-spacing:.04em}
+</style></head><body>
+<div id="bg"></div>
+<div id="logo"><img src="../../branding/logo/designslide-logo-for-dark-backgrounds.svg" alt=""></div>
+
+<!-- 1. the question -->
+<div class="scene" id="s1"><h1 style="position:absolute;left:90px;right:90px;top:700px;font-size:132px;text-align:center" id="q"></h1></div>
+
+<!-- 2. type a passage (real app frames) -->
+<div class="scene" id="s2"><h1 class="cap">Type a<br><span class="gold">passage.</span></h1>
+ <img class="shot" id="typ" src="../../marketing/video/frames-src/c_t00.jpg" style="left:90px;top:560px;width:900px"></div>
+
+<!-- 3. pick a look -->
+<div class="scene" id="s3"><h1 class="cap">Pick a<br><span class="gold">look.</span></h1>
+ <img class="shot" id="look" src="../../marketing/video/frames-src/look.jpg" style="left:115px;top:600px;width:850px"></div>
+
+<!-- 4. the whole Message -->
+<div class="scene" id="s4"><h1 class="cap" style="top:220px">Get the whole<br><span class="gold">Message.</span></h1><div id="grid"></div></div>
+
+<!-- 5. change anything -->
+<div class="scene" id="s5"><h1 class="cap">Change<br><span class="gold">anything.</span></h1>
+ <div style="position:absolute;left:0;right:0;top:620px;height:1100px;overflow:hidden"><img class="shot" id="ed" src="../../about/img/editor.jpg" style="top:40px;height:1000px;width:auto"></div></div>
+
+<!-- 6. present and share -->
+<div class="scene" id="s6"><h1 class="cap">Present it.<br><span class="gold">Share it.</span></h1>
+ <img class="shot" id="pv" src="../../about/img/slide-key-verse.jpg" style="left:60px;top:640px;width:760px">
+ <img class="shot" id="ph" src="../../about/img/verse-story.jpg" style="left:600px;top:900px;width:400px;border-radius:30px">
+ <div id="chips" style="position:absolute;left:80px;top:1680px;right:80px;display:flex;flex-wrap:wrap;gap:18px"></div></div>
+
+<!-- 7. end card -->
+<div class="scene" id="s7" style="text-align:center">
+ <h1 style="position:absolute;left:60px;right:60px;top:560px;font-size:120px">The Canva for<br><span class="gold">Bible study.</span></h1>
+ <p id="who" style="position:absolute;left:100px;right:100px;top:880px;margin:0;font-size:42px;line-height:1.4;color:#c9c8dc">For church leaders, preachers, evangelists and anyone who shares the Gospel.</p>
+ <div id="cta" style="position:absolute;left:0;right:0;top:1180px"><span class="pill" style="font-size:56px;padding:30px 64px">Try it free</span></div>
+ <p id="url" style="position:absolute;left:0;right:0;top:1360px;margin:0;font-size:44px;font-weight:700">jonlazaroapp.github.io/DesignSlide</p>
+ <p id="free" style="position:absolute;left:0;right:0;top:1440px;margin:0;font-size:36px;color:#a4a3bb">Free · no sign-up · English, Spanish, Tagalog</p>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ease = x => { x = clamp(x); return 1 - Math.pow(1 - x, 3); };
+const inout = x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+// scene windows in seconds: [start, end]
+// scenes don't overlap: each fades out before the next fades in, so captions never sit on top of each other
+const S = { s1: [0, 3.1], s2: [3.1, 8.2], s3: [8.2, 10.8], s4: [10.8, 16.3], s5: [16.3, 19.8], s6: [19.8, 23.3], s7: [23.3, 28] };
+const FADE = .28;
+const vis = (k, t) => { const [a, b] = S[k]; return clamp((t - a) / FADE) * (b >= 28 ? 1 : clamp((b - t) / FADE)); };
+const local = (k, t) => t - S[k][0];
+const up = (el, p, d = 60) => { el.style.opacity = p; el.style.transform = `translateY(${(1 - p) * d}px)`; };
+
+// 1. words of the question
+const Q = ['Making', 'slides', 'for', '<span class="gold">Sunday?</span>'];
+$('q').innerHTML = Q.map(w => `<span class="w">${w}</span>`).join(' ');
+// 2. typing frames
+const TYP = Array.from({ length: 9 }, (_, i) => `../../marketing/video/frames-src/c_t${String(i).padStart(2, '0')}.jpg`);
+// 4. slide grid
+const SL = [['title', 'Title'], ['reading', 'Reading'], ['key-verse', 'Key verse'], ['scene', 'Background'], ['point', 'Points'], ['reflect', 'Questions'], ['prayer', 'Prayer'], ['closing', 'Closing']];
+$('grid').innerHTML = SL.map(([f, l], i) => {
+  const x = 70 + (i % 2) * 485, y = 560 + Math.floor(i / 2) * 320;
+  return `<div class="gi" style="position:absolute;left:${x}px;top:${y}px;width:455px;opacity:0"><img class="shot" style="position:relative;width:455px;border-radius:14px" src="../../about/img/slide-${f}.jpg"><div class="lab" style="position:relative;margin-top:12px">${l}</div></div>`;
+}).join('');
+const GI = [...document.querySelectorAll('.gi')];
+// 6. chips
+const CH = ['Full screen', 'Presenter view', 'PowerPoint', 'Handouts', 'Verse pictures'];
+$('chips').innerHTML = CH.map(c => `<span class="chip" style="opacity:0">${c}</span>`).join('');
+const CHE = [...$('chips').children];
+
+window.render = t => {
+  for (const k in S) $(k).style.opacity = vis(k, t);
+  $('logo').style.opacity = t < 23.3 ? 1 : clamp((t - 23.4) / .4);
+  $('logo').style.transform = t > 23.3 ? `translateY(${ease((t - 23.4) / .6) * 200}px) scale(${1 + ease((t - 23.4) / .6) * .5})` : '';
+
+  // 1
+  document.querySelectorAll('#q .w').forEach((w, i) => up(w, ease((t - .3 - i * .32) / .45), 50));
+
+  // 2
+  { const l = local('s2', t); up($('typ'), ease(l / .6), 120);
+    const i = clamp(Math.floor((l - 1.0) / .3), 0, 8); const src = TYP[i]; if (!$('typ').src.endsWith(src.slice(5))) $('typ').src = src;
+    $('typ').style.transform += ` scale(${1 + inout((l - 4.2) / 1) * .04})`; }
+
+  // 3
+  { const l = local('s3', t); up($('look'), ease(l / .6), 120); $('look').style.transform += ` scale(${1 + l * .015})`; }
+
+  // 4
+  { const l = local('s4', t); GI.forEach((g, i) => { const p = ease((l - .5 - i * .38) / .5); g.style.opacity = p; g.style.transform = `translateY(${(1 - p) * 80}px) scale(${.9 + .1 * p})`; }); }
+
+  // 5
+  { const l = local('s5', t), ed = $('ed'), w = 1600; ed.style.left = (60 - inout((l - .4) / 2.8) * (w - 1080 + 120)) + 'px'; up(ed, ease(l / .6), 80);
+    ed.style.transform += ` scale(${1.02 - .02 * inout(l / 3)})`; }
+
+  // 6
+  { const l = local('s6', t); up($('pv'), ease(l / .6), 100); const p = ease((l - .5) / .6); $('ph').style.opacity = p; $('ph').style.transform = `translateX(${(1 - p) * 300}px) rotate(${4 - p * 1}deg)`;
+    CHE.forEach((c, i) => up(c, ease((l - 1 - i * .22) / .4), 30)); }
+
+  // 7
+  { const l = local('s7', t); const [h, w, c, u, f] = ['#s7 h1', '#who', '#cta', '#url', '#free'].map(s => document.querySelector(s));
+    up(h, ease((l - .5) / .6), 70); up(w, ease((l - .9) / .6), 50); up(c, ease((l - 1.3) / .5), 40); up(u, ease((l - 1.5) / .5), 30); up(f, ease((l - 1.7) / .5), 30);
+    c.firstElementChild.style.display = 'inline-block'; c.firstElementChild.style.transform = `scale(${1 + .04 * Math.sin(Math.max(0, l - 2) * 4)})`; }
+};
+window.DURATION = 28;
+render(0);
+</script>
+</body></html>
