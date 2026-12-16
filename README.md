@@ -170,9 +170,9 @@ is remembered on that device.
 ## Desktop app
 
 DesignSlide can also run as its own app for Windows, Mac and Linux. It works offline, keeps presentations on the
-computer, and opens Presenter view in a second window for the projector. It is not released yet, so the app's About
-section doesn't offer it; once a release is published, set `DESKTOP_READY` to `true` in `index.html` and the
-**Get the desktop app** link appears. See [desktop/README.md](desktop/README.md) for building it.
+computer, and opens Presenter view in a second window for the projector. Download it from the
+[latest release](https://github.com/jonlazaroapp/DesignSlide/releases/latest); the **Get the desktop app** link in the
+About section goes there too. See [desktop/README.md](desktop/README.md) for building it and making a new release.
 
 ## Install it and use it offline
 

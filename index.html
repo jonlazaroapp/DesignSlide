@@ -4692,7 +4692,7 @@ function votdHTML(){
 function votdUse(){ if (!VOTD) return; const v = votdToday(); Object.assign(B, {id:v.tr, b:v.b, c:v.c, v1:v.v1, c2:v.c, v2:v.v2}); }
 const APP_VER = '2026.12';
 // turn on once the first desktop release is published on GitHub, so the link leads to a download
-const DESKTOP_READY = false;
+const DESKTOP_READY = true;
 const APP_URL = 'https://jonlazaroapp.github.io/DesignSlide/';
 const COFFEE_QR = 'icons/support-qr.jpg';   // the developer's InstaPay QR
 const ext = (u, t) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
