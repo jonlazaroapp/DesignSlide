@@ -185,13 +185,13 @@ don't want them, or press **Make again** to start over. Share and download copy 
 
 ## Alt text for social media
 
-Every picture made for social media comes with ready alt text: **Image for social media**, **Social media recap** and
-**Share a verse**. Alt text describes the picture for people who use screen readers, and it helps search find your post.
-It says what is behind the words (for example "a teal and gold background with the sea", or "a photo") and gives every
-word on the picture, top to bottom, without verse-number superscripts. The recap has one description per picture, in
-posting order, and puts them in the .zip as `alt text.txt`. A Reel says the words appear one by one over a moving
-background. **Copy alt text** copies it; paste it where Instagram, Facebook or X ask for alt text. Your own changes are
-kept; **Make it again** starts over. A very long passage is shortened so the reference always fits in X's 1,000 characters.
+Every picture made for social media carries its own alt text inside the file, with nothing to fill in: **Image for
+social media**, each picture of the **Social media recap**, and **Share a verse** (and a Reel's cover picture). It says
+what is behind the words (for example "a teal and gold background with the sea", or "a photo") and gives every word on
+the picture, top to bottom, without verse-number superscripts; recap pictures are numbered in posting order. It is
+written as a PNG `Description` and as XMP (`dc:description` and the IPTC alt text field) in PNGs, and as XMP in JPEGs,
+where photo apps, file browsers and search can read it. Instagram, Facebook and X don't read alt text from the file and
+write their own unless you type some in their alt text setting. Reel videos have none.
 
 ## QR code for the notes
 

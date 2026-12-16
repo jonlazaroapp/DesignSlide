@@ -81,7 +81,7 @@ test('Instagram carousel downloads one picture per slide in a zip', async () => 
   const f = path.join(OUT, 'carousel.zip'); await dl.saveAs(f);
   const buf = fs.readFileSync(f); let files = 0;
   for (let i = buf.indexOf('PK\x03\x04'); i >= 0; i = buf.indexOf('PK\x03\x04', i + 4)) files++;
-  assert.equal(files, Math.min(n, 20) + 1, 'one picture per slide, plus alt text.txt');
+  assert.equal(files, Math.min(n, 20));
   assert.deepEqual(errs, []); await c.close();
 });
 

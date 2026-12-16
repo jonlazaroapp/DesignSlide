@@ -84,41 +84,42 @@ test('spelling: mistakes are found in English, Filipino is understood, Bible tex
   assert.deepEqual(errs, []); await c.close();
 });
 
-test('every social media export comes with alt text, and the page tells search and link previews what the app is', async () => {
-  const c = await browser.newContext({ viewport: { width: 1440, height: 900 }, acceptDownloads: true }); await c.grantPermissions(['clipboard-read', 'clipboard-write']);
+test('every social media picture carries its alt text inside the file, and the page tells search and link previews what the app is', async () => {
+  const c = await browser.newContext({ viewport: { width: 1440, height: 900 }, acceptDownloads: true });
   const { p, errs } = await message(c);
-  // one slide as a picture: the Message's name, what's behind the words, and the words themselves
-  await p.click('#fthumbs [data-i="1"]'); await p.click('#exp'); await p.click('#xGfx'); await p.waitForSelector('#galt');
-  const g = await p.inputValue('#galt');
-  assert.match(g, /^Slide from “Romans 8:28–39” on an? [a-z ]+ background( with [a-z ]+)?\. It reads: .+/, g);
-  assert.doesNotMatch(g, /[⁰¹²³⁴⁵⁶⁷⁸⁹]/, 'no verse-number superscripts');
-  await p.click('#gfxm [data-altcopy="galt"]'); assert.equal(await p.evaluate(() => navigator.clipboard.readText()), g);
-  await p.fill('#galt', 'My own words'); await p.click('#gfxm [data-gfmt="st"]'); await p.waitForTimeout(500);
-  assert.equal(await p.inputValue('#galt'), 'My own words', 'what the person wrote is kept');
-  await p.click('#gfxm [data-altagain="galt"]'); assert.equal(await p.inputValue('#galt'), g);
+  const decodes = (buf, type) => p.evaluate(async ([b64, t]) => { const r = await fetch(`data:${t};base64,${b64}`); const bm = await createImageBitmap(await r.blob()); return bm.width > 0; }, [buf.toString('base64'), type]);
+  const pngCrcOk = buf => { const z = require('zlib'); for (let i = 8; i < buf.length;){ const n = buf.readUInt32BE(i), t = buf.subarray(i + 4, i + 8 + n); if ((z.crc32 ? z.crc32(t) : null) !== null && z.crc32(t) !== buf.readUInt32BE(i + 8 + n)) return false; i += 12 + n; } return true; };
+  // one slide as a picture: no box to fill in, the words are in the PNG
+  await p.click('#fthumbs [data-i="1"]'); await p.click('#exp'); await p.click('#xGfx'); await p.waitForSelector('#gfxm [data-gsave]');
+  assert.equal(await p.locator('#gfxm textarea, #gfxm .altb').count(), 0, 'no alt text box to look at');
+  const [d1] = await Promise.all([p.waitForEvent('download'), p.click('#gfxm [data-gsave]')]);
+  const png = fs.readFileSync(await d1.path()), ps = png.toString('utf8');
+  assert.match(ps, /Description\0\0\0\0\0Slide from “Romans 8:28–39” on an? [a-z ]+ background( with [a-z ]+)?\. It reads: /, 'an iTXt Description');
+  assert.match(ps, /<Iptc4xmpCore:AltTextAccessibility><rdf:Alt><rdf:li xml:lang="x-default">Slide from/, 'and XMP alt text');
+  assert.doesNotMatch(ps.slice(ps.indexOf('Description'), ps.indexOf('Description') + 600), /[⁰¹²³⁴⁵⁶⁷⁸⁹]/, 'no verse-number superscripts');
+  assert.ok(pngCrcOk(png), 'every PNG chunk checks out'); assert.ok(await decodes(png, 'image/png'), 'the picture still opens');
   await p.click('#gfxm [data-gclose]');
-  // the recap: one description per picture, in order, kept in step with the slides chosen, and in the .zip
-  await p.click('#exp'); await p.click('#xCar'); await p.waitForSelector('#calt');
+  // the recap: each picture describes itself, in posting order; nothing extra in the .zip
+  await p.click('#exp'); await p.click('#xCar'); await p.waitForSelector('#carm [data-csave]');
+  assert.equal(await p.locator('#carm .altb').count(), 0);
   const n = await p.locator('#carm .carc.on').count();
-  let ca = (await p.inputValue('#calt')).split('\n\n');
-  assert.equal(ca.length, n); assert.match(ca[0], new RegExp(`^Picture 1 of ${n}: Slide from`));
-  await p.click('#carm .carc.on >> nth=1'); await p.waitForFunction(k => document.querySelector('#calt').value.split('\n\n').length === k, n - 1);
-  ca = (await p.inputValue('#calt')).split('\n\n'); assert.equal(ca.length, n - 1, 'a slide left out leaves its alt text out too');
   await p.waitForSelector('#carm .carc img'); assert.ok(await p.$eval('#carm .carc img', i => i.alt.startsWith('Slide from')), 'the previews describe themselves');
   const [dl] = await Promise.all([p.waitForEvent('download', { timeout: 120000 }), p.click('#carm [data-csave]')]);
-  const zip = fs.readFileSync(await dl.path());
-  assert.ok(zip.includes(Buffer.from('alt text.txt')), 'the .zip holds alt text.txt');
-  assert.ok(zip.includes(Buffer.from(ca[0])), 'with the same words');
+  const zip = fs.readFileSync(await dl.path()), jpgs = [];
+  for (let i = zip.indexOf('PK\x03\x04'); i >= 0 && i < zip.length; ){ const cs = zip.readUInt32LE(i + 18), nl = zip.readUInt16LE(i + 26), xl = zip.readUInt16LE(i + 28);
+    jpgs.push({ name: zip.subarray(i + 30, i + 30 + nl).toString(), data: zip.subarray(i + 30 + nl + xl, i + 30 + nl + xl + cs) }); i = i + 30 + nl + xl + cs; if (zip.readUInt32LE(i) !== 0x04034b50) break; }
+  assert.equal(jpgs.length, n, 'only the pictures'); assert.ok(jpgs.every(j => j.name.endsWith('.jpg')));
+  jpgs.forEach((j, k) => assert.match(j.data.toString('utf8'), new RegExp(`<dc:description><rdf:Alt><rdf:li xml:lang="x-default">Picture ${k + 1} of ${n}: Slide from`), j.name));
+  assert.ok(await decodes(jpgs[0].data, 'image/jpeg'), 'a picture still opens');
   await p.click('#carm [data-cclose]');
-  // Share a verse: the verse, its reference, and the background; a Reel says it moves
-  await p.click('#exp'); await p.click('#xVerse'); await p.waitForFunction(() => document.querySelector('#valt')?.value);
-  await p.click('#vsm [data-vfmt="feed"]'); await p.waitForFunction(() => /^Bible verse on /.test(document.querySelector('#valt')?.value || ''));
-  const v = await p.inputValue('#valt');
-  assert.match(v, /^Bible verse on an? [a-z ]+ background( with [a-z ]+)?: “.+” .+\d+:\d+.*\. A small DesignSlide logo is at the bottom\.$/, v);
-  await p.click('#vsm [data-vfmt="reel"]'); await p.waitForFunction(() => /^Short video/.test(document.querySelector('#valt')?.value || ''), null, { timeout: 15000 });
-  assert.match(await p.inputValue('#valt'), /^Short video: the words of .+ appear one by one over a slowly moving /);
-  await p.click('#vsm [data-vbrand="off"]'); await p.waitForFunction(() => !/logo/.test(document.querySelector('#valt')?.value || ''), null, { timeout: 15000 });
-  assert.doesNotMatch(await p.inputValue('#valt'), /logo/);
+  // Share a verse: the verse, its reference and the background, in the PNG
+  await p.click('#exp'); await p.click('#xVerse'); await p.waitForSelector('#vsm [data-vfmt="feed"]');
+  assert.equal(await p.locator('#vsm .altb').count(), 0);
+  await p.click('#vsm [data-vfmt="feed"]'); await p.waitForTimeout(600);
+  const [d3] = await Promise.all([p.waitForEvent('download'), p.click('#vsm [data-vsave]')]);
+  const vp = fs.readFileSync(await d3.path());
+  assert.match(vp.toString('utf8'), /Description\0\0\0\0\0Bible verse on an? [a-z ]+ background( with [a-z ]+)?: “.+” .+\d+:\d+.*\. A small DesignSlide logo is at the bottom\./);
+  assert.ok(pngCrcOk(vp)); assert.ok(await decodes(vp, 'image/png'));
   // search engines and link previews
   const head = await p.evaluate(() => ({ d: document.querySelector('meta[name=description]')?.content, img: document.querySelector('meta[property="og:image"]')?.content, alt: document.querySelector('meta[property="og:image:alt"]')?.content, tw: document.querySelector('meta[name="twitter:image:alt"]')?.content, ld: JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent) }));
   assert.match(head.d, /Bible passage into beautiful slides/);

@@ -5300,8 +5300,7 @@ async function openGfx(){
   <button class="cb" data-gclose aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="gfxb"><div class="gfxp"><canvas id="gfxc"></canvas></div><div><h4 role="heading" aria-level="3">Shape</h4><div class="chips">${Object.entries(GFX).map(([k, v]) => `<button class="chip${k === gfxFmt ? ' on' : ''}" data-gfmt="${k}">${v[2]}<small class="gfsz"> ${v[0]}×${v[1]}</small></button>`).join('')}</div>
   <p class="tip">Square and portrait suit Facebook and Instagram posts, story suits Stories and Status, wide suits YouTube and websites.</p>
-  <button class="btn pri" data-gsave>Download picture</button>
-  ${altBox('galt', slideAlt(S0(), 1, 1), 5)}</div></div></div>`;
+  <button class="btn pri" data-gsave>Download picture</button></div></div></div>`;
  m.hidden = false; gfxDraw();
 }
 async function gfxDraw(){
@@ -5312,7 +5311,7 @@ async function gfxDraw(){
 async function gfxSave(){
  if (!DL || busy) return; busy = true;
  try {
-  const c = await gfxCanvas(S0(), gfxFmt), blob = await new Promise(res => c.toBlob(res, 'image/png'));
+  const c = await gfxCanvas(S0(), gfxFmt), blob = await altEmbed(await new Promise(res => c.toBlob(res, 'image/png')), slideAlt(S0(), 1, 1));
   const name = fileName('png').replace(/\.png$/, `-slide${cur + 1}-${GFX[gfxFmt][2].toLowerCase().replace(/ /g, '-')}.png`);
   if (!DL.local) toast('Ready. Confirm the download to save it.');
   await DL.save({filename:name, data:blob}); toast('Saved ' + name);
@@ -5359,31 +5358,37 @@ function slideAlt(sl, k, n){
  return altCut(pre + what + (words ? (tl ? ' Nakasulat: ' : ' It reads: ') + words : ''));
 }
 // the Share a verse picture or Reel
-function vsAlt(){
+function vsAlt(still){
  const tl = UILANG === 'tl', f = VFMT[VS.fmt], bk = altBack(vsLook().bg, tl);
  let text = altClean(VS.text); if (!text) return '';
  text = altCut(text, 1000 - 190 - VS.ref.length * 2);   // a long passage is shortened, so the reference and the rest always fit
  const by = VS.brand === 'off' ? '' : tl ? ' May maliit na logo ng DesignSlide.' : ' A small DesignSlide logo is at the bottom.';
- return altCut(f.video
+ return altCut(f.video && !still
   ? (tl ? `Maikling video: lumilitaw isa-isa ang mga salita ng ${VS.ref} sa gumagalaw na ${bk}. “${text}” ${VS.ref}.` : `Short video: the words of ${VS.ref} appear one by one over ${bk.replace(/^an? /, 'a slowly moving ')}. “${text}” ${VS.ref}.`) + by
   : (tl ? `Talata sa Biblia sa ${bk}: “${text}” ${VS.ref}.` : `Bible verse on ${bk}: “${text}” ${VS.ref}.`) + by);
 }
-// the box under each export, with a copy button; a box the person has changed is left alone
-const altBox = (id, text, rows = 3) => `<div class="altb"><label for="${id}"><b>Alt text</b> <small>Describes the picture for people who can't see it, and helps search find your post. Paste it in the post's alt text setting.</small></label>
- <textarea class="fld" id="${id}" data-alt rows="${rows}" spellcheck="true">${esc(text)}</textarea>
- <div class="capa"><button class="btn" data-altcopy="${id}">Copy alt text</button><button class="chip" data-altagain="${id}">Make it again</button><small class="tip0" data-altn="${id}">${altCount(text)}</small></div></div>`;
-function altCount(t){ const n = t.length; return n > 1000 ? `${n} characters. X takes up to 1,000, so shorten it there.` : `${n} characters`; }
-function altSet(id, text){ const ta = document.getElementById(id); if (!ta || ta.dataset.edited) return; ta.value = text; const c = document.querySelector(`[data-altn="${id}"]`); if (c) c.textContent = trUI(altCount(text)); }
-const ALT_MAKE = {galt:() => slideAlt(S0(), 1, 1), calt:() => carAlt(), valt:() => vsAlt()};
-document.addEventListener('input', ev => { const t = ev.target; if (t.dataset?.alt === undefined) return; t.dataset.edited = '1'; const c = document.querySelector(`[data-altn="${t.id}"]`); if (c) c.textContent = trUI(altCount(t.value)); });
-document.addEventListener('click', async ev => {
- const b = ev.target.closest?.('[data-altcopy],[data-altagain]'); if (!b) return;
- if (b.dataset.altagain){ const ta = document.getElementById(b.dataset.altagain); if (ta){ delete ta.dataset.edited; altSet(ta.id, ALT_MAKE[ta.id]?.() || ''); } return; }
- const ta = document.getElementById(b.dataset.altcopy); if (!ta) return;
- try { await navigator.clipboard.writeText(ta.value); toast('Alt text copied. Paste it in the post’s alt text setting.'); } catch(e) { ta.select(); toast('Select the alt text and copy it.'); }
-});
-// the recap: one line per picture, in posting order
-const carAlt = () => carSel().map((i, k, a) => slideAlt(deck.slides[i], k + 1, a.length)).join('\n\n');
+// the alt text goes inside the file itself, where photo apps, file browsers and search can read it:
+// a PNG gets an iTXt Description and XMP; a JPEG gets an XMP block. Nothing is shown to the person.
+const altXmp = t => { const x = esc(t); return `<?xpacket begin="\uFEFF" id="W5M0MpCehiHzreSzNTczkc9d"?><x:xmpmeta xmlns:x="adobe:ns:meta/"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:Description rdf:about="" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:Iptc4xmpCore="http://iptc.org/std/Iptc4xmpCore/1.0/xmlns/"><dc:description><rdf:Alt><rdf:li xml:lang="x-default">${x}</rdf:li></rdf:Alt></dc:description><Iptc4xmpCore:AltTextAccessibility><rdf:Alt><rdf:li xml:lang="x-default">${x}</rdf:li></rdf:Alt></Iptc4xmpCore:AltTextAccessibility></rdf:Description></rdf:RDF></x:xmpmeta><?xpacket end="w"?>`; };
+async function altEmbed(blob, text){
+ if (!blob || !text) return blob;
+ try {
+  const b = new Uint8Array(await blob.arrayBuffer()), enc = new TextEncoder(), cat = (...a) => { const o = new Uint8Array(a.reduce((n, x) => n + x.length, 0)); let k = 0; for (const x of a){ o.set(x, k); k += x.length; } return o; };
+  if (b[0] === 0x89 && b[1] === 0x50){   // PNG: text chunks right after IHDR
+   const chunk = (key, val) => { const d = cat(enc.encode(key), new Uint8Array([0, 0, 0, 0, 0]), enc.encode(val)), ty = enc.encode('iTXt'), h = new Uint8Array(8), t = new Uint8Array(4), dv = new DataView(h.buffer);
+    dv.setUint32(0, d.length); h.set(ty, 4); new DataView(t.buffer).setUint32(0, crc32(cat(ty, d))); return cat(h, d, t); };
+   const at = 8 + 12 + new DataView(b.buffer).getUint32(8);
+   return new Blob([cat(b.slice(0, at), chunk('Description', text), chunk('XML:com.adobe.xmp', altXmp(text)), b.slice(at))], {type:'image/png'});
+  }
+  if (b[0] === 0xFF && b[1] === 0xD8){   // JPEG: an APP1 XMP segment after the JFIF header
+   const d = cat(enc.encode('http://ns.adobe.com/xap/1.0/\0'), enc.encode(altXmp(text))); if (d.length > 65000) return blob;
+   const h = new Uint8Array([0xFF, 0xE1, (d.length + 2) >> 8, (d.length + 2) & 255]);
+   const at = b[2] === 0xFF && b[3] === 0xE0 ? 4 + (b[4] << 8 | b[5]) : 2;
+   return new Blob([cat(b.slice(0, at), h, d, b.slice(at))], {type:'image/jpeg'});
+  }
+ } catch(e) {}
+ return blob;
+}
 /* ---- an Instagram carousel: several slides as one swipeable post ---- */
 const CAR = {fmt:'pt', pick:null, urls:[], n:0, tags:true};
 // the Message in a few lines for the post: main points, the passages, a question to think about
@@ -5451,7 +5456,6 @@ async function carRender(){
  grid.innerHTML = deck.slides.map((s, i) => `<button class="carc${CAR.pick[i] ? ' on' : ''}" data-cpick="${i}" aria-pressed="${CAR.pick[i]}" aria-label="Slide ${i + 1}"><span class="cn">${CAR.pick[i] ? sel.indexOf(i) + 1 : ''}</span><div class="cim" style="aspect-ratio:${GFX[CAR.fmt][0]}/${GFX[CAR.fmt][1]}"></div><small>Slide ${i + 1}</small></button>`).join('');
  m.querySelector('[data-cinfo]').textContent = sel.length ? `${sel.length} picture${sel.length === 1 ? '' : 's'} in this post` : 'Choose at least one slide';
  m.querySelectorAll('[data-csave],[data-cshare]').forEach(b => b.disabled = !sel.length);
- altSet('calt', carAlt());
  for (let i = 0; i < deck.slides.length; i++){
   if (run !== CAR.n) return;
   const c = await carCanvas(i, Math.max(0, sel.indexOf(i)), sel.length), u = URL.createObjectURL(await new Promise(r => c.toBlob(r, 'image/jpeg', .8)));
@@ -5463,7 +5467,7 @@ async function carFiles(){
  const sel = carSel(), base = fileName('png').replace(/\.png$/, ''), out = [];
  for (const [k, i] of sel.entries()){
   toast(`Making picture ${k + 1} of ${sel.length}…`, 0);
-  const c = await carCanvas(i, k, sel.length), blob = await new Promise(r => c.toBlob(r, 'image/jpeg', .92));
+  const c = await carCanvas(i, k, sel.length), blob = await altEmbed(await new Promise(r => c.toBlob(r, 'image/jpeg', .92)), slideAlt(deck.slides[i], k + 1, sel.length));
   out.push({name:`${base}-${String(k + 1).padStart(2, '0')}.jpg`, blob});
  }
  return out;
@@ -5489,7 +5493,6 @@ async function openCarousel(){
       try { await navigator.share({files:fs, title:deck.name}); toast('Shared. Pick Instagram, then Next to post them together.'); } catch(e) { if (e?.name !== 'AbortError') toast('This browser could not share the pictures. Download them instead.', 6000); else toast(''); }
       return; }
      if (!DL){ toast('This app cannot save files here. Open DesignSlide in a browser to download.', 6000); return; }
-     const at = $('#calt')?.value.trim(); if (at) files.push({name:'alt text.txt', blob:new Blob([at + '\n'], {type:'text/plain'})});
      const zip = await zipStore(files), name = fileName('png').replace(/\.png$/, '-carousel.zip');
      if (!DL.local) toast('Ready. Confirm the download to save it.');
      await DL.save({filename:name, data:zip}); toast(`Saved ${name}: ${files.length} pictures in order. Unzip, then pick them all in Instagram.` + (copied ? ' The caption is copied too.' : ''), 7000);
@@ -5503,7 +5506,6 @@ async function openCarousel(){
   <span class="tip0" data-cinfo></span>${canShare ? '<button class="btn" data-cshare>Share…</button>' : ''}<button class="btn pri" data-csave>Download all (.zip)</button></div>
   <div class="capb"><label for="ccap"><b>Caption</b> <small>Made from your slides. Change anything you like.</small></label><textarea class="fld" id="ccap" data-ccap rows="7" spellcheck="true">${esc(recapCaption())}</textarea>
    <div class="capa"><button class="btn" data-ccopy>Copy caption</button><button class="chip" data-cremake>Make it again</button><label class="capt"><input type="checkbox" data-ctags${CAR.tags ? ' checked' : ''}> Hashtags</label></div></div>
-  <div class="capb">${altBox('calt', carAlt(), 6)}</div>
   <div class="carg"></div></div>`;
  m.hidden = false; carRender();
 }
@@ -5636,7 +5638,7 @@ async function vsCanvas(fmt = VS.fmt){
 }
 let vsT = 0, vsN = 0;
 function vsDraw(){ clearTimeout(vsT); vsT = setTimeout(async () => {
- const n = ++vsN, c = await vsCanvas(), v = $('#vsc'); if (!v || n !== vsN) return; altSet('valt', vsAlt());
+ const n = ++vsN, c = await vsCanvas(), v = $('#vsc'); if (!v || n !== vsN) return;
  v.width = c.width; v.height = c.height; v.getContext('2d').drawImage(c, 0, 0); }, 120); }
 function vsSync(){
  const p = passage();
@@ -5672,7 +5674,6 @@ function vsPanel(){
    ${sharable ? `<button class="btn" data-vshare>Share…</button>` : ''}
    <button class="btn" data-vcopy>Copy caption</button>
   </div>
-  ${altBox('valt', VS.altEd ?? vsAlt(), 4)}
   <div class="vsprog" data-vprog hidden><i></i></div>
   <p class="tip">${vid ? 'The video is made as it plays, so it takes about 10 seconds. Keep this tab open while it records. Add music in Instagram or TikTok when you post it.' : 'On a phone, Share opens Instagram, Facebook, WhatsApp and more. On a computer, download the picture and post it from there.'}
    <span>Check the copyright terms of your translation before posting; the public-domain ones (KJV, WEB, and others) are free to share.</span></p>`;
@@ -5689,7 +5690,7 @@ async function openVerse(){
  m.hidden = false; VS.on = true;
  await bibleReady(); vsSync();
 }
-function vsRe(){ const pn = $('#vsm [data-vpanel]'); if (!pn) return; const va = $('#valt'); VS.altEd = va?.dataset.edited ? va.value : undefined; const sc = pn.parentElement.scrollTop; pn.innerHTML = vsPanel(); if (VS.altEd !== undefined){ const va = $('#valt'); if (va) va.dataset.edited = '1'; } refreshPick(); pn.parentElement.scrollTop = sc; }
+function vsRe(){ const pn = $('#vsm [data-vpanel]'); if (!pn) return; const sc = pn.parentElement.scrollTop; pn.innerHTML = vsPanel(); refreshPick(); pn.parentElement.scrollTop = sc; }
 function vsClose(){ if (VS.rec) return; $('#vsm').hidden = true; VS.on = false; }
 async function vsClick(ev){
  const m = $('#vsm'); if (ev.target === m) return vsClose();
@@ -5725,7 +5726,7 @@ async function vsSave(){
  if (!VS.text.trim()){ toast('Choose a verse first.'); return; }
  if (!DL){ toast('This app cannot save files here. Open DesignSlide in a browser to download.', 6000); return; }
  if (busy) return; busy = true;
- try { const c = await vsCanvas(), blob = await new Promise(r => c.toBlob(r, 'image/png')), name = vsName('png');
+ try { const c = await vsCanvas(), blob = await altEmbed(await new Promise(r => c.toBlob(r, 'image/png')), vsAlt(true)), name = vsName('png');
   if (!DL.local) toast('Ready. Confirm the download to save it.');
   await DL.save({filename:name, data:blob}); toast('Saved ' + name);
  } catch(e) { vsErr(e); } finally { busy = false; }
@@ -5733,7 +5734,7 @@ async function vsSave(){
 async function vsShare(){
  if (!VS.text.trim()){ toast('Choose a verse first.'); return; }
  try {
-  const vid = VFMT[VS.fmt].video, blob = vid ? await vsRecord() : await new Promise(async r => (await vsCanvas()).toBlob(r, 'image/png'));
+  const vid = VFMT[VS.fmt].video, blob = vid ? await vsRecord() : await altEmbed(await new Promise(async r => (await vsCanvas()).toBlob(r, 'image/png')), vsAlt(true));
   if (!blob) return;
   const ext = blob.type.includes('mp4') ? 'mp4' : blob.type.includes('webm') ? 'webm' : 'png', file = new File([blob], vsName(ext), {type:blob.type});
   if (!navigator.canShare?.({files:[file]})){ toast('This device cannot share that file. Download it instead.', 5000); return; }
@@ -5944,7 +5945,6 @@ body.nvon>*:not(#nview):not(#toast){display:none!important}
 .nvw textarea{width:100%;box-sizing:border-box;border:1px solid #d6d2c4;border-radius:12px;padding:12px;font:16px/1.5 Inter,sans-serif;background:#fff;color:inherit}
 .nva{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.nva .btn{background:#1d1b26;color:#fff;border-color:#1d1b26;text-decoration:none}.nva a.btn{background:transparent;color:#1d1b26}
 @media print{.nva,.nvw textarea:placeholder-shown{display:none}#nview{background:#fff}}
-.altb{display:grid;gap:6px;margin-top:14px}.altb label small{color:var(--mute);font-weight:400}.altb textarea{resize:vertical;font:13.5px/1.5 Inter,sans-serif}.altb .tip0{margin-left:auto}
 .capb{padding:0 22px 12px;display:grid;gap:6px}.capb label small{color:var(--mute);font-weight:400}.capb textarea{resize:vertical;font:14px/1.5 Inter,sans-serif;min-height:120px}.capa{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.capt{display:flex;gap:6px;align-items:center;font-size:13.5px;margin-left:auto}
 .carbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:0 22px 12px}.carbar .chips{margin-right:auto}
 .carg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;padding:0 22px 22px;overflow:auto;min-height:0;flex:1;align-content:start}
