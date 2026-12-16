@@ -1,10 +1,13 @@
 # Builds the DesignSlide desktop app for Windows, Mac and Linux.
-# Push a tag like desktop-v1.0.0 to build all three and publish them as a GitHub Release,
-# or run it by hand from the Actions tab to just get the files.
+# Raise "version" in desktop/package.json and push to main: if there is no release for that version yet,
+# all three are built and published as a GitHub Release tagged desktop-v<version>.
+# Pushing a tag like desktop-v1.2.0 does the same. Running it by hand from the Actions tab just makes the files.
 name: Desktop app
 
 on:
   push:
+    branches: [main]
+    paths: ['desktop/package.json']
     tags: ['desktop-v*']
   workflow_dispatch:
 
@@ -12,7 +15,27 @@ permissions:
   contents: write
 
 jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+      release: ${{ steps.v.outputs.release }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: v
+        run: |
+          V=$(node -p "require('./desktop/package.json').version")
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then R=false
+          elif [ "$GITHUB_REF_TYPE" = "tag" ]; then R=true
+          elif git ls-remote --exit-code --tags origin "refs/tags/desktop-v$V" >/dev/null; then R=skip
+          else R=true; fi
+          echo "release=$R" >> "$GITHUB_OUTPUT"
+          echo "Version $V, release: $R"
+
   build:
+    needs: check
+    if: needs.check.outputs.release != 'skip'
     strategy:
       fail-fast: false
       matrix:
@@ -41,8 +64,8 @@ jobs:
             desktop/dist/*.deb
 
   release:
-    if: startsWith(github.ref, 'refs/tags/desktop-v')
-    needs: build
+    if: needs.check.outputs.release == 'true'
+    needs: [check, build]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
@@ -51,11 +74,14 @@ jobs:
           merge-multiple: true
       - uses: softprops/action-gh-release@v2
         with:
-          name: DesignSlide desktop ${{ github.ref_name }}
+          tag_name: desktop-v${{ needs.check.outputs.version }}
+          target_commitish: ${{ github.sha }}
+          name: DesignSlide desktop ${{ needs.check.outputs.version }}
+          make_latest: true
           files: out/*
           body: |
-            DesignSlide as its own desktop app. It works offline: your presentations, and every built-in Bible.
+            DesignSlide as its own desktop app. It works offline from the first time it opens: your presentations, every built-in Bible, all the fonts, photo background removal and PowerPoint export. ESV, NIV and NLT, photo search and AI drafting still need internet.
 
             - **Windows:** `DesignSlide-Setup-…-x64.exe` (or `-arm64.exe` for ARM laptops). If Windows SmartScreen warns, choose **More info → Run anyway**.
-            - **Mac:** `DesignSlide-…-mac.dmg`, then drag DesignSlide to Applications. The first time, right-click the app and choose **Open**.
+            - **Mac:** `DesignSlide-…-mac.dmg`, then drag DesignSlide to Applications. The first time, right-click the app and choose **Open** (or open **System Settings → Privacy & Security** and choose **Open Anyway**). If the Mac says the app is damaged, open Terminal and run `xattr -cr /Applications/DesignSlide.app`, then open it again.
             - **Linux:** the `.AppImage` (make it executable and run it) or the `.deb`.

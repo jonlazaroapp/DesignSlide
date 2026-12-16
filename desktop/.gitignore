@@ -2,3 +2,4 @@ node_modules/
 app/
 dist/
 build/icon.png
+.offline-cache/

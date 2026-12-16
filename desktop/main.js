@@ -9,13 +9,17 @@ const ORIGIN = 'app://designslide';
 const SITE = 'https://jonlazaroapp.github.io/DesignSlide/';
 const GITHUB = 'https://github.com/jonlazaroapp/DesignSlide';
 const PPTX = path.join(__dirname, 'node_modules', 'pptxgenjs', 'dist', 'pptxgen.bundle.js');
+const MEDIAPIPE = path.join(__dirname, 'node_modules', '@mediapipe', 'tasks-vision');
+// Fonts and the background-removal model, downloaded when the app was built (see prepare.js).
+let OFFLINE = {};
+try { OFFLINE = JSON.parse(fs.readFileSync(path.join(APP_DIR, 'offline', 'index.json'), 'utf8')); } catch (e) {}
 
 // app:// behaves like a real website origin, so saved presentations (IndexedDB), settings and the clipboard work.
 protocol.registerSchemesAsPrivileged([{ scheme: 'app', privileges: { standard: true, secure: true, supportFetchAPI: true, stream: true, codeCache: true } }]);
 
 if (!app.requestSingleInstanceLock()) app.quit();
 
-const TYPES = { '.html': 'text/html; charset=utf-8', '.json': 'application/json', '.txt': 'text/plain; charset=utf-8', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.js': 'text/javascript' };
+const TYPES = { '.mjs': 'text/javascript', '.wasm': 'application/wasm', '.html': 'text/html; charset=utf-8', '.json': 'application/json', '.txt': 'text/plain; charset=utf-8', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.js': 'text/javascript' };
 
 // Serve the app's own files.
 async function serveApp(req) {
@@ -51,8 +55,22 @@ async function cached(req) {
   }
 }
 
+const CORS = { 'access-control-allow-origin': '*' };
+async function local(file, type) {
+  return new Response(await fs.promises.readFile(file), { headers: { 'content-type': type, ...CORS } });
+}
+
 async function https(req) {
   const u = new URL(req.url);
+  // Kept inside the app: fonts and the background-removal model.
+  const off = req.method === 'GET' && OFFLINE[req.url];
+  if (off) { try { return await local(path.join(APP_DIR, 'offline', off.file), off.type); } catch (e) {} }
+  // Background removal: the MediaPipe library ships inside the app.
+  const mp = u.hostname === 'cdn.jsdelivr.net' && u.pathname.match(/^\/npm\/@mediapipe\/tasks-vision@[^/]+\/(.+)$/);
+  if (mp) {
+    const file = path.normalize(path.join(MEDIAPIPE, mp[1]));
+    if (file.startsWith(MEDIAPIPE + path.sep)) { try { return await local(file, TYPES[path.extname(file)] || 'application/octet-stream'); } catch (e) {} }
+  }
   // PowerPoint export: the library ships inside the app.
   if (u.hostname === 'cdn.jsdelivr.net' && u.pathname.includes('/pptxgenjs')) {
     return new Response(await fs.promises.readFile(PPTX), { headers: { 'content-type': 'text/javascript', 'access-control-allow-origin': '*' } });
@@ -114,7 +132,7 @@ function buildMenu() {
   Menu.setApplicationMenu(Menu.buildFromTemplate([
     ...(mac ? [{ role: 'appMenu' }] : []),
     { label: 'File', submenu: [
-      { label: 'Presentations', accelerator: 'CmdOrCtrl+Shift+H', click: () => main?.webContents.executeJavaScript("location.hash = '#presentations'") },
+      { label: 'Home', accelerator: 'CmdOrCtrl+Shift+H', click: () => main?.webContents.executeJavaScript("location.hash = '#presentations'") },
       { type: 'separator' }, mac ? { role: 'close' } : { role: 'quit' } ] },
     { role: 'editMenu' },
     { label: 'View', submenu: [
@@ -124,8 +142,7 @@ function buildMenu() {
     { role: 'windowMenu' },
     { role: 'help', submenu: [
       { label: 'DesignSlide website', click: open(SITE) },
-      { label: 'Send an idea or report a problem', click: open(GITHUB + '/issues') },
-      { label: 'Source code on GitHub', click: open(GITHUB) } ] },
+      { label: 'Send an idea or report a problem', click: open(GITHUB + '/issues') } ] },
   ]));
 }
 

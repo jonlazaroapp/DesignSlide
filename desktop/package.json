@@ -1,7 +1,7 @@
 {
   "name": "designslide",
   "productName": "DesignSlide",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Make presentations for preaching and Bible study from a Bible passage.",
   "author": "Jon Lazaro",
   "license": "UNLICENSED",
@@ -22,6 +22,7 @@
     "dist:linux": "node prepare.js && electron-builder --linux --publish never"
   },
   "dependencies": {
+    "@mediapipe/tasks-vision": "1.4.0",
     "pptxgenjs": "3.12.0"
   },
   "devDependencies": {
@@ -40,6 +41,9 @@
       "main.js",
       "app/**/*",
       "node_modules/pptxgenjs/dist/pptxgen.bundle.js",
+      "node_modules/@mediapipe/tasks-vision/vision_bundle.mjs",
+      "node_modules/@mediapipe/tasks-vision/wasm/**/*",
+      "node_modules/@mediapipe/tasks-vision/LICENSE",
       "package.json"
     ],
     "win": {
