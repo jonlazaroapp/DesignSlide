@@ -1582,7 +1582,9 @@ else {
  try { deck = cleanDeck(JSON.parse(localStorage.getItem(KEY))); } catch(e) {}
  if (!deck) try { deck = cleanDeck(JSON.parse(localStorage.getItem(KEY1))); } catch(e) {}
 }
-const FRESH = !deck && !PLAYER;
+// the built-in sample, never edited: it is only a starting point, not one of your presentations
+const untouchedSample = d => !!d && d.name === SAMPLE_V1.name && !(d.edits || []).length;
+const FRESH = (!deck || untouchedSample(deck)) && !PLAYER;
 if (!deck) deck = cleanDeck(SAMPLE_V1);
 let warned = false, isSample = FRESH;
 function save(){
@@ -4937,6 +4939,8 @@ async function renderHome(){
  await libNow();
  let list = [];
  try { list = await LIBX.all(); } catch(e) {}
+ // an unedited copy of the sample that an older version kept: tidy it away
+ list = list.filter(m => { if (!untouchedSample(m) || (m.id === deck.id && !isSample)) return true; LIBX.del(m.id).catch(() => {}); return false; });
  list.sort((a, b) => b.updated - a.updated);
  const q = HM.q.trim().toLowerCase(), shown = q ? list.filter(m => m.name.toLowerCase().includes(q)) : list;
  $('#hmIn').innerHTML = `<div class="hmh"><div class="logo"><svg viewBox="0 0 120 60" aria-hidden="true"><path d="M6 30C30 6 72 6 98 30 72 54 30 54 6 30ZM96 30 116 13V47Z" fill="#f2b33d"/><path class="eye" d="M42 21 58 30 42 39Z"/></svg><span>DesignSlide</span></div>
@@ -5027,12 +5031,12 @@ $('#home').addEventListener('click', async ev => {
  }
  if (d.hdel){
   const all = await LIBX.all(), m = all.find(x => x.id === d.hdel); if (!m) return;
-  if (!confirm(`Delete “${m.name}”? This can't be undone.`)) return;
+  if (!untouchedSample(m) && !confirm(`Delete “${m.name}”? This can't be undone.`)) return;
   await LIBX.del(m.id);
   if (m.id === deck.id){
    const next = all.filter(x => x.id !== m.id).sort((a, b) => b.updated - a.updated)[0];
    if (next){ const nd = cleanDeck(await LIBX.get(next.id)); if (nd) useDeck(nd, 0); }
-   else { useDeck(cleanDeck(SAMPLE_V1), 0); isSample = true; }
+   else { useDeck(cleanDeck(SAMPLE_V1), 0); isSample = true; try { localStorage.removeItem(KEY); localStorage.removeItem(KEY1); } catch(e) {} }
   }
   toast('Deleted.'); return renderHome();
  }
