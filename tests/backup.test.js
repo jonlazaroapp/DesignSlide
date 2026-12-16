@@ -100,8 +100,9 @@ test('the menu bar: save, open, new slide, insert, edit and present', async () =
   const c = await browser.newContext({ viewport: { width: 1280, height: 860 }, acceptDownloads: true });
   const errs = []; const p = await c.newPage(); watchErrors(p, errs);
   await p.goto(srv.url); await p.waitForSelector('#home:not([hidden]) .hmh');
-  // the home header: Create slide (a menu), Share a verse, then the language switch
-  assert.deepEqual(await p.$$eval('#home .hmh > :not(.logo)', a => a.map(x => x.matches('.hmm') ? x.querySelector('[data-hcreate]').textContent.trim() : x.matches('.lng') ? 'language' : x.textContent.trim())).then(a => a.slice(0, 3)), ['Create slide', 'Share a verse', 'language']);
+  // the home header: Create slide (a menu), Share a verse, Download desktop app (on computers), then the language switch
+  assert.deepEqual(await p.$$eval('#home .hmh > :not(.logo)', a => a.map(x => x.matches('.hmm') ? x.querySelector('[data-hcreate]').textContent.trim() : x.matches('.lng') ? 'language' : x.textContent.trim())).then(a => a.slice(0, 4)), ['Create slide', 'Share a verse', 'Download desktop app', 'language']);
+  assert.equal(await p.getAttribute('#home [data-hdesktop]', 'href'), 'https://github.com/jonlazaroapp/DesignSlide/releases/latest');
   await p.click('#home [data-hcreate]');
   assert.deepEqual(await p.$$eval('#home .hmm .menu button', a => a.map(b => b.firstChild.textContent.trim())), ['Blank presentation', 'Generate from a passage', 'Open file…']);
   await p.keyboard.press('Escape');

@@ -58,6 +58,9 @@ header{grid-area:top;display:flex;align-items:center;gap:10px;padding:0 14px;bac
 header #deckName{color:#fff;background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.08);border-radius:99px;padding:7px 16px}
 header .btn:not(.pri),.hmh .btn:not(.pri){background:transparent;border-color:rgba(255,255,255,.15);color:#eeedf6}
 header .btn:not(.pri):hover,.hmh .btn:not(.pri):hover{background:rgba(255,255,255,.08)}
+a.btn{text-decoration:none;color:inherit}
+.hmh .btn.dkb{border-color:rgba(164,156,255,.45);color:#dcd8ff}
+.hmh .btn.dkb:hover{background:rgba(164,156,255,.12)}
 header .btn.pri,.hmh .btn.pri{background:var(--gold);border-color:var(--gold);color:#121226}
 header #presMore{border-left:1px solid rgba(18,18,38,.25)}
 .mb{display:flex;align-items:center;gap:2px}.mbw{position:relative}
@@ -4452,6 +4455,7 @@ let UILANG = (() => { try { return localStorage.getItem('designslide.lang') || '
 /* ---- Filipino screens: the words of the app (never the slides or the Bible text) ---- */
 const TL = {
 "Paste my own text (NIV, ESV, NLT…)":"Idikit ang sarili kong teksto (NIV, ESV, NLT…)",// dropdowns and newer panels
+'Download desktop app':'I-download ang desktop app','DesignSlide in its own window on Windows, Mac or Linux. Works offline.':'DesignSlide sa sarili nitong window sa Windows, Mac o Linux. Gumagana kahit offline.',
 'Alt text':'Alt text','Describes the picture for people who can\'t see it, and helps search find your post. Paste it in the post\'s alt text setting.':'Inilalarawan ang larawan para sa mga hindi nakakakita nito, at tumutulong para mahanap ang post mo. I-paste ito sa alt text setting ng post.','Copy alt text':'Kopyahin ang alt text','Alt text copied. Paste it in the post’s alt text setting.':'Nakopya ang alt text. I-paste ito sa alt text setting ng post.','Select the alt text and copy it.':'Piliin ang alt text at kopyahin ito.',
 'Create slide':'Gumawa ng slide','Start from an empty slide':'Magsimula sa blangkong slide','Generate from a passage':'Gumawa mula sa isang talata','A message or Bible study, drafted for you':'Mensahe o pag-aaral ng Biblia na ihahanda para sa iyo','Open file…':'Magbukas ng file…','Save':'I-save','All your presentations in one file. ':'Lahat ng presentasyon mo sa iisang file. ','Export…':'I-export…',': PowerPoint, handout, social media and more':': PowerPoint, handout, social media at iba pa',
 'File':'File','Edit':'I-edit','Insert':'Ilagay','Menu':'Menu','New message or study…':'Bagong mensahe o pag-aaral…','From a Bible passage':'Mula sa isang talata sa Biblia','New blank presentation':'Bagong blangkong presentasyon','Your presentations…':'Mga presentasyon mo…','Open, duplicate or delete':'Buksan, kopyahin o burahin',
@@ -4663,8 +4667,15 @@ function setLang(l){
 const PWA = {ev:null, ok:false};
 const isStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 const isIOS = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+// computers get the desktop app; phones and tablets get "Install app" (add to home screen)
+const onComputer = () => !isIOS() && !/Android/i.test(navigator.userAgent) && !matchMedia('(pointer:coarse)').matches;
+const DESKTOP_URL = 'https://github.com/jonlazaroapp/DesignSlide/releases/latest';
+function desktopBtn(){
+ if (!DESKTOP_READY || PLAYER || location.protocol === 'app:' || !onComputer()) return '';
+ return `<a class="btn dkb" href="${DESKTOP_URL}" target="_blank" rel="noopener" data-hdesktop title="DesignSlide in its own window on Windows, Mac or Linux. Works offline.">${svgI('<path d="M12 3v10M8 9l4 4 4-4"/><rect x="3" y="15" width="18" height="6" rx="1.5"/>')} Download desktop app</a>`;
+}
 function installBtn(){
- if (!PWA.ok || isStandalone() || !(PWA.ev || isIOS())) return '';
+ if (desktopBtn() || !PWA.ok || isStandalone() || !(PWA.ev || isIOS())) return '';
  return `<button class="btn" data-hinstall title="Add DesignSlide to your home screen or desktop. It works offline.">${svgI('<path d="M12 3v12M7 10l5 5 5-5"/><rect x="4" y="17" width="16" height="4" rx="1"/>')} Install app</button>`;
 }
 async function installApp(){
@@ -4944,7 +4955,7 @@ async function renderHome(){
  list.sort((a, b) => b.updated - a.updated);
  const q = HM.q.trim().toLowerCase(), shown = q ? list.filter(m => m.name.toLowerCase().includes(q)) : list;
  $('#hmIn').innerHTML = `<div class="hmh"><div class="logo"><svg viewBox="0 0 120 60" aria-hidden="true"><path d="M6 30C30 6 72 6 98 30 72 54 30 54 6 30ZM96 30 116 13V47Z" fill="#f2b33d"/><path class="eye" d="M42 21 58 30 42 39Z"/></svg><span>DesignSlide</span></div>
-   ${homeCreate(list)}<button class="btn" data-hverse>Share a verse</button>
+   ${homeCreate(list)}<button class="btn" data-hverse>Share a verse</button>${desktopBtn()}
    <div class="lng" role="group" aria-label="Language"><button data-hlang="en" class="${UILANG === 'en' ? 'on' : ''}" aria-pressed="${UILANG === 'en'}">English</button><button data-hlang="tl" class="${UILANG === 'tl' ? 'on' : ''}" aria-pressed="${UILANG === 'tl'}">Filipino</button></div>${installBtn()}</div>
   ${votdHTML()}
   <h2>Your presentations<small>${list.length || ''}</small></h2>
