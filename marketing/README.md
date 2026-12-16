@@ -125,7 +125,37 @@ Please have a Filipino speaker read this before posting.
 > **DesignSlide: the Canva for Bible study.** For our church leaders, preachers, small-group leaders, teachers, and anyone
 > who shares the Gospel. Type a Bible passage and get a full set of slides for your lesson or study, free. Visit jonlazaroapp.github.io/DesignSlide
 
-## A short video (Reel, TikTok, Shorts: about 20 seconds)
+## The promo video
+
+[`video/designslide-promo-1080x1920.mp4`](video/designslide-promo-1080x1920.mp4): 28 seconds, portrait 1080×1920, for
+Reels, TikTok, YouTube Shorts, Facebook and WhatsApp status. It uses real footage of the app:
+
+| Seconds | On screen |
+| --- | --- |
+| 0–3 | "Making slides for Sunday?" |
+| 3–8 | "Type a passage." The app's passage box as Psalm 23 is typed and the verses appear |
+| 8–11 | "Pick a look." Message or Bible study, and the colour choices |
+| 11–16 | "Get the whole Message." Eight slides arrive: title, reading, key verse, background, points, questions, prayer, closing |
+| 16–20 | "Change anything." The editor |
+| 20–23 | "Present it. Share it." A slide and a verse picture for a phone; full screen, presenter view, PowerPoint, handouts, verse pictures |
+| 23–28 | "The Canva for Bible study." Who it's for, Try it free, the link, Free · no sign-up |
+
+It has a silent sound track on purpose: add music in Instagram, TikTok or YouTube when you post, from their own
+libraries, which are cleared for use there. Something gentle and instrumental fits.
+
+**Caption to go with it:** The Canva for Bible study. ✨ Type a passage, pick a look, and get the whole Message. Free,
+no sign-up. Link in bio. #ChurchMedia #BibleStudy #ShareTheGospel
+
+To change the words or timing, edit [`video/promo.html`](video/promo.html) and make the video again (needs Playwright,
+as the tests use, and ffmpeg):
+
+```bash
+NODE_PATH=tests/node_modules node marketing/video/render.js
+```
+
+Add `--preview` to make a few stills to check first. `video/frames-src/` holds the app screenshots it uses.
+
+## Record your own video (Reel, TikTok, Shorts: about 20 seconds)
 
 Record the screen at the website, in portrait if you can (or crop later).
 
