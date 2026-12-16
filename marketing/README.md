@@ -128,7 +128,12 @@ Please have a Filipino speaker read this before posting.
 ## The promo video
 
 [`video/designslide-promo-1080x1920.mp4`](video/designslide-promo-1080x1920.mp4): 28 seconds, portrait 1080×1920, for
-Reels, TikTok, YouTube Shorts, Facebook and WhatsApp status. It uses real footage of the app:
+Reels, TikTok, YouTube Shorts, Facebook and WhatsApp status.
+
+[`video/designslide-promo-1920x1080.mp4`](video/designslide-promo-1920x1080.mp4): the same video, wide 16:9, for
+YouTube, Facebook, a website, and the church announcement screen.
+
+Both use real footage of the app:
 
 | Seconds | On screen |
 | --- | --- |
@@ -146,14 +151,15 @@ libraries, which are cleared for use there. Something gentle and instrumental fi
 **Caption to go with it:** The Canva for Bible study. ✨ Type a passage, pick a look, and get the whole Message. Free,
 no sign-up. Link in bio. #ChurchMedia #BibleStudy #ShareTheGospel
 
-To change the words or timing, edit [`video/promo.html`](video/promo.html) and make the video again (needs Playwright,
+To change the words or timing, edit [`video/promo.html`](video/promo.html) (portrait) or
+[`video/promo-wide.html`](video/promo-wide.html) (wide) and make the video again (needs Playwright,
 as the tests use, and ffmpeg):
 
 ```bash
 NODE_PATH=tests/node_modules node marketing/video/render.js
 ```
 
-Add `--preview` to make a few stills to check first. `video/frames-src/` holds the app screenshots it uses.
+Add `--wide` for the wide version, and `--preview` to make a few stills to check first. `video/frames-src/` holds the app screenshots it uses.
 
 ## Record your own video (Reel, TikTok, Shorts: about 20 seconds)
 
