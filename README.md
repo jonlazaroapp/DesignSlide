@@ -183,6 +183,16 @@ Under the pictures is a ready caption: the Message's title, its main points, the
 a closing line and a few hashtags (Filipino ones when the app is in Filipino). Edit it freely, untick the hashtags if you
 don't want them, or press **Make again** to start over. Share and download copy the caption for you, so you only paste it.
 
+## Alt text for social media
+
+Every picture made for social media comes with ready alt text: **Image for social media**, **Social media recap** and
+**Share a verse**. Alt text describes the picture for people who use screen readers, and it helps search find your post.
+It says what is behind the words (for example "a teal and gold background with the sea", or "a photo") and gives every
+word on the picture, top to bottom, without verse-number superscripts. The recap has one description per picture, in
+posting order, and puts them in the .zip as `alt text.txt`. A Reel says the words appear one by one over a moving
+background. **Copy alt text** copies it; paste it where Instagram, Facebook or X ask for alt text. Your own changes are
+kept; **Make it again** starts over. A very long passage is shortened so the reference always fits in X's 1,000 characters.
+
 ## QR code for the notes
 
 **Export → QR slide for the notes** adds a last slide with a QR code. Anyone who scans it with a phone gets a clean page
@@ -334,6 +344,12 @@ Colours: night #121226, glory gold #F2B33D, royal #3B2BD9, ember #FF6B4A, linen 
 Lora for scripture, Inter for the interface. A matching **Bold Grace** slide theme is the first choice in the colours list.
 The app itself sits on night blue with a soft gold glow in one corner, a violet glow in the other and a fine grain,
 the same backdrop as the coffee card. The top bar is a darker navy band with a gold **Present** button.
+
+## Search and link previews
+
+The page tells search engines and link previews what DesignSlide is: a description, a share picture
+(`icons/og-image.png`, 1200×630) with its own alt text for Facebook, X and chat apps, structured data marking it as a free
+web app in English and Filipino, and a `sitemap.xml` to submit in Google Search Console.
 
 ## Credits
 

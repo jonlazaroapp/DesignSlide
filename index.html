@@ -9,7 +9,26 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="DesignSlide">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23121226%27/%3E%3Cg transform=%27translate(6 19) scale(.44)%27%3E%3Cpath d=%27M6 30C30 6 72 6 98 30 72 54 30 54 6 30ZM96 30 116 13V47Z%27 fill=%27%23f2b33d%27/%3E%3Cpath d=%27M42 21 58 30 42 39Z%27 fill=%27%23121226%27/%3E%3C/g%3E%3C/svg%3E">
-<title>DesignSlide</title>
+<title>DesignSlide: Bible passage to presentation slides for your Message or Bible study</title>
+<meta name="description" content="Free app for pastors and Bible study leaders: turn a Bible passage into beautiful slides for your Message or Bible study, with scripture, points, questions and a prayer. Works offline, in English and Filipino.">
+<link rel="canonical" href="https://jonlazaroapp.github.io/DesignSlide/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DesignSlide">
+<meta property="og:url" content="https://jonlazaroapp.github.io/DesignSlide/">
+<meta property="og:title" content="DesignSlide: Bible passage in, beautiful slides out">
+<meta property="og:description" content="Free app for pastors and Bible study leaders: turn a Bible passage into beautiful slides for your Message or Bible study, with scripture, points, questions and a prayer. Works offline, in English and Filipino.">
+<meta property="og:image" content="https://jonlazaroapp.github.io/DesignSlide/icons/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DesignSlide logo beside the words “Bible passage in, beautiful slides out.” and a sample slide reading “For God so loved the world”, John 3:16, on a navy and gold background.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fil_PH">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DesignSlide: Bible passage in, beautiful slides out">
+<meta name="twitter:description" content="Free app for pastors and Bible study leaders: turn a Bible passage into beautiful slides for your Message or Bible study, with scripture, points, questions and a prayer. Works offline, in English and Filipino.">
+<meta name="twitter:image" content="https://jonlazaroapp.github.io/DesignSlide/icons/og-image.png">
+<meta name="twitter:image:alt" content="DesignSlide logo beside the words “Bible passage in, beautiful slides out.” and a sample slide reading “For God so loved the world”, John 3:16, on a navy and gold background.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"DesignSlide","url":"https://jonlazaroapp.github.io/DesignSlide/","description":"Free app for pastors and Bible study leaders: turn a Bible passage into beautiful slides for your Message or Bible study, with scripture, points, questions and a prayer. Works offline, in English and Filipino.","applicationCategory":"DesignApplication","operatingSystem":"Any (runs in the browser; can be installed)","inLanguage":["en","fil"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"image":{"@type":"ImageObject","url":"https://jonlazaroapp.github.io/DesignSlide/icons/og-image.png","width":1200,"height":630,"caption":"DesignSlide logo beside the words “Bible passage in, beautiful slides out.” and a sample slide reading “For God so loved the world”, John 3:16, on a navy and gold background."},"author":{"@type":"Person","name":"Jon Lazaro"}}</script>
 <meta name="claude:search" content="DesignSlide makes preaching and Bible study presentations. Pick a Bible translation and a passage, and it drafts animated slides with the scripture, a key verse, points, questions and a prayer, over Bible-themed parallax backgrounds. Every slide is a free canvas you can edit, then present or export to PowerPoint or HTML.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -4431,6 +4450,7 @@ let UILANG = (() => { try { return localStorage.getItem('designslide.lang') || '
 /* ---- Filipino screens: the words of the app (never the slides or the Bible text) ---- */
 const TL = {
 "Paste my own text (NIV, ESV, NLT…)":"Idikit ang sarili kong teksto (NIV, ESV, NLT…)",// dropdowns and newer panels
+'Alt text':'Alt text','Describes the picture for people who can\'t see it, and helps search find your post. Paste it in the post\'s alt text setting.':'Inilalarawan ang larawan para sa mga hindi nakakakita nito, at tumutulong para mahanap ang post mo. I-paste ito sa alt text setting ng post.','Copy alt text':'Kopyahin ang alt text','Alt text copied. Paste it in the post’s alt text setting.':'Nakopya ang alt text. I-paste ito sa alt text setting ng post.','Select the alt text and copy it.':'Piliin ang alt text at kopyahin ito.',
 'Create slide':'Gumawa ng slide','Start from an empty slide':'Magsimula sa blangkong slide','Generate from a passage':'Gumawa mula sa isang talata','A message or Bible study, drafted for you':'Mensahe o pag-aaral ng Biblia na ihahanda para sa iyo','Open file…':'Magbukas ng file…','Save':'I-save','All your presentations in one file. ':'Lahat ng presentasyon mo sa iisang file. ','Export…':'I-export…',': PowerPoint, handout, social media and more':': PowerPoint, handout, social media at iba pa',
 'File':'File','Edit':'I-edit','Insert':'Ilagay','Menu':'Menu','New message or study…':'Bagong mensahe o pag-aaral…','From a Bible passage':'Mula sa isang talata sa Biblia','New blank presentation':'Bagong blangkong presentasyon','Your presentations…':'Mga presentasyon mo…','Open, duplicate or delete':'Buksan, kopyahin o burahin',
 'Save to this computer':'I-save sa computer na ito','A file you can open on another computer':'File na mabubuksan mo sa ibang computer','Back up all presentations':'I-backup lahat ng presentasyon','Open a backup…':'Magbukas ng backup…','A backup or a presentation someone sent you':'Backup o presentasyong ipinadala sa iyo',
@@ -4593,7 +4613,7 @@ const TLRE = [
  [/^Answers by ChatGPT \((.+)\)$/, 'Ang ChatGPT ($1) ang sumasagot'],
  [/^Slide (\d+)$/, 'Slide $1'], [/^Slide (\d+) · edited (.+)$/, (m, n, w) => 'Slide ' + n + ' · binago ' + trStr(w)], [/^(\d+) slides? · edited (.+)$/, (m, n, w) => n + ' slide · binago ' + trStr(w)],
  [/^(\d+) slides? · about (\d+) minutes? to say aloud$/, '$1 slide · mga $2 minutong sasabihin'], [/^(\d+) pictures? in this post$/, '$1 larawan sa post na ito'],
- [/^(\d+) things? to look at on (\d+) slides?\.$/, '$1 dapat tingnan sa $2 slide.'], [/^Last backup (.+)$/, 'Huling backup $1'], [/^Saved (.+)\. On another computer, open DesignSlide and choose File, then Open a backup\.$/, 'Na-save ang $1. Sa ibang computer, buksan ang DesignSlide at piliin ang File, tapos Magbukas ng backup.'], [/^Saved (.+)$/, 'Na-save ang $1'], [/^Opened “(.+)”\. It is your own copy now, so change anything you like\.$/, 'Nabuksan ang “$1”. Sarili mo na itong kopya, kaya baguhin mo ang kahit ano.'],
+ [/^(\d+) things? to look at on (\d+) slides?\.$/, '$1 dapat tingnan sa $2 slide.'], [/^Last backup (.+)$/, 'Huling backup $1'], [/^(\d+) characters$/, '$1 character'], [/^(\d+) characters\. X takes up to 1,000, so shorten it there\.$/, '$1 character. Hanggang 1,000 lang sa X, kaya paikliin mo roon.'], [/^Saved (.+)\. On another computer, open DesignSlide and choose File, then Open a backup\.$/, 'Na-save ang $1. Sa ibang computer, buksan ang DesignSlide at piliin ang File, tapos Magbukas ng backup.'], [/^Saved (.+)$/, 'Na-save ang $1'], [/^Opened “(.+)”\. It is your own copy now, so change anything you like\.$/, 'Nabuksan ang “$1”. Sarili mo na itong kopya, kaya baguhin mo ang kahit ano.'],
  [/^“(.+)” goes to them as their own copy\. Changes they make don't change yours\.$/, 'Mapupunta sa kanila ang “$1” bilang sarili nilang kopya. Hindi magbabago ang sa iyo kapag binago nila.'],
  [/^Making picture (\d+) of (\d+)…$/, 'Ginagawa ang larawan $1 ng $2…'], [/^Building slide (\d+) of (\d+)…$/, 'Ginagawa ang slide $1 ng $2…'],
  [/^just now$/, 'ngayon lang'], [/^(\d+) minutes? ago$/, '$1 minuto na ang nakalipas'], [/^(\d+) hours? ago$/, '$1 oras na ang nakalipas'], [/^yesterday$/, 'kahapon'], [/^(\d+) days ago$/, '$1 araw na ang nakalipas'],
@@ -5280,7 +5300,8 @@ async function openGfx(){
   <button class="cb" data-gclose aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="gfxb"><div class="gfxp"><canvas id="gfxc"></canvas></div><div><h4 role="heading" aria-level="3">Shape</h4><div class="chips">${Object.entries(GFX).map(([k, v]) => `<button class="chip${k === gfxFmt ? ' on' : ''}" data-gfmt="${k}">${v[2]}<small class="gfsz"> ${v[0]}×${v[1]}</small></button>`).join('')}</div>
   <p class="tip">Square and portrait suit Facebook and Instagram posts, story suits Stories and Status, wide suits YouTube and websites.</p>
-  <button class="btn pri" data-gsave>Download picture</button></div></div></div>`;
+  <button class="btn pri" data-gsave>Download picture</button>
+  ${altBox('galt', slideAlt(S0(), 1, 1), 5)}</div></div></div>`;
  m.hidden = false; gfxDraw();
 }
 async function gfxDraw(){
@@ -5298,6 +5319,71 @@ async function gfxSave(){
  } catch(e) { toast(e?.code === 'declined' ? 'Download cancelled.' : 'Could not save the picture. Please try again.', 5000); }
  finally { busy = false; }
 }
+/* ---- alt text: a short description of each picture, for people who use screen readers, ready to paste when posting ---- */
+const ALT_SCENE = {
+ en:{waveblur:'soft waves of colour', rays:'sunrise rays', cross:'a cross', dove:'a dove', wheat:'stalks of wheat', stars:'a starry night sky', sea:'the sea', fire:'flames', path:'a winding path', olive:'an olive branch', clouds:'clouds', book:'an open Bible', peaks:'mountains', nativity:'the star of Bethlehem', pines:'snowy pine trees', thorns:'a crown of thorns', coins:'coins', hearts:'hearts', river:'a river', waves:'waves', orbs:'soft glowing circles', rings:'rings', grid:'a fine grid'},
+ tl:{waveblur:'malalambot na alon ng kulay', rays:'sinag ng bukang-liwayway', cross:'krus', dove:'kalapati', wheat:'uhay ng trigo', stars:'mabituing langit', sea:'dagat', fire:'apoy', path:'paliko-likong daan', olive:'sanga ng olibo', clouds:'mga ulap', book:'bukas na Biblia', peaks:'mga bundok', nativity:'bituin ng Betlehem', pines:'mga pino na may niyebe', thorns:'koronang tinik', coins:'mga barya', hearts:'mga puso', river:'ilog', waves:'mga alon', orbs:'malalambot na bilog ng liwanag', rings:'mga singsing', grid:'pinong grid'}};
+// a colour in plain words, from its hue and lightness
+function altColour(hex, tl){
+ const h = hexOf(hex || '#000').slice(1), r = parseInt(h.slice(0, 2), 16) / 255, g = parseInt(h.slice(2, 4), 16) / 255, b = parseInt(h.slice(4, 6), 16) / 255;
+ const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn, sat = d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1));
+ let hue = 0; if (d){ hue = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; hue = (hue * 60 + 360) % 360; }
+ const W = tl ? {white:'puti', cream:'krema', black:'itim', grey:'abo', navy:'navy blue', blue:'asul', purple:'lila', pink:'rosas', red:'pula', coral:'coral', orange:'kahel', brown:'kayumanggi', gold:'ginto', green:'berde', olive:'olibo', teal:'teal'}
+  : {white:'white', cream:'cream', black:'black', grey:'grey', navy:'navy', blue:'blue', purple:'purple', pink:'pink', red:'red', coral:'coral', orange:'orange', brown:'brown', gold:'gold', green:'green', olive:'olive', teal:'teal'};
+ if (sat < .15 || d < .06) return W[l > .9 ? 'white' : l > .75 ? 'cream' : l < .14 ? 'black' : 'grey'];
+ if (hue < 15 || hue >= 345) return W[l < .3 ? 'brown' : l > .7 ? 'pink' : 'red'];
+ if (hue < 30) return W[l < .35 ? 'brown' : l > .6 ? 'coral' : 'orange'];
+ if (hue < 55) return W[l < .3 ? 'brown' : 'gold'];
+ if (hue < 75) return W[l < .4 ? 'olive' : 'gold'];
+ if (hue < 160) return W[l < .3 ? 'olive' : 'green'];
+ if (hue < 200) return W.teal;
+ if (hue < 255) return W[l < .3 ? 'navy' : 'blue'];
+ if (hue < 290) return W.purple;
+ return W[l < .35 ? 'purple' : 'pink'];
+}
+// "a navy and gold background with a dove", or "a photo"
+function altBack(bg, tl){
+ if (bg?.img) return tl ? 'isang larawan' : 'a photo';
+ const t = themeOf({bg}), a = altColour(t.bg, tl), b = altColour(t.ac, tl), sc = bg?.scene && ALT_SCENE[tl ? 'tl' : 'en'][bg.scene];
+ const col = a === b ? a : `${a} ${tl ? 'at' : 'and'} ${b}`;
+ return tl ? `background na ${col}${sc ? ` na may ${sc}` : ''}` : `${/^[aeiou]/.test(col) ? 'an' : 'a'} ${col} background${sc ? ` with ${sc}` : ''}`;
+}
+const altClean = t => String(t || '').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+\s?/g, '').replace(/\s*\n+\s*/g, '. ').replace(/\s+/g, ' ').replace(/([.!?:;,])\./g, '$1').trim();
+const altCut = (t, n = 1000) => t.length <= n ? t : t.slice(0, n - 1).replace(/\s+\S*$/, '') + '…';
+// one slide as a picture: what is behind the words, then every word on it from top to bottom
+function slideAlt(sl, k, n){
+ const tl = UILANG === 'tl', es = sl.els.filter(e => e.type === 'text' && plainText(e).trim()).sort((a, b) => a.y - b.y || a.x - b.x);
+ const words = es.map(e => altClean(plainText(e))).filter(Boolean).map(w => /[.!?…:;”"']$/.test(w) ? w : w + '.').join(' ');
+ const pre = n > 1 ? (tl ? `Larawan ${k} ng ${n}` : `Picture ${k} of ${n}`) + ': ' : '';
+ const what = tl ? `Slide mula sa “${deck.name}” sa ${altBack(sl.bg, tl)}.` : `Slide from “${deck.name}” on ${altBack(sl.bg, tl)}.`;
+ return altCut(pre + what + (words ? (tl ? ' Nakasulat: ' : ' It reads: ') + words : ''));
+}
+// the Share a verse picture or Reel
+function vsAlt(){
+ const tl = UILANG === 'tl', f = VFMT[VS.fmt], bk = altBack(vsLook().bg, tl);
+ let text = altClean(VS.text); if (!text) return '';
+ text = altCut(text, 1000 - 190 - VS.ref.length * 2);   // a long passage is shortened, so the reference and the rest always fit
+ const by = VS.brand === 'off' ? '' : tl ? ' May maliit na logo ng DesignSlide.' : ' A small DesignSlide logo is at the bottom.';
+ return altCut(f.video
+  ? (tl ? `Maikling video: lumilitaw isa-isa ang mga salita ng ${VS.ref} sa gumagalaw na ${bk}. “${text}” ${VS.ref}.` : `Short video: the words of ${VS.ref} appear one by one over ${bk.replace(/^an? /, 'a slowly moving ')}. “${text}” ${VS.ref}.`) + by
+  : (tl ? `Talata sa Biblia sa ${bk}: “${text}” ${VS.ref}.` : `Bible verse on ${bk}: “${text}” ${VS.ref}.`) + by);
+}
+// the box under each export, with a copy button; a box the person has changed is left alone
+const altBox = (id, text, rows = 3) => `<div class="altb"><label for="${id}"><b>Alt text</b> <small>Describes the picture for people who can't see it, and helps search find your post. Paste it in the post's alt text setting.</small></label>
+ <textarea class="fld" id="${id}" data-alt rows="${rows}" spellcheck="true">${esc(text)}</textarea>
+ <div class="capa"><button class="btn" data-altcopy="${id}">Copy alt text</button><button class="chip" data-altagain="${id}">Make it again</button><small class="tip0" data-altn="${id}">${altCount(text)}</small></div></div>`;
+function altCount(t){ const n = t.length; return n > 1000 ? `${n} characters. X takes up to 1,000, so shorten it there.` : `${n} characters`; }
+function altSet(id, text){ const ta = document.getElementById(id); if (!ta || ta.dataset.edited) return; ta.value = text; const c = document.querySelector(`[data-altn="${id}"]`); if (c) c.textContent = trUI(altCount(text)); }
+const ALT_MAKE = {galt:() => slideAlt(S0(), 1, 1), calt:() => carAlt(), valt:() => vsAlt()};
+document.addEventListener('input', ev => { const t = ev.target; if (t.dataset?.alt === undefined) return; t.dataset.edited = '1'; const c = document.querySelector(`[data-altn="${t.id}"]`); if (c) c.textContent = trUI(altCount(t.value)); });
+document.addEventListener('click', async ev => {
+ const b = ev.target.closest?.('[data-altcopy],[data-altagain]'); if (!b) return;
+ if (b.dataset.altagain){ const ta = document.getElementById(b.dataset.altagain); if (ta){ delete ta.dataset.edited; altSet(ta.id, ALT_MAKE[ta.id]?.() || ''); } return; }
+ const ta = document.getElementById(b.dataset.altcopy); if (!ta) return;
+ try { await navigator.clipboard.writeText(ta.value); toast('Alt text copied. Paste it in the post’s alt text setting.'); } catch(e) { ta.select(); toast('Select the alt text and copy it.'); }
+});
+// the recap: one line per picture, in posting order
+const carAlt = () => carSel().map((i, k, a) => slideAlt(deck.slides[i], k + 1, a.length)).join('\n\n');
 /* ---- an Instagram carousel: several slides as one swipeable post ---- */
 const CAR = {fmt:'pt', pick:null, urls:[], n:0, tags:true};
 // the Message in a few lines for the post: main points, the passages, a question to think about
@@ -5365,11 +5451,12 @@ async function carRender(){
  grid.innerHTML = deck.slides.map((s, i) => `<button class="carc${CAR.pick[i] ? ' on' : ''}" data-cpick="${i}" aria-pressed="${CAR.pick[i]}" aria-label="Slide ${i + 1}"><span class="cn">${CAR.pick[i] ? sel.indexOf(i) + 1 : ''}</span><div class="cim" style="aspect-ratio:${GFX[CAR.fmt][0]}/${GFX[CAR.fmt][1]}"></div><small>Slide ${i + 1}</small></button>`).join('');
  m.querySelector('[data-cinfo]').textContent = sel.length ? `${sel.length} picture${sel.length === 1 ? '' : 's'} in this post` : 'Choose at least one slide';
  m.querySelectorAll('[data-csave],[data-cshare]').forEach(b => b.disabled = !sel.length);
+ altSet('calt', carAlt());
  for (let i = 0; i < deck.slides.length; i++){
   if (run !== CAR.n) return;
   const c = await carCanvas(i, Math.max(0, sel.indexOf(i)), sel.length), u = URL.createObjectURL(await new Promise(r => c.toBlob(r, 'image/jpeg', .8)));
   if (run !== CAR.n){ URL.revokeObjectURL(u); return; }
-  CAR.urls.push(u); const box = grid.querySelector(`[data-cpick="${i}"] .cim`); if (box) box.innerHTML = `<img src="${u}" alt="">`;
+  CAR.urls.push(u); const box = grid.querySelector(`[data-cpick="${i}"] .cim`); if (box) box.innerHTML = `<img src="${u}" alt="${esc(slideAlt(deck.slides[i], 1, 1))}">`;
  }
 }
 async function carFiles(){
@@ -5402,6 +5489,7 @@ async function openCarousel(){
       try { await navigator.share({files:fs, title:deck.name}); toast('Shared. Pick Instagram, then Next to post them together.'); } catch(e) { if (e?.name !== 'AbortError') toast('This browser could not share the pictures. Download them instead.', 6000); else toast(''); }
       return; }
      if (!DL){ toast('This app cannot save files here. Open DesignSlide in a browser to download.', 6000); return; }
+     const at = $('#calt')?.value.trim(); if (at) files.push({name:'alt text.txt', blob:new Blob([at + '\n'], {type:'text/plain'})});
      const zip = await zipStore(files), name = fileName('png').replace(/\.png$/, '-carousel.zip');
      if (!DL.local) toast('Ready. Confirm the download to save it.');
      await DL.save({filename:name, data:zip}); toast(`Saved ${name}: ${files.length} pictures in order. Unzip, then pick them all in Instagram.` + (copied ? ' The caption is copied too.' : ''), 7000);
@@ -5415,6 +5503,7 @@ async function openCarousel(){
   <span class="tip0" data-cinfo></span>${canShare ? '<button class="btn" data-cshare>Share…</button>' : ''}<button class="btn pri" data-csave>Download all (.zip)</button></div>
   <div class="capb"><label for="ccap"><b>Caption</b> <small>Made from your slides. Change anything you like.</small></label><textarea class="fld" id="ccap" data-ccap rows="7" spellcheck="true">${esc(recapCaption())}</textarea>
    <div class="capa"><button class="btn" data-ccopy>Copy caption</button><button class="chip" data-cremake>Make it again</button><label class="capt"><input type="checkbox" data-ctags${CAR.tags ? ' checked' : ''}> Hashtags</label></div></div>
+  <div class="capb">${altBox('calt', carAlt(), 6)}</div>
   <div class="carg"></div></div>`;
  m.hidden = false; carRender();
 }
@@ -5547,7 +5636,7 @@ async function vsCanvas(fmt = VS.fmt){
 }
 let vsT = 0, vsN = 0;
 function vsDraw(){ clearTimeout(vsT); vsT = setTimeout(async () => {
- const n = ++vsN, c = await vsCanvas(), v = $('#vsc'); if (!v || n !== vsN) return;
+ const n = ++vsN, c = await vsCanvas(), v = $('#vsc'); if (!v || n !== vsN) return; altSet('valt', vsAlt());
  v.width = c.width; v.height = c.height; v.getContext('2d').drawImage(c, 0, 0); }, 120); }
 function vsSync(){
  const p = passage();
@@ -5583,6 +5672,7 @@ function vsPanel(){
    ${sharable ? `<button class="btn" data-vshare>Share…</button>` : ''}
    <button class="btn" data-vcopy>Copy caption</button>
   </div>
+  ${altBox('valt', VS.altEd ?? vsAlt(), 4)}
   <div class="vsprog" data-vprog hidden><i></i></div>
   <p class="tip">${vid ? 'The video is made as it plays, so it takes about 10 seconds. Keep this tab open while it records. Add music in Instagram or TikTok when you post it.' : 'On a phone, Share opens Instagram, Facebook, WhatsApp and more. On a computer, download the picture and post it from there.'}
    <span>Check the copyright terms of your translation before posting; the public-domain ones (KJV, WEB, and others) are free to share.</span></p>`;
@@ -5599,7 +5689,7 @@ async function openVerse(){
  m.hidden = false; VS.on = true;
  await bibleReady(); vsSync();
 }
-function vsRe(){ const pn = $('#vsm [data-vpanel]'); if (!pn) return; const sc = pn.parentElement.scrollTop; pn.innerHTML = vsPanel(); refreshPick(); pn.parentElement.scrollTop = sc; }
+function vsRe(){ const pn = $('#vsm [data-vpanel]'); if (!pn) return; const va = $('#valt'); VS.altEd = va?.dataset.edited ? va.value : undefined; const sc = pn.parentElement.scrollTop; pn.innerHTML = vsPanel(); if (VS.altEd !== undefined){ const va = $('#valt'); if (va) va.dataset.edited = '1'; } refreshPick(); pn.parentElement.scrollTop = sc; }
 function vsClose(){ if (VS.rec) return; $('#vsm').hidden = true; VS.on = false; }
 async function vsClick(ev){
  const m = $('#vsm'); if (ev.target === m) return vsClose();
@@ -5854,6 +5944,7 @@ body.nvon>*:not(#nview):not(#toast){display:none!important}
 .nvw textarea{width:100%;box-sizing:border-box;border:1px solid #d6d2c4;border-radius:12px;padding:12px;font:16px/1.5 Inter,sans-serif;background:#fff;color:inherit}
 .nva{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.nva .btn{background:#1d1b26;color:#fff;border-color:#1d1b26;text-decoration:none}.nva a.btn{background:transparent;color:#1d1b26}
 @media print{.nva,.nvw textarea:placeholder-shown{display:none}#nview{background:#fff}}
+.altb{display:grid;gap:6px;margin-top:14px}.altb label small{color:var(--mute);font-weight:400}.altb textarea{resize:vertical;font:13.5px/1.5 Inter,sans-serif}.altb .tip0{margin-left:auto}
 .capb{padding:0 22px 12px;display:grid;gap:6px}.capb label small{color:var(--mute);font-weight:400}.capb textarea{resize:vertical;font:14px/1.5 Inter,sans-serif;min-height:120px}.capa{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.capt{display:flex;gap:6px;align-items:center;font-size:13.5px;margin-left:auto}
 .carbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:0 22px 12px}.carbar .chips{margin-right:auto}
 .carg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;padding:0 22px 22px;overflow:auto;min-height:0;flex:1;align-content:start}

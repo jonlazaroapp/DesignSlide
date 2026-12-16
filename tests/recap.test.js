@@ -83,3 +83,47 @@ test('spelling: mistakes are found in English, Filipino is understood, Bible tex
   assert.deepEqual(await p.evaluate(() => JSON.parse(localStorage.getItem('designslide.words'))), ['jonel'], 'kept for next time');
   assert.deepEqual(errs, []); await c.close();
 });
+
+test('every social media export comes with alt text, and the page tells search and link previews what the app is', async () => {
+  const c = await browser.newContext({ viewport: { width: 1440, height: 900 }, acceptDownloads: true }); await c.grantPermissions(['clipboard-read', 'clipboard-write']);
+  const { p, errs } = await message(c);
+  // one slide as a picture: the Message's name, what's behind the words, and the words themselves
+  await p.click('#fthumbs [data-i="1"]'); await p.click('#exp'); await p.click('#xGfx'); await p.waitForSelector('#galt');
+  const g = await p.inputValue('#galt');
+  assert.match(g, /^Slide from “Romans 8:28–39” on an? [a-z ]+ background( with [a-z ]+)?\. It reads: .+/, g);
+  assert.doesNotMatch(g, /[⁰¹²³⁴⁵⁶⁷⁸⁹]/, 'no verse-number superscripts');
+  await p.click('#gfxm [data-altcopy="galt"]'); assert.equal(await p.evaluate(() => navigator.clipboard.readText()), g);
+  await p.fill('#galt', 'My own words'); await p.click('#gfxm [data-gfmt="st"]'); await p.waitForTimeout(500);
+  assert.equal(await p.inputValue('#galt'), 'My own words', 'what the person wrote is kept');
+  await p.click('#gfxm [data-altagain="galt"]'); assert.equal(await p.inputValue('#galt'), g);
+  await p.click('#gfxm [data-gclose]');
+  // the recap: one description per picture, in order, kept in step with the slides chosen, and in the .zip
+  await p.click('#exp'); await p.click('#xCar'); await p.waitForSelector('#calt');
+  const n = await p.locator('#carm .carc.on').count();
+  let ca = (await p.inputValue('#calt')).split('\n\n');
+  assert.equal(ca.length, n); assert.match(ca[0], new RegExp(`^Picture 1 of ${n}: Slide from`));
+  await p.click('#carm .carc.on >> nth=1'); await p.waitForFunction(k => document.querySelector('#calt').value.split('\n\n').length === k, n - 1);
+  ca = (await p.inputValue('#calt')).split('\n\n'); assert.equal(ca.length, n - 1, 'a slide left out leaves its alt text out too');
+  await p.waitForSelector('#carm .carc img'); assert.ok(await p.$eval('#carm .carc img', i => i.alt.startsWith('Slide from')), 'the previews describe themselves');
+  const [dl] = await Promise.all([p.waitForEvent('download', { timeout: 120000 }), p.click('#carm [data-csave]')]);
+  const zip = fs.readFileSync(await dl.path());
+  assert.ok(zip.includes(Buffer.from('alt text.txt')), 'the .zip holds alt text.txt');
+  assert.ok(zip.includes(Buffer.from(ca[0])), 'with the same words');
+  await p.click('#carm [data-cclose]');
+  // Share a verse: the verse, its reference, and the background; a Reel says it moves
+  await p.click('#exp'); await p.click('#xVerse'); await p.waitForFunction(() => document.querySelector('#valt')?.value);
+  await p.click('#vsm [data-vfmt="feed"]'); await p.waitForFunction(() => /^Bible verse on /.test(document.querySelector('#valt')?.value || ''));
+  const v = await p.inputValue('#valt');
+  assert.match(v, /^Bible verse on an? [a-z ]+ background( with [a-z ]+)?: “.+” .+\d+:\d+.*\. A small DesignSlide logo is at the bottom\.$/, v);
+  await p.click('#vsm [data-vfmt="reel"]'); await p.waitForFunction(() => /^Short video/.test(document.querySelector('#valt')?.value || ''), null, { timeout: 15000 });
+  assert.match(await p.inputValue('#valt'), /^Short video: the words of .+ appear one by one over a slowly moving /);
+  await p.click('#vsm [data-vbrand="off"]'); await p.waitForFunction(() => !/logo/.test(document.querySelector('#valt')?.value || ''), null, { timeout: 15000 });
+  assert.doesNotMatch(await p.inputValue('#valt'), /logo/);
+  // search engines and link previews
+  const head = await p.evaluate(() => ({ d: document.querySelector('meta[name=description]')?.content, img: document.querySelector('meta[property="og:image"]')?.content, alt: document.querySelector('meta[property="og:image:alt"]')?.content, tw: document.querySelector('meta[name="twitter:image:alt"]')?.content, ld: JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent) }));
+  assert.match(head.d, /Bible passage into beautiful slides/);
+  assert.match(head.img, /icons\/og-image\.png$/); assert.ok(fs.existsSync(require('path').join(__dirname, '..', 'icons', 'og-image.png')));
+  assert.match(head.alt, /DesignSlide logo/); assert.equal(head.tw, head.alt);
+  assert.equal(head.ld['@type'], 'WebApplication'); assert.equal(head.ld.isAccessibleForFree, true);
+  assert.deepEqual(errs, []); await c.close();
+});
