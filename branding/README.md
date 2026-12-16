@@ -2,6 +2,8 @@
 
 Everything that makes DesignSlide look and sound like itself, in one place. Start with
 [`designslide-brand-sheet.png`](designslide-brand-sheet.png) for a one-page overview.
+[`designslide-brand-kit.zip`](designslide-brand-kit.zip) holds the whole kit in one file (everything below but `source/`
+and `support/`).
 
 ![DesignSlide brand sheet](designslide-brand-sheet.png)
 
@@ -30,6 +32,9 @@ a play button. The name is set in **Archivo Black**.
 | `designslide-logo-stacked-…` | Square spaces: the fish above the name. |
 | `designslide-mark-gold` / `-navy` / `-white` | The fish alone, when the name is nearby or space is small. |
 | `designslide-app-icon` | The gold fish on a navy rounded square: app stores, favicons, profile pictures. |
+
+[`logo/previews/`](logo/previews) shows the two main logos on their own navy and linen backgrounds, for pages that are
+white or dark whatever the logo needs, such as this README on GitHub.
 
 - **Clear space:** keep empty space around the logo at least as tall as the fish's tail.
 - **Smallest size:** about 24 px tall on screens (the fish alone: 16 px), 8 mm in print.
@@ -85,4 +90,10 @@ python3 source/make_logos.py fonts/ArchivoBlack-Regular.ttf logo
 
 ```bash
 node source/render_pictures.js . fonts/ArchivoBlack-Regular.ttf
+```
+
+After changing any file, make the zip again from this folder:
+
+```bash
+zip -qr -X designslide-brand-kit.zip README.md designslide-brand-sheet.png logo app-icons social colors fonts
 ```
