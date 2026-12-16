@@ -1,6 +1,24 @@
+<p align="center">
+  <a href="https://jonlazaroapp.github.io/DesignSlide/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="branding/logo/png/designslide-logo-for-dark-backgrounds.png">
+      <img src="branding/logo/png/designslide-logo-for-light-backgrounds.png" alt="DesignSlide" width="420">
+    </picture>
+  </a>
+</p>
+
+<p align="center"><b>The Canva for Bible study.</b> Bible passage in, beautiful slides out.</p>
+
+<p align="center">
+  <a href="https://jonlazaroapp.github.io/DesignSlide/"><b>Open the app</b></a> ·
+  <a href="https://jonlazaroapp.github.io/DesignSlide/about/">See what it can do</a> ·
+  <a href="#brand-kit">Brand kit</a>
+</p>
+
 # DesignSlide
 
 Bible Study Presentation Maker: preaching and Bible study slides with animated transitions and parallax backgrounds.
+A free design app for Bible study leaders, church leaders, preachers, evangelists and anyone who wants to share the Gospel.
 
 **Use it online: https://jonlazaroapp.github.io/DesignSlide/**
 
@@ -352,11 +370,63 @@ The page tells search engines and link previews what DesignSlide is: a descripti
 (`icons/og-image.png`, 1200×630) with its own alt text for Facebook, X and chat apps, structured data marking it as a free
 web app in English and Filipino, and a `sitemap.xml` to submit in Google Search Console.
 
-## Branding
+## Brand kit
 
-The logo, colours, fonts, app icons and social media pictures are in [`branding/`](branding/README.md), with a
-short brand guide. Ads ("the Canva for Bible study"), posts in English and Filipino, a short video plan and a letter to a pastor for sharing
-DesignSlide are in [`marketing/`](marketing/README.md).
+![DesignSlide brand sheet: the logo on navy and on linen, the gold fish alone, the app icon, the Archivo Black and Inter fonts, the nine colours, the voice and the tagline](branding/designslide-brand-sheet.png)
+
+Everything that makes DesignSlide look and sound like itself is in [`branding/`](branding/README.md), with the full brand guide.
+**[Download the whole brand kit (.zip)](https://github.com/jonlazaroapp/DesignSlide/raw/main/branding/designslide-brand-kit.zip)**:
+logos, icons, social media pictures, colours and fonts in one file.
+
+### Logo
+
+The mark is the **ichthys**, the fish early Christians drew as a sign of faith, with an eye shaped like a play button.
+The name is set in Archivo Black.
+
+| On dark backgrounds | On light backgrounds | The fish alone | App icon |
+| :---: | :---: | :---: | :---: |
+| <img src="branding/logo/previews/logo-on-navy.png" alt="DesignSlide logo for dark backgrounds: gold fish, white name, on navy" width="220"> | <img src="branding/logo/previews/logo-on-linen.png" alt="DesignSlide logo for light backgrounds: gold fish, navy name, on linen" width="220"> | <img src="branding/logo/png/designslide-mark-gold.png" alt="The gold DesignSlide fish" width="90"> | <img src="branding/logo/png/designslide-app-icon.png" alt="DesignSlide app icon: the gold fish on a navy rounded square" width="80"> |
+| [SVG](branding/logo/designslide-logo-for-dark-backgrounds.svg) · [PNG](branding/logo/png/designslide-logo-for-dark-backgrounds.png) | [SVG](branding/logo/designslide-logo-for-light-backgrounds.svg) · [PNG](branding/logo/png/designslide-logo-for-light-backgrounds.png) | [SVG](branding/logo/designslide-mark-gold.svg) · [PNG](branding/logo/png/designslide-mark-gold.png) | [SVG](branding/logo/designslide-app-icon.svg) · [PNG](branding/logo/png/designslide-app-icon.png) |
+
+There are also one-colour (navy, white) and stacked versions in [`branding/logo/`](branding/logo). Don't stretch,
+rotate or recolour the logo, and keep space around it at least as tall as the fish's tail.
+
+### Colour
+
+![The nine DesignSlide colours with their names, hex codes and uses](branding/colors/palette.png)
+
+| Colour | Hex | Use |
+| --- | --- | --- |
+| Night navy | `#121226` | Backgrounds, the app bar, text on gold |
+| Glory gold | `#f2b33d` | The logo, main buttons, highlights |
+| Royal violet | `#a49cff` | Links and accents on dark |
+| Deep royal | `#3b2bd9` | Links and accents on light |
+| Glow violet | `#5b46e6` | The soft glow in backgrounds |
+| Ember | `#ff6b4a` | Rare warm accents |
+| Linen | `#efe9de` | Light backgrounds |
+| Mist | `#eeedf6` | Text on navy |
+| Slate | `#a4a3bb` | Quiet text on navy |
+
+Navy and gold lead; violet supports; ember is rare. As code: [`colors.css`](branding/colors/colors.css) and
+[`colors.json`](branding/colors/colors.json).
+
+### Type and voice
+
+- **Archivo Black** for the logo and headlines ([font file](branding/fonts/ArchivoBlack-Regular.ttf), SIL Open Font
+  License); **Inter** for everything else, from [Google Fonts](https://fonts.google.com/specimen/Inter).
+- Warm, plain and humble. Say **Message**, never "sermon". Invite, never pressure. Write in sentence case.
+- **Name:** DesignSlide, one word. **Tagline:** Bible passage in, beautiful slides out.
+  **In one line:** The Canva for Bible study.
+
+### Social media pictures
+
+| Profile picture | Link preview | X header | Facebook cover |
+| :---: | :---: | :---: | :---: |
+| <img src="branding/social/profile-picture-1080.png" alt="DesignSlide profile picture: the gold fish on navy" width="120"> | <img src="branding/social/link-preview-1200x630.png" alt="DesignSlide link preview picture" width="200"> | <img src="branding/social/x-header-1500x500.png" alt="DesignSlide X header with the logo and tagline" width="200"> | <img src="branding/social/facebook-cover-1640x624.png" alt="DesignSlide Facebook cover with the logo and tagline" width="200"> |
+| 1080×1080 | 1200×630 | 1500×500 | 1640×624 |
+
+Ready-made ads, posts in English and Filipino, a short video plan and a letter to a pastor for sharing DesignSlide are
+in [`marketing/`](marketing/README.md). The promo page is [`about/`](about/index.html).
 
 ## Credits
 
