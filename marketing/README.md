@@ -4,6 +4,7 @@ Pictures and words for telling people about DesignSlide. Everything here follows
 warm and plain, "Message" and never "sermon", and an invitation, never pressure.
 
 **Link to share:** https://jonlazaroapp.github.io/DesignSlide/
+**Promo website:** https://jonlazaroapp.github.io/DesignSlide/about/ ([`about/index.html`](../about/index.html)). Share this link when people want to know more before they open the app.
 **Tagline:** Bible passage in, beautiful slides out.
 
 ## What makes DesignSlide different
