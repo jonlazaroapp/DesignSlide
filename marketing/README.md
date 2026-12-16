@@ -145,13 +145,26 @@ Both use real footage of the app:
 | 20–23 | "Present it. Share it." A slide and a verse picture for a phone; full screen, presenter view, PowerPoint, handouts, verse pictures |
 | 23–28 | "The Canva for Bible study." Who it's for, Try it free, the link, Free · no sign-up |
 
-It has a silent sound track on purpose: add music in Instagram, TikTok or YouTube when you post, from their own
-libraries, which are cleared for use there. Something gentle and instrumental fits.
+**Music and sound.** Both videos have their own score, written in code for DesignSlide
+([`video/score.py`](video/score.py)), so there are no samples and nothing to license. It's a warm, hopeful progression
+in D major (72 beats a minute): a soft pad and electric piano that build as the video goes on, a gentle pulse from the
+slides onwards, and a full D major chord on the end card. Sounds follow what happens on screen:
+
+- a note for each word of "Making slides for Sunday?"
+- a key click for each letter of "Psalm 23", and a chime when the passage appears
+- a soft whoosh at each scene change
+- a rising chime for each of the eight slides as it arrives
+- a tick for each label in "Present it. Share it."
+- a swell, a low boom and bells as "The Canva for Bible study" comes in
+
+It is levelled for social media (about -14 LUFS). If you'd rather use a track from Instagram's, TikTok's or YouTube's
+own library, turn the video's own sound down to zero in their editor.
 
 **Caption to go with it:** The Canva for Bible study. ✨ Type a passage, pick a look, and get the whole Message. Free,
 no sign-up. Link in bio. #ChurchMedia #BibleStudy #ShareTheGospel
 
-To change the words or timing, edit [`video/promo.html`](video/promo.html) (portrait) or
+To change the music, edit `video/score.py` and run `python3 marketing/video/score.py` (needs numpy); it writes
+`video/score.wav`. To change the words or timing (keep `score.py`'s times in step), edit [`video/promo.html`](video/promo.html) (portrait) or
 [`video/promo-wide.html`](video/promo-wide.html) (wide) and make the video again (needs Playwright,
 as the tests use, and ffmpeg):
 
