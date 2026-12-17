@@ -305,6 +305,27 @@ Every background gets a soft finish, in the editor, when presenting, and in Powe
 To turn it off for one slide, open the **Background** tab and click **Grain, gradient and soft focus** under Finish.
 Words stay sharp either way.
 
+## Paper and craft
+
+Hand-made looks, each with colours and a background of its own, in the **Background** tab (under **Paper and craft**)
+and in the New presentation dialog:
+
+| Style | What it looks like |
+|---|---|
+| Torn paper | Coloured paper strips torn across the top and bottom, with white fibre edges |
+| Scrapbook | A cream card held down with washi tape, over patterned paper, stickers and doodles |
+| Kraft paper | Brown kraft with twine, a gift tag, a postage stamp and a postmark |
+| Notebook | Ruled lines, a red margin, punched holes and a sticky note |
+| Chalkboard | A dark green board with chalk doodles and a ledge with chalk |
+| Paper cut | Layered paper hills under a paper sun and clouds |
+| Risograph | Bright overlapping shapes and halftone dots |
+| Watercolour | Soft washes of colour bleeding in from the corners |
+
+Picking one gives the slide that background too, and **Colour theme for the whole deck** puts it on every slide. A new
+presentation in one of these styles uses the same paper on every slide. Ordinary themes switch the paper back off. The
+backgrounds use the theme's colours, so changing the background colour still works. They come along in pictures for
+social media, verse pictures, PowerPoint and PDF.
+
 ## Seasons and occasions
 
 Colour themes with their own parallax backgrounds, in the **Background** tab and in the New presentation dialog:
