@@ -25,6 +25,7 @@ A free design app for Bible study leaders, church leaders, preachers, evangelist
 ## How it works
 
 1. Open the app. It starts on your **Presentations** dashboard; click **New from a passage**.
+   (Have your own notes instead? See [Slides from your own text](#slides-from-your-own-text).)
 2. Choose a Bible translation.
 3. Choose a passage: type a reference (`John 3:16-21`, `Ps 23`, `1 Cor 13:4-7`) or pick book, chapter and verses.
    Not sure which passage? Choose **Find by topic** and type any topic or question (anxiety, raising teenagers,
@@ -68,6 +69,26 @@ A free design app for Bible study leaders, church leaders, preachers, evangelist
 
 When it runs inside Claude, it can also ask Claude to write the message itself: title, big idea, points with speaker
 notes, questions and a prayer. On its own, the draft is built from the passage text.
+
+## Slides from your own text
+
+Already have notes, an outline or a full manuscript? Choose **Create slide → Generate from your text** (or
+**File → New from your text**), then paste the text or click **Open a document**.
+
+- **Documents**: Word (.docx), OpenDocument (.odt), plain text, Markdown, web pages (.html) and RTF are read in the
+  browser; you can also drop a file on the text box. For a PDF or Google Docs, select all, copy and paste. Pasting
+  from Google Docs, Word or a web page keeps the headings and lists.
+- **How the text is split**: the first line is the title; headings (`#`, `##`, a short line on its own, `Point 1:`,
+  `I.`) start new parts; lists become bullet slides; `>` quotes become quote slides; paragraphs become text slides.
+  A live outline under the text box shows the slides before you create them.
+- **How much on each slide**: *The main lines* (the first sentence of each paragraph, with the full text in the
+  speaker notes, for preaching from a manuscript) or *All of the text* (every sentence, a few at a time, for readings,
+  liturgy and song words).
+- **Bible references**: a reference like `Romans 8:28` in the text, or on a line of its own, gets a verse slide with
+  the text from the chosen translation (the KJV when a translation that needs a key is chosen). Untick it to leave them out.
+- **Who makes the slides**: DesignSlide on its own (nothing is sent anywhere), or **Claude**, **ChatGPT** with your
+  own key, or **any AI** by copy and paste, which shorten the text into slides while keeping your words and order.
+  Colours, lettering, series and *New presentation* or *Add to this one* work as they do for a passage.
 
 ## Translations included
 
@@ -119,7 +140,7 @@ minimal sun layouts. Each takes the current slide's colours; replace the [BRACKE
 The app opens on this dashboard, its home screen. From the editor, click the **DesignSlide** logo to come
 back; it is a link to `#presentations`, so the browser's Back button returns to the editor. The dashboard shows everything you've made under **Your presentations**, newest first, with a
 preview of each. From there you can open, duplicate or delete a presentation. At the top, **Create slide** opens a menu:
-**Blank presentation**, **Generate from a passage**, **Open file** (a backup or a presentation someone sent you),
+**Blank presentation**, **Generate from a passage**, **Generate from your text**, **Open file** (a backup or a presentation someone sent you),
 **Save** (all your presentations in one file) and **Export** (the open presentation). Next to it are **Share a verse**
 and the English/Filipino switch. A new draft from **File → New message or study** becomes its own presentation; choose **Add to this one** to add its slides to the open presentation instead.
 At the bottom of the home screen, **About DesignSlide** says why the app exists (to make sharing the gospel easier) and who made it (Jon Lazaro), with a link to the
@@ -131,7 +152,7 @@ Presentations are kept in the browser on that device (in IndexedDB, which has ro
 
 The editor's top bar has a menu bar, like other desktop apps:
 
-- **File**: a new message or study from a passage, a new blank presentation, your presentations, save to this computer,
+- **File**: a new message or study from a passage, a new presentation from your text, a new blank presentation, your presentations, save to this computer,
   back up all, open a backup, download as PowerPoint or a presentation file, the handout, send to another leader, and
   more ways to share.
 - **Edit**: undo, redo, cut, copy, paste, duplicate, delete, select all, and Check slides.

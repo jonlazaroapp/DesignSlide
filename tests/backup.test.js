@@ -103,7 +103,7 @@ test('the menu bar: save, open, new slide, insert, edit and present', async () =
   // the home header: Create slide (a menu), Share a verse, then the language switch
   assert.deepEqual(await p.$$eval('#home .hmh > :not(.logo)', a => a.map(x => x.matches('.hmm') ? x.querySelector('[data-hcreate]').textContent.trim() : x.matches('.lng') ? 'language' : x.textContent.trim())).then(a => a.slice(0, 3)), ['Create slide', 'Share a verse', 'language']);
   await p.click('#home [data-hcreate]');
-  assert.deepEqual(await p.$$eval('#home .hmm .menu button', a => a.map(b => b.firstChild.textContent.trim())), ['Blank presentation', 'Generate from a passage', 'Open file…']);
+  assert.deepEqual(await p.$$eval('#home .hmm .menu button', a => a.map(b => b.firstChild.textContent.trim())), ['Blank presentation', 'Generate from a passage', 'Generate from your text', 'Open file…']);
   await p.keyboard.press('Escape');
   await p.click('#home [data-hcreate]').then(() => p.click('#home .hmm [data-hnew="blank"]')); await p.waitForSelector('#home', { state: 'hidden' });
   assert.equal(await p.locator('header #sermon:visible').count(), 0, 'no New presentation button in the top bar');
@@ -136,7 +136,7 @@ test('the menu bar: save, open, new slide, insert, edit and present', async () =
   await pick('File', 'home'); assert.ok(await p.locator('#home').isVisible());
   // with a presentation open, Create slide also has Save and Export; Export opens the editor's export list
   await p.click('#home [data-hcreate]');
-  assert.deepEqual(await p.$$eval('#home .hmm .menu button', a => a.map(b => b.firstChild.textContent.trim())), ['Blank presentation', 'Generate from a passage', 'Open file…', 'Save', 'Export…']);
+  assert.deepEqual(await p.$$eval('#home .hmm .menu button', a => a.map(b => b.firstChild.textContent.trim())), ['Blank presentation', 'Generate from a passage', 'Generate from your text', 'Open file…', 'Save', 'Export…']);
   await p.click('#home [data-hexport]'); assert.ok(await p.locator('#home').isHidden()); assert.ok(await p.locator('#menu').isVisible());
   await p.keyboard.press('Escape'); await p.click('#cv', { position: { x: 5, y: 5 } });
   await p.click('#mbFile'); await p.click('#sermon'); await p.waitForSelector('#wiz:not([hidden])');
