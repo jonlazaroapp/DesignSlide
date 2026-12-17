@@ -615,6 +615,13 @@ input[type=range]{min-height:24px}
 @media(max-width:760px){.gfxb{grid-template-columns:1fr}.mdl{padding:0}.mdw{max-height:100dvh;height:100dvh;border-radius:0}}
 #hoprint{display:none}
 @media print{body.hoprinting>*:not(#hoprint){display:none!important}body.hoprinting #hoprint{display:block!important}body.hoprinting{background:#fff;overflow:visible!important}}
+.wsrc{margin-top:12px}.wsrc .chip{font-weight:600}
+#txIn{width:100%;min-height:220px;resize:vertical;font:14px/1.5 Inter,sans-serif}
+.txbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0 2px}
+.txprev{margin-top:8px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;max-height:240px;overflow:auto;font-size:13px}
+.txprev:empty{display:none}.txprev b{display:block;margin-bottom:6px;font-weight:600}
+.txprev ol{margin:0;padding-left:22px;display:grid;gap:3px}.txprev li span{color:var(--mute)}
+#txIn.drop{outline:2px dashed var(--acc);outline-offset:2px}
 .wpaste{position:absolute;inset:0;z-index:3;background:var(--panel);padding:22px 24px;overflow:auto;display:flex;flex-direction:column;gap:4px}
 .wpaste h3{margin:0 0 6px;font:400 20px/1.2 'Archivo Black',sans-serif}.wpaste textarea{width:100%;font:13px/1.45 ui-monospace,Menlo,monospace;resize:vertical}
 .wpb{display:flex;gap:10px;justify-content:flex-end;align-items:center;margin:8px 0 10px}.wpb .tip0{flex:1;color:#c0392b;font-size:13px}.tmode .chip.on,.chip.on{border-color:var(--acc)}
@@ -646,7 +653,7 @@ body.wzon{overflow:hidden}
 <div class="app" id="app">
  <header>
   <a class="logo" href="#presentations" id="logoBtn" title="Your presentations" aria-label="DesignSlide: your presentations"><svg viewBox="0 0 120 60" aria-hidden="true"><path d="M6 30C30 6 72 6 98 30 72 54 30 54 6 30ZM96 30 116 13V47Z" fill="#f2b33d"/><path class="eye" d="M42 21 58 30 42 39Z"/></svg><span>DesignSlide</span></a>
-  <nav class="mb" id="mb" aria-label="Menu"><div class="mbw"><button class="mbb" id="mbFile" aria-haspopup="menu" aria-expanded="false">File</button><div class="menu mbm" role="menu" aria-label="File" hidden><button role="menuitem" id="sermon"><span>New message or study…<small>From a Bible passage</small></span></button><button role="menuitem" data-mb="blank"><span>New blank presentation</span></button><button role="menuitem" data-mb="home"><span>Your presentations…<small>Open, duplicate or delete</small></span></button><hr role="separator"><button role="menuitem" data-mb="save"><span>Save to this computer<small>A file you can open on another computer</small></span><kbd data-k="S"></kbd></button><button role="menuitem" data-mb="saveall"><span>Back up all presentations<small><span data-mbbk></span></small></span></button><button role="menuitem" data-mb="open"><span>Open a backup…<small>A backup or a presentation someone sent you</small></span><kbd data-k="O"></kbd></button><hr role="separator"><button role="menuitem" data-mb="x:xPptx"><span>Download as PowerPoint (.pptx)</span></button><button role="menuitem" data-mb="x:xHtml"><span>Download as presentation file (.html)</span></button><button role="menuitem" data-mb="x:xHand"><span>Handout (print or PDF)</span></button><button role="menuitem" data-mb="x:xSend"><span>Send to another leader…</span></button><button role="menuitem" data-mb="export"><span>More ways to share…<small>Social media, a verse picture, the QR slide</small></span></button></div></div><div class="mbw"><button class="mbb" id="mbEdit" aria-haspopup="menu" aria-expanded="false">Edit</button><div class="menu mbm" role="menu" aria-label="Edit" hidden><button role="menuitem" data-mb="undo"><span>Undo</span><kbd data-k="Z"></kbd></button><button role="menuitem" data-mb="redo"><span>Redo</span><kbd data-k="⇧Z"></kbd></button><hr role="separator"><button role="menuitem" data-mb="cut"><span>Cut</span><kbd data-k="X"></kbd></button><button role="menuitem" data-mb="copy"><span>Copy</span><kbd data-k="C"></kbd></button><button role="menuitem" data-mb="paste"><span>Paste</span><kbd data-k="V"></kbd></button><button role="menuitem" data-mb="dup"><span>Duplicate</span><kbd data-k="D"></kbd></button><button role="menuitem" data-mb="del"><span>Delete</span><kbd data-k="Del"></kbd></button><hr role="separator"><button role="menuitem" data-mb="all"><span>Select all on this slide</span><kbd data-k="A"></kbd></button><button role="menuitem" data-mb="x:pCheck"><span>Check slides…<small>Spelling, small text and colours</small></span></button></div></div><div class="mbw"><button class="mbb" id="mbInsert" aria-haspopup="menu" aria-expanded="false">Insert</button><div class="menu mbm" role="menu" aria-label="Insert" hidden><button role="menuitem" data-mb="t:h"><span>Heading</span></button><button role="menuitem" data-mb="t:s"><span>Subheading</span></button><button role="menuitem" data-mb="t:b"><span>Body text</span></button><button role="menuitem" data-mb="t:l"><span>Bulleted list</span></button><hr role="separator"><button role="menuitem" data-mb="photo"><span>Photo from this computer…</span></button><button role="menuitem" data-mb="tab:up"><span>Find a photo…</span></button><button role="menuitem" data-mb="tab:el"><span>Shapes, frames and charts…</span></button><button role="menuitem" data-mb="tab:bible"><span>Bible passage…</span></button><button role="menuitem" data-mb="x:xQr"><span>QR slide for the notes</span></button></div></div><div class="mbw"><button class="mbb" id="mbSlide" aria-haspopup="menu" aria-expanded="false">Slide</button><div class="menu mbm" role="menu" aria-label="Slide" hidden><button role="menuitem" data-mb="new"><span>New slide<small>After this one</small></span></button><button role="menuitem" data-mb="x:fdup"><span>Duplicate slide</span></button><button role="menuitem" data-mb="x:fdel"><span>Delete slide</span></button><hr role="separator"><button role="menuitem" data-mb="tab:tpl"><span>Layout and style…</span></button><button role="menuitem" data-mb="tab:bg"><span>Background…</span></button><button role="menuitem" data-mb="tab:anim"><span>Animation and transition…</span></button><button role="menuitem" data-mb="x:notesBtn"><span>Speaker notes</span></button></div></div><div class="mbw"><button class="mbb" id="mbPresent" aria-haspopup="menu" aria-expanded="false">Present</button><div class="menu mbm" role="menu" aria-label="Present" hidden><button role="menuitem" data-mb="x:present"><span>Present<small>Full screen on this screen</small></span></button><button role="menuitem" data-mb="x:pPv"><span>Presenter view<small>Notes, next slide and a timer for you</small></span></button><button role="menuitem" data-mb="x:xNotes"><span>Message notes<small>Your outline to read or print</small></span></button></div></div></nav>
+  <nav class="mb" id="mb" aria-label="Menu"><div class="mbw"><button class="mbb" id="mbFile" aria-haspopup="menu" aria-expanded="false">File</button><div class="menu mbm" role="menu" aria-label="File" hidden><button role="menuitem" id="sermon"><span>New message or study…<small>From a Bible passage</small></span></button><button role="menuitem" data-mb="fromtext"><span>New from your text…<small>Paste notes or open a Word document</small></span></button><button role="menuitem" data-mb="blank"><span>New blank presentation</span></button><button role="menuitem" data-mb="home"><span>Your presentations…<small>Open, duplicate or delete</small></span></button><hr role="separator"><button role="menuitem" data-mb="save"><span>Save to this computer<small>A file you can open on another computer</small></span><kbd data-k="S"></kbd></button><button role="menuitem" data-mb="saveall"><span>Back up all presentations<small><span data-mbbk></span></small></span></button><button role="menuitem" data-mb="open"><span>Open a backup…<small>A backup or a presentation someone sent you</small></span><kbd data-k="O"></kbd></button><hr role="separator"><button role="menuitem" data-mb="x:xPptx"><span>Download as PowerPoint (.pptx)</span></button><button role="menuitem" data-mb="x:xHtml"><span>Download as presentation file (.html)</span></button><button role="menuitem" data-mb="x:xHand"><span>Handout (print or PDF)</span></button><button role="menuitem" data-mb="x:xSend"><span>Send to another leader…</span></button><button role="menuitem" data-mb="export"><span>More ways to share…<small>Social media, a verse picture, the QR slide</small></span></button></div></div><div class="mbw"><button class="mbb" id="mbEdit" aria-haspopup="menu" aria-expanded="false">Edit</button><div class="menu mbm" role="menu" aria-label="Edit" hidden><button role="menuitem" data-mb="undo"><span>Undo</span><kbd data-k="Z"></kbd></button><button role="menuitem" data-mb="redo"><span>Redo</span><kbd data-k="⇧Z"></kbd></button><hr role="separator"><button role="menuitem" data-mb="cut"><span>Cut</span><kbd data-k="X"></kbd></button><button role="menuitem" data-mb="copy"><span>Copy</span><kbd data-k="C"></kbd></button><button role="menuitem" data-mb="paste"><span>Paste</span><kbd data-k="V"></kbd></button><button role="menuitem" data-mb="dup"><span>Duplicate</span><kbd data-k="D"></kbd></button><button role="menuitem" data-mb="del"><span>Delete</span><kbd data-k="Del"></kbd></button><hr role="separator"><button role="menuitem" data-mb="all"><span>Select all on this slide</span><kbd data-k="A"></kbd></button><button role="menuitem" data-mb="x:pCheck"><span>Check slides…<small>Spelling, small text and colours</small></span></button></div></div><div class="mbw"><button class="mbb" id="mbInsert" aria-haspopup="menu" aria-expanded="false">Insert</button><div class="menu mbm" role="menu" aria-label="Insert" hidden><button role="menuitem" data-mb="t:h"><span>Heading</span></button><button role="menuitem" data-mb="t:s"><span>Subheading</span></button><button role="menuitem" data-mb="t:b"><span>Body text</span></button><button role="menuitem" data-mb="t:l"><span>Bulleted list</span></button><hr role="separator"><button role="menuitem" data-mb="photo"><span>Photo from this computer…</span></button><button role="menuitem" data-mb="tab:up"><span>Find a photo…</span></button><button role="menuitem" data-mb="tab:el"><span>Shapes, frames and charts…</span></button><button role="menuitem" data-mb="tab:bible"><span>Bible passage…</span></button><button role="menuitem" data-mb="x:xQr"><span>QR slide for the notes</span></button></div></div><div class="mbw"><button class="mbb" id="mbSlide" aria-haspopup="menu" aria-expanded="false">Slide</button><div class="menu mbm" role="menu" aria-label="Slide" hidden><button role="menuitem" data-mb="new"><span>New slide<small>After this one</small></span></button><button role="menuitem" data-mb="x:fdup"><span>Duplicate slide</span></button><button role="menuitem" data-mb="x:fdel"><span>Delete slide</span></button><hr role="separator"><button role="menuitem" data-mb="tab:tpl"><span>Layout and style…</span></button><button role="menuitem" data-mb="tab:bg"><span>Background…</span></button><button role="menuitem" data-mb="tab:anim"><span>Animation and transition…</span></button><button role="menuitem" data-mb="x:notesBtn"><span>Speaker notes</span></button></div></div><div class="mbw"><button class="mbb" id="mbPresent" aria-haspopup="menu" aria-expanded="false">Present</button><div class="menu mbm" role="menu" aria-label="Present" hidden><button role="menuitem" data-mb="x:present"><span>Present<small>Full screen on this screen</small></span></button><button role="menuitem" data-mb="x:pPv"><span>Presenter view<small>Notes, next slide and a timer for you</small></span></button><button role="menuitem" data-mb="x:xNotes"><span>Message notes<small>Your outline to read or print</small></span></button></div></div></nav>
   <input id="deckName" aria-label="Deck name" value="Untitled deck">
   <div class="sp"></div>
   <span class="mbs" title="Changes save by themselves in this browser. For a file to open on another computer, use File, then Save to this computer.">Saved on this device</span>
@@ -746,7 +753,8 @@ body.wzon{overflow:hidden}
 </div>
 <div id="wiz" hidden>
  <div class="wz" role="dialog" aria-modal="true" aria-labelledby="wzT">
-  <div class="wzh"><div><h2 id="wzT">New message or Bible study</h2><p>Choose a translation and a passage. DesignSlide drafts the slides, and you can change everything afterwards.</p></div>
+  <div class="wzh"><div><h2 id="wzT">New message or Bible study</h2><p id="wzD">Choose a translation and a passage. DesignSlide drafts the slides, and you can change everything afterwards.</p>
+   <div class="chips wsrc" role="group" aria-label="Start from"><button class="chip on" data-wsrc="bible" aria-pressed="true">From a Bible passage</button><button class="chip" data-wsrc="text" aria-pressed="false">From your text or a document</button></div></div>
    <button class="cb" data-wclose aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="wzb">
    <section data-broot>
@@ -758,8 +766,16 @@ body.wzon{overflow:hidden}
     <div class="bnote" data-bx="note"></div><div data-bx="sel"></div><div data-bx="paste"></div>
     <div class="vprev" data-bx="prev" tabindex="0" role="group" aria-label="Passage preview"></div>
    </section>
+   <section data-wtext hidden>
+    <h4 role="heading" aria-level="3"><b>1</b>Your text</h4>
+    <textarea class="fld" id="txIn" rows="12" maxlength="60000" spellcheck="true" aria-describedby="txTip" placeholder="Paste your notes, outline or manuscript here.&#10;&#10;# A title on the first line&#10;## A heading for each part&#10;- a list becomes bullet points&#10;John 3:16 on a line of its own becomes a verse slide"></textarea>
+    <div class="txbar"><button class="btn" data-txopen>Open a document…</button><button class="btn" data-txclear hidden>Clear</button><span class="tip0" id="txFile"></span></div>
+    <p class="tip" id="txTip">Word (.docx), OpenDocument (.odt), text, Markdown, web page or RTF files. From Google Docs or a PDF, select all, copy, and paste here. Your text stays in this browser unless you choose an AI below.</p>
+    <div class="txprev" id="txPrev" aria-live="polite"></div>
+    <input type="file" id="txFileIn" accept=".docx,.odt,.txt,.md,.markdown,.text,.html,.htm,.rtf,.pdf,.doc,.pages,text/plain,text/markdown,text/html,application/rtf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.oasis.opendocument.text" hidden>
+   </section>
    <section>
-    <h4 role="heading" aria-level="3"><b>3</b>Topic or title <small>optional</small></h4><input class="fld" id="wTopic" maxlength="160" placeholder="e.g. Love that gives everything">
+    <h4 role="heading" aria-level="3"><b id="wzN">3</b><span id="wzTT">Topic or title</span> <small>optional</small></h4><input class="fld" id="wTopic" maxlength="160" placeholder="e.g. Love that gives everything">
     <div id="wOpts"></div>
    </section>
   </div>
@@ -3490,19 +3506,25 @@ function keyWord(t){
  for (const w of KEYW){ const m = new RegExp(`(^|[^\\p{L}])(${w})(?![\\p{L}])`, 'iu').exec(t); if (m) return m[2]; }
  return '';
 }
-function mkDeck(p, o, ai){
- const L = LX[p.lang] || LX.en, st = STY[o.sty] || STY.classic;
- let ranks = moodRank(p.verses.map(v => v.t).join(' '));
- const theme = o.theme === 'auto' ? (MOOD_THEME[ai?.mood] || MOOD_THEME[ranks[0]] || 'midnight') : o.theme;
+// the look shared by the drafted decks: colours from the text's mood, lettering, and the element makers
+function deckKit(o, text, mood){
+ const st = STY[o.sty] || STY.classic;
+ let ranks = moodRank(text);
+ const theme = o.theme === 'auto' ? (MOOD_THEME[mood] || MOOD_THEME[ranks[0]] || 'midnight') : o.theme;
  const seas = SEASON_SCENE[theme]; if (seas) ranks = [seas, ...ranks.filter(m => m !== seas)];
  if (isCraft(theme)) ranks = [theme];   // paper and craft: the same paper on every slide
  const bgh = THEMES[theme].bg, dark = (parseInt(bgh.slice(1, 3), 16) * .299 + parseInt(bgh.slice(3, 5), 16) * .587 + parseInt(bgh.slice(5, 7), 16) * .114) < 128;
- const H = x => ({type:'text', font:st.h, weight:st.hw, ls:st.ls, lh:1.1, color:'ink', align:'center', anim:'rise', depth:.4, x:144, w:1312, shadow:dark, ...x});
- const Tx = x => ({type:'text', font:st.b, weight:400, lh:1.42, color:'ink', align:'center', anim:'rise', depth:.25, x:144, w:1312, shadow:dark, ...x});
- const Lab = (text, x) => ({type:'text', font:'Inter', weight:700, upper:true, ls:.2, size:24, lh:1.2, color:'ac', align:'center', anim:'rise', depth:.3, x:144, w:1312, text, ...x});
- const slide = (scene, trans, els, notes = '') => ({bg:{theme, scene: isCraft(theme) ? theme : scene}, trans, notes, els});
- const mk = (text, w, k, c = 'ac') => w && findMark(text, w) >= 0 ? [{t:w, k, c}] : [];
- const scene = k => ranks[k % ranks.length];
+ return {st, theme, seas, ranks,
+  H: x => ({type:'text', font:st.h, weight:st.hw, ls:st.ls, lh:1.1, color:'ink', align:'center', anim:'rise', depth:.4, x:144, w:1312, shadow:dark, ...x}),
+  Tx: x => ({type:'text', font:st.b, weight:400, lh:1.42, color:'ink', align:'center', anim:'rise', depth:.25, x:144, w:1312, shadow:dark, ...x}),
+  Lab: (text, x) => ({type:'text', font:'Inter', weight:700, upper:true, ls:.2, size:24, lh:1.2, color:'ac', align:'center', anim:'rise', depth:.3, x:144, w:1312, text, ...x}),
+  slide: (scene, trans, els, notes = '') => ({bg:{theme, scene: isCraft(theme) ? theme : scene}, trans, notes, els}),
+  mk: (text, w, k, c = 'ac') => w && findMark(text, w) >= 0 ? [{t:w, k, c}] : [],
+  scene: k => ranks[k % ranks.length]};
+}
+function mkDeck(p, o, ai){
+ const L = LX[p.lang] || LX.en;
+ const {st, theme, seas, H, Tx, Lab, slide, mk, scene} = deckKit(o, p.verses.map(v => v.t).join(' '), ai?.mood);
  const ref = `${p.label}${p.trId ? ' · ' + p.trId : ''}`;
  const out = [];
  // title
@@ -3769,7 +3791,7 @@ function bibleDrawer(){
 $('#drawer').addEventListener('click', ev => {
  const b = ev.target.closest('[data-bside] button'); if (!b) return;
  const d = b.dataset;
- if (d.bdraft !== undefined) return openWiz();
+ if (d.bdraft !== undefined) return openWiz('bible');
  if (d.bshare !== undefined) return openVerse();
  const p = passage(); if (!p || !p.verses.length){ toast('Pick a passage first.'); return; }
  if (d.bslides !== undefined){
@@ -3786,7 +3808,7 @@ $('#drawer').addEventListener('click', ev => {
 });
 
 /* ---- the sermon dialog ---- */
-const W = {kind:'sermon', theme:'auto', sty:'classic', mode:'new', nums:true, ai:true, sq:null, series:'', naming:false};
+const W = {kind:'sermon', theme:'auto', sty:'classic', mode:'new', nums:true, ai:true, sq:null, series:'', naming:false, src:'bible', dense:'key', refs:true};
 /* ---- message series: a saved look (colours, lettering, kind, options) reused week after week ---- */
 const SERK = 'designslide.series';
 let SER = []; try { SER = (JSON.parse(localStorage.getItem(SERK) || '[]') || []).filter(x => x && IDRE.test(x.id) && typeof x.name === 'string' && (x.theme === 'auto' || has(THEMES, x.theme)) && has(STY, x.sty)).slice(0, 40); } catch(e) { SER = []; }
@@ -4286,25 +4308,38 @@ let wCtl = null;
 const wiz = $('#wiz');
 function wOpts(){
  const th = ['auto','grace','royal','dawn','parch','olive','dusk','midnight','forest','lagoon','ink','paper'];
- $('#wOpts').innerHTML = `${serHTML()}<h4 role="heading" aria-level="3">Kind of presentation</h4>${chipRow('data-wkind', {sermon:'Message', study:'Bible study'}, W.kind)}
-  <h4 role="heading" aria-level="3">Colours</h4><div class="sw">${th.map(k => k === 'auto' ? `<button class="swb auto${W.theme === k ? ' on' : ''}" data-wtheme="auto">Match the passage</button>`
+ $('#wOpts').innerHTML = `${serHTML()}<h4 role="heading" aria-level="3">Kind of presentation</h4>${chipRow('data-wkind', W.src === 'text' ? {sermon:'Message', study:'Bible study', talk:'Other talk'} : {sermon:'Message', study:'Bible study'}, W.kind)}
+  <h4 role="heading" aria-level="3">Colours</h4><div class="sw">${th.map(k => k === 'auto' ? `<button class="swb auto${W.theme === k ? ' on' : ''}" data-wtheme="auto">${W.src === 'text' ? 'Match the text' : 'Match the passage'}</button>`
    : `<button class="swb${W.theme === k ? ' on' : ''}" data-wtheme="${k}" style="background:${THEMES[k].bg};color:${THEMES[k].ink}">${THEMES[k].name}<i style="background:${THEMES[k].ac}"></i></button>`).join('')}</div>
   <h4 role="heading" aria-level="3">Paper and craft</h4><div class="sw">${CRAFTS.map(k => `<button class="swb${W.theme === k ? ' on' : ''}" data-wtheme="${k}" style="background:${THEMES[k].bg};color:${THEMES[k].ink}">${THEMES[k].name}<i style="background:${THEMES[k].ac}"></i></button>`).join('')}</div>
   <h4 role="heading" aria-level="3">Seasons and occasions</h4><div class="sw">${SEASONS.map(k => `<button class="swb${W.theme === k ? ' on' : ''}" data-wtheme="${k}" style="background:${THEMES[k].bg};color:${THEMES[k].ink}">${THEMES[k].name}<i style="background:${THEMES[k].ac}"></i></button>`).join('')}</div>
   <h4 role="heading" aria-level="3">Lettering</h4><div class="chips">${Object.entries(STY).map(([k, s]) => `<button class="chip${W.sty === k ? ' on' : ''}" data-wsty="${k}" style="font-family:'${s.h}'">${s.n}</button>`).join('')}</div>
-  <label class="ck"><input type="checkbox" data-wnums${W.nums ? ' checked' : ''}> Show verse numbers</label>
+  ${W.src === 'text' ? txOptsHTML() : `<label class="ck"><input type="checkbox" data-wnums${W.nums ? ' checked' : ''}> Show verse numbers</label>
   <label class="ck"><input type="checkbox" data-wsq${wSq() ? ' checked' : ''}> Add study questions before the end</label>
-  <p class="tip">One question per slide, grouped Observe, Understand, Apply, with a hint for the leader in the notes. It goes before the prayer.</p>
+  <p class="tip">One question per slide, grouped Observe, Understand, Apply, with a hint for the leader in the notes. It goes before the prayer.</p>`}
   ${wWriterHTML()}
   ${isSample ? '' : `<h4 role="heading" aria-level="3">Where to put it</h4>${chipRow('data-wmode', {new:'New presentation', append:'Add to this one'}, W.mode)}
   ${W.mode === 'new' ? '<p class="tip">Your current presentation stays in Presentations.</p>' : ''}`}`;
 }
-function openWiz(){
+function openWiz(src){
  if (PLAYER) return;
  endEdit(true); stopPlay(true); closePop?.();
+ if (src) W.src = src;
  wiz.hidden = false; document.body.classList.add('wzon');
- wOpts(); tRender(); refreshPick(); bibleReady();
- setTimeout(() => wiz.querySelector('[data-bref]')?.focus(), 60);
+ wSrc(); wOpts(); tRender(); refreshPick(); bibleReady(); txPreview();
+ setTimeout(() => (W.src === 'text' ? $('#txIn') : wiz.querySelector('[data-bref]'))?.focus(), 60);
+}
+// the dialog starts from a Bible passage or from the user's own text
+function wSrc(){
+ const t = W.src === 'text';
+ if (!t && W.kind === 'talk') W.kind = 'sermon';
+ if (t) loadIndex().then(() => loadTr(txTrId())).then(txPreview);
+ wiz.querySelector('[data-broot]').hidden = t; wiz.querySelector('[data-wtext]').hidden = !t;
+ wiz.querySelectorAll('[data-wsrc]').forEach(b => { const on = (b.dataset.wsrc === 'text') === t; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+ $('#wzT').textContent = trUI(t ? 'New presentation from your text' : 'New message or Bible study');
+ $('#wzD').textContent = trUI(t ? 'Paste your notes or open a document. DesignSlide turns it into slides, and you can change everything afterwards.' : 'Choose a translation and a passage. DesignSlide drafts the slides, and you can change everything afterwards.');
+ $('#wzN').textContent = t ? '2' : '3'; $('#wzTT').textContent = trUI(t ? 'Title' : 'Topic or title');
+ $('#wTopic').placeholder = trUI(t ? 'Leave empty to use the first line of your text' : 'e.g. Love that gives everything');
 }
 function closeWiz(){ if (wCtl){ wCtl.abort(); wCtl = null; } wiz.hidden = true; document.body.classList.remove('wzon'); if (isSample) openHome(); else $('#mbFile').focus(); }
 const wStat = (t, busyNow) => { $('#wStat').textContent = t || ''; wiz.querySelector('[data-wgo]').disabled = !!busyNow; wiz.querySelector('[data-wstop]').hidden = !busyNow; };
@@ -4313,6 +4348,10 @@ wiz.addEventListener('click', ev => {
  const b = ev.target.closest('button'); if (!b) return;
  const d = b.dataset;
  if (d.wclose !== undefined) return closeWiz();
+ if (d.wsrc){ W.src = d.wsrc; wSrc(); wOpts(); txPreview(); wStat(''); return setTimeout(() => (W.src === 'text' ? $('#txIn') : wiz.querySelector('[data-bref]'))?.focus(), 30); }
+ if (d.txopen !== undefined){ $('#txFileIn').value = ''; return $('#txFileIn').click(); }
+ if (d.txclear !== undefined){ $('#txIn').value = ''; $('#txFile').textContent = ''; txPreview(); return $('#txIn').focus(); }
+ if (d.wdense){ W.dense = d.wdense; wOpts(); txPreview(); return; }
  if (d.wstop !== undefined){ wCtl?.abort(); return; }
  if (d.wgo !== undefined) return wGo();
  if (d.wwriter){ W.writer = d.wwriter; if (d.wwriter === 'claude') W.ai = true; }
@@ -4351,15 +4390,22 @@ wiz.addEventListener('click', ev => {
 let tqT; $('#tQ').addEventListener('input', ev => { TF.q = ev.target.value.slice(0, 80); TF.sel = ''; TF.more = false; clearTimeout(tqT); tqT = setTimeout(tRender, 120); });
 $('#tQ').addEventListener('keydown', ev => { if (ev.key === 'Enter'){ ev.preventDefault(); const f = $('#tRes .tp'); if (f) f.focus(); else if (tAI()) tAsk(); } });
 wiz.addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target.dataset?.wsername !== undefined){ ev.preventDefault(); wiz.querySelector('[data-wsersave]')?.click(); } });
-wiz.addEventListener('change', ev => { const d = ev.target.dataset; if (d.wnums !== undefined || d.wsq !== undefined) W.series = ''; if (d.wnums !== undefined) W.nums = ev.target.checked; if (d.wai !== undefined) W.ai = ev.target.checked; if (d.wsq !== undefined) W.sq = ev.target.checked; });
+wiz.addEventListener('change', ev => { const d = ev.target.dataset; if (d.wnums !== undefined || d.wsq !== undefined) W.series = ''; if (d.wnums !== undefined) W.nums = ev.target.checked; if (d.wai !== undefined) W.ai = ev.target.checked; if (d.wsq !== undefined) W.sq = ev.target.checked; if (d.wrefs !== undefined){ W.refs = ev.target.checked; txPreview(); } });
 /* ---- who writes the message: the passage alone, Claude, ChatGPT with the user's own key, or any AI by copy and paste ---- */
 const OAI = {store:'designslide.openaikey', mstore:'designslide.openaimodel', key:'', model:'gpt-4o-mini'};
 try { OAI.key = localStorage.getItem(OAI.store) || ''; OAI.model = localStorage.getItem(OAI.mstore) || OAI.model; } catch(e) {}
 // inside Claude the page can't reach other sites, so ChatGPT is offered only when the app runs on its own
-const WRITERS = () => ({none:'The passage alone', ...(SAMPLE ? {claude:'Claude'} : {}), ...(window.claude ? {} : {openai:'ChatGPT (your key)'}), paste:'Any AI (copy and paste)'});
+const WRITERS = () => ({none: W.src === 'text' ? 'DesignSlide, from your text' : 'The passage alone', ...(SAMPLE ? {claude:'Claude'} : {}), ...(window.claude ? {} : {openai:'ChatGPT (your key)'}), paste:'Any AI (copy and paste)'});
 const wWriter = () => { const w = W.writer || (SAMPLE && W.ai ? 'claude' : 'none'); return (w === 'claude' && !SAMPLE) || (w === 'openai' && window.claude) ? 'none' : w; };
 function wWriterHTML(){
- const w = wWriter(), locked = passage()?.note;
+ const w = wWriter(), locked = W.src !== 'text' && passage()?.note;
+ if (W.src === 'text'){
+  let h = `<h4 role="heading" aria-level="3">Who makes the slides</h4>${chipRow('data-wwriter', WRITERS(), w)}`;
+  if (w === 'none') return h + `<p class="tip">Your headings, lists and paragraphs become slides, in your words and in your order. Nothing is sent anywhere.</p>`;
+  if (w === 'claude') return h + `<p class="tip">Claude reads your text and shapes it into short slides, keeping your words and your order, with the fuller text in the speaker notes.</p>`;
+  if (w === 'openai' && OAI.key) return h + `<p class="tip">ChatGPT shapes your text into short slides, using your OpenAI key (model <b>${esc(OAI.model)}</b>). Your text goes straight from this browser to OpenAI. <button class="lnk" data-woaiforget>Change key</button></p>`;
+  if (w === 'paste') return h + `<p class="tip">When you click Create presentation, you get instructions to copy, with your text, into ChatGPT, Gemini, Copilot or any AI chat. Paste its answer back and the slides are built from it.</p>`;
+ }
  let h = `<h4 role="heading" aria-level="3">Who writes the message</h4>${chipRow('data-wwriter', WRITERS(), w)}`;
  if (locked && w !== 'none') return h + `<p class="tip">This translation's publisher doesn't allow its text to be sent to an AI, so this draft is built from the passage alone. Choose a public-domain translation such as the BSB or KJV to have an AI write it.</p>`;
  if (w === 'none') h += `<p class="tip">The draft uses the passage itself: reading slides, a key verse, points taken from the verses, questions and a prayer, all ready for you to edit.</p>`;
@@ -4408,7 +4454,9 @@ function pasteAI(prompt){
   setTimeout(() => box.querySelector('[data-pcopy]')?.focus(), 30);
  });
 }
+const aiWhy = (c, nm) => c === 'not_granted' ? 'Claude was not allowed' : c === 'bad_key' ? 'OpenAI did not accept your key' : c === 'no_model' ? `your OpenAI account can't use the model ${OAI.model}` : c === 'network' ? `${nm} could not be reached` : c === 'invalid_json' ? `${nm}'s answer was not in the expected form` : c === 'rate_limited' ? `${nm} is busy right now, or your credit has run out` : c === 'session_expired' ? 'you need to sign in to Claude again' : `${nm} could not write it this time`;
 async function wGo(){
+ if (W.src === 'text') return txGo();
  const p = passage();
  if (!p || !p.verses.length){ wStat(B.id === 'PASTE' ? 'Paste the passage text first.' : 'Pick a passage first.'); return; }
  const o = {...W, sq:wSq(), topic:$('#wTopic').value.trim().slice(0, 160), seriesName:SER.find(x => x.id === W.series)?.name || ''};
@@ -4427,8 +4475,7 @@ async function wGo(){
    const c = e && e.code; wCtl = null;
    if (c === 'cancelled'){ wStat('Stopped. Nothing was changed.'); return; }
    if (['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'].includes(c)){ SAMPLE = null; wOpts(); }
-   const why = c === 'not_granted' ? 'Claude was not allowed' : c === 'bad_key' ? 'OpenAI did not accept your key' : c === 'no_model' ? `your OpenAI account can't use the model ${OAI.model}` : c === 'network' ? `${nm} could not be reached` : c === 'invalid_json' ? `${nm}'s answer was not in the expected form` : c === 'rate_limited' ? `${nm} is busy right now, or your credit has run out` : c === 'session_expired' ? 'you need to sign in to Claude again' : `${nm} could not write it this time`;
-   toast(`The message was drafted from the passage alone, because ${why}.`, 6500);
+   toast(`The message was drafted from the passage alone, because ${aiWhy(c, nm)}.`, 6500);
   }
   wCtl = null;
  }
@@ -4439,7 +4486,384 @@ async function wGo(){
  wStat(''); closeWiz(); sel = []; renderAll();
  toast(`Your ${o.kind === 'study' ? 'study' : 'message'} draft is ready: ${d.slides.length} slides. Click anything to change it.`, 5500);
 }
-$('#sermon').onclick = () => { closeHome(); W.mode = 'new'; openWiz(); };
+/* ---- slides from the user's own text: pasted, or read from a document ---- */
+const TXMAX = 60;   // most slides one text makes
+function txOptsHTML(){
+ return `<h4 role="heading" aria-level="3">How much on each slide</h4>${chipRow('data-wdense', {key:'The main lines', all:'All of the text'}, W.dense)}
+  <p class="tip">${W.dense === 'key' ? 'Each slide shows the first sentence of each paragraph. The full text goes in the speaker notes, for you to read from.' : 'Every sentence goes on a slide, a few at a time. Good for readings, liturgy and song words.'}</p>
+  <label class="ck"><input type="checkbox" data-wrefs${W.refs ? ' checked' : ''}> Add a slide for each Bible reference</label>
+  <p class="tip">A reference like John 3:16 in your text gets a slide with the verse, from ${esc(txTrName())}.</p>`;
+}
+// verse text for references comes from the chosen translation when it is in the app, else the KJV
+const txTrId = () => B.id !== 'PASTE' && !(B.list || []).find(t => t.id === B.id)?.remote ? B.id : 'KJV';
+const txTrName = () => (B.list || []).find(t => t.id === txTrId())?.name || 'the King James Version';
+// plain words: no Markdown marks, links or stray spaces
+const txPlain = t => String(t).replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/(\*\*|__)(.+?)\1/g, '$2').replace(/(^|\W)[*_](\S(?:.*?\S)?)[*_](?=\W|$)/g, '$1$2').replace(/`([^`]*)`/g, '$1').replace(/\s+/g, ' ').trim();
+const txSent = t => (String(t).match(/[^.!?。]+(?:[.!?。]+["”’')\]]*|$)/g) || [t]).map(x => x.trim()).filter(Boolean);
+const txCut = (t, n) => t.length <= n ? t : t.slice(0, n).replace(/\s+\S*$/, '').replace(/[,;:\-–—]$/, '') + '…';
+// "Read: Romans 8:28-30." on a line of its own
+const txRefLine = (s, tr) => { const m = s.replace(/^(?:read|reading|text|scripture|passage|basa|basahin|lectura)\s*[:\-–]\s*/i, '').replace(/[.;,]$/, '').replace(/\s*\((?:[A-Z]{2,6})\)$/, '').trim(); return m.length <= 40 && /\d/.test(m) && tr ? parseRef(m, tr) && m : ''; };
+// references inside a sentence, like "as Paul says in Romans 5:8"
+const TXREF = /(?:^|[^\p{L}\d])((?:[1-3]|I{1,3})?\s?\p{Lu}\p{Ll}{1,15}(?:\s(?:of\s)?\p{Lu}\p{Ll}+)?\.?\s\d{1,3}:\d{1,3}(?:\s?[-–—]\s?\d{1,3}(?::\d{1,3})?)?)/gu;
+function txRefs(t, tr){
+ if (!tr) return [];
+ const out = [];
+ for (const m of String(t).matchAll(TXREF)){
+  const ref = m[1].trim(), bk = nk(ref.replace(/\s?\d{1,3}:.*$/, ''));
+  if (bk.replace(/^[123]/, '').length < 3) continue;   // "Is 5:30" or "At 10:30" are times, not books
+  if (parseRef(ref, tr)) out.push(ref);
+ }
+ return out;
+}
+// the text as blocks: headings, list items, quotes, references and paragraphs
+function txBlocks(text, tr){
+ const out = []; let para = [], quote = [];
+ const flush = () => {
+  // "What grace is" right above its paragraph, with no blank line between, is still a heading
+  if (para.length > 1 && para[0].length <= 60 && !/[.,;:!?"”’)]$/.test(para[0]) && /^\p{Lu}/u.test(para[1])){ out.push({k:'h', lv:2, auto:true, t:txPlain(para[0])}); para.shift(); }
+  if (para.length) out.push({k:'p', t:txPlain(para.join(' ')), one:para.length === 1}); para = [];
+  if (quote.length) out.push({k:'q', t:txPlain(quote.join(' '))}); quote = [];
+ };
+ for (const line of String(text).replace(/\r\n?/g, '\n').replace(/[\u00a0\t]/g, ' ').replace(/\u2028|\u2029/g, '\n').split('\n')){
+  const s = line.trim(); let m;
+  if (!s){ flush(); continue; }
+  if (/^([-*_=])\1{2,}$/.test(s)){ flush(); continue; }   // a rule line
+  if ((m = s.match(/^(#{1,6})\s+(.+?)\s*#*$/))){ flush(); out.push({k:'h', lv:m[1].length, t:txPlain(m[2])}); continue; }
+  if ((m = s.match(/^>\s?(.*)$/))){ if (para.length) flush(); if (m[1]) quote.push(m[1]); continue; }
+  if (quote.length) flush();
+  if ((m = s.match(/^(?:[IVX]{1,4})[.)]\s+(.{2,})$/))){ flush(); out.push({k:'h', lv:2, t:txPlain(m[1])}); continue; }
+  if ((m = s.match(/^(?:(?:point|part|section|step|punto|bahagi)\s+\w{1,6}\s*[:.\-–—])\s*(.+)$/i))){ flush(); out.push({k:'h', lv:2, t:txPlain(m[1])}); continue; }
+  if ((m = s.match(/^(?:[-*+•·▪◦‣➢►✓✔○●■□]|\(?\d{1,2}[.)]|\(?[a-h][.)])\s+(.+)$/))){ flush(); out.push({k:'li', t:txPlain(m[1]), num:/^\(?\d/.test(s)}); continue; }
+  if ((m = s.match(/^(\*\*|__)(.{2,90})\1:?$/))){ flush(); out.push({k:'h', lv:2, t:txPlain(m[2])}); continue; }
+  const ref = txRefLine(s, tr);
+  if (ref){ flush(); out.push({k:'v', ref}); continue; }
+  para.push(s);
+ }
+ flush();
+ // a short line on its own is a heading: "What grace does", "THE CROSS", "Three things to remember:"
+ for (let i = 0; i < out.length; i++){
+  const b = out[i], next = out[i + 1];
+  if (b.k !== 'p' || !b.one || !next) continue;
+  const t = b.t, caps = t.length >= 4 && t === t.toUpperCase() && /\p{Lu}/u.test(t);
+  if (t.length <= 80 && (caps || /:$/.test(t) || (t.length <= 60 && !/[.,;]$/.test(t) && !/["”]$/.test(t)))){
+   out[i] = {k:'h', lv:2, auto:true, t: caps && t.length > 3 ? t.charAt(0) + t.slice(1).toLowerCase() : t.replace(/:$/, '')};
+  }
+ }
+ // "1. Grace saves" followed by a paragraph is a point heading, not a one-item list
+ for (let i = 0; i < out.length; i++){ const b = out[i];
+  if (b.k === 'li' && b.num && b.t.length <= 90 && out[i + 1]?.k === 'p' && out[i - 1]?.k !== 'li') out[i] = {k:'h', lv:2, t:b.t}; }
+ return out;
+}
+// blocks to an outline of slides, in the user's words and order
+function txOutline(text, tr, o){
+ const bl = txBlocks(text, tr), slides = [], refs = (o.refs ?? W.refs) !== false;
+ let title = '', subtitle = '', i = 0;
+ if (bl[0]?.k === 'h'){ title = bl[0].t; i = 1; }
+ else if (bl[0]?.k === 'p' && bl[0].one && bl[0].t.length <= 90 && bl.length > 1){ title = bl[0].t.replace(/[.:]$/, ''); i = 1; }
+ // a short line between the title and the first heading is the subtitle
+ if (title && (bl[i]?.k === 'p' && bl[i].one || bl[i]?.auto) && bl[i].t.length <= 120 && bl[i + 1]?.k === 'h'){ subtitle = bl[i].t; i++; }
+ const seen = new Set();
+ const verse = (ref, notes = '') => { const k = nk(ref); if (seen.has(k) || seen.size >= 15) return; seen.add(k); slides.push({type:'verse', ref, notes}); };
+ let head = '', used = false, k = i;
+ const put = x => { slides.push({...x, heading: x.heading ?? head}); used = true; };
+ while (k < bl.length){
+  const b = bl[k];
+  if (b.k === 'h'){
+   if (head && !used) slides.push({type:'section', heading:head});
+   head = b.t; used = false; k++; continue;
+  }
+  if (b.k === 'v'){ if (refs) verse(b.ref); k++; continue; }
+  if (b.k === 'q'){ put({type:'quote', text:b.t, ref:txRefs(b.t, tr)[0] || ''}); k++; continue; }
+  if (b.k === 'li'){
+   const items = []; while (bl[k]?.k === 'li'){ items.push(bl[k].t); k++; }
+   for (let a = 0; a < items.length; a += 5) put({type:'points', points:items.slice(a, a + 5).map(t => txCut(t, 140)), notes:items.slice(a, a + 5).join('\n')});
+   continue;
+  }
+  // a run of paragraphs
+  const ps = []; while (bl[k]?.k === 'p'){ ps.push(bl[k].t); k++; }
+  if (o.dense === 'all'){
+   let cur = '';
+   for (const t of ps.flatMap(txSent)){ if (cur && (cur + ' ' + t).length > 300){ put({type:'text', text:cur, notes:cur}); cur = ''; } cur = cur ? cur + ' ' + t : t; }
+   if (cur) put({type:'text', text:cur, notes:cur});
+  } else {
+   for (let a = 0; a < ps.length; a += 4){
+    const grp = ps.slice(a, a + 4), notes = grp.join('\n\n');
+    if (grp.length === 1){ const ss = txSent(grp[0]); let t = ss[0] || grp[0]; if (ss[1] && (t + ' ' + ss[1]).length <= 220) t += ' ' + ss[1]; put({type:'text', text:txCut(t, 260), notes}); }
+    else put({type:'points', points:grp.map(t => txCut(txSent(t)[0] || t, 150)), notes, para:true});
+   }
+  }
+  if (refs) for (const r of ps.flatMap(t => txRefs(t, tr))) verse(r);
+ }
+ if (head && !used) slides.push({type:'section', heading:head});
+ if (!title){ const h = slides.find(x => x.heading); title = h?.heading || txCut(slides.find(x => x.text)?.text || '', 60); }
+ return {title, subtitle, slides};
+}
+const txCount = ol => 1 + Math.min(TXMAX - 1, ol.slides.length);
+// a live outline under the text box
+let txT;
+function txPreview(){
+ clearTimeout(txT);
+ txT = setTimeout(() => {
+  const box = $('#txPrev'), t = $('#txIn').value.trim();
+  $('[data-txclear]').hidden = !t;
+  if (W.src !== 'text' || !t){ box.innerHTML = ''; return; }
+  const tr = B.tr[txTrId()] || null, ol = txOutline(t, tr, {dense:W.dense});
+  const lab = x => x.type === 'verse' ? x.ref : x.type === 'quote' ? x.text : x.heading || x.text || x.points?.[0] || '';
+  const kind = {section:'part', points:'list', text:'text', quote:'quote', verse:'verse'};
+  box.innerHTML = `<b>${txCount(ol)} slides${wWriter() !== 'none' ? ' without an AI; the AI may make fewer' : ''}</b><ol><li>${esc(txCut(ol.title || 'Title', 70))} <span>· title</span></li>${ol.slides.slice(0, TXMAX - 1).map(x => `<li>${esc(txCut(lab(x), 70))} <span>· ${kind[x.type]}</span></li>`).join('')}</ol>`;
+  if (UILANG === 'tl') box.querySelector('b').textContent = trUI(box.querySelector('b').textContent);
+ }, 150);
+}
+$('#txIn').addEventListener('input', txPreview);
+// pasting from Google Docs, Word or a web page keeps the headings and lists
+$('#txIn').addEventListener('paste', ev => {
+ const h = ev.clipboardData?.getData('text/html');
+ if (!h || !/<(h[1-6]|li)\b/i.test(h)) return;
+ const t = htmlText(h); if (!t.trim()) return;
+ ev.preventDefault();
+ const a = ev.target, s0 = a.selectionStart, s1 = a.selectionEnd;
+ a.value = a.value.slice(0, s0) + t + a.value.slice(s1); a.selectionStart = a.selectionEnd = s0 + t.length;
+ txPreview();
+});
+// documents: Word, OpenDocument, text, Markdown, web pages and RTF, read here in the browser
+async function unzipText(buf, name){
+ const u8 = new Uint8Array(buf), dv = new DataView(buf), dec = new TextDecoder();
+ let e = u8.length - 22; while (e >= 0 && dv.getUint32(e, true) !== 0x06054b50) e--;
+ if (e < 0) throw {msg:'This file is damaged or is not a document.'};
+ let p = dv.getUint32(e + 16, true);
+ for (let n = dv.getUint16(e + 10, true); n > 0 && p + 46 <= u8.length; n--){
+  if (dv.getUint32(p, true) !== 0x02014b50) break;
+  const meth = dv.getUint16(p + 10, true), size = dv.getUint32(p + 20, true), nl = dv.getUint16(p + 28, true), xl = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true), at = dv.getUint32(p + 42, true);
+  if (dec.decode(u8.subarray(p + 46, p + 46 + nl)) === name){
+   const d0 = at + 30 + dv.getUint16(at + 26, true) + dv.getUint16(at + 28, true), data = u8.subarray(d0, d0 + size);
+   if (meth === 0) return dec.decode(data);
+   if (meth !== 8 || !window.DecompressionStream) throw {msg:'This browser cannot open this document. Copy the text from it and paste it here.'};
+   return await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
+  }
+  p += 46 + nl + xl + cl;
+ }
+ throw {msg:'This file is damaged or is not a document.'};
+}
+const xmlDoc = x => new DOMParser().parseFromString(x, 'application/xml');
+function docxText(xml){
+ const out = [];
+ for (const p of xmlDoc(xml).getElementsByTagName('w:p')){
+  let t = '';
+  const walk = n => { for (const c of n.childNodes){ const nm = c.nodeName;
+   if (nm === 'w:t') t += c.textContent; else if (nm === 'w:tab') t += ' '; else if (nm === 'w:br' || nm === 'w:cr') t += '\n';
+   else if (nm !== 'w:pPr' && nm !== 'w:rPr' && nm !== 'w:p' && nm !== 'w:del' && nm !== 'w:instrText') walk(c); } };
+  walk(p); t = t.trim(); if (!t) { out.push(''); continue; }
+  const sty = p.getElementsByTagName('w:pStyle')[0]?.getAttribute('w:val') || '', lvl = p.getElementsByTagName('w:outlineLvl')[0]?.getAttribute('w:val');
+  const runs = [...p.getElementsByTagName('w:r')].filter(r => r.getElementsByTagName('w:t').length);
+  const bold = runs.length && runs.every(r => { const b = r.getElementsByTagName('w:b')[0]; return b && !/^(0|false)$/.test(b.getAttribute('w:val') || ''); });
+  if (/^(title|heading ?1|titre|titulo|título|berschrift1|kop1)$/i.test(sty) || lvl === '0') out.push('', '# ' + t, '');
+  else if (/heading|subtitle|titre|t[ií]tulo|berschrift|kop/i.test(sty) || (lvl && +lvl < 6)) out.push('', '## ' + t, '');
+  else if (p.getElementsByTagName('w:numPr').length || /list|bullet|vi[ñn]eta/i.test(sty)) out.push('- ' + t);
+  else if (bold && t.length <= 90 && !/\n/.test(t)) out.push('', '## ' + t, '');
+  else if (/quote|cita/i.test(sty)) out.push('', '> ' + t, '');
+  else out.push('', t, '');
+ }
+ return out.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+}
+function odtText(xml){
+ const out = [];
+ const txt = n => { let t = ''; for (const c of n.childNodes){ const nm = c.nodeName;
+  if (c.nodeType === 3) t += c.nodeValue; else if (nm === 'text:s' || nm === 'text:tab') t += ' '; else if (nm === 'text:line-break') t += '\n'; else if (nm !== 'text:note' && nm !== 'office:annotation') t += txt(c); } return t; };
+ const walk = (n, li) => { for (const c of n.childNodes){ const nm = c.nodeName;
+  if (nm === 'text:h'){ const t = txt(c).trim(); if (t) out.push('', (c.getAttribute('text:outline-level') === '1' ? '# ' : '## ') + t, ''); }
+  else if (nm === 'text:p'){ const t = txt(c).trim(); if (t) out.push(li ? '- ' + t : '\n' + t + '\n'); }
+  else if (nm === 'text:list-item') walk(c, true);
+  else if (c.nodeType === 1) walk(c, li); } };
+ const body = xmlDoc(xml).getElementsByTagName('office:text')[0]; if (body) walk(body, false);
+ return out.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+}
+function htmlText(html){
+ const doc = new DOMParser().parseFromString(html, 'text/html');
+ doc.querySelectorAll('script,style,template,noscript,head,svg,img').forEach(x => x.remove());
+ doc.querySelectorAll('br').forEach(b => b.replaceWith('\n'));
+ const SEL = 'h1,h2,h3,h4,h5,h6,p,li,blockquote,pre,td,dt,dd,div';
+ const out = [];
+ for (const el of doc.body?.querySelectorAll(SEL) || []){
+  if (el.querySelector(SEL)) continue;   // only the innermost blocks
+  const t = el.textContent.replace(/[ \t\u00a0]+/g, ' ').replace(/ *\n */g, '\n').trim(); if (!t) continue;
+  const h = el.closest('h1,h2,h3,h4,h5,h6');
+  if (h) out.push('', (h.tagName === 'H1' ? '# ' : '## ') + t.replace(/\n/g, ' '), '');
+  else if (el.closest('li')) out.push('- ' + t.replace(/\n/g, ' '));
+  else if (el.closest('blockquote')) out.push('', '> ' + t.replace(/\n/g, ' '), '');
+  else out.push('', t, '');
+ }
+ return out.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+}
+function rtfText(r){
+ if (!/^\{\\rtf/.test(r)) return r;
+ let t = r.replace(/\{\\\*[^{}]*(?:\{[^{}]*\}[^{}]*)*\}/g, '').replace(/\{\\(?:fonttbl|colortbl|stylesheet|info|pict)[^]*?\}\}?/g, '');
+ t = t.replace(/\\u(-?\d+)\??/g, (_, n) => String.fromCharCode(n < 0 ? +n + 65536 : +n)).replace(/\\'([0-9a-f]{2})/gi, (_, h) => String.fromCharCode(parseInt(h, 16)))
+  .replace(/\\(?:par|line)\b ?/g, '\n').replace(/\\tab\b ?/g, ' ').replace(/\\[a-z]+-?\d* ?/gi, '').replace(/\\([{}\\])/g, '$1').replace(/[{}]/g, '');
+ return t.replace(/\n{3,}/g, '\n\n').trim();
+}
+async function txRead(f){
+ const ext = (f.name.toLowerCase().match(/\.([a-z0-9]+)$/) || [])[1] || '';
+ if (f.size > 20e6) throw {msg:'This file is too large. Copy the part you need and paste it here.'};
+ if (ext === 'pdf') throw {msg:'PDF files can’t be read here. Open the PDF, select all the text, copy it, and paste it here.'};
+ if (ext === 'doc' || ext === 'pages') throw {msg:`Save it as a Word document (.docx) first, or copy the text and paste it here.`};
+ if (ext === 'docx') return docxText(await unzipText(await f.arrayBuffer(), 'word/document.xml'));
+ if (ext === 'odt') return odtText(await unzipText(await f.arrayBuffer(), 'content.xml'));
+ const t = await f.text();
+ if (ext === 'html' || ext === 'htm' || /^\s*<(!doctype|html)/i.test(t)) return htmlText(t);
+ if (ext === 'rtf') return rtfText(t);
+ if (/\u0000/.test(t.slice(0, 2000))) throw {msg:'This file isn’t text that DesignSlide can read. Copy the text from it and paste it here.'};
+ return t;
+}
+async function txUse(f){
+ if (!f) return;
+ $('#txFile').textContent = trUI(`Reading ${f.name}…`);
+ try {
+  const t = (await txRead(f)).slice(0, 60000).trim();
+  if (!t){ $('#txFile').textContent = trUI(`${f.name} has no text in it.`); return; }
+  $('#txIn').value = t; $('#txFile').textContent = f.name; txPreview();
+  if (!$('#wTopic').value.trim()) $('#wTopic').placeholder = trUI('Leave empty to use the first line of your text');
+ } catch(e) { $('#txFile').textContent = ''; toast(e?.msg || `Could not read ${f.name}. Copy the text from it and paste it here.`, 6500); }
+}
+$('#txFileIn').addEventListener('change', ev => txUse(ev.target.files?.[0]));
+$('#txIn').addEventListener('dragover', ev => { if ([...(ev.dataTransfer?.types || [])].includes('Files')){ ev.preventDefault(); ev.target.classList.add('drop'); } });
+$('#txIn').addEventListener('dragleave', ev => ev.target.classList.remove('drop'));
+$('#txIn').addEventListener('drop', ev => { const f = ev.dataTransfer?.files?.[0]; ev.target.classList.remove('drop'); if (f){ ev.preventDefault(); txUse(f); } });
+// the AI's version: the same outline, shorter, in the author's words
+function txPrompt(text, o){
+ const kind = o.kind === 'study' ? 'a small-group Bible study' : o.kind === 'sermon' ? 'a preaching message' : 'a talk';
+ return `You are helping a church leader turn their own notes into presentation slides for ${kind}.
+${o.topic ? `Their title: "${o.topic.slice(0, 160)}"\n` : ''}
+Their text:
+"""
+${text.slice(0, 24000)}
+"""
+
+Make the slides from this text only. Keep the author's words, order and meaning. Shorten for slides, but do not add new teaching, stories or Bible verses. Write in the same language as the text. Slides are read from across a room: keep them short.
+Reply with only one JSON object, no other text, in this shape:
+{"title":"at most 8 words","subtitle":"one short line, or empty","mood":"one of: ${AIMOODS}",
+"slides":[{"type":"points, text, quote, verse or section","heading":"at most 8 words","points":["for points: 2 to 5 lines, at most 12 words each"],"text":"for text and quote: at most 40 words","ref":"for verse, and for a quote from the Bible: a reference like John 3:16-18","notes":"what the speaker says with this slide, from the text, up to 120 words"}]}
+Give 6 to 25 slides after the title, in the order of the text. Use "verse" where the text reads or cites a Bible passage: give only its ref, and the app shows the verse. Use "section" for a slide with only a heading that starts a new part.`;
+}
+function txClean(v){
+ if (!v || typeof v !== 'object') throw {code:'invalid_json'};
+ const str = (x, n) => String(x ?? '').replace(/\s+/g, ' ').trim().slice(0, n);
+ const mood = m => { m = str(m, 20).toLowerCase(); m = MOOD_AI[m] || m; return has(SCENES, m) && m !== 'none' ? m : ''; };
+ const slides = (Array.isArray(v.slides) ? v.slides : []).slice(0, TXMAX).map(x => {
+  if (!x || typeof x !== 'object') return null;
+  const type = ['points', 'text', 'quote', 'verse', 'section'].includes(str(x.type, 10).toLowerCase()) ? str(x.type, 10).toLowerCase() : x.points ? 'points' : 'text';
+  const s = {type, heading:str(x.heading, 90), text:str(x.text, 320), ref:str(x.ref, 40), notes:String(x.notes ?? '').trim().slice(0, 1500),
+   points:Array.isArray(x.points) ? x.points.map(p => str(p, 160)).filter(Boolean).slice(0, 6) : []};
+  if (type === 'points' && !s.points.length) s.type = s.text ? 'text' : 'section';
+  if (s.type === 'text' && !s.text) s.type = 'section';
+  if (s.type === 'verse' && !s.ref) s.type = s.text ? 'quote' : 'section';
+  return s.type === 'section' && !s.heading ? null : s;
+ }).filter(Boolean);
+ if (!slides.length) throw {code:'invalid_json'};
+ return {title:str(v.title, 80), subtitle:str(v.subtitle, 120), mood:mood(v.mood), slides};
+}
+// verses for a reference, a few to a slide
+function txVerses(ref, tr){
+ const r = tr && parseRef(ref, tr); if (!r) return null;
+ const chs = tr.books[r.b][1], vs = [];
+ for (let c = r.c; c <= r.c2 && vs.length < 12; c++){ const all = chs[c - 1] || [], a = c === r.c ? r.v1 : 1, z = c === r.c2 ? r.v2 : all.length;
+  for (let v = a; v <= z && vs.length < 12; v++) if (all[v - 1]) vs.push({c, v, t:all[v - 1]}); }
+ const label = `${bookName(tr, r.b, r.c === r.c2)} ${r.c}:${r.v1}` + (r.c2 !== r.c ? `–${r.c2}:${r.v2}` : r.v2 !== r.v1 ? `–${r.v2}` : '');
+ return vs.length ? {label, book1:bookName(tr, r.b, true), verses:vs, more:(r.c2 > r.c || r.v2 - r.v1 + 1 > vs.length)} : null;
+}
+function mkTextDeck(ol, o, tr){
+ const L = LX[tr?.lang] || LX.en, all = [ol.title, ol.subtitle, ...ol.slides.flatMap(x => [x.heading, x.text, ...(x.points || [])])].join(' ');
+ const {st, seas, H, Tx, Lab, slide, scene} = deckKit(o, all, ol.mood);
+ const title = o.topic || ol.title || 'Your presentation', out = [];
+ const lab = o.seriesName ? `${o.seriesName}${o.kind === 'talk' ? '' : ' · ' + (o.kind === 'study' ? L.study : L.sermon)}` : o.kind === 'talk' ? '' : o.kind === 'study' ? L.study : L.sermon;
+ const ts = fitSize(title, 1312, 360, 140, 60, 1.08, st.h);
+ const items = []; if (lab) items.push([Lab(lab), 30, 34]);
+ items.push([H({text:title, size:ts, lh:1.08, anim: title.length < 34 ? 'letters' : 'blur', depth:.45}), estH(title, ts, 1312, 1.08, st.h), 36]);
+ const sub = ol.subtitle || (o.topic && ol.title && ol.title !== o.topic ? ol.title : '');
+ if (sub) items.push([Tx({text:sub, size:40, weight:700, op:.92}), estH(sub, 40, 1312, 1.42, st.b)]);
+ out.push(slide(seas || (ol.mood ? (MOOD_AI[ol.mood] || ol.mood) : scene(0)), 'parallax', stackY(items), ''));
+ const rule = y => ({type:'shape', shape:'rect', fill:'ac', x:144, y, w:120, h:8, anim:'slide', depth:.4});
+ for (const x of ol.slides){
+  if (out.length >= TXMAX) break;
+  const k = out.length, sc = scene(k);
+  if (x.type === 'section'){
+   const hs = fitSize(x.heading, 1200, 360, 110, 56, 1.08, st.h);
+   out.push(slide(sc, 'zoom', stackY([[H({text:x.heading, size:hs, lh:1.08, x:200, w:1200, anim:'blur'}), estH(x.heading, hs, 1200, 1.08, st.h), 40],
+    [{type:'shape', shape:'rect', fill:'ac', x:740, w:120, h:8, anim:'slide', depth:.4}, 8]]), x.notes || ''));
+  } else if (x.type === 'points'){
+   const body = x.points.join('\n'), els = [];
+   let y = 150;
+   if (x.heading){ const hs = fitSize(x.heading, 1240, 200, 84, 44, 1.08, st.h); els.push(H({text:x.heading, size:hs, lh:1.08, align:'left', y:120, w:1240, anim:'slide'})); y = 120 + estH(x.heading, hs, 1240, 1.08, st.h) + 30; els.push(rule(y)); y += 50; }
+   const bs = fitSize(body, 1240, 830 - y, 46, 26, 1.4, st.b);
+   els.push(Tx({text:body, list:true, size:bs, align:'left', y, w:1240, lh:1.4, weight:500}));
+   out.push(slide(sc, 'slide', els, x.notes || ''));
+  } else if (x.type === 'text'){
+   if (x.heading){
+    const hs = fitSize(x.heading, 1240, 200, 84, 44, 1.08, st.h), hh = estH(x.heading, hs, 1240, 1.08, st.h), y = 120 + hh + 80;
+    const bs = fitSize(x.text, 1240, 820 - y, 48, 28, 1.42, st.b);
+    out.push(slide(sc, 'fade', [H({text:x.heading, size:hs, lh:1.08, align:'left', y:120, w:1240, anim:'slide'}), rule(120 + hh + 30),
+     Tx({text:x.text, size:bs, align:'left', y, w:1240, lh:1.42, weight:500})], x.notes || ''));
+   } else {
+    const bs = fitSize(x.text, 1240, 560, 64, 30, 1.35, st.b);
+    out.push(slide(sc, 'fade', stackY([[Tx({text:x.text, size:bs, lh:1.35, x:180, w:1240, anim:'blur', weight:500}), estH(x.text, bs, 1240, 1.35, st.b)]]), x.notes || ''));
+   }
+  } else if (x.type === 'quote'){
+   const q = x.text || x.heading, s = fitSize(q, 1180, 420, 72, 36, 1.25, st.b);
+   const els = [H({text:'“', size:240, color:'ac', lh:1, y:70, x:110, w:240, align:'left', anim:'pop', depth:.6, font:'Playfair Display', weight:700}),
+    Tx({text:q, size:s, lh:1.25, x:210, w:1180, y:240, align:'left', italic:true, anim:'blur', depth:.35, weight:500})];
+   if (x.ref) els.push(Tx({text:'— ' + x.ref, size:30, x:210, w:1180, y:Math.min(800, 280 + estH(q, s, 1180, 1.25, st.b)), align:'left', weight:700, font:'Inter'}));
+   out.push(slide(scene(1), 'curtain', els, x.notes || q));
+  } else if (x.type === 'verse'){
+   const p = txVerses(x.ref, tr);
+   if (!p){ if (x.text){ out.push(slide(sc, 'fade', stackY([[Lab(x.ref), 30, 30], [Tx({text:x.text, size:48, italic:true, x:180, w:1240}), estH(x.text, 48, 1240, 1.42, st.b)]]), x.notes || '')); } continue; }
+   const chunks = []; let cur = [];
+   for (const v of p.verses){ if (cur.length && cur.reduce((m, y) => m + y.t.length, 0) + v.t.length > 330){ chunks.push(cur); cur = []; } cur.push(v); }
+   if (cur.length) chunks.push(cur);
+   chunks.slice(0, 3).forEach((vs, j) => {
+    const text = vText(vs, o.nums) + (j === Math.min(2, chunks.length - 1) && (p.more || chunks.length > 3) ? ' …' : ''), s = fitSize(text, 1240, 480, 58, 30, 1.42, st.b), h = estH(text, s, 1240, 1.42, st.b), y = Math.round(430 - h / 2);
+    const a = vs[0], z = vs.at(-1), rl = a.c === z.c ? `${p.book1} ${a.c}:${a.v}${z.v !== a.v ? '–' + z.v : ''}` : `${p.book1} ${a.c}:${a.v}–${z.c}:${z.v}`;
+    out.push(slide(moodRank(vs.map(v => v.t).join(' '))[0], j ? 'fade' : 'parallax', [
+     {type:'shape', shape:'rounded', fill:'bg', r:40, op:.62, x:110, y:y - 60, w:1380, h:Math.round(h + 120), anim:'scale', depth:.15},
+     Tx({text, size:s, lh:1.42, x:180, w:1240, y, anim:'blur', depth:.25, weight:500}),
+     Lab(rl + (tr?.id ? ' · ' + tr.id : ''), {y:Math.min(830, y + h + 110), size:22, depth:.2})], [x.notes, vs.map(v => v.v + ' ' + v.t).join('\n')].filter(Boolean).join('\n\n')));
+   });
+  }
+ }
+ return {name:title, slides:out.slice(0, TXMAX).map(s => cleanSlide(s, deck.assets)), cut:ol.slides.length + 1 > TXMAX};
+}
+async function txGo(){
+ const text = $('#txIn').value.trim();
+ if (!text){ wStat('Paste your text, or open a document, first.'); $('#txIn').focus(); return; }
+ const o = {...W, topic:$('#wTopic').value.trim().slice(0, 160), seriesName:SER.find(x => x.id === W.series)?.name || ''};
+ await loadIndex(); const tr = await loadTr(txTrId()) || await loadTr('KJV');
+ let ol = null; const who = wWriter();
+ if (who === 'openai' && !OAI.key){ wStat('Save your OpenAI key first, or choose another option.'); return; }
+ if (who !== 'none'){
+  wCtl = new AbortController(); const sig = wCtl.signal, nm = who === 'claude' ? 'Claude' : who === 'openai' ? 'ChatGPT' : 'the AI';
+  wStat(who === 'paste' ? 'Waiting for the AI’s answer…' : `${nm} is reading your text. This can take up to a minute…`, true);
+  try {
+   const pr = txPrompt(text, o);
+   const raw = who === 'claude' ? await SAMPLE.json(pr, {signal:sig, onText:({text:t}) => wStat(`Claude is writing… ${t.length} characters so far`, true)})
+    : who === 'openai' ? await oaiJSON(pr, sig) : await pasteAI(pr);
+   ol = txClean(raw);
+   if (!W.refs) ol.slides = ol.slides.filter(x => x.type !== 'verse');
+  } catch(e){
+   const c = e && e.code; wCtl = null;
+   if (c === 'cancelled'){ wStat('Stopped. Nothing was changed.'); return; }
+   if (['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'].includes(c)){ SAMPLE = null; wOpts(); }
+   toast(`The slides were made from your text without an AI, because ${aiWhy(c, nm)}.`, 6500);
+  }
+  wCtl = null;
+ }
+ if (wiz.hidden) return;
+ ol = ol || txOutline(text, tr, o);
+ if (!ol.slides.length && !ol.title){ wStat('There’s no text to make slides from.'); return; }
+ const d = mkTextDeck(ol, o, tr);
+ if (W.mode === 'new' || isSample) await newDeck(d.name, d.slides);
+ else { mark(); cur = deck.slides.length; deck.slides.push(...d.slides); save(); }
+ wStat(''); closeWiz(); sel = []; renderAll();
+ toast(d.cut ? `Made the first ${d.slides.length} slides. Your text was longer, so split it into two presentations for the rest.` : `Your slides are ready: ${d.slides.length} slides from your text. Click anything to change it.`, 6500);
+}
+$('#sermon').onclick = () => { closeHome(); W.mode = 'new'; openWiz('bible'); };
 /* ---- the menu bar: File, Edit, Insert, Slide and Present ---- */
 const MAC = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
 document.querySelectorAll('#mb kbd[data-k]').forEach(k => { const v = k.dataset.k; k.textContent = v === 'Del' ? (MAC ? '⌫' : 'Del') : MAC ? '⌘' + v : 'Ctrl+' + v.replace('⇧', 'Shift+'); });
@@ -4470,6 +4894,7 @@ async function mbDo(a){
  switch (a){
   case 'blank': await newDeck('Untitled presentation', [tplSlide(TPLS.length - 1, 'grace')]); return;
   case 'home': return openHome();
+  case 'fromtext': closeHome(); W.mode = 'new'; return openWiz('text');
   case 'save': return backupDecks([deck.id]);
   case 'saveall': return backupDecks();
   case 'open': $('#bkfile').value = ''; return $('#bkfile').click();
@@ -4574,6 +4999,17 @@ function votdLoad(){ return VOTDP || (VOTDP = fetch('bible/votd.json').then(r =>
 let UILANG = (() => { try { return localStorage.getItem('designslide.lang') || 'en'; } catch(e) { return 'en'; } })();
 /* ---- Filipino screens: the words of the app (never the slides or the Bible text) ---- */
 const TL = {
+'From your text or a document':'Mula sa sarili mong teksto o dokumento','New presentation from your text':'Bagong presentasyon mula sa teksto mo',
+'Paste your notes or open a document. DesignSlide turns it into slides, and you can change everything afterwards.':'I-paste ang mga tala mo o magbukas ng dokumento. Gagawin itong mga slide ng DesignSlide, at mababago mo ang lahat pagkatapos.',
+'Your text':'Ang teksto mo','Open a document…':'Magbukas ng dokumento…','Clear':'Burahin',
+'Word (.docx), OpenDocument (.odt), text, Markdown, web page or RTF files. From Google Docs or a PDF, select all, copy, and paste here. Your text stays in this browser unless you choose an AI below.':'Mga file na Word (.docx), OpenDocument (.odt), text, Markdown, web page o RTF. Mula sa Google Docs o PDF, piliin lahat, kopyahin, at i-paste dito. Nananatili ang teksto mo sa browser na ito maliban kung pipili ka ng AI sa ibaba.',
+'How much on each slide':'Gaano karami sa bawat slide','The main lines':'Ang mga pangunahing linya','All of the text':'Ang buong teksto',
+'Each slide shows the first sentence of each paragraph. The full text goes in the speaker notes, for you to read from.':'Ipinapakita ng bawat slide ang unang pangungusap ng bawat talata. Nasa speaker notes ang buong teksto, para mabasa mo.',
+'Every sentence goes on a slide, a few at a time. Good for readings, liturgy and song words.':'Nasa slide ang bawat pangungusap, ilang piraso bawat isa. Bagay sa mga pagbasa, liturhiya at titik ng awit.',
+'Add a slide for each Bible reference':'Magdagdag ng slide para sa bawat talatang binanggit','Who makes the slides':'Sino ang gagawa ng mga slide','DesignSlide, from your text':'DesignSlide, mula sa teksto mo',
+'Your headings, lists and paragraphs become slides, in your words and in your order. Nothing is sent anywhere.':'Nagiging mga slide ang mga heading, listahan at talata mo, sa sarili mong salita at pagkakasunod. Walang ipinapadala kahit saan.',
+'Other talk':'Ibang pananalita','Match the text':'Iayon sa teksto','New from your text…':'Bago mula sa teksto mo…','Paste notes or open a Word document':'Mag-paste ng mga tala o magbukas ng Word document',
+'Generate from your text':'Gumawa mula sa teksto mo','Leave empty to use the first line of your text':'Iwanang blangko para gamitin ang unang linya ng teksto mo',
 "Paste my own text (NIV, ESV, NLT…)":"Idikit ang sarili kong teksto (NIV, ESV, NLT…)",// dropdowns and newer panels
 'Paper and craft':'Papel at likhang-kamay',
 'Alt text':'Alt text','Describes the picture for people who can\'t see it, and helps search find your post. Paste it in the post\'s alt text setting.':'Inilalarawan ang larawan para sa mga hindi nakakakita nito, at tumutulong para mahanap ang post mo. I-paste ito sa alt text setting ng post.','Copy alt text':'Kopyahin ang alt text','Alt text copied. Paste it in the post’s alt text setting.':'Nakopya ang alt text. I-paste ito sa alt text setting ng post.','Select the alt text and copy it.':'Piliin ang alt text at kopyahin ito.',
@@ -5045,7 +5481,7 @@ function openAsk(){
     if (q?.role === 'user') topic = q.text.slice(0, 160);
     if (!code && msg){ const s = qaSplit(msg.text), tr = qaTr(), x = s.passages.map(r => parseRef(r.replace('–', '-'), tr)).find(Boolean); if (x) code = `${x.b}.${x.c}.${x.v1}.${x.c2}.${x.v2}`; }
     if (!code){ toast('This answer has no passage to build slides from.'); return; }
-    qaUse(code); m.hidden = true; closeHome?.(); W.mode = 'new'; openWiz();
+    qaUse(code); m.hidden = true; closeHome?.(); W.mode = 'new'; openWiz('bible');
     const tp = $('#wTopic'); if (tp && topic) tp.value = topic; }
    else if (d.qshare){ qaUse(d.qshare); m.hidden = true; VS.edited = false; openVerse(); }
    else if (d.qcopy !== undefined){ const s = qaSplit(QA.msgs[+d.qcopy]?.text); try { await navigator.clipboard.writeText(s.body + (s.passages.length ? '\n\n' + s.passages.join('; ') : '')); toast('Answer copied.'); } catch(e) { toast('Could not copy. Select the text and copy it instead.'); } }
@@ -5135,7 +5571,7 @@ $('#home').addEventListener('click', async ev => {
  if (ev.target.closest('[data-hinstall]')) return installApp();
  if (ev.target.closest('[data-hverse]')) return openVerse();
  const vd = ev.target.closest('[data-hvotd]');
- if (vd){ votdUse(); if (vd.dataset.hvotd === 'share'){ VS.edited = false; return openVerse(); } closeHome(); W.mode = 'new'; openWiz(); return; }
+ if (vd){ votdUse(); if (vd.dataset.hvotd === 'share'){ VS.edited = false; return openVerse(); } closeHome(); W.mode = 'new'; openWiz('bible'); return; }
  const hf = ev.target.closest('[data-hcreate]');
  if (hf){ const m = hf.nextElementSibling, on = m.hidden; m.hidden = !on; hf.setAttribute('aria-expanded', String(on)); if (on) m.querySelector('button')?.focus(); return; }
  const hm = $('#hmIn .hmm .menu'); if (hm && !hm.hidden){ hm.hidden = true; hm.previousElementSibling.setAttribute('aria-expanded', 'false'); }
@@ -5147,7 +5583,7 @@ $('#home').addEventListener('click', async ev => {
  const b = ev.target.closest('[data-hnew],[data-hdup],[data-hdel],[data-hopen]'); if (!b) return;
  const d = b.dataset;
  if (d.hnew === 'blank'){ await newDeck('Untitled presentation', [tplSlide(TPLS.length - 1, 'grace')]); closeHome(); return; }
- if (d.hnew === 'wiz'){ closeHome(); W.mode = 'new'; openWiz(); return; }
+ if (d.hnew === 'wiz' || d.hnew === 'text'){ closeHome(); W.mode = 'new'; openWiz(d.hnew === 'text' ? 'text' : 'bible'); return; }
  if (d.hdup){
   const src = cleanDeck(await LIBX.get(d.hdup)); if (!src) return;
   const t = Date.now(); Object.assign(src, {id:uid(), name:src.name + ' (copy)', created:t, updated:t, edits:[{at:t, s:0}]});
@@ -6350,6 +6786,7 @@ function homeCreate(list){
   <div class="menu" role="menu" aria-label="Create slide" hidden>
    <button role="menuitem" data-hnew="blank">Blank presentation<small>Start from an empty slide</small></button>
    <button role="menuitem" data-hnew="wiz">Generate from a passage<small>A message or Bible study, drafted for you</small></button>
+   <button role="menuitem" data-hnew="text">Generate from your text<small>Paste notes or open a Word document</small></button>
    ${PLAYER ? '' : `<hr role="separator">
    <button role="menuitem" data-hrestore>Open file…<small>A backup or a presentation someone sent you</small></button>
    ${list.length ? `<button role="menuitem" data-hbkall>Save<small${due ? ' class="due"' : ''}><span>All your presentations in one file. </span><span>${bkNote()}</span></small></button>` : ''}
