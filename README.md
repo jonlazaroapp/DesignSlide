@@ -347,6 +347,22 @@ presentation in one of these styles uses the same paper on every slide. Ordinary
 backgrounds use the theme's colours, so changing the background colour still works. They come along in pictures for
 social media, verse pictures, PowerPoint and PDF.
 
+## Storybook
+
+Cinematic looks, like a frame from an animated Bible story: a dark room lit by one shaft of warm light, faint arches,
+people standing in the shadows, a robe or curtain lit at the edge of the frame, light pooled on a stone floor and dust
+drifting in the beam. They are in the **Background** tab and the New presentation dialog, under **Storybook**:
+
+| Style | Colours |
+|---|---|
+| Lamplight | Royal blue night with warm gold light and cream lettering |
+| Twilight | Violet dusk with rose light, the light from the right |
+| Ember | Deep red-brown with amber firelight |
+| Moonlit | Teal night with cool silver light, no curtain |
+
+They pair well with the **Classic** lettering (gold capitals). Like Paper and craft, picking one brings its background
+to the slide, keeps grain and vignette, and comes along in pictures for social media, verse pictures, PowerPoint and PDF.
+
 ## Seasons and occasions
 
 Colour themes with their own parallax backgrounds, in the **Background** tab and in the New presentation dialog:
