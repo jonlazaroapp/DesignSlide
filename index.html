@@ -588,6 +588,19 @@ body:has(#home[hidden]) #askfab:hover span,body:has(#home[hidden]) #askfab:focus
 .serx{min-height:36px;padding:0 10px;border:1px solid var(--line);border-left:0;border-radius:0 999px 999px 0;background:var(--panel);color:var(--mute);font-size:16px;cursor:pointer}.serc.on .serx{border-color:var(--acc)}
 .sern{display:flex;gap:8px;margin-top:8px}.sern .fld{flex:1}
 .wz{position:relative}
+#tplm .mdw{max-width:1180px}
+.tgb{padding:4px 24px 22px;overflow:auto}.tgc{margin:0 0 16px}
+.tgg{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.tgk{border:0;background:none;padding:0;text-align:left;color:inherit;font:inherit;cursor:pointer;display:flex;flex-direction:column;gap:3px}
+.tgk .tv{margin-bottom:6px}.tgk:hover .tv,.tgk:focus-visible .tv{transform:translateY(-3px);box-shadow:0 10px 24px -8px rgb(0 0 0/.45)}
+.tgk b{font-size:14.5px}.tgk small{color:var(--mute);font-size:12.5px}
+.tgp{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;padding:6px 24px 16px;overflow:auto}
+.tgs small{display:block;color:var(--mute);font-size:12px;margin-top:4px}
+.tgf{display:flex;align-items:center;gap:12px;padding:14px 24px;border-top:1px solid var(--line)}.tgf .tip0{flex:1;color:var(--mute);font-size:13px}
+.tgh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:34px}.tgh h2{margin:0}
+#home .tgc{margin:12px 0 14px}
+.tgr{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,260px);gap:18px;overflow-x:auto;padding:4px 2px 12px;scroll-snap-type:x proximity}.tgr .tgk{scroll-snap-align:start}
+@media(max-width:560px){.tgf{flex-wrap:wrap}.tgf .tip0{flex-basis:100%;order:-1}#tplm{padding:0}#tplm .mdw{height:100dvh;max-height:none;border-radius:0}}
 .mdl{position:fixed;inset:0;z-index:62;background:rgb(10 10 16/.55);backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px}.mdl[hidden]{display:none}
 .mdw{background:var(--panel);border-radius:20px;width:min(1040px,100%);max-height:calc(100dvh - 40px);display:flex;flex-direction:column;box-shadow:0 30px 80px -20px rgb(0 0 0/.5);overflow:hidden}
 .mdw .wzh h2{margin:0;font:400 22px/1.15 'Archivo Black',sans-serif}.mdw .wzh p{margin:6px 0 0;color:var(--mute);font-size:14px}
@@ -653,7 +666,7 @@ body.wzon{overflow:hidden}
 <div class="app" id="app">
  <header>
   <a class="logo" href="#presentations" id="logoBtn" title="Your presentations" aria-label="DesignSlide: your presentations"><svg viewBox="0 0 120 60" aria-hidden="true"><path d="M6 30C30 6 72 6 98 30 72 54 30 54 6 30ZM96 30 116 13V47Z" fill="#f2b33d"/><path class="eye" d="M42 21 58 30 42 39Z"/></svg><span>DesignSlide</span></a>
-  <nav class="mb" id="mb" aria-label="Menu"><div class="mbw"><button class="mbb" id="mbFile" aria-haspopup="menu" aria-expanded="false">File</button><div class="menu mbm" role="menu" aria-label="File" hidden><button role="menuitem" id="sermon"><span>New message or study…<small>From a Bible passage</small></span></button><button role="menuitem" data-mb="fromtext"><span>New from your text…<small>Paste notes or open a Word document</small></span></button><button role="menuitem" data-mb="blank"><span>New blank presentation</span></button><button role="menuitem" data-mb="home"><span>Your presentations…<small>Open, duplicate or delete</small></span></button><hr role="separator"><button role="menuitem" data-mb="save"><span>Save to this computer<small>A file you can open on another computer</small></span><kbd data-k="S"></kbd></button><button role="menuitem" data-mb="saveall"><span>Back up all presentations<small><span data-mbbk></span></small></span></button><button role="menuitem" data-mb="open"><span>Open a backup…<small>A backup or a presentation someone sent you</small></span><kbd data-k="O"></kbd></button><hr role="separator"><button role="menuitem" data-mb="x:xPptx"><span>Download as PowerPoint (.pptx)</span></button><button role="menuitem" data-mb="x:xHtml"><span>Download as presentation file (.html)</span></button><button role="menuitem" data-mb="x:xHand"><span>Handout (print or PDF)</span></button><button role="menuitem" data-mb="x:xSend"><span>Send to another leader…</span></button><button role="menuitem" data-mb="export"><span>More ways to share…<small>Social media, a verse picture, the QR slide</small></span></button></div></div><div class="mbw"><button class="mbb" id="mbEdit" aria-haspopup="menu" aria-expanded="false">Edit</button><div class="menu mbm" role="menu" aria-label="Edit" hidden><button role="menuitem" data-mb="undo"><span>Undo</span><kbd data-k="Z"></kbd></button><button role="menuitem" data-mb="redo"><span>Redo</span><kbd data-k="⇧Z"></kbd></button><hr role="separator"><button role="menuitem" data-mb="cut"><span>Cut</span><kbd data-k="X"></kbd></button><button role="menuitem" data-mb="copy"><span>Copy</span><kbd data-k="C"></kbd></button><button role="menuitem" data-mb="paste"><span>Paste</span><kbd data-k="V"></kbd></button><button role="menuitem" data-mb="dup"><span>Duplicate</span><kbd data-k="D"></kbd></button><button role="menuitem" data-mb="del"><span>Delete</span><kbd data-k="Del"></kbd></button><hr role="separator"><button role="menuitem" data-mb="all"><span>Select all on this slide</span><kbd data-k="A"></kbd></button><button role="menuitem" data-mb="x:pCheck"><span>Check slides…<small>Spelling, small text and colours</small></span></button></div></div><div class="mbw"><button class="mbb" id="mbInsert" aria-haspopup="menu" aria-expanded="false">Insert</button><div class="menu mbm" role="menu" aria-label="Insert" hidden><button role="menuitem" data-mb="t:h"><span>Heading</span></button><button role="menuitem" data-mb="t:s"><span>Subheading</span></button><button role="menuitem" data-mb="t:b"><span>Body text</span></button><button role="menuitem" data-mb="t:l"><span>Bulleted list</span></button><hr role="separator"><button role="menuitem" data-mb="photo"><span>Photo from this computer…</span></button><button role="menuitem" data-mb="tab:up"><span>Find a photo…</span></button><button role="menuitem" data-mb="tab:el"><span>Shapes, frames and charts…</span></button><button role="menuitem" data-mb="tab:bible"><span>Bible passage…</span></button><button role="menuitem" data-mb="x:xQr"><span>QR slide for the notes</span></button></div></div><div class="mbw"><button class="mbb" id="mbSlide" aria-haspopup="menu" aria-expanded="false">Slide</button><div class="menu mbm" role="menu" aria-label="Slide" hidden><button role="menuitem" data-mb="new"><span>New slide<small>After this one</small></span></button><button role="menuitem" data-mb="x:fdup"><span>Duplicate slide</span></button><button role="menuitem" data-mb="x:fdel"><span>Delete slide</span></button><hr role="separator"><button role="menuitem" data-mb="tab:tpl"><span>Layout and style…</span></button><button role="menuitem" data-mb="tab:bg"><span>Background…</span></button><button role="menuitem" data-mb="tab:anim"><span>Animation and transition…</span></button><button role="menuitem" data-mb="x:notesBtn"><span>Speaker notes</span></button></div></div><div class="mbw"><button class="mbb" id="mbPresent" aria-haspopup="menu" aria-expanded="false">Present</button><div class="menu mbm" role="menu" aria-label="Present" hidden><button role="menuitem" data-mb="x:present"><span>Present<small>Full screen on this screen</small></span></button><button role="menuitem" data-mb="x:pPv"><span>Presenter view<small>Notes, next slide and a timer for you</small></span></button><button role="menuitem" data-mb="x:xNotes"><span>Message notes<small>Your outline to read or print</small></span></button></div></div></nav>
+  <nav class="mb" id="mb" aria-label="Menu"><div class="mbw"><button class="mbb" id="mbFile" aria-haspopup="menu" aria-expanded="false">File</button><div class="menu mbm" role="menu" aria-label="File" hidden><button role="menuitem" id="sermon"><span>New message or study…<small>From a Bible passage</small></span></button><button role="menuitem" data-mb="fromtext"><span>New from your text…<small>Paste notes or open a Word document</small></span></button><button role="menuitem" data-mb="blank"><span>New blank presentation</span></button><button role="menuitem" data-mb="tpl"><span>New from a template…</span></button><button role="menuitem" data-mb="home"><span>Your presentations…<small>Open, duplicate or delete</small></span></button><hr role="separator"><button role="menuitem" data-mb="save"><span>Save to this computer<small>A file you can open on another computer</small></span><kbd data-k="S"></kbd></button><button role="menuitem" data-mb="saveall"><span>Back up all presentations<small><span data-mbbk></span></small></span></button><button role="menuitem" data-mb="open"><span>Open a backup…<small>A backup or a presentation someone sent you</small></span><kbd data-k="O"></kbd></button><hr role="separator"><button role="menuitem" data-mb="x:xPptx"><span>Download as PowerPoint (.pptx)</span></button><button role="menuitem" data-mb="x:xHtml"><span>Download as presentation file (.html)</span></button><button role="menuitem" data-mb="x:xHand"><span>Handout (print or PDF)</span></button><button role="menuitem" data-mb="x:xSend"><span>Send to another leader…</span></button><button role="menuitem" data-mb="export"><span>More ways to share…<small>Social media, a verse picture, the QR slide</small></span></button></div></div><div class="mbw"><button class="mbb" id="mbEdit" aria-haspopup="menu" aria-expanded="false">Edit</button><div class="menu mbm" role="menu" aria-label="Edit" hidden><button role="menuitem" data-mb="undo"><span>Undo</span><kbd data-k="Z"></kbd></button><button role="menuitem" data-mb="redo"><span>Redo</span><kbd data-k="⇧Z"></kbd></button><hr role="separator"><button role="menuitem" data-mb="cut"><span>Cut</span><kbd data-k="X"></kbd></button><button role="menuitem" data-mb="copy"><span>Copy</span><kbd data-k="C"></kbd></button><button role="menuitem" data-mb="paste"><span>Paste</span><kbd data-k="V"></kbd></button><button role="menuitem" data-mb="dup"><span>Duplicate</span><kbd data-k="D"></kbd></button><button role="menuitem" data-mb="del"><span>Delete</span><kbd data-k="Del"></kbd></button><hr role="separator"><button role="menuitem" data-mb="all"><span>Select all on this slide</span><kbd data-k="A"></kbd></button><button role="menuitem" data-mb="x:pCheck"><span>Check slides…<small>Spelling, small text and colours</small></span></button></div></div><div class="mbw"><button class="mbb" id="mbInsert" aria-haspopup="menu" aria-expanded="false">Insert</button><div class="menu mbm" role="menu" aria-label="Insert" hidden><button role="menuitem" data-mb="t:h"><span>Heading</span></button><button role="menuitem" data-mb="t:s"><span>Subheading</span></button><button role="menuitem" data-mb="t:b"><span>Body text</span></button><button role="menuitem" data-mb="t:l"><span>Bulleted list</span></button><hr role="separator"><button role="menuitem" data-mb="photo"><span>Photo from this computer…</span></button><button role="menuitem" data-mb="tab:up"><span>Find a photo…</span></button><button role="menuitem" data-mb="tab:el"><span>Shapes, frames and charts…</span></button><button role="menuitem" data-mb="tab:bible"><span>Bible passage…</span></button><button role="menuitem" data-mb="x:xQr"><span>QR slide for the notes</span></button></div></div><div class="mbw"><button class="mbb" id="mbSlide" aria-haspopup="menu" aria-expanded="false">Slide</button><div class="menu mbm" role="menu" aria-label="Slide" hidden><button role="menuitem" data-mb="new"><span>New slide<small>After this one</small></span></button><button role="menuitem" data-mb="x:fdup"><span>Duplicate slide</span></button><button role="menuitem" data-mb="x:fdel"><span>Delete slide</span></button><hr role="separator"><button role="menuitem" data-mb="tab:tpl"><span>Layout and style…</span></button><button role="menuitem" data-mb="tab:bg"><span>Background…</span></button><button role="menuitem" data-mb="tab:anim"><span>Animation and transition…</span></button><button role="menuitem" data-mb="x:notesBtn"><span>Speaker notes</span></button></div></div><div class="mbw"><button class="mbb" id="mbPresent" aria-haspopup="menu" aria-expanded="false">Present</button><div class="menu mbm" role="menu" aria-label="Present" hidden><button role="menuitem" data-mb="x:present"><span>Present<small>Full screen on this screen</small></span></button><button role="menuitem" data-mb="x:pPv"><span>Presenter view<small>Notes, next slide and a timer for you</small></span></button><button role="menuitem" data-mb="x:xNotes"><span>Message notes<small>Your outline to read or print</small></span></button></div></div></nav>
   <input id="deckName" aria-label="Deck name" value="Untitled deck">
   <div class="sp"></div>
   <span class="mbs" title="Changes save by themselves in this browser. For a file to open on another computer, use File, then Save to this computer.">Saved on this device</span>
@@ -1754,6 +1767,79 @@ function tplSlide(i, theme){
  s.bg = {...s.bg, theme};
  return cleanSlide(s, deck.assets);
 }
+// ---- whole-presentation templates, like a design gallery: a theme, a pair of fonts and slides made to go together ----
+const TPL_CATS = {all:'All', message:'Message', study:'Bible study', youth:'Youth', seasons:'Seasons', events:'Events'};
+const KJV_LUKE2 = '¹⁰ And the angel said unto them, Fear not: for, behold, I bring you good tidings of great joy, which shall be to all people. ¹¹ For unto you is born this day in the city of David a Saviour, which is Christ the Lord.';
+const KJV_PS23 = '¹ The LORD is my shepherd; I shall not want. ² He maketh me to lie down in green pastures: he leadeth me beside the still waters. ³ He restoreth my soul: he leadeth me in the paths of righteousness for his name’s sake.';
+const KJV_JOHN3 = '¹⁶ For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life. ¹⁷ For God sent not his Son into the world to condemn the world; but that the world through him might be saved.';
+const DECK_TPLS = [
+ {id:'sunday', n:'Sunday Message', c:'message', theme:'grace', h:'Playfair Display', hw:700, b:'Inter', d:'From the welcome to the closing prayer, with an outline and a key verse.',
+  cover:1, s:['Welcome', ['Message title', {'Message title':'God so loved the world'}], 'Scripture reading', 'Message outline', 'Main point', 'Key verse', 'Prayer']},
+ {id:'series', n:'Message series', c:'message', theme:'ultra', h:'Anton', hw:400, b:'Inter', d:'A loud series opener with big words and a then-and-now slide.',
+  s:[['Big word', {'Grace.':'Rooted.', 'Undeserved, unearned, unending.':'A four-week series on growing deep in Christ'}],
+   ['Message title', {'MESSAGE':'ROOTED · WEEK 1', 'Message title':'Planted by the water', 'John 3:16–21':'Psalm 1:1–3'}],
+   'Main point', 'Then and now', 'Stacked words', 'Discussion', 'Prayer']},
+ {id:'tornmsg', n:'Torn paper Message', c:'message', theme:'torn', h:'DM Serif Display', hw:400, b:'Outfit', d:'Warm, hand-made paper for a Message that feels personal.',
+  s:[['Message title', {'Message title':'Grace that finds us', 'John 3:16–21':'Luke 15:1–7'}], 'Scripture reading', 'Main point', 'Big word', 'Key verse', 'Prayer']},
+ {id:'nightsky', n:'Night sky Message', c:'message', theme:'midnight', h:'Cinzel', hw:700, b:'Lora', d:'Deep blue and stars, with classic serif lettering.',
+  s:[['Message title', {'Message title':'Light of the world', 'John 3:16–21':'John 8:12'}], 'Scripture reading', 'Message outline', 'Main point', 'Key verse', 'Prayer']},
+ {id:'smallgroup', n:'Small group study', c:'study', theme:'notebook', h:'Caveat', hw:700, b:'Inter', d:'A notebook page for questions, blanks and discussion.',
+  s:[['Message title', {'MESSAGE':'BIBLE STUDY', 'Message title':'The Good Shepherd', 'John 3:16–21':'Psalm 23:1–3'}],
+   ['Scripture reading', {[KJV_JOHN3]:KJV_PS23, 'John 3:16–17 · KJV':'Psalm 23:1–3 · KJV'}], 'Story of the Bible', 'Fill in the blank', 'Discussion', 'Prayer']},
+ {id:'scrapstudy', n:'Scrapbook Bible study', c:'study', theme:'scrapbook', h:'Fraunces', hw:700, b:'Outfit', d:'Taped cards, stickers and doodles for a friendly study.',
+  s:[['Message title', {'MESSAGE':'BIBLE STUDY', 'Message title':'Wonderfully made', 'John 3:16–21':'Psalm 139:13–16'}], 'Scripture reading', 'Main point', 'Then and now', 'Discussion', 'Prayer']},
+ {id:'chalklesson', n:'Chalkboard lesson', c:'study', theme:'chalk', h:'Caveat', hw:700, b:'Poppins', d:'A classroom chalkboard for teaching step by step.',
+  s:[['Message title', {'MESSAGE':'TODAY’S LESSON', 'Message title':'The armour of God', 'John 3:16–21':'Ephesians 6:10–18'}], 'Message outline', 'Fill in the blank', 'Story of the Bible', 'Discussion', 'Prayer']},
+ {id:'devotional', n:'Watercolour devotional', c:'study', theme:'watercolor', h:'Fraunces', hw:700, b:'Lora', d:'Soft colour washes for a quiet devotional or retreat.',
+  s:[['Message title', {'MESSAGE':'DEVOTIONAL', 'Message title':'Be still', 'John 3:16–21':'Psalm 46:10'}], 'Key verse', ['Big word', {'Grace.':'Rest.', 'Undeserved, unearned, unending.':'Come to me, all ye that labour'}], ['Discussion', {'Let’s talk':'Reflect'}], 'Prayer']},
+ {id:'youthnight', n:'Youth night', c:'youth', theme:'riso', h:'Bebas Neue', hw:400, b:'Space Grotesk', d:'Bright risograph shapes and loud lettering for students.',
+  cover:1, s:[['Welcome', {'[CHURCH NAME]':'Youth night'}], ['Big word', {'Grace.':'Bold.', 'Undeserved, unearned, unending.':'Not ashamed of the gospel'}], 'Main point', 'Then and now', 'Discussion', 'Announcements']},
+ {id:'worship', n:'Worship night', c:'youth', theme:'ink', h:'Anton', hw:400, b:'Inter', d:'Neon rings and lyrics slides for a night of worship.',
+  s:['Neon night', 'Worship lyrics', 'Worship lyrics', 'Key verse', 'Prayer']},
+ {id:'christmas', n:'Christmas service', c:'seasons', theme:'christmas', h:'Cinzel', hw:700, b:'Lora', d:'Red and gold with the star of Bethlehem, from welcome to giving.',
+  cover:1, s:[['Welcome', {'We’re glad you’re here. The service begins in a few minutes.':'Merry Christmas! The service begins in a few minutes.'}],
+   ['Message title', {'MESSAGE':'CHRISTMAS', 'Message title':'Joy to the world', 'John 3:16–21':'Luke 2:8–20'}],
+   ['Scripture reading', {[KJV_JOHN3]:KJV_LUKE2, 'John 3:16–17 · KJV':'Luke 2:10–11 · KJV'}], 'Worship lyrics', 'Giving', 'Prayer']},
+ {id:'candlelight', n:'Christmas Eve candlelight', c:'seasons', theme:'noel', h:'Playfair Display', hw:700, b:'Lora', d:'Navy and snowy pines for a quiet candlelight service.',
+  s:[['Message title', {'MESSAGE':'CHRISTMAS EVE', 'Message title':'Silent night', 'John 3:16–21':'Luke 2:1–20'}],
+   ['Scripture reading', {[KJV_JOHN3]:KJV_LUKE2, 'John 3:16–17 · KJV':'Luke 2:10–11 · KJV'}], 'Worship lyrics', 'Key verse', 'Prayer']},
+ {id:'easter', n:'Lent and Easter', c:'seasons', theme:'lent', sea:false, h:'Playfair Display', hw:700, b:'Lora', d:'From the cross to the empty tomb.',
+  s:[['Message title', {'MESSAGE':'EASTER SUNDAY', 'Message title':'He is risen', 'John 3:16–21':'Matthew 28:1–10'}],
+   ['Key verse', {'I can do all things through Christ which strengtheneth me.':'He is not here: for he is risen, as he said.', '— Philippians 4:13':'— Matthew 28:6'}],
+   ['Then and now', {'BEFORE':'FRIDAY', 'AFTER':'SUNDAY', 'Lost in the dark':'The cross', 'Walking in the light':'The empty tomb'}], 'Main point', 'Prayer']},
+ {id:'love', n:'Love and marriage', c:'seasons', theme:'valentine', sea:false, h:'DM Serif Display', hw:400, b:'Outfit', d:'Soft pink and hearts for Valentine’s or a marriage Sunday.',
+  s:[['Message title', {'MESSAGE':'LOVE', 'Message title':'Love never fails', 'John 3:16–21':'1 Corinthians 13'}],
+   ['Key verse', {'I can do all things through Christ which strengtheneth me.':'Charity suffereth long, and is kind.', '— Philippians 4:13':'— 1 Corinthians 13:4'}], 'Main point', 'Discussion', 'Prayer']},
+ {id:'baptism', n:'Baptism Sunday', c:'events', theme:'baptism', h:'Fraunces', hw:700, b:'Inter', d:'Deep water and the dove, for a day of new life.',
+  cover:1, s:['Welcome', ['Message title', {'MESSAGE':'BAPTISM SUNDAY', 'Message title':'New life', 'John 3:16–21':'Romans 6:1–4'}],
+   ['Key verse', {'I can do all things through Christ which strengtheneth me.':'Like as Christ was raised up from the dead, even so we also should walk in newness of life.', '— Philippians 4:13':'— Romans 6:4'}], 'Then and now', 'Prayer']},
+ {id:'giving', n:'Giving Sunday', c:'events', theme:'treasure', h:'Playfair Display', hw:700, b:'Inter', d:'Green and gold for a Sunday about generosity.',
+  s:[['Message title', {'MESSAGE':'STEWARDSHIP', 'Message title':'Cheerful giving', 'John 3:16–21':'2 Corinthians 9:6–8'}], 'Main point', 'Giving', 'Discussion', 'Prayer']},
+ {id:'announce', n:'Church announcements', c:'events', theme:'papercut', h:'Poppins', hw:700, b:'Inter', d:'A paper-cut loop for before the service starts.',
+  cover:2, s:['Welcome', 'Announcements', 'Event ticket', 'Giving']},
+ {id:'testimony', n:'Testimony night', c:'events', theme:'kraft', h:'Caveat', hw:700, b:'Outfit', d:'Kraft paper, photos and notes for stories of what God has done.',
+  s:[['Welcome', {'[CHURCH NAME]':'Testimony night'}], ['Polaroid collage', {'Our week at camp':'What God has done'}], ['Big word', {'Grace.':'Faithful.', 'Undeserved, unearned, unending.':'Great is thy faithfulness'}], 'Handwritten notes', 'Prayer']}
+];
+const tplById = id => DECK_TPLS.find(t => t.id === id);
+// the slides of a template, in its colours and fonts
+function deckTplSlides(T, only){
+ const swap = {Syne:T.h, Inter:T.b, Lora:T.v || 'Lora'};
+ return (only === 'cover' ? [T.s[T.cover || 0]] : T.s).map(it => {
+  const [name, r = {}] = Array.isArray(it) ? it : [it];
+  const P = TPLS.find(t => t.n === name);
+  const s = P.make ? P.make() : fromV1({...P.v1, theme:T.theme}, {});
+  const sea = T.sea !== false && SEASON_SCENE[T.theme], sc = s.bg?.scene || 'none';
+  s.bg = {...s.bg, theme:T.theme, scene: isCraft(T.theme) ? T.theme : sea && sc !== 'none' ? sea : sc};
+  for (const e of s.els || []){
+   if (e.type !== 'text') continue;
+   if (has(r, e.text)){ e.text = r[e.text]; e.marks = []; }
+   const f = e.font || 'Inter';
+   if (f === 'Syne'){ e.font = T.h; e.weight = T.hw; } else if (has(swap, f)) e.font = swap[f];
+  }
+  return cleanSlide(s, {});
+ });
+}
+
 
 /* ================= state ================= */
 const KEY = 'designslide.v2', KEY1 = 'designslide.v1';
@@ -1939,7 +2025,7 @@ function renderDrawer(){
  if (tab === 'bible') h = bibleDrawer();
  else if (tab === 'tpl'){
   const tb = g => TPLS.map((t, i) => [t, i]).filter(([t]) => (t.g || 'gen') === g).map(([t, i]) => `<button class="tt" data-tpl="${i}"><div class="tv">${slideHTML(tplSlide(i, th), 'static')}</div>${t.n}</button>`).join('');
-  h = `<h4 role="heading" aria-level="3">For church</h4><p class="tip">Adds a new slide after this one, in this slide's colours. Replace the [BRACKETS] with your own details.</p><div class="g2">${tb('church')}</div><h4 role="heading" aria-level="3">Creative styles</h4><div class="g2">${tb('creative')}</div><h4 role="heading" aria-level="3">General</h4><div class="g2">${tb('gen')}</div>
+  h = `<button class="btn wide" data-tgopen>Start a new presentation from a template</button><h4 role="heading" aria-level="3">For church</h4><p class="tip">Adds a new slide after this one, in this slide's colours. Replace the [BRACKETS] with your own details.</p><div class="g2">${tb('church')}</div><h4 role="heading" aria-level="3">Creative styles</h4><div class="g2">${tb('creative')}</div><h4 role="heading" aria-level="3">General</h4><div class="g2">${tb('gen')}</div>
    <h4 role="heading" aria-level="3">Colour theme for the whole deck</h4><div class="sw">${Object.entries(THEMES).map(([k, t]) => `<button class="swb" data-deck-theme="${k}" style="background:${t.bg};color:${t.ink}">${t.name}<i style="background:${t.ac}"></i></button>`).join('')}</div>`;
  } else if (tab === 'text'){
   h = `<h4 role="heading" aria-level="3">Add text</h4>
@@ -2603,6 +2689,7 @@ $('#drawer').addEventListener('click', ev => {
  const b = ev.target.closest('button'); if (!b) return;
  if (b.closest('[data-bside]')) return;
  const d = b.dataset, s = S0();
+ if (d.tgopen !== undefined) return openTpl();
  if (d.tpl !== undefined){ mark(); deck.slides.splice(cur + 1, 0, tplSlide(+d.tpl, s.bg.theme)); save(); selectSlide(cur + 1); return; }
  if (d.deckTheme){ mark(); deck.slides.forEach(x => { x.bg.theme = d.deckTheme; x.bg.color = ''; if (ownScene(d.deckTheme)) x.bg.scene = d.deckTheme; else if (ownScene(x.bg.scene)) x.bg.scene = 'waveblur'; }); save(); renderAll(); toast(`${THEMES[d.deckTheme].name} applied to every slide`); return; }
  if (d.add) return addText(d.add);
@@ -3161,8 +3248,8 @@ pres.addEventListener('pointermove', () => { pres.classList.add('cur'); clearTim
 /* ================= keyboard ================= */
 document.addEventListener('keydown', ev => {
  const k = ev.key, mod = ev.metaKey || ev.ctrlKey, lk = k.toLowerCase();
- const tm = ['#qam', '#rdm', '#carm', '#sdm', '#mnm'].map(q => $(q)).find(m => m && !m.hidden);
- if (tm){ if (k === 'Escape'){ ev.preventDefault(); tm.hidden = true; } return; }
+ const tm = ['#qam', '#rdm', '#carm', '#sdm', '#mnm', '#tplm'].map(q => $(q)).find(m => m && !m.hidden);
+ if (tm){ if (k === 'Escape'){ ev.preventDefault(); if (tm.id === 'tplm') closeTpl(); else tm.hidden = true; } return; }
  if (!$('#home').hidden){ const hm = $('#hmIn .hmm .menu'); if (k === 'Escape' && hm && !hm.hidden){ hm.hidden = true; hm.previousElementSibling.setAttribute('aria-expanded', 'false'); hm.previousElementSibling.focus(); return; } if (k === 'Escape' && !isSample) closeHome(); return; }
  if (PV.on){
   if (ev.target.closest?.('input,textarea,select') || ((k === ' ' || k === 'Enter') && ev.target.closest?.('#pv button'))) return;
@@ -4938,6 +5025,7 @@ async function mbDo(a){
  if (a.startsWith('tab:')){ tab = a.slice(4); app.classList.remove('closed'); renderDrawer(); renderBar(); return $('#drawer').querySelector('button,input,select')?.focus(); }
  switch (a){
   case 'blank': await newDeck('Untitled presentation', [tplSlide(TPLS.length - 1, 'grace')]); return;
+  case 'tpl': return openTpl();
   case 'home': return openHome();
   case 'fromtext': closeHome(); W.mode = 'new'; return openWiz('text');
   case 'save': return backupDecks([deck.id]);
@@ -5058,6 +5146,7 @@ const TL = {
 'Other talk':'Ibang pananalita','Match the text':'Iayon sa teksto','New from your text…':'Bago mula sa teksto mo…','Paste notes or open a Word document':'Mag-paste ng mga tala o magbukas ng Word document',
 'Generate from your text':'Gumawa mula sa teksto mo','Leave empty to use the first line of your text':'Iwanang blangko para gamitin ang unang linya ng teksto mo',
 "Paste my own text (NIV, ESV, NLT…)":"Idikit ang sarili kong teksto (NIV, ESV, NLT…)",// dropdowns and newer panels
+'Templates':'Mga template','See all templates':'Tingnan lahat ng template','Start from a template':'Magsimula sa template','Ready-made designs for a Message, Bible study, youth night and more':'Handang disenyo para sa Mensahe, Bible study, youth night at iba pa','New from a template…':'Bago mula sa template…','Start a new presentation from a template':'Magsimula ng bagong presentasyon mula sa template','Use this template':'Gamitin ang template na ito','Back to templates':'Bumalik sa mga template','Ready-made presentations. Pick one to see every slide, then make it yours.':'Handang presentasyon. Pumili ng isa para makita ang bawat slide, saka gawin itong iyo.','Replace the [BRACKETS] with your own details. You can change colours, fonts and slides afterwards.':'Palitan ang [BRACKETS] ng sarili mong detalye. Mababago mo pa ang kulay, font at slides pagkatapos.','Youth':'Kabataan','Seasons':'Mga panahon','Events':'Mga okasyon','All':'Lahat','Kind of template':'Uri ng template',
 'Paper and craft':'Papel at likhang-kamay',
 'Alt text':'Alt text','Describes the picture for people who can\'t see it, and helps search find your post. Paste it in the post\'s alt text setting.':'Inilalarawan ang larawan para sa mga hindi nakakakita nito, at tumutulong para mahanap ang post mo. I-paste ito sa alt text setting ng post.','Copy alt text':'Kopyahin ang alt text','Alt text copied. Paste it in the post’s alt text setting.':'Nakopya ang alt text. I-paste ito sa alt text setting ng post.','Select the alt text and copy it.':'Piliin ang alt text at kopyahin ito.',
 'Create slide':'Gumawa ng slide','Start from an empty slide':'Magsimula sa blangkong slide','Generate from a passage':'Gumawa mula sa isang talata','A message or Bible study, drafted for you':'Mensahe o pag-aaral ng Biblia na ihahanda para sa iyo','Open file…':'Magbukas ng file…','Save':'I-save','All your presentations in one file. ':'Lahat ng presentasyon mo sa iisang file. ','Export…':'I-export…',': PowerPoint, handout, social media and more':': PowerPoint, handout, social media at iba pa',
@@ -5540,7 +5629,7 @@ function openAsk(){
  m.hidden = false; qaRender(); qaTrLoad().then(() => qaRender(false)); tixLoad();
  setTimeout(() => m.querySelector('[data-qin]').focus(), 60);
 }
-const HM = {q:''};
+const HM = {q:'', tcat:'all'};
 const svgI = p => `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
 async function renderHome(){
  await libNow();
@@ -5569,6 +5658,7 @@ async function renderHome(){
      <b>${esc(m.name)}</b><small>${m.count} slide${m.count === 1 ? '' : 's'} · edited ${ago(m.updated)}</small></div>`).join('')}
   </div>
   ${q && !shown.length ? '<p class="hme">No presentation has that name.</p>' : ''}
+  ${PLAYER ? '' : homeTplHTML()}
   ${aboutHTML()}
   ${reefHTML()}`;
  const f = $('#hmIn [data-hq]'); if (f && HM.focus){ f.focus(); f.setSelectionRange(f.value.length, f.value.length); }
@@ -5594,6 +5684,49 @@ async function openDeck(id, slide){
  let d = null; try { d = cleanDeck(await LIBX.get(id)); } catch(e) {}
  if (!d){ toast('That presentation could not be opened.'); return; }
  isSample = false; useDeck(d, slide ?? (d.edits.at(-1)?.s || 0)); closeHome();
+}
+const TG = {cat:'all', id:'', from:null};
+const tgThumbs = new Map();
+const tgThumb = T => tgThumbs.get(T.id) || (tgThumbs.set(T.id, slideHTML(deckTplSlides(T, 'cover')[0], 'static')), tgThumbs.get(T.id));
+const tgCard = (T, attr) => `<button class="tgk" ${attr}="${T.id}" aria-label="${esc(T.n)}: ${T.s.length} slides"><div class="tv">${tgThumb(T)}</div><b>${esc(T.n)}</b><small>${T.s.length} slides · ${TPL_CATS[T.c]}</small></button>`;
+const tgChips = (attr, on) => `<div class="chips tgc" role="group" aria-label="Kind of template">${Object.entries(TPL_CATS).map(([k, n]) => `<button class="chip${on === k ? ' on' : ''}" ${attr}="${k}" aria-pressed="${on === k}">${n}</button>`).join('')}</div>`;
+function tgHTML(){
+ const x = `<button class="cb" data-tgclose aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`;
+ const T = TG.id && tplById(TG.id);
+ if (T) return `<div class="mdw" role="dialog" aria-modal="true" aria-label="${esc(T.n)}"><div class="wzh"><div><h2>${esc(T.n)}</h2><p>${esc(T.d)} ${T.s.length} slides in ${THEMES[T.theme].name}, with ${esc(T.h)} and ${esc(T.b)}.</p></div>${x}</div>
+  <div class="tgp">${deckTplSlides(T).map((sl, i) => `<div class="tgs"><div class="tv">${slideHTML(sl, 'static')}</div><small>${i + 1}</small></div>`).join('')}</div>
+  <div class="tgf"><button class="btn" data-tgback>Back to templates</button><span class="tip0">Replace the [BRACKETS] with your own details. You can change colours, fonts and slides afterwards.</span><button class="btn pri" data-tguse="${T.id}">Use this template</button></div></div>`;
+ const list = DECK_TPLS.filter(t => TG.cat === 'all' || t.c === TG.cat);
+ return `<div class="mdw" role="dialog" aria-modal="true" aria-label="Templates"><div class="wzh"><div><h2>Templates</h2><p>Ready-made presentations. Pick one to see every slide, then make it yours.</p></div>${x}</div>
+  <div class="tgb">${tgChips('data-tgcat', TG.cat)}<div class="tgg">${list.map(t => tgCard(t, 'data-tgo')).join('')}</div></div></div>`;
+}
+function openTpl(id = '', cat = 'all'){
+ let m = $('#tplm');
+ if (!m){ m = document.createElement('div'); m.id = 'tplm'; m.className = 'mdl'; document.body.append(m);
+  m.addEventListener('click', async ev => { if (ev.target === m) return closeTpl(); const d = ev.target.closest('button')?.dataset; if (!d) return;
+   if (d.tgclose !== undefined) return closeTpl();
+   if (d.tgcat){ TG.cat = d.tgcat; TG.id = ''; }
+   else if (d.tgo){ TG.id = d.tgo; }
+   else if (d.tgback !== undefined){ TG.id = ''; }
+   else if (d.tguse) return useTpl(d.tguse);
+   else return;
+   m.innerHTML = tgHTML(); m.querySelector(d.tgo ? '[data-tguse]' : d.tgback !== undefined ? `[data-tgo]` : '.tgc .on')?.focus(); }); }
+ TG.from = document.activeElement; TG.id = id; TG.cat = cat; m.innerHTML = tgHTML(); m.hidden = false;
+ (m.querySelector(id ? '[data-tguse]' : '.tgc .on') || m.querySelector('button'))?.focus();
+}
+function closeTpl(){ const m = $('#tplm'); if (m) m.hidden = true; TG.from?.focus?.(); }
+async function useTpl(id){
+ const T = tplById(id); if (!T) return;
+ await newDeck(T.n, deckTplSlides(T));
+ const m = $('#tplm'); if (m) m.hidden = true;
+ if (!$('#home').hidden) closeHome();
+ toast(`“${T.n}” is ready. Replace the [BRACKETS] with your own details.`, 5000);
+}
+// on the home screen: a row of templates, by kind
+function homeTplHTML(){
+ const list = DECK_TPLS.filter(t => HM.tcat === 'all' || t.c === HM.tcat);
+ return `<div class="tgh"><h2>Templates</h2><button class="btn" data-htplall>See all templates</button></div>${tgChips('data-htcat', HM.tcat)}
+  <div class="tgr">${list.map(t => tgCard(t, 'data-htpl')).join('')}</div>`;
 }
 async function newDeck(name, slides){
  await libNow();
@@ -5627,10 +5760,13 @@ $('#home').addEventListener('click', async ev => {
  if (ev.target.closest('[data-hrestore]')){ $('#bkfile').value = ''; $('#bkfile').click(); return; }
  const bk = ev.target.closest('[data-hbk]'); if (bk) return backupDecks([bk.dataset.hbk]);
  const sd = ev.target.closest('[data-hsend]'); if (sd){ await libNow(); let d = null; try { d = cleanDeck(await LIBX.get(sd.dataset.hsend)); } catch(e) {} return d && openSend(d); }
- const b = ev.target.closest('[data-hnew],[data-hdup],[data-hdel],[data-hopen]'); if (!b) return;
+ const b = ev.target.closest('[data-hnew],[data-hdup],[data-hdel],[data-hopen],[data-htpl],[data-htplall],[data-htcat]'); if (!b) return;
  const d = b.dataset;
  if (d.hnew === 'blank'){ await newDeck('Untitled presentation', [tplSlide(TPLS.length - 1, 'grace')]); closeHome(); return; }
  if (d.hnew === 'wiz' || d.hnew === 'text'){ closeHome(); W.mode = 'new'; openWiz(d.hnew === 'text' ? 'text' : 'bible'); return; }
+ if (d.hnew === 'tpl' || d.htplall !== undefined){ const mm = $('#hmIn .hmm .menu'); if (mm){ mm.hidden = true; mm.previousElementSibling.setAttribute('aria-expanded', 'false'); } return openTpl('', d.htplall !== undefined ? HM.tcat : 'all'); }
+ if (d.htpl) return openTpl(d.htpl);
+ if (d.htcat){ HM.tcat = d.htcat; await renderHome(); $(`#hmIn [data-htcat="${d.htcat}"]`)?.focus(); return; }
  if (d.hdup){
   const src = cleanDeck(await LIBX.get(d.hdup)); if (!src) return;
   const t = Date.now(); Object.assign(src, {id:uid(), name:src.name + ' (copy)', created:t, updated:t, edits:[{at:t, s:0}]});
@@ -6886,6 +7022,7 @@ function homeCreate(list){
    <button role="menuitem" data-hnew="blank">Blank presentation<small>Start from an empty slide</small></button>
    <button role="menuitem" data-hnew="wiz">Generate from a passage<small>A message or Bible study, drafted for you</small></button>
    <button role="menuitem" data-hnew="text">Generate from your text<small>Paste notes or open a Word document</small></button>
+   <button role="menuitem" data-hnew="tpl">Start from a template<small>Ready-made designs for a Message, Bible study, youth night and more</small></button>
    ${PLAYER ? '' : `<hr role="separator">
    <button role="menuitem" data-hrestore>Open file…<small>A backup or a presentation someone sent you</small></button>
    ${list.length ? `<button role="menuitem" data-hbkall>Save<small${due ? ' class="due"' : ''}><span>All your presentations in one file. </span><span>${bkNote()}</span></small></button>` : ''}

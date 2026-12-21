@@ -135,6 +135,23 @@ event ticket, stacked words, gallery frame, retro sunrise, bento grid, giant wor
 minimal sun layouts. Each takes the current slide's colours; replace the [BRACKETS] with your own details. General templates
 (title, bullets, split, big number, quote, three points, section, photo story, blank) are listed below them.
 
+## Presentation templates
+
+Ready-made presentations to start from, each with its own colours, a pair of fonts and slides made to go together.
+They are on the home screen under **Templates**, in **Create slide → Start from a template**, in the editor's
+**File → New from a template…** and at the top of the Design tab. Pick one to see every slide, then
+**Use this template** to make it a new presentation. Replace the [BRACKETS] with your own details.
+
+| Kind | Templates |
+|---|---|
+| Message | Sunday Message, Message series, Torn paper Message, Night sky Message |
+| Bible study | Small group study, Scrapbook Bible study, Chalkboard lesson, Watercolour devotional |
+| Youth | Youth night, Worship night |
+| Seasons | Christmas service, Christmas Eve candlelight, Lent and Easter, Love and marriage |
+| Events | Baptism Sunday, Giving Sunday, Church announcements, Testimony night |
+
+Bible readings in templates are from the King James Version, which is in the public domain.
+
 ## Presentations dashboard
 
 The app opens on this dashboard, its home screen. From the editor, click the **DesignSlide** logo to come
