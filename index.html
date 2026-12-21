@@ -601,6 +601,23 @@ body:has(#home[hidden]) #askfab:hover span,body:has(#home[hidden]) #askfab:focus
 #home .tgc{margin:12px 0 14px}
 .tgr{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,260px);gap:18px;overflow-x:auto;padding:4px 2px 12px;scroll-snap-type:x proximity}.tgr .tgk{scroll-snap-align:start}
 @media(max-width:560px){.tgf{flex-wrap:wrap}.tgf .tip0{flex-basis:100%;order:-1}#tplm{padding:0}#tplm .mdw{height:100dvh;max-height:none;border-radius:0}}
+.bkw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;padding:4px 24px 18px;overflow:auto}
+.bks h4{margin:18px 0 8px}.bks h4:first-child{margin-top:4px}.bkpv{position:sticky;top:0;align-self:start}.bkpv h4{margin:4px 0 8px}.bkpvs{display:grid;gap:14px}
+.bkl{display:flex;gap:14px;align-items:center;margin-bottom:12px}.bkl b{display:block;font-size:14px}.bkl small{display:block;color:var(--mute);font-size:12.5px;margin:2px 0 6px}
+.bklp{flex:none;width:120px;height:72px;border-radius:12px;border:1px dashed var(--line);display:grid;place-items:center;background:#fff;overflow:hidden}.bklp.dk{background:#1a1a24}
+.bklp img{max-width:88%;max-height:80%;object-fit:contain}.bklp span{font-size:12px;color:#888}.bkb{display:flex;gap:8px}
+.bkc{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.bkcs{position:relative}.bkcs input{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);padding:0;background:none;cursor:pointer}
+.bkcs input::-webkit-color-swatch-wrapper{padding:0}.bkcs input::-webkit-color-swatch{border:0;border-radius:50%}
+.bkcs button{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);background:var(--panel);font-size:14px;line-height:1;padding:0}
+.bkfs{display:grid;grid-template-columns:1fr 1fr;gap:10px}.bkf span{display:block;font-size:12.5px;color:var(--mute);margin-bottom:4px}
+.bkuse{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px}.tgbr{display:flex;align-items:center;gap:6px;font-size:14px}
+.bkh0{display:flex;align-items:center;gap:18px;margin-top:34px;padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+.bkh0>div:not(.bkhl){flex:1}.bkh0 h2{margin:0 0 4px}.bkh0 p{margin:0;color:var(--mute);font-size:14px}
+.bkhl{flex:none;width:96px;height:64px;border-radius:10px;background:#fff;display:grid;place-items:center;overflow:hidden}.bkhl:empty{display:none}.bkhl img{max-width:86%;max-height:78%;object-fit:contain}
+.bkhc{display:flex;gap:6px;margin-top:8px}.bkhc i,.bkd i{width:22px;height:22px;border-radius:50%;border:1px solid rgb(127 127 127/.35)}
+.bkd{display:flex;align-items:center;gap:12px;margin:0 0 10px}.bkd img{max-width:90px;max-height:44px;object-fit:contain;background:#fff;border-radius:8px;padding:4px}.bkd span{display:flex;gap:6px;flex-wrap:wrap}
+#bkm .mdw{max-width:1080px}
+@media(max-width:760px){.bkw{grid-template-columns:1fr}.bkpv{position:static;order:-1}.bkpvs{grid-template-columns:1fr 1fr}#bkm{padding:0}#bkm .mdw{height:100dvh;max-height:none;border-radius:0}.bkh0{flex-wrap:wrap}}
 .mdl{position:fixed;inset:0;z-index:62;background:rgb(10 10 16/.55);backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px}.mdl[hidden]{display:none}
 .mdw{background:var(--panel);border-radius:20px;width:min(1040px,100%);max-height:calc(100dvh - 40px);display:flex;flex-direction:column;box-shadow:0 30px 80px -20px rgb(0 0 0/.5);overflow:hidden}
 .mdw .wzh h2{margin:0;font:400 22px/1.15 'Archivo Black',sans-serif}.mdw .wzh p{margin:6px 0 0;color:var(--mute);font-size:14px}
@@ -666,7 +683,7 @@ body.wzon{overflow:hidden}
 <div class="app" id="app">
  <header>
   <a class="logo" href="#presentations" id="logoBtn" title="Your presentations" aria-label="DesignSlide: your presentations"><svg viewBox="0 0 120 60" aria-hidden="true"><path d="M6 30C30 6 72 6 98 30 72 54 30 54 6 30ZM96 30 116 13V47Z" fill="#f2b33d"/><path class="eye" d="M42 21 58 30 42 39Z"/></svg><span>DesignSlide</span></a>
-  <nav class="mb" id="mb" aria-label="Menu"><div class="mbw"><button class="mbb" id="mbFile" aria-haspopup="menu" aria-expanded="false">File</button><div class="menu mbm" role="menu" aria-label="File" hidden><button role="menuitem" id="sermon"><span>New message or study…<small>From a Bible passage</small></span></button><button role="menuitem" data-mb="fromtext"><span>New from your text…<small>Paste notes or open a Word document</small></span></button><button role="menuitem" data-mb="blank"><span>New blank presentation</span></button><button role="menuitem" data-mb="tpl"><span>New from a template…</span></button><button role="menuitem" data-mb="home"><span>Your presentations…<small>Open, duplicate or delete</small></span></button><hr role="separator"><button role="menuitem" data-mb="save"><span>Save to this computer<small>A file you can open on another computer</small></span><kbd data-k="S"></kbd></button><button role="menuitem" data-mb="saveall"><span>Back up all presentations<small><span data-mbbk></span></small></span></button><button role="menuitem" data-mb="open"><span>Open a backup…<small>A backup or a presentation someone sent you</small></span><kbd data-k="O"></kbd></button><hr role="separator"><button role="menuitem" data-mb="x:xPptx"><span>Download as PowerPoint (.pptx)</span></button><button role="menuitem" data-mb="x:xHtml"><span>Download as presentation file (.html)</span></button><button role="menuitem" data-mb="x:xHand"><span>Handout (print or PDF)</span></button><button role="menuitem" data-mb="x:xSend"><span>Send to another leader…</span></button><button role="menuitem" data-mb="export"><span>More ways to share…<small>Social media, a verse picture, the QR slide</small></span></button></div></div><div class="mbw"><button class="mbb" id="mbEdit" aria-haspopup="menu" aria-expanded="false">Edit</button><div class="menu mbm" role="menu" aria-label="Edit" hidden><button role="menuitem" data-mb="undo"><span>Undo</span><kbd data-k="Z"></kbd></button><button role="menuitem" data-mb="redo"><span>Redo</span><kbd data-k="⇧Z"></kbd></button><hr role="separator"><button role="menuitem" data-mb="cut"><span>Cut</span><kbd data-k="X"></kbd></button><button role="menuitem" data-mb="copy"><span>Copy</span><kbd data-k="C"></kbd></button><button role="menuitem" data-mb="paste"><span>Paste</span><kbd data-k="V"></kbd></button><button role="menuitem" data-mb="dup"><span>Duplicate</span><kbd data-k="D"></kbd></button><button role="menuitem" data-mb="del"><span>Delete</span><kbd data-k="Del"></kbd></button><hr role="separator"><button role="menuitem" data-mb="all"><span>Select all on this slide</span><kbd data-k="A"></kbd></button><button role="menuitem" data-mb="x:pCheck"><span>Check slides…<small>Spelling, small text and colours</small></span></button></div></div><div class="mbw"><button class="mbb" id="mbInsert" aria-haspopup="menu" aria-expanded="false">Insert</button><div class="menu mbm" role="menu" aria-label="Insert" hidden><button role="menuitem" data-mb="t:h"><span>Heading</span></button><button role="menuitem" data-mb="t:s"><span>Subheading</span></button><button role="menuitem" data-mb="t:b"><span>Body text</span></button><button role="menuitem" data-mb="t:l"><span>Bulleted list</span></button><hr role="separator"><button role="menuitem" data-mb="photo"><span>Photo from this computer…</span></button><button role="menuitem" data-mb="tab:up"><span>Find a photo…</span></button><button role="menuitem" data-mb="tab:el"><span>Shapes, frames and charts…</span></button><button role="menuitem" data-mb="tab:bible"><span>Bible passage…</span></button><button role="menuitem" data-mb="x:xQr"><span>QR slide for the notes</span></button></div></div><div class="mbw"><button class="mbb" id="mbSlide" aria-haspopup="menu" aria-expanded="false">Slide</button><div class="menu mbm" role="menu" aria-label="Slide" hidden><button role="menuitem" data-mb="new"><span>New slide<small>After this one</small></span></button><button role="menuitem" data-mb="x:fdup"><span>Duplicate slide</span></button><button role="menuitem" data-mb="x:fdel"><span>Delete slide</span></button><hr role="separator"><button role="menuitem" data-mb="tab:tpl"><span>Layout and style…</span></button><button role="menuitem" data-mb="tab:bg"><span>Background…</span></button><button role="menuitem" data-mb="tab:anim"><span>Animation and transition…</span></button><button role="menuitem" data-mb="x:notesBtn"><span>Speaker notes</span></button></div></div><div class="mbw"><button class="mbb" id="mbPresent" aria-haspopup="menu" aria-expanded="false">Present</button><div class="menu mbm" role="menu" aria-label="Present" hidden><button role="menuitem" data-mb="x:present"><span>Present<small>Full screen on this screen</small></span></button><button role="menuitem" data-mb="x:pPv"><span>Presenter view<small>Notes, next slide and a timer for you</small></span></button><button role="menuitem" data-mb="x:xNotes"><span>Message notes<small>Your outline to read or print</small></span></button></div></div></nav>
+  <nav class="mb" id="mb" aria-label="Menu"><div class="mbw"><button class="mbb" id="mbFile" aria-haspopup="menu" aria-expanded="false">File</button><div class="menu mbm" role="menu" aria-label="File" hidden><button role="menuitem" id="sermon"><span>New message or study…<small>From a Bible passage</small></span></button><button role="menuitem" data-mb="fromtext"><span>New from your text…<small>Paste notes or open a Word document</small></span></button><button role="menuitem" data-mb="blank"><span>New blank presentation</span></button><button role="menuitem" data-mb="tpl"><span>New from a template…</span></button><button role="menuitem" data-mb="brand"><span>Brand kit…<small>Your logo, colours and fonts</small></span></button><button role="menuitem" data-mb="home"><span>Your presentations…<small>Open, duplicate or delete</small></span></button><hr role="separator"><button role="menuitem" data-mb="save"><span>Save to this computer<small>A file you can open on another computer</small></span><kbd data-k="S"></kbd></button><button role="menuitem" data-mb="saveall"><span>Back up all presentations<small><span data-mbbk></span></small></span></button><button role="menuitem" data-mb="open"><span>Open a backup…<small>A backup or a presentation someone sent you</small></span><kbd data-k="O"></kbd></button><hr role="separator"><button role="menuitem" data-mb="x:xPptx"><span>Download as PowerPoint (.pptx)</span></button><button role="menuitem" data-mb="x:xHtml"><span>Download as presentation file (.html)</span></button><button role="menuitem" data-mb="x:xHand"><span>Handout (print or PDF)</span></button><button role="menuitem" data-mb="x:xSend"><span>Send to another leader…</span></button><button role="menuitem" data-mb="export"><span>More ways to share…<small>Social media, a verse picture, the QR slide</small></span></button></div></div><div class="mbw"><button class="mbb" id="mbEdit" aria-haspopup="menu" aria-expanded="false">Edit</button><div class="menu mbm" role="menu" aria-label="Edit" hidden><button role="menuitem" data-mb="undo"><span>Undo</span><kbd data-k="Z"></kbd></button><button role="menuitem" data-mb="redo"><span>Redo</span><kbd data-k="⇧Z"></kbd></button><hr role="separator"><button role="menuitem" data-mb="cut"><span>Cut</span><kbd data-k="X"></kbd></button><button role="menuitem" data-mb="copy"><span>Copy</span><kbd data-k="C"></kbd></button><button role="menuitem" data-mb="paste"><span>Paste</span><kbd data-k="V"></kbd></button><button role="menuitem" data-mb="dup"><span>Duplicate</span><kbd data-k="D"></kbd></button><button role="menuitem" data-mb="del"><span>Delete</span><kbd data-k="Del"></kbd></button><hr role="separator"><button role="menuitem" data-mb="all"><span>Select all on this slide</span><kbd data-k="A"></kbd></button><button role="menuitem" data-mb="x:pCheck"><span>Check slides…<small>Spelling, small text and colours</small></span></button></div></div><div class="mbw"><button class="mbb" id="mbInsert" aria-haspopup="menu" aria-expanded="false">Insert</button><div class="menu mbm" role="menu" aria-label="Insert" hidden><button role="menuitem" data-mb="t:h"><span>Heading</span></button><button role="menuitem" data-mb="t:s"><span>Subheading</span></button><button role="menuitem" data-mb="t:b"><span>Body text</span></button><button role="menuitem" data-mb="t:l"><span>Bulleted list</span></button><hr role="separator"><button role="menuitem" data-mb="photo"><span>Photo from this computer…</span></button><button role="menuitem" data-mb="tab:up"><span>Find a photo…</span></button><button role="menuitem" data-mb="tab:el"><span>Shapes, frames and charts…</span></button><button role="menuitem" data-mb="tab:bible"><span>Bible passage…</span></button><button role="menuitem" data-mb="x:xQr"><span>QR slide for the notes</span></button></div></div><div class="mbw"><button class="mbb" id="mbSlide" aria-haspopup="menu" aria-expanded="false">Slide</button><div class="menu mbm" role="menu" aria-label="Slide" hidden><button role="menuitem" data-mb="new"><span>New slide<small>After this one</small></span></button><button role="menuitem" data-mb="x:fdup"><span>Duplicate slide</span></button><button role="menuitem" data-mb="x:fdel"><span>Delete slide</span></button><hr role="separator"><button role="menuitem" data-mb="tab:tpl"><span>Layout and style…</span></button><button role="menuitem" data-mb="tab:bg"><span>Background…</span></button><button role="menuitem" data-mb="tab:anim"><span>Animation and transition…</span></button><button role="menuitem" data-mb="x:notesBtn"><span>Speaker notes</span></button></div></div><div class="mbw"><button class="mbb" id="mbPresent" aria-haspopup="menu" aria-expanded="false">Present</button><div class="menu mbm" role="menu" aria-label="Present" hidden><button role="menuitem" data-mb="x:present"><span>Present<small>Full screen on this screen</small></span></button><button role="menuitem" data-mb="x:pPv"><span>Presenter view<small>Notes, next slide and a timer for you</small></span></button><button role="menuitem" data-mb="x:xNotes"><span>Message notes<small>Your outline to read or print</small></span></button></div></div></nav>
   <input id="deckName" aria-label="Deck name" value="Untitled deck">
   <div class="sp"></div>
   <span class="mbs" title="Changes save by themselves in this browser. For a file to open on another computer, use File, then Save to this computer.">Saved on this device</span>
@@ -1375,6 +1392,105 @@ const SCENES = {
 };
 
 /* ================= rendering ================= */
+/* ================= brand kit: the church's own name, logo, colours and fonts, kept in this browser ================= */
+const BRK = 'designslide.brand', BKPOS = ['off','tl','tr','bl','br'];
+const bkHx = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const bkHex = a => '#' + a.map(v => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join('');
+const bkMix = (a, b, k) => { const x = bkHx(a), y = bkHx(b); return bkHex(x.map((v, i) => v + (y[i] - v) * k)); };
+const bkL = h => { const [r, g, b] = bkHx(h); return r * .299 + g * .587 + b * .114; };
+const bkRel = h => { const [r, g, b] = bkHx(h).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
+const bkCR = (a, b) => { const x = bkRel(a), y = bkRel(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+const bkSat = h => { const a = bkHx(h), mx = Math.max(...a), mn = Math.min(...a); return mx ? (mx - mn) / mx : 0; };
+function cleanBK(v){
+ v = v && typeof v === 'object' ? v : {}; const u = v.use || {};
+ return {name:String(v.name || '').slice(0, 80), logo: IMGRE.test(v.logo || '') ? v.logo : '', logoD: IMGRE.test(v.logoD || '') ? v.logoD : '',
+  ar: Number.isFinite(v.ar) && v.ar > .05 && v.ar < 20 ? v.ar : 1, arD: Number.isFinite(v.arD) && v.arD > .05 && v.arD < 20 ? v.arD : 1,
+  cols:(Array.isArray(v.cols) ? v.cols : []).filter(c => HEX.test(c)).map(c => c.toLowerCase()).slice(0, 6), mode: v.mode === 'light' ? 'light' : 'dark',
+  h: FONTS.includes(v.h) ? v.h : '', b: FONTS.includes(v.b) ? v.b : '', pos: BKPOS.includes(v.pos) ? v.pos : 'br', size: Number.isFinite(v.size) ? Math.max(.5, Math.min(2, v.size)) : 1,
+  use:{col: u.col !== false, font: u.font !== false, logo: u.logo !== false}};
+}
+let BK = cleanBK(null);
+try { BK = cleanBK(JSON.parse(localStorage.getItem(BRK) || 'null')); } catch(e) {}
+const bkSet = () => !!(BK.logo || BK.cols.length || BK.name || BK.h || BK.b);
+function bkKeep(){
+ try { if (bkSet()) localStorage.setItem(BRK, JSON.stringify(BK)); else localStorage.removeItem(BRK); return true; }
+ catch(e) { toast('The brand kit is too big to keep in this browser. Try a smaller logo.'); return false; }
+}
+// six theme colours from the brand's own: a background dark or light enough for words, an accent that stands out on it
+function bkPalette(cols = BK.cols, mode = BK.mode){
+ if (!cols.length) return null;
+ const dark = mode !== 'light', byL = [...cols].sort((a, b) => bkL(a) - bkL(b));
+ let bg = dark ? byL[0] : byL.at(-1);
+ if (dark) for (let k = .15; bkL(bg) > 42 && k < 1; k += .15) bg = bkMix(dark ? byL[0] : bg, '#000000', k);
+ else for (let k = .15; bkL(bg) < 228 && k < 1; k += .15) bg = bkMix(byL.at(-1), '#ffffff', k);
+ const ink = dark ? (bkCR(byL.at(-1), bg) >= 7 ? byL.at(-1) : '#ffffff') : (bkCR(byL[0], bg) >= 7 ? byL[0] : '#16161d');
+ const vivid = [...cols].sort((a, b) => bkSat(b) - bkSat(a));
+ let ac = vivid.find(c => bkCR(c, bg) >= 3 && c !== ink) || vivid[0];
+ for (let k = .15; bkCR(ac, bg) < 3 && k < 1; k += .15) ac = bkMix(vivid[0], dark ? '#ffffff' : '#000000', k);
+ const two = vivid.find(c => c !== ac) || ac;
+ let c1 = bkMix(bg, two, dark ? .32 : .2);
+ for (let k = dark ? .32 : .2; bkCR(ink, c1) < 4.5 && k > 0; k -= .06) c1 = bkMix(bg, two, Math.max(0, k));
+ return {bg, c1, c2: bkMix(bg, '#000000', dark ? .5 : .1), c3: bkMix(dark ? byL.at(-1) : ac, '#ffffff', dark ? .7 : .82), ac, ink};
+}
+const bkPal = p => p && typeof p === 'object' && ['bg','c1','c2','c3','ac','ink'].every(k => HEX.test(p[k] || '')) ? Object.fromEntries(['bg','c1','c2','c3','ac','ink'].map(k => [k, p[k]])) : null;
+// "Your brand" sits first among the colour themes
+function setBrandTheme(p){
+ p = bkPal(p);
+ const rest = Object.entries(THEMES).filter(([k]) => k !== 'brand');
+ if (!p){ delete THEMES.brand; return; }
+ for (const k of Object.keys(THEMES)) delete THEMES[k];
+ THEMES.brand = {name:'Your brand', ...p};
+ for (const [k, v] of rest) THEMES[k] = v;
+}
+setBrandTheme(bkPalette());
+let bkIm = null, bkImD = null;
+function bkImgs(){ bkIm = bkImD = null; if (BK.logo){ bkIm = new Image(); bkIm.src = BK.logo; } if (BK.logoD){ bkImD = new Image(); bkImD.src = BK.logoD; } }
+bkImgs();
+// the logo as an element: the version for dark backgrounds on a dark slide, sized to its own shape
+function bkLogoEl(s, assets){
+ const t = s.bg.pal || THEMES[s.bg.theme] || THEMES.midnight, lite = !s.bg.img && bkL(s.bg.color || t.bg) > 150;
+ const d = !lite && BK.logoD, src = d ? BK.logoD : BK.logo, ar = d ? BK.arD : BK.ar;
+ let id = Object.keys(assets).find(k => assets[k] === src); if (!id){ id = uid(); assets[id] = src; }
+ let h = 74 * BK.size, w = h * ar; if (w > 360 * BK.size){ w = 360 * BK.size; h = w / ar; }
+ const m = 64, x = BK.pos[1] === 'l' ? m : 1600 - m - w, y = BK.pos[0] === 't' ? m : 900 - m - h;
+ return {type:'image', src:id, frame:'none', x:Math.round(x), y:Math.round(y), w:Math.round(w), h:Math.round(h), r:0, anim:'none', depth:0, brand:true};
+}
+// put the brand on slides: colours, fonts, the church's name in place of [CHURCH NAME], the logo in its corner
+function bkApplySlides(slides, assets, use = BK.use){
+ const p = bkPalette();
+ for (const s of slides){
+  if (use.col && p){ s.bg.theme = 'brand'; s.bg.color = ''; if (ownScene(s.bg.scene)) s.bg.scene = 'waveblur'; }
+  for (const e of s.els) if (e.type === 'text'){
+   if (BK.name && e.text.includes('[CHURCH NAME]')){ e.text = e.text.replaceAll('[CHURCH NAME]', BK.name); }
+   if (use.font){ const big = e.size >= 64 && !e.upper, f = big ? BK.h : BK.b; if (f && f !== e.font){ if (big) bkFit(e, f); e.font = f; } }
+  }
+  if (use.logo && BK.logo){ s.els = s.els.filter(e => !e.brand); if (BK.pos !== 'off') s.els.push(bkLogoEl(s, assets)); }
+ }
+ return slides;
+}
+// a wider brand font would push a heading onto more lines: keep it the same width
+let bkG = null;
+function bkFit(e, f){
+ try {
+  bkG = bkG || document.createElement('canvas').getContext('2d');
+  const w = font => { bkG.font = `${e.italic ? 'italic ' : ''}${e.weight} 100px "${font}"`; return bkG.measureText(e.upper ? e.text.toUpperCase() : e.text).width; };
+  const k = w(e.font) / w(f); if (k < 1) e.size = Math.round(e.size * Math.max(.6, k));
+ } catch(x) {}
+}
+// colours that stand out in the logo, for a quick start
+async function bkLogoCols(src){
+ const im = await loadImg(src), c = document.createElement('canvas'); c.width = c.height = 64;
+ const g = c.getContext('2d'); g.drawImage(im, 0, 0, 64, 64);
+ const px = g.getImageData(0, 0, 64, 64).data, n = new Map();
+ for (let i = 0; i < px.length; i += 4){ if (px[i + 3] < 200) continue; const k = [0, 1, 2].map(j => Math.round(px[i + j] / 24) * 24).join(','); n.set(k, (n.get(k) || 0) + 1); }
+ const out = [];
+ for (const [k] of [...n].sort((a, b) => b[1] - a[1])){
+  const h = bkHex(k.split(',').map(Number));
+  if (out.every(o => bkHx(o).reduce((s, v, i) => s + Math.abs(v - bkHx(h)[i]), 0) > 90)) out.push(h);
+  if (out.length >= 5) break;
+ }
+ return out;
+}
 let deck;
 const srcOf = id => (deck && deck.assets && has(deck.assets, id)) ? deck.assets[id] : '';
 function chars(text, i){
@@ -1452,7 +1568,7 @@ function elHTML(e, i, mode){
 }
 // mode: 'static' (thumbnails, editor) or 'anim' (play)
 function slideHTML(s, mode){
- const t = THEMES[s.bg.theme] || THEMES.midnight;
+ const t = s.bg.pal || THEMES[s.bg.theme] || THEMES.midnight;
  const vars = ['bg','c1','c2','c3','ac','ink'].map(k => `--${k}:${k === 'bg' && s.bg.color ? s.bg.color : t[k]}`).join(';');
  const img = srcOf(s.bg.img);
  const photo = img ? `<div class="layer" style="--d:.12"><div class="inner"><img class="ph" src="${img}" alt=""${s.bg.blur ? ` style="filter:blur(${(s.bg.blur / 16).toFixed(3)}cqw);transform:scale(1.04)"` : ''}></div></div><div class="scrim" style="opacity:${s.bg.dim}"></div>` : '';
@@ -1469,7 +1585,7 @@ function slideHTML(s, mode){
 function cleanEl(e){
  if (!e || !['text','shape','image','chart'].includes(e.type)) return null;
  const o = {id: (typeof e.id === 'string' && IDRE.test(e.id)) ? e.id : uid(), type:e.type, x:num(e.x, 100), y:num(e.y, 100), w:num(e.w, 400, 4, 20000), h:num(e.h, 100, 4, 20000),
-  rot:num(e.rot, 0, -360, 360), op:num(e.op, 1, 0, 1), depth:num(e.depth, .3, -1, 1), anim: has(ANIMS, e.anim) ? e.anim : 'none'};
+  rot:num(e.rot, 0, -360, 360), op:num(e.op, 1, 0, 1), depth:num(e.depth, .3, -1, 1), anim: has(ANIMS, e.anim) ? e.anim : 'none', ...(e.brand === true ? {brand:true} : {})};
  if (e.type === 'text') Object.assign(o, {text:String(e.text ?? ''), font: FONTS.includes(e.font) ? e.font : 'Inter', size:num(e.size, 40, 4, 1200), weight:num(e.weight, 400, 100, 900),
   italic:!!e.italic, upper:!!e.upper, list:!!e.list, shadow:!!e.shadow, align:['left','center','right'].includes(e.align) ? e.align : 'left',
   lh:num(e.lh, 1.25, .6, 3), ls:num(e.ls, 0, -.2, 1), color:cc(e.color, 'ink'), hl:cc(e.hl, 'none'),
@@ -1498,8 +1614,9 @@ function cleanDeck(d){
  if (!d || !Array.isArray(d.slides) || !d.slides.length) return null;
  const assets = {};
  for (const [k, v] of Object.entries(d.assets || {})) if (IDRE.test(k) && typeof v === 'string' && IMGRE.test(v)) assets[k] = v;
- const t = Date.now(), tm = v => Number.isFinite(v) && v > 0 && v <= t + 864e5 ? v : t;
- return {version:2, id: IDRE.test(d.id || '') ? d.id : uid(), name:String(d.name ?? 'Untitled deck'), created:tm(d.created), updated:tm(d.updated),
+ const t = Date.now(), tm = v => Number.isFinite(v) && v > 0 && v <= t + 864e5 ? v : t, brand = bkPal(d.brand);
+ if (brand && !THEMES.brand) setBrandTheme(brand);
+ return {version:2, ...(brand ? {brand} : {}), id: IDRE.test(d.id || '') ? d.id : uid(), name:String(d.name ?? 'Untitled deck'), created:tm(d.created), updated:tm(d.updated),
   edits:(Array.isArray(d.edits) ? d.edits : []).filter(e => e && Number.isFinite(e.at) && Number.isInteger(e.s)).slice(-30).map(e => ({at:e.at, s:Math.max(0, e.s)})),
   assets, slides:d.slides.map(s => cleanSlide(s, assets))};
 }
@@ -1856,6 +1973,7 @@ if (!deck) deck = cleanDeck(SAMPLE_V1);
 let warned = false, isSample = FRESH;
 function save(){
  if (PLAYER) return;
+ if (deck.slides.some(x => x.bg.theme === 'brand') && THEMES.brand) deck.brand = bkPal(THEMES.brand); else delete deck.brand;
  libSoon();
  try { localStorage.setItem(KEY, JSON.stringify(deck)); warned = false; }
  catch(e) { if (!warned) { warned = true; toast('Browser storage is full, so recent changes last only until you close this tab. Remove some uploads or export the deck to keep them.', 7000); } }
@@ -2025,7 +2143,10 @@ function renderDrawer(){
  if (tab === 'bible') h = bibleDrawer();
  else if (tab === 'tpl'){
   const tb = g => TPLS.map((t, i) => [t, i]).filter(([t]) => (t.g || 'gen') === g).map(([t, i]) => `<button class="tt" data-tpl="${i}"><div class="tv">${slideHTML(tplSlide(i, th), 'static')}</div>${t.n}</button>`).join('');
-  h = `<button class="btn wide" data-tgopen>Start a new presentation from a template</button><h4 role="heading" aria-level="3">For church</h4><p class="tip">Adds a new slide after this one, in this slide's colours. Replace the [BRACKETS] with your own details.</p><div class="g2">${tb('church')}</div><h4 role="heading" aria-level="3">Creative styles</h4><div class="g2">${tb('creative')}</div><h4 role="heading" aria-level="3">General</h4><div class="g2">${tb('gen')}</div>
+  h = `<h4 role="heading" aria-level="3">Your brand</h4>${bkSet() ? `<div class="bkd">${BK.logo ? `<img src="${BK.logo}" alt="">` : ''}<span>${BK.cols.map(c => `<i style="background:${c}"></i>`).join('')}</span></div>
+   <button class="btn wide pri" data-bkdeck>Apply my brand to this presentation</button>${BK.logo ? '<button class="btn wide" data-bklogo>Add my logo to this slide</button>' : ''}<button class="btn wide" data-bkedit>Edit brand kit</button>`
+   : '<p class="tip">Add your church’s logo, colours and fonts once, then put them on any presentation.</p><button class="btn wide" data-bkedit>Set up brand kit</button>'}
+  <button class="btn wide" data-tgopen>Start a new presentation from a template</button><h4 role="heading" aria-level="3">For church</h4><p class="tip">Adds a new slide after this one, in this slide's colours. Replace the [BRACKETS] with your own details.</p><div class="g2">${tb('church')}</div><h4 role="heading" aria-level="3">Creative styles</h4><div class="g2">${tb('creative')}</div><h4 role="heading" aria-level="3">General</h4><div class="g2">${tb('gen')}</div>
    <h4 role="heading" aria-level="3">Colour theme for the whole deck</h4><div class="sw">${Object.entries(THEMES).map(([k, t]) => `<button class="swb" data-deck-theme="${k}" style="background:${t.bg};color:${t.ink}">${t.name}<i style="background:${t.ac}"></i></button>`).join('')}</div>`;
  } else if (tab === 'text'){
   h = `<h4 role="heading" aria-level="3">Add text</h4>
@@ -2690,6 +2811,9 @@ $('#drawer').addEventListener('click', ev => {
  if (b.closest('[data-bside]')) return;
  const d = b.dataset, s = S0();
  if (d.tgopen !== undefined) return openTpl();
+ if (d.bkedit !== undefined) return openBrand();
+ if (d.bkdeck !== undefined) return applyBrand();
+ if (d.bklogo !== undefined) return addBrandLogo();
  if (d.tpl !== undefined){ mark(); deck.slides.splice(cur + 1, 0, tplSlide(+d.tpl, s.bg.theme)); save(); selectSlide(cur + 1); return; }
  if (d.deckTheme){ mark(); deck.slides.forEach(x => { x.bg.theme = d.deckTheme; x.bg.color = ''; if (ownScene(d.deckTheme)) x.bg.scene = d.deckTheme; else if (ownScene(x.bg.scene)) x.bg.scene = 'waveblur'; }); save(); renderAll(); toast(`${THEMES[d.deckTheme].name} applied to every slide`); return; }
  if (d.add) return addText(d.add);
@@ -2885,6 +3009,7 @@ function openColor(anchor, prop){
  const f = selEls()[0]; if (!f) return;
  const curv = f[prop], t = THEMES[S0().bg.theme], none = prop !== 'color';
  openPop(anchor, `<h5>Theme colours</h5><div class="sws">${Object.entries(TOKENS).map(([k, l]) => `<button data-cv="${k}" title="${l}" aria-label="${l}"${curv === k ? ' class="on"' : ''} style="background:${t[k]}"></button>`).join('')}${none ? `<button data-cv="none" class="none${curv === 'none' ? ' on' : ''}" title="None" aria-label="None"></button>` : ''}</div>
+  ${BK.cols.length ? `<h5>Brand colours</h5><div class="sws">${BK.cols.map(c => `<button data-cv="${c}"${curv === c ? ' class="on"' : ''} style="background:${c}" aria-label="${c}"></button>`).join('')}</div>` : ''}
   <h5>Colours</h5><div class="sws">${PALETTE.map(c => `<button data-cv="${c}"${curv === c ? ' class="on"' : ''} style="background:${c}" aria-label="${c}"></button>`).join('')}</div>
   <label class="rowl" style="margin:0">Custom colour <input type="color" data-cc value="${hexOf(curv, t, '#2433ff')}"></label>`);
  popColor = prop;
@@ -3248,8 +3373,8 @@ pres.addEventListener('pointermove', () => { pres.classList.add('cur'); clearTim
 /* ================= keyboard ================= */
 document.addEventListener('keydown', ev => {
  const k = ev.key, mod = ev.metaKey || ev.ctrlKey, lk = k.toLowerCase();
- const tm = ['#qam', '#rdm', '#carm', '#sdm', '#mnm', '#tplm'].map(q => $(q)).find(m => m && !m.hidden);
- if (tm){ if (k === 'Escape'){ ev.preventDefault(); if (tm.id === 'tplm') closeTpl(); else tm.hidden = true; } return; }
+ const tm = ['#qam', '#rdm', '#carm', '#sdm', '#mnm', '#tplm', '#bkm'].map(q => $(q)).find(m => m && !m.hidden);
+ if (tm){ if (k === 'Escape'){ ev.preventDefault(); if (tm.id === 'tplm') closeTpl(); else if (tm.id === 'bkm') closeBrand(); else tm.hidden = true; } return; }
  if (!$('#home').hidden){ const hm = $('#hmIn .hmm .menu'); if (k === 'Escape' && hm && !hm.hidden){ hm.hidden = true; hm.previousElementSibling.setAttribute('aria-expanded', 'false'); hm.previousElementSibling.focus(); return; } if (k === 'Escape' && !isSample) closeHome(); return; }
  if (PV.on){
   if (ev.target.closest?.('input,textarea,select') || ((k === ' ' || k === 'Enter') && ev.target.closest?.('#pv button'))) return;
@@ -4438,7 +4563,7 @@ function tPick(ref, topic, label){
 let wCtl = null;
 const wiz = $('#wiz');
 function wOpts(){
- const th = ['auto','grace','royal','dawn','parch','olive','dusk','midnight','forest','lagoon','ink','paper'];
+ const th = ['auto', ...(THEMES.brand ? ['brand'] : []), 'grace','royal','dawn','parch','olive','dusk','midnight','forest','lagoon','ink','paper'];
  $('#wOpts').innerHTML = `${serHTML()}<h4 role="heading" aria-level="3">Kind of presentation</h4>${chipRow('data-wkind', W.src === 'text' ? {sermon:'Message', study:'Bible study', talk:'Other talk'} : {sermon:'Message', study:'Bible study'}, W.kind)}
   <h4 role="heading" aria-level="3">Colours</h4><div class="sw">${th.map(k => k === 'auto' ? `<button class="swb auto${W.theme === k ? ' on' : ''}" data-wtheme="auto">${W.src === 'text' ? 'Match the text' : 'Match the passage'}</button>`
    : `<button class="swb${W.theme === k ? ' on' : ''}" data-wtheme="${k}" style="background:${THEMES[k].bg};color:${THEMES[k].ink}">${THEMES[k].name}<i style="background:${THEMES[k].ac}"></i></button>`).join('')}</div>
@@ -5026,6 +5151,7 @@ async function mbDo(a){
  switch (a){
   case 'blank': await newDeck('Untitled presentation', [tplSlide(TPLS.length - 1, 'grace')]); return;
   case 'tpl': return openTpl();
+  case 'brand': return openBrand();
   case 'home': return openHome();
   case 'fromtext': closeHome(); W.mode = 'new'; return openWiz('text');
   case 'save': return backupDecks([deck.id]);
@@ -5146,6 +5272,7 @@ const TL = {
 'Other talk':'Ibang pananalita','Match the text':'Iayon sa teksto','New from your text…':'Bago mula sa teksto mo…','Paste notes or open a Word document':'Mag-paste ng mga tala o magbukas ng Word document',
 'Generate from your text':'Gumawa mula sa teksto mo','Leave empty to use the first line of your text':'Iwanang blangko para gamitin ang unang linya ng teksto mo',
 "Paste my own text (NIV, ESV, NLT…)":"Idikit ang sarili kong teksto (NIV, ESV, NLT…)",// dropdowns and newer panels
+'Brand kit':'Brand kit','Brand kit…':'Brand kit…','Your logo, colours and fonts':'Ang logo, kulay at font mo','Set up brand kit':'I-set up ang brand kit','Edit brand kit':'Baguhin ang brand kit','Clear brand kit':'Burahin ang brand kit','Your brand':'Iyong brand','Name':'Pangalan','Logo':'Logo','Logo for dark backgrounds':'Logo para sa madilim na background','Upload':'Mag-upload','Replace':'Palitan','Remove':'Alisin','No logo yet':'Wala pang logo','Add colour':'Magdagdag ng kulay','Pick from the logo':'Kunin mula sa logo','Background':'Background','Dark':'Madilim','Light':'Maliwanag','Fonts':'Mga font','Headings':'Mga pamagat','Body text':'Teksto','Keep the template’s':'Gamitin ang sa template','Logo on slides':'Logo sa mga slide','Logo size':'Laki ng logo','None':'Wala','Top left':'Kaliwa sa itaas','Top right':'Kanan sa itaas','Bottom left':'Kaliwa sa ibaba','Bottom right':'Kanan sa ibaba','When you use your brand':'Kapag ginamit mo ang brand mo','Colours':'Mga kulay','Logo on every slide':'Logo sa bawat slide','Preview':'Silip','Done':'Tapos na','Apply to this presentation':'Ilapat sa presentasyong ito','Apply my brand to this presentation':'Ilapat ang brand ko sa presentasyong ito','Add my logo to this slide':'Idagdag ang logo ko sa slide na ito','Use my brand kit':'Gamitin ang brand kit ko','Add your brand':'Idagdag ang brand mo','Brand colours':'Mga kulay ng brand','My church':'Aking simbahan','Church or ministry name':'Pangalan ng simbahan o ministeryo','Fills in [CHURCH NAME] on templates.':'Pinupunan ang [CHURCH NAME] sa mga template.','A PNG or SVG with a clear background looks best.':'Pinakamaganda ang PNG o SVG na walang background.','Optional. A white or light version, used on dark slides.':'Opsyonal. Puti o maliwanag na bersyon, para sa madidilim na slide.','Your church’s name, logo, colours and fonts, ready for any presentation or template. Kept in this browser.':'Ang pangalan, logo, kulay at font ng simbahan mo, handa para sa anumang presentasyon o template. Nakatago sa browser na ito.','Add your church’s logo, colours and fonts once, then use them on any presentation or template.':'Idagdag nang isang beses ang logo, kulay at font ng simbahan mo, saka gamitin sa anumang presentasyon o template.','Add your church’s logo, colours and fonts once, then put them on any presentation.':'Idagdag nang isang beses ang logo, kulay at font ng simbahan mo, saka ilagay sa anumang presentasyon.',
 'Templates':'Mga template','See all templates':'Tingnan lahat ng template','Start from a template':'Magsimula sa template','Ready-made designs for a Message, Bible study, youth night and more':'Handang disenyo para sa Mensahe, Bible study, youth night at iba pa','New from a template…':'Bago mula sa template…','Start a new presentation from a template':'Magsimula ng bagong presentasyon mula sa template','Use this template':'Gamitin ang template na ito','Back to templates':'Bumalik sa mga template','Ready-made presentations. Pick one to see every slide, then make it yours.':'Handang presentasyon. Pumili ng isa para makita ang bawat slide, saka gawin itong iyo.','Replace the [BRACKETS] with your own details. You can change colours, fonts and slides afterwards.':'Palitan ang [BRACKETS] ng sarili mong detalye. Mababago mo pa ang kulay, font at slides pagkatapos.','Youth':'Kabataan','Seasons':'Mga panahon','Events':'Mga okasyon','All':'Lahat','Kind of template':'Uri ng template',
 'Paper and craft':'Papel at likhang-kamay',
 'Alt text':'Alt text','Describes the picture for people who can\'t see it, and helps search find your post. Paste it in the post\'s alt text setting.':'Inilalarawan ang larawan para sa mga hindi nakakakita nito, at tumutulong para mahanap ang post mo. I-paste ito sa alt text setting ng post.','Copy alt text':'Kopyahin ang alt text','Alt text copied. Paste it in the post’s alt text setting.':'Nakopya ang alt text. I-paste ito sa alt text setting ng post.','Select the alt text and copy it.':'Piliin ang alt text at kopyahin ito.',
@@ -5658,7 +5785,7 @@ async function renderHome(){
      <b>${esc(m.name)}</b><small>${m.count} slide${m.count === 1 ? '' : 's'} · edited ${ago(m.updated)}</small></div>`).join('')}
   </div>
   ${q && !shown.length ? '<p class="hme">No presentation has that name.</p>' : ''}
-  ${PLAYER ? '' : homeTplHTML()}
+  ${PLAYER ? '' : homeBrandHTML() + homeTplHTML()}
   ${aboutHTML()}
   ${reefHTML()}`;
  const f = $('#hmIn [data-hq]'); if (f && HM.focus){ f.focus(); f.setSelectionRange(f.value.length, f.value.length); }
@@ -5675,7 +5802,7 @@ function closeHome(){
  if (location.hash === '#presentations') try { history.replaceState(null, '', location.pathname + location.search); } catch(e) {}
  $('#home').hidden = true; document.body.classList.remove('wzon'); HM.focus = false; }
 function useDeck(d, slide = 0){
- deck = d; cur = Math.max(0, Math.min(slide, deck.slides.length - 1)); sel = []; undoS = []; redoS = []; lastGroup = ''; syncUndo();
+ deck = d; setBrandTheme(deck.brand || bkPalette()); cur = Math.max(0, Math.min(slide, deck.slides.length - 1)); sel = []; undoS = []; redoS = []; lastGroup = ''; syncUndo();
  try { localStorage.setItem(KEY, JSON.stringify(deck)); } catch(e) {}
  renderAll();
 }
@@ -5685,7 +5812,125 @@ async function openDeck(id, slide){
  if (!d){ toast('That presentation could not be opened.'); return; }
  isSample = false; useDeck(d, slide ?? (d.edits.at(-1)?.s || 0)); closeHome();
 }
-const TG = {cat:'all', id:'', from:null};
+// ---- the brand kit window ----
+const BKF = {from:null, apply:false};
+const bkPosL = {off:'None', tl:'Top left', tr:'Top right', bl:'Bottom left', br:'Bottom right'};
+function bkPreview(){
+ const p = bkPalette(), assets = {};
+ const sl = ['Message title', 'Main point'].map(n => { const P = TPLS.find(t => t.n === n), s = cleanSlide(P.make(), {}); s.bg.theme = p ? 'brand' : 'grace'; if (p) s.bg.pal = {name:'', ...p}; return s; });
+ bkApplySlides(sl, assets, {col:true, font:true, logo:true});
+ return sl.map(s => `<div class="tv">${slideWith(s, assets)}</div>`).join('');
+}
+const bkFontSel = (k, l) => `<label class="bkf"><span>${l}</span><select class="fld" data-bkfont="${k}"><option value="">Keep the template’s</option>${FONTS.map(f => `<option${BK[k] === f ? ' selected' : ''} style="font-family:'${f}'">${f}</option>`).join('')}</select></label>`;
+const bkLogoBox = (k, l, tip) => `<div class="bkl"><div class="bklp${k === 'logoD' ? ' dk' : ''}">${BK[k] ? `<img src="${BK[k]}" alt="${esc(l)}">` : '<span>No logo yet</span>'}</div><div><b>${l}</b><small>${tip}</small>
+  <div class="bkb"><button class="btn" data-bkup="${k}">${BK[k] ? 'Replace' : 'Upload'}</button>${BK[k] ? `<button class="btn" data-bkrm="${k}">Remove</button>` : ''}</div></div></div>`;
+function bkHTML(){
+ const x = `<button class="cb" data-bkclose aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`;
+ const canApply = !PLAYER && !isSample && $('#home').hidden;
+ return `<div class="mdw" role="dialog" aria-modal="true" aria-label="Brand kit"><div class="wzh"><div><h2>Brand kit</h2><p>Your church’s name, logo, colours and fonts, ready for any presentation or template. Kept in this browser.</p></div>${x}</div>
+ <div class="bkw"><div class="bks">
+  <h4 role="heading" aria-level="3">Name</h4><input class="fld" data-bkname maxlength="80" placeholder="Church or ministry name" value="${esc(BK.name)}" aria-label="Church or ministry name">
+  <p class="tip">Fills in [CHURCH NAME] on templates.</p>
+  <h4 role="heading" aria-level="3">Logo</h4>
+  ${bkLogoBox('logo', 'Logo', 'A PNG or SVG with a clear background looks best.')}
+  ${bkLogoBox('logoD', 'Logo for dark backgrounds', 'Optional. A white or light version, used on dark slides.')}
+  <h4 role="heading" aria-level="3">Colours</h4>
+  <div class="bkc">${BK.cols.map((c, i) => `<span class="bkcs"><input type="color" value="${c}" data-bkcol="${i}" aria-label="Brand colour ${i + 1}"><button data-bkcrm="${i}" aria-label="Remove brand colour ${i + 1}">×</button></span>`).join('')}
+   ${BK.cols.length < 6 ? '<button class="btn" data-bkcadd>Add colour</button>' : ''}${BK.logo ? '<button class="btn" data-bkpick>Pick from the logo</button>' : ''}</div>
+  <h4 role="heading" aria-level="3">Background</h4>${chipRow('data-bkmode', {dark:'Dark', light:'Light'}, BK.mode)}
+  <h4 role="heading" aria-level="3">Fonts</h4><div class="bkfs">${bkFontSel('h', 'Headings')}${bkFontSel('b', 'Body text')}</div>
+  <h4 role="heading" aria-level="3">Logo on slides</h4>${chipRow('data-bkpos', bkPosL, BK.pos)}
+  <label class="rowl">Logo size <input type="range" min=".5" max="2" step=".1" value="${BK.size}" data-bksize aria-label="Logo size"></label>
+  <h4 role="heading" aria-level="3">When you use your brand</h4>
+  <div class="bkuse">${[['col', 'Colours'], ['font', 'Fonts'], ['logo', 'Logo on every slide']].map(([k, l]) => `<label><input type="checkbox" data-bkuse="${k}"${BK.use[k] ? ' checked' : ''}> ${l}</label>`).join('')}</div>
+ </div><div class="bkpv"><h4 role="heading" aria-level="3">Preview</h4><div class="bkpvs">${bkPreview()}</div></div></div>
+ <div class="tgf">${bkSet() ? '<button class="btn" data-bkclear>Clear brand kit</button>' : ''}<span class="tip0"></span>
+  ${canApply ? `<button class="btn${bkSet() ? ' pri' : ''}" data-bkapply${bkSet() ? '' : ' disabled'}>Apply to this presentation</button>` : ''}<button class="btn${canApply && bkSet() ? '' : ' pri'}" data-bkclose>Done</button></div></div>`;
+}
+function bkRedraw(full){
+ const m = $('#bkm'); if (!m || m.hidden) return;
+ setBrandTheme(deck?.brand || bkPalette());
+ if (full){ const f = document.activeElement?.closest('[data-bkup],[data-bkcadd],[data-bkpick],[data-bkmode],[data-bkpos]'), sel = f && ['bkup','bkcadd','bkpick','bkmode','bkpos'].map(a => f.dataset[a] !== undefined ? `[data-${a}${f.dataset[a] ? `="${f.dataset[a]}"` : ''}]` : '').find(Boolean); m.innerHTML = bkHTML(); (sel && m.querySelector(sel))?.focus(); }
+ else m.querySelector('.bkpvs').innerHTML = bkPreview();
+}
+const bkSoon = (() => { let t = 0; return () => { clearTimeout(t); t = setTimeout(() => { bkKeep(); bkRedraw(false); }, 120); }; })();
+function openBrand(){
+ let m = $('#bkm');
+ if (!m){
+  m = document.createElement('div'); m.id = 'bkm'; m.className = 'mdl'; document.body.append(m);
+  m.insertAdjacentHTML('afterend', '<input type="file" id="bklogof" accept="image/*" hidden>');
+  $('#bklogof').addEventListener('change', async ev => {
+   const f = ev.target.files[0], k = ev.target.dataset.k; ev.target.value = ''; if (!f) return;
+   const url = URL.createObjectURL(f);
+   try {
+    const im = await loadImg(url), w0 = im.naturalWidth || 600, h0 = im.naturalHeight || 600, z = Math.min(1, 640 / Math.max(w0, h0));
+    const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w0 * z)); c.height = Math.max(1, Math.round(h0 * z));
+    c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+    let d = c.toDataURL('image/png'); if (d.length > 900000) d = c.toDataURL('image/webp', .9);
+    const old = [BK[k], BK[k === 'logo' ? 'ar' : 'arD']];
+    BK[k] = d; BK[k === 'logo' ? 'ar' : 'arD'] = c.width / c.height;
+    if (k === 'logo' && !BK.cols.length) BK.cols = await bkLogoCols(d).catch(() => []);
+    if (!bkKeep()){ BK[k] = old[0]; BK[k === 'logo' ? 'ar' : 'arD'] = old[1]; }
+    bkImgs(); bkRedraw(true);
+   } catch(e) { toast(`${f.name} could not be read.`); }
+   finally { URL.revokeObjectURL(url); }
+  });
+  m.addEventListener('click', async ev => {
+   if (ev.target === m) return closeBrand();
+   const b = ev.target.closest('button'); if (!b) return; const d = b.dataset;
+   if (d.bkclose !== undefined) return closeBrand();
+   if (d.bkup){ $('#bklogof').dataset.k = d.bkup; return $('#bklogof').click(); }
+   if (d.bkrm){ BK[d.bkrm] = ''; bkImgs(); }
+   else if (d.bkcadd !== undefined) BK.cols.push(BK.cols.length ? bkMix(BK.cols.at(-1), BK.mode === 'dark' ? '#ffffff' : '#000000', .35) : '#2433ff');
+   else if (d.bkcrm) BK.cols.splice(+d.bkcrm, 1);
+   else if (d.bkpick !== undefined){ const cs = await bkLogoCols(BK.logo).catch(() => []); if (cs.length) BK.cols = cs; }
+   else if (d.bkmode) BK.mode = d.bkmode;
+   else if (d.bkpos) BK.pos = d.bkpos;
+   else if (d.bkclear !== undefined){ BK = cleanBK(null); bkImgs(); }
+   else if (d.bkapply !== undefined){ closeBrand(); return applyBrand(); }
+   else return;
+   bkKeep(); bkRedraw(true);
+  });
+  m.addEventListener('input', ev => {
+   const t = ev.target, d = t.dataset;
+   if (d.bkname !== undefined) BK.name = t.value.slice(0, 80);
+   else if (d.bkcol) BK.cols[+d.bkcol] = t.value.toLowerCase();
+   else if (d.bkfont) BK[d.bkfont] = FONTS.includes(t.value) ? t.value : '';
+   else if (d.bksize !== undefined) BK.size = +t.value;
+   else if (d.bkuse) BK.use[d.bkuse] = t.checked;
+   else return;
+   bkSoon();
+  });
+ }
+ BKF.from = document.activeElement; m.innerHTML = bkHTML(); m.hidden = false;
+ (m.querySelector('[data-bkname]') || m.querySelector('button'))?.focus();
+}
+function closeBrand(){
+ const m = $('#bkm'); if (!m || m.hidden) return; m.hidden = true; bkKeep();
+ setBrandTheme(deck?.brand || bkPalette());
+ if (!$('#home').hidden) renderHome(); else { renderAll(); }
+ BKF.from?.focus?.();
+}
+// the open presentation in the brand
+function applyBrand(){
+ if (!bkSet()) return openBrand();
+ mark(); bkApplySlides(deck.slides, deck.assets);
+ const p = bkPalette(); if (p && BK.use.col){ deck.brand = p; setBrandTheme(p); }
+ save(); renderAll(); toast('Your brand is on every slide. Undo puts it back as it was.', 5000);
+}
+function addBrandLogo(){
+ if (!BK.logo) return openBrand();
+ mark(); const s = S0(); s.els = s.els.filter(e => !e.brand); const e = bkLogoEl({...s, bg:{...s.bg}}, deck.assets);
+ if (BK.pos === 'off'){ e.x = 1600 - 64 - e.w; e.y = 900 - 64 - e.h; }
+ const c = cleanEl(e); s.els.push(c); sel = [c.id]; commit();
+}
+// on the home screen: what the kit holds, and a way in
+function homeBrandHTML(){
+ if (!bkSet()) return `<div class="bkh0"><div><h2>Brand kit</h2><p>Add your church’s logo, colours and fonts once, then use them on any presentation or template.</p></div><button class="btn" data-hbrand>Set up brand kit</button></div>`;
+ return `<div class="bkh0 on"><div class="bkhl">${BK.logo ? `<img src="${BK.logo}" alt="">` : ''}</div><div><h2>Brand kit</h2><p>${BK.name ? esc(BK.name) : 'Your brand'}${BK.h || BK.b ? ` · ${[BK.h, BK.b].filter(Boolean).map(esc).join(' and ')}` : ''}</p>
+  <div class="bkhc">${BK.cols.map(c => `<i style="background:${c}" title="${c}"></i>`).join('')}</div></div><button class="btn" data-hbrand>Edit brand kit</button></div>`;
+}
+const TG = {cat:'all', id:'', from:null, brand:true};
 const tgThumbs = new Map();
 const tgThumb = T => tgThumbs.get(T.id) || (tgThumbs.set(T.id, slideHTML(deckTplSlides(T, 'cover')[0], 'static')), tgThumbs.get(T.id));
 const tgCard = (T, attr) => `<button class="tgk" ${attr}="${T.id}" aria-label="${esc(T.n)}: ${T.s.length} slides"><div class="tv">${tgThumb(T)}</div><b>${esc(T.n)}</b><small>${T.s.length} slides · ${TPL_CATS[T.c]}</small></button>`;
@@ -5693,9 +5938,11 @@ const tgChips = (attr, on) => `<div class="chips tgc" role="group" aria-label="K
 function tgHTML(){
  const x = `<button class="cb" data-tgclose aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`;
  const T = TG.id && tplById(TG.id);
- if (T) return `<div class="mdw" role="dialog" aria-modal="true" aria-label="${esc(T.n)}"><div class="wzh"><div><h2>${esc(T.n)}</h2><p>${esc(T.d)} ${T.s.length} slides in ${THEMES[T.theme].name}, with ${esc(T.h)} and ${esc(T.b)}.</p></div>${x}</div>
-  <div class="tgp">${deckTplSlides(T).map((sl, i) => `<div class="tgs"><div class="tv">${slideHTML(sl, 'static')}</div><small>${i + 1}</small></div>`).join('')}</div>
-  <div class="tgf"><button class="btn" data-tgback>Back to templates</button><span class="tip0">Replace the [BRACKETS] with your own details. You can change colours, fonts and slides afterwards.</span><button class="btn pri" data-tguse="${T.id}">Use this template</button></div></div>`;
+ if (T){ const br = bkSet() && TG.brand, assets = {}, sl = deckTplSlides(T), p = bkPalette();
+  if (br){ bkApplySlides(sl, assets); if (p && BK.use.col) sl.forEach(x => x.bg.pal = {name:'', ...p}); }
+  return `<div class="mdw" role="dialog" aria-modal="true" aria-label="${esc(T.n)}"><div class="wzh"><div><h2>${esc(T.n)}</h2><p>${esc(T.d)} ${T.s.length} slides in ${THEMES[T.theme].name}, with ${esc(T.h)} and ${esc(T.b)}.</p></div>${x}</div>
+  <div class="tgp">${sl.map((x, i) => `<div class="tgs"><div class="tv">${slideWith(x, assets)}</div><small>${i + 1}</small></div>`).join('')}</div>
+  <div class="tgf"><button class="btn" data-tgback>Back to templates</button>${bkSet() ? `<label class="tgbr"><input type="checkbox" data-tgbrand${TG.brand ? ' checked' : ''}> Use my brand kit</label>` : `<button class="btn" data-tgkit>Add your brand</button>`}<span class="tip0">Replace the [BRACKETS] with your own details. You can change colours, fonts and slides afterwards.</span><button class="btn pri" data-tguse="${T.id}">Use this template</button></div></div>`; }
  const list = DECK_TPLS.filter(t => TG.cat === 'all' || t.c === TG.cat);
  return `<div class="mdw" role="dialog" aria-modal="true" aria-label="Templates"><div class="wzh"><div><h2>Templates</h2><p>Ready-made presentations. Pick one to see every slide, then make it yours.</p></div>${x}</div>
   <div class="tgb">${tgChips('data-tgcat', TG.cat)}<div class="tgg">${list.map(t => tgCard(t, 'data-tgo')).join('')}</div></div></div>`;
@@ -5703,12 +5950,14 @@ function tgHTML(){
 function openTpl(id = '', cat = 'all'){
  let m = $('#tplm');
  if (!m){ m = document.createElement('div'); m.id = 'tplm'; m.className = 'mdl'; document.body.append(m);
+  m.addEventListener('change', ev => { if (ev.target.matches('[data-tgbrand]')){ TG.brand = ev.target.checked; m.innerHTML = tgHTML(); m.querySelector('[data-tgbrand]')?.focus(); } });
   m.addEventListener('click', async ev => { if (ev.target === m) return closeTpl(); const d = ev.target.closest('button')?.dataset; if (!d) return;
    if (d.tgclose !== undefined) return closeTpl();
    if (d.tgcat){ TG.cat = d.tgcat; TG.id = ''; }
    else if (d.tgo){ TG.id = d.tgo; }
    else if (d.tgback !== undefined){ TG.id = ''; }
    else if (d.tguse) return useTpl(d.tguse);
+   else if (d.tgkit !== undefined){ closeTpl(); return openBrand(); }
    else return;
    m.innerHTML = tgHTML(); m.querySelector(d.tgo ? '[data-tguse]' : d.tgback !== undefined ? `[data-tgo]` : '.tgc .on')?.focus(); }); }
  TG.from = document.activeElement; TG.id = id; TG.cat = cat; m.innerHTML = tgHTML(); m.hidden = false;
@@ -5717,7 +5966,9 @@ function openTpl(id = '', cat = 'all'){
 function closeTpl(){ const m = $('#tplm'); if (m) m.hidden = true; TG.from?.focus?.(); }
 async function useTpl(id){
  const T = tplById(id); if (!T) return;
- await newDeck(T.n, deckTplSlides(T));
+ const assets = {}, sl = deckTplSlides(T), br = bkSet() && TG.brand, p = br && BK.use.col ? bkPalette() : null;
+ if (br) bkApplySlides(sl, assets);
+ await newDeck(T.n, sl, assets, p);
  const m = $('#tplm'); if (m) m.hidden = true;
  if (!$('#home').hidden) closeHome();
  toast(`“${T.n}” is ready. Replace the [BRACKETS] with your own details.`, 5000);
@@ -5728,10 +5979,11 @@ function homeTplHTML(){
  return `<div class="tgh"><h2>Templates</h2><button class="btn" data-htplall>See all templates</button></div>${tgChips('data-htcat', HM.tcat)}
   <div class="tgr">${list.map(t => tgCard(t, 'data-htpl')).join('')}</div>`;
 }
-async function newDeck(name, slides){
+async function newDeck(name, slides, assets = {}, brand = null){
  await libNow();
  const t = Date.now();
- const d = cleanDeck({version:2, id:uid(), name, created:t, updated:t, edits:[{at:t, s:0}], assets:{}, slides});
+ if (brand) setBrandTheme(brand);
+ const d = cleanDeck({version:2, id:uid(), name, created:t, updated:t, edits:[{at:t, s:0}], assets, slides, ...(brand ? {brand} : {})});
  isSample = false; useDeck(d, 0); await libNow();
 }
 $('#logoBtn').addEventListener('click', ev => { ev.preventDefault(); openHome(); });
@@ -5760,6 +6012,7 @@ $('#home').addEventListener('click', async ev => {
  if (ev.target.closest('[data-hrestore]')){ $('#bkfile').value = ''; $('#bkfile').click(); return; }
  const bk = ev.target.closest('[data-hbk]'); if (bk) return backupDecks([bk.dataset.hbk]);
  const sd = ev.target.closest('[data-hsend]'); if (sd){ await libNow(); let d = null; try { d = cleanDeck(await LIBX.get(sd.dataset.hsend)); } catch(e) {} return d && openSend(d); }
+ if (ev.target.closest('[data-hbrand]')) return openBrand();
  const b = ev.target.closest('[data-hnew],[data-hdup],[data-hdel],[data-hopen],[data-htpl],[data-htplall],[data-htcat]'); if (!b) return;
  const d = b.dataset;
  if (d.hnew === 'blank'){ await newDeck('Untitled presentation', [tplSlide(TPLS.length - 1, 'grace')]); closeHome(); return; }
@@ -5799,7 +6052,7 @@ if (!PLAYER){
 function loadScript(src){ return new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = src; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); }); }
 const fileName = ext => fileNameOf(deck.name, ext);
 const fileNameOf = (name, ext) => (String(name || 'Presentation').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[–—]/g, '-').replace(/:/g, '.').replace(/[\\/*?"<>|\u0000-\u001f]+/g, '').replace(/[^\x20-\x7e]+/g, '-').trim() || 'Presentation') + '.' + ext;
-const themeOf = s => { const t = {...(THEMES[s.bg.theme] || THEMES.midnight)}; if (s.bg.color) t.bg = s.bg.color; return t; };
+const themeOf = s => { const t = {...(s.bg.pal || THEMES[s.bg.theme] || THEMES.midnight)}; if (s.bg.color) t.bg = s.bg.color; return t; };
 async function measure(s){
  const box = document.createElement('div');
  box.style.cssText = 'position:fixed;left:-20000px;top:0;width:1600px;height:900px';
@@ -6111,7 +6364,7 @@ function vsAlt(still){
  const tl = UILANG === 'tl', f = VFMT[VS.fmt], bk = altBack(vsLook().bg, tl);
  let text = altClean(VS.text); if (!text) return '';
  text = altCut(text, 1000 - 190 - VS.ref.length * 2);   // a long passage is shortened, so the reference and the rest always fit
- const by = VS.brand === 'off' ? '' : tl ? ' May maliit na logo ng DesignSlide.' : ' A small DesignSlide logo is at the bottom.';
+ const by = VS.brand === 'off' ? '' : VS.brand === 'mine' ? (tl ? ` May logo ng ${BK.name || 'simbahan'} sa ibaba.` : ` The ${BK.name || 'church'} logo is at the bottom.`) : tl ? ' May maliit na logo ng DesignSlide.' : ' A small DesignSlide logo is at the bottom.';
  return altCut(f.video && !still
   ? (tl ? `Maikling video: lumilitaw isa-isa ang mga salita ng ${VS.ref} sa gumagalaw na ${bk}. “${text}” ${VS.ref}.` : `Short video: the words of ${VS.ref} appear one by one over ${bk.replace(/^an? /, 'a slowly moving ')}. “${text}” ${VS.ref}.`) + by
   : (tl ? `Talata sa Biblia sa ${bk}: “${text}” ${VS.ref}.` : `Bible verse on ${bk}: “${text}” ${VS.ref}.`) + by);
@@ -6309,7 +6562,7 @@ const VFMT = {
 const VS = {on:false, fmt:'story', theme:'auto', scene:'auto', sty:'elegant', align:'center', size:1, nums:false, photo:'', dim:.45, brand:'logo', text:'', ref:'', edited:false, rec:false};
 try { const v = JSON.parse(localStorage.getItem('designslide.verse') || 'null'); if (v && typeof v === 'object'){
  if (has(VFMT, v.fmt)) VS.fmt = v.fmt; if (v.theme === 'auto' || has(THEMES, v.theme)) VS.theme = v.theme; if (v.scene === 'auto' || has(SCENES, v.scene)) VS.scene = v.scene;
- if (has(STY, v.sty)) VS.sty = v.sty; if (v.align === 'left') VS.align = 'left'; if (Number.isFinite(v.size)) VS.size = Math.max(.7, Math.min(1.3, v.size)); VS.nums = !!v.nums; if (['logo', 'link', 'off'].includes(v.brand)) VS.brand = v.brand; } } catch(e) {}
+ if (has(STY, v.sty)) VS.sty = v.sty; if (v.align === 'left') VS.align = 'left'; if (Number.isFinite(v.size)) VS.size = Math.max(.7, Math.min(1.3, v.size)); VS.nums = !!v.nums; if (['logo', 'link', 'off', 'mine'].includes(v.brand)) VS.brand = v.brand; } } catch(e) {}
 const vsKeep = () => { try { localStorage.setItem('designslide.verse', JSON.stringify({fmt:VS.fmt, theme:VS.theme, scene:VS.scene, sty:VS.sty, align:VS.align, size:VS.size, nums:VS.nums, brand:VS.brand})); } catch(e) {} };
 // what the picture shows: the chosen colours and background, or ones that match the words
 function vsLook(){
@@ -6407,6 +6660,7 @@ const LOGO_P = new Path2D('M6 30C30 6 72 6 98 30 72 54 30 54 6 30ZM96 30 116 13V
 const BRAND_Y = {story:.87, reel:.79, feed:.94, square:.935, fb:.915};
 function vsBrand(g, W, H, t, dark, fmt, a = 1){
  if (VS.brand === 'off' || a <= 0) return;
+ if (VS.brand === 'mine'){ if (BK.logo || BK.name) vsMine(g, W, H, t, dark, fmt, a); return; }
  const u = Math.max(18, Math.min(W, H) * .03), lw = u * 2, cy = H * BRAND_Y[fmt];
  g.save(); g.globalAlpha = a * .92; g.textBaseline = 'middle'; g.textAlign = 'left';
  g.font = `400 ${u * 1.02}px "Archivo Black", sans-serif`; g.letterSpacing = `${-u * .01}px`;
@@ -6416,6 +6670,18 @@ function vsBrand(g, W, H, t, dark, fmt, a = 1){
  g.save(); g.translate(x, y - lw / 4); g.scale(lw / 120, lw / 120); g.fillStyle = '#f2b33d'; g.fill(LOGO_P); g.shadowColor = 'transparent'; g.fillStyle = t.bg; g.fill(LOGO_E); g.restore();
  g.fillStyle = t.ink; g.fillText('DesignSlide', x + lw + gap, y + u * .04);
  if (link){ g.font = `500 ${u * .56}px Inter, sans-serif`; g.letterSpacing = '0px'; g.textAlign = 'center'; g.globalAlpha = a * .75; g.fillText(APP_URL.replace(/^https:\/\//, '').replace(/\/$/, ''), W / 2, cy + u * .62); }
+ g.restore();
+}
+// the church's own logo and name at the foot of a verse picture
+function vsMine(g, W, H, t, dark, fmt, a){
+ const u = Math.max(18, Math.min(W, H) * .03), cy = H * BRAND_Y[fmt], im = dark && bkImD?.complete && bkImD.naturalWidth ? bkImD : bkIm?.complete && bkIm.naturalWidth ? bkIm : null;
+ const ar = im ? im.naturalWidth / im.naturalHeight : 1; let lh = u * 2.2, lw = lh * ar; if (lw > u * 9){ lw = u * 9; lh = lw / ar; }
+ g.save(); g.globalAlpha = a * .95; g.textBaseline = 'middle'; g.textAlign = 'left';
+ g.font = `600 ${u * .9}px "${BK.b || 'Inter'}", Inter, sans-serif`;
+ const nm = BK.name && (!im || ar < 2.2) ? BK.name : '', nw = nm ? g.measureText(nm).width : 0, gap = im && nm ? u * .55 : 0, tw = (im ? lw : 0) + gap + nw, x = W / 2 - tw / 2;
+ if (dark || VS.photo){ g.shadowColor = 'rgba(0,0,0,.4)'; g.shadowBlur = u * .5; }
+ if (im) g.drawImage(im, x, cy - lh / 2, lw, lh);
+ if (nm){ g.fillStyle = t.ink; g.fillText(nm, x + (im ? lw : 0) + gap, cy); }
  g.restore();
 }
 async function vsCanvas(fmt = VS.fmt){
@@ -6457,7 +6723,7 @@ function vsPanel(){
   <h4 role="heading" aria-level="3">Lettering</h4><div class="chips">${Object.entries(STY).map(([k, v]) => `<button class="chip${VS.sty === k ? ' on' : ''}" data-vsty="${k}" style="font-family:'${v.h}'">${v.n}</button>`).join('')}</div>
   <div class="rowl">Size <input type="range" min="0.7" max="1.3" step="0.05" value="${VS.size}" data-vsize aria-label="Text size"></div>
   ${chipRow('data-valign', {center:'Centred', left:'Left'}, VS.align)}
-  <h4 role="heading" aria-level="3">Branding</h4>${chipRow('data-vbrand', {logo:'Logo and name', link:'With web address', off:'None'}, VS.brand)}
+  <h4 role="heading" aria-level="3">Branding</h4>${chipRow('data-vbrand', {...(BK.logo || BK.name ? {mine:'My church'} : {}), logo:'DesignSlide', link:'DesignSlide with web address', off:'None'}, VS.brand === 'mine' && !(BK.logo || BK.name) ? 'logo' : VS.brand)}
   <div class="vsact">
    ${vid ? `<button class="btn pri" data-vvideo>Make the video</button><button class="btn" data-vplay>Play preview</button><button class="btn" data-vsave>Cover picture</button>` : `<button class="btn pri" data-vsave>Download picture</button>`}
    ${sharable ? `<button class="btn" data-vshare>Share…</button>` : ''}
@@ -6498,7 +6764,7 @@ async function vsClick(ev){
  if (d.vvideo !== undefined) return vsVideo();
  if (d.vplay !== undefined) return vsPlay();
  if (d.vshare !== undefined) return vsShare(b);
- if (d.vcopy !== undefined){ const cap = `“${VS.text.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+ ?/g, '').trim()}”\n— ${VS.ref}` + (VS.brand === 'off' ? '' : `\n\nMade with DesignSlide${VS.brand === 'link' ? ' · ' + APP_URL : ''}`);
+ if (d.vcopy !== undefined){ const cap = `“${VS.text.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+ ?/g, '').trim()}”\n— ${VS.ref}` + (VS.brand === 'off' || VS.brand === 'mine' ? '' : `\n\nMade with DesignSlide${VS.brand === 'link' ? ' · ' + APP_URL : ''}`);
   try { await navigator.clipboard.writeText(cap); toast('Caption copied. Paste it when you post.'); } catch(e) { toast('Could not copy here. Select the words and copy them yourself.', 5000); } }
 }
 function vsInput(ev){

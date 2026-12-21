@@ -152,6 +152,22 @@ They are on the home screen under **Templates**, in **Create slide → Start fro
 
 Bible readings in templates are from the King James Version, which is in the public domain.
 
+## Brand kit
+
+Keep your church's name, logo, colours and fonts in one place, then put them on any presentation. Open it from
+**Brand kit** on the home screen, **File → Brand kit…** in the editor or the top of the Design tab.
+
+- **Name** fills in [CHURCH NAME] on templates.
+- **Logo**: upload a PNG or SVG; add a light version for dark slides if you have one. Choose its corner and size.
+- **Colours**: up to six, or **Pick from the logo**. DesignSlide turns them into a **Your brand** colour theme (dark or
+  light background) that keeps words readable, listed first among the themes and in the wizard.
+- **Fonts**: one for headings and one for body text. A heading is resized if the new font is wider.
+
+**Apply my brand to this presentation** (Design tab) puts the colours, fonts and logo on every slide; Undo takes it back.
+Templates have a **Use my brand kit** box, and **Share a verse** can sign pictures with your own logo and name
+(**My church**). The kit is kept in this browser; a presentation keeps its brand colours, so it looks the same when
+you send it to another leader.
+
 ## Presentations dashboard
 
 The app opens on this dashboard, its home screen. From the editor, click the **DesignSlide** logo to come
