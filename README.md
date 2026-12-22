@@ -152,7 +152,21 @@ They are on the home screen under **Templates**, in **Create slide → Start fro
 
 Bible readings in templates are from the King James Version, which is in the public domain.
 
-## Brand kit
+## Video
+
+Put a video on a slide from **Insert → Video…** or the **Video** section of the Photos tab:
+
+- **YouTube**: paste a link (a start time in the link, like `?t=1m5s`, is kept). It plays when you present, with an
+  internet connection.
+- **A clip** from your computer (MP4 or WebM, up to 300 MB). It is kept in this browser, so it plays offline.
+
+While editing, a video shows its cover frame with a small **Video** label; move, resize, frame and animate it like a
+photo. The toolbar has **Play by itself**, **No sound**, **Loop** and **Start at**. Videos play in present mode and in
+the slide preview. Presenter view shows the cover only, so the sound comes from one window. Pictures, PDFs and
+handouts use the cover frame; PowerPoint gets the YouTube video as an online video and clips inside the file.
+**Save** and backups include clips, so a presentation opens with its videos on another computer.
+
+## Your church's brand kit
 
 Keep your church's name, logo, colours and fonts in one place, then put them on any presentation. Open it from
 **Brand kit** on the home screen, **File → Brand kit…** in the editor or the top of the Design tab.

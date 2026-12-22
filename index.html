@@ -618,6 +618,13 @@ body:has(#home[hidden]) #askfab:hover span,body:has(#home[hidden]) #askfab:focus
 .bkd{display:flex;align-items:center;gap:12px;margin:0 0 10px}.bkd img{max-width:90px;max-height:44px;object-fit:contain;background:#fff;border-radius:8px;padding:4px}.bkd span{display:flex;gap:6px;flex-wrap:wrap}
 #bkm .mdw{max-width:1080px}
 @media(max-width:760px){.bkw{grid-template-columns:1fr}.bkpv{position:static;order:-1}.bkpvs{grid-template-columns:1fr 1fr}#bkm{padding:0}#bkm .mdw{height:100dvh;max-height:none;border-radius:0}.bkh0{flex-wrap:wrap}}
+.vidw{position:absolute;inset:0;pointer-events:auto;background:#000}.vidw iframe,.vidw video{width:100%;height:100%;border:0;display:block;object-fit:cover}
+.vbadge{position:absolute;left:1.2cqw;top:1.2cqw;display:flex;align-items:center;gap:.4cqw;padding:.35cqw .8cqw .35cqw .6cqw;border-radius:99px;background:rgb(0 0 0/.6);color:#fff;font:600 1.1cqw/1 Inter,sans-serif;pointer-events:none}
+.vbadge svg{width:1.1cqw;fill:#fff}
+.vyt{display:flex;gap:8px;margin-bottom:8px}.vyt .fld{flex:1;min-width:0}
+/* small template previews stay still, and the home screen rests behind an open window: pictures and videos are made faster */
+.tgk .tv *{animation:none!important}
+body:has(.mdl:not([hidden])) #home *{animation-play-state:paused!important}
 .mdl{position:fixed;inset:0;z-index:62;background:rgb(10 10 16/.55);backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px}.mdl[hidden]{display:none}
 .mdw{background:var(--panel);border-radius:20px;width:min(1040px,100%);max-height:calc(100dvh - 40px);display:flex;flex-direction:column;box-shadow:0 30px 80px -20px rgb(0 0 0/.5);overflow:hidden}
 .mdw .wzh h2{margin:0;font:400 22px/1.15 'Archivo Black',sans-serif}.mdw .wzh p{margin:6px 0 0;color:var(--mute);font-size:14px}
@@ -683,7 +690,7 @@ body.wzon{overflow:hidden}
 <div class="app" id="app">
  <header>
   <a class="logo" href="#presentations" id="logoBtn" title="Your presentations" aria-label="DesignSlide: your presentations"><svg viewBox="0 0 120 60" aria-hidden="true"><path d="M6 30C30 6 72 6 98 30 72 54 30 54 6 30ZM96 30 116 13V47Z" fill="#f2b33d"/><path class="eye" d="M42 21 58 30 42 39Z"/></svg><span>DesignSlide</span></a>
-  <nav class="mb" id="mb" aria-label="Menu"><div class="mbw"><button class="mbb" id="mbFile" aria-haspopup="menu" aria-expanded="false">File</button><div class="menu mbm" role="menu" aria-label="File" hidden><button role="menuitem" id="sermon"><span>New message or study…<small>From a Bible passage</small></span></button><button role="menuitem" data-mb="fromtext"><span>New from your text…<small>Paste notes or open a Word document</small></span></button><button role="menuitem" data-mb="blank"><span>New blank presentation</span></button><button role="menuitem" data-mb="tpl"><span>New from a template…</span></button><button role="menuitem" data-mb="brand"><span>Brand kit…<small>Your logo, colours and fonts</small></span></button><button role="menuitem" data-mb="home"><span>Your presentations…<small>Open, duplicate or delete</small></span></button><hr role="separator"><button role="menuitem" data-mb="save"><span>Save to this computer<small>A file you can open on another computer</small></span><kbd data-k="S"></kbd></button><button role="menuitem" data-mb="saveall"><span>Back up all presentations<small><span data-mbbk></span></small></span></button><button role="menuitem" data-mb="open"><span>Open a backup…<small>A backup or a presentation someone sent you</small></span><kbd data-k="O"></kbd></button><hr role="separator"><button role="menuitem" data-mb="x:xPptx"><span>Download as PowerPoint (.pptx)</span></button><button role="menuitem" data-mb="x:xHtml"><span>Download as presentation file (.html)</span></button><button role="menuitem" data-mb="x:xHand"><span>Handout (print or PDF)</span></button><button role="menuitem" data-mb="x:xSend"><span>Send to another leader…</span></button><button role="menuitem" data-mb="export"><span>More ways to share…<small>Social media, a verse picture, the QR slide</small></span></button></div></div><div class="mbw"><button class="mbb" id="mbEdit" aria-haspopup="menu" aria-expanded="false">Edit</button><div class="menu mbm" role="menu" aria-label="Edit" hidden><button role="menuitem" data-mb="undo"><span>Undo</span><kbd data-k="Z"></kbd></button><button role="menuitem" data-mb="redo"><span>Redo</span><kbd data-k="⇧Z"></kbd></button><hr role="separator"><button role="menuitem" data-mb="cut"><span>Cut</span><kbd data-k="X"></kbd></button><button role="menuitem" data-mb="copy"><span>Copy</span><kbd data-k="C"></kbd></button><button role="menuitem" data-mb="paste"><span>Paste</span><kbd data-k="V"></kbd></button><button role="menuitem" data-mb="dup"><span>Duplicate</span><kbd data-k="D"></kbd></button><button role="menuitem" data-mb="del"><span>Delete</span><kbd data-k="Del"></kbd></button><hr role="separator"><button role="menuitem" data-mb="all"><span>Select all on this slide</span><kbd data-k="A"></kbd></button><button role="menuitem" data-mb="x:pCheck"><span>Check slides…<small>Spelling, small text and colours</small></span></button></div></div><div class="mbw"><button class="mbb" id="mbInsert" aria-haspopup="menu" aria-expanded="false">Insert</button><div class="menu mbm" role="menu" aria-label="Insert" hidden><button role="menuitem" data-mb="t:h"><span>Heading</span></button><button role="menuitem" data-mb="t:s"><span>Subheading</span></button><button role="menuitem" data-mb="t:b"><span>Body text</span></button><button role="menuitem" data-mb="t:l"><span>Bulleted list</span></button><hr role="separator"><button role="menuitem" data-mb="photo"><span>Photo from this computer…</span></button><button role="menuitem" data-mb="tab:up"><span>Find a photo…</span></button><button role="menuitem" data-mb="tab:el"><span>Shapes, frames and charts…</span></button><button role="menuitem" data-mb="tab:bible"><span>Bible passage…</span></button><button role="menuitem" data-mb="x:xQr"><span>QR slide for the notes</span></button></div></div><div class="mbw"><button class="mbb" id="mbSlide" aria-haspopup="menu" aria-expanded="false">Slide</button><div class="menu mbm" role="menu" aria-label="Slide" hidden><button role="menuitem" data-mb="new"><span>New slide<small>After this one</small></span></button><button role="menuitem" data-mb="x:fdup"><span>Duplicate slide</span></button><button role="menuitem" data-mb="x:fdel"><span>Delete slide</span></button><hr role="separator"><button role="menuitem" data-mb="tab:tpl"><span>Layout and style…</span></button><button role="menuitem" data-mb="tab:bg"><span>Background…</span></button><button role="menuitem" data-mb="tab:anim"><span>Animation and transition…</span></button><button role="menuitem" data-mb="x:notesBtn"><span>Speaker notes</span></button></div></div><div class="mbw"><button class="mbb" id="mbPresent" aria-haspopup="menu" aria-expanded="false">Present</button><div class="menu mbm" role="menu" aria-label="Present" hidden><button role="menuitem" data-mb="x:present"><span>Present<small>Full screen on this screen</small></span></button><button role="menuitem" data-mb="x:pPv"><span>Presenter view<small>Notes, next slide and a timer for you</small></span></button><button role="menuitem" data-mb="x:xNotes"><span>Message notes<small>Your outline to read or print</small></span></button></div></div></nav>
+  <nav class="mb" id="mb" aria-label="Menu"><div class="mbw"><button class="mbb" id="mbFile" aria-haspopup="menu" aria-expanded="false">File</button><div class="menu mbm" role="menu" aria-label="File" hidden><button role="menuitem" id="sermon"><span>New message or study…<small>From a Bible passage</small></span></button><button role="menuitem" data-mb="fromtext"><span>New from your text…<small>Paste notes or open a Word document</small></span></button><button role="menuitem" data-mb="blank"><span>New blank presentation</span></button><button role="menuitem" data-mb="tpl"><span>New from a template…</span></button><button role="menuitem" data-mb="brand"><span>Brand kit…<small>Your logo, colours and fonts</small></span></button><button role="menuitem" data-mb="home"><span>Your presentations…<small>Open, duplicate or delete</small></span></button><hr role="separator"><button role="menuitem" data-mb="save"><span>Save to this computer<small>A file you can open on another computer</small></span><kbd data-k="S"></kbd></button><button role="menuitem" data-mb="saveall"><span>Back up all presentations<small><span data-mbbk></span></small></span></button><button role="menuitem" data-mb="open"><span>Open a backup…<small>A backup or a presentation someone sent you</small></span><kbd data-k="O"></kbd></button><hr role="separator"><button role="menuitem" data-mb="x:xPptx"><span>Download as PowerPoint (.pptx)</span></button><button role="menuitem" data-mb="x:xHtml"><span>Download as presentation file (.html)</span></button><button role="menuitem" data-mb="x:xHand"><span>Handout (print or PDF)</span></button><button role="menuitem" data-mb="x:xSend"><span>Send to another leader…</span></button><button role="menuitem" data-mb="export"><span>More ways to share…<small>Social media, a verse picture, the QR slide</small></span></button></div></div><div class="mbw"><button class="mbb" id="mbEdit" aria-haspopup="menu" aria-expanded="false">Edit</button><div class="menu mbm" role="menu" aria-label="Edit" hidden><button role="menuitem" data-mb="undo"><span>Undo</span><kbd data-k="Z"></kbd></button><button role="menuitem" data-mb="redo"><span>Redo</span><kbd data-k="⇧Z"></kbd></button><hr role="separator"><button role="menuitem" data-mb="cut"><span>Cut</span><kbd data-k="X"></kbd></button><button role="menuitem" data-mb="copy"><span>Copy</span><kbd data-k="C"></kbd></button><button role="menuitem" data-mb="paste"><span>Paste</span><kbd data-k="V"></kbd></button><button role="menuitem" data-mb="dup"><span>Duplicate</span><kbd data-k="D"></kbd></button><button role="menuitem" data-mb="del"><span>Delete</span><kbd data-k="Del"></kbd></button><hr role="separator"><button role="menuitem" data-mb="all"><span>Select all on this slide</span><kbd data-k="A"></kbd></button><button role="menuitem" data-mb="x:pCheck"><span>Check slides…<small>Spelling, small text and colours</small></span></button></div></div><div class="mbw"><button class="mbb" id="mbInsert" aria-haspopup="menu" aria-expanded="false">Insert</button><div class="menu mbm" role="menu" aria-label="Insert" hidden><button role="menuitem" data-mb="t:h"><span>Heading</span></button><button role="menuitem" data-mb="t:s"><span>Subheading</span></button><button role="menuitem" data-mb="t:b"><span>Body text</span></button><button role="menuitem" data-mb="t:l"><span>Bulleted list</span></button><hr role="separator"><button role="menuitem" data-mb="photo"><span>Photo from this computer…</span></button><button role="menuitem" data-mb="tab:up"><span>Find a photo…</span></button><button role="menuitem" data-mb="video"><span>Video…<small>A YouTube link or a clip</small></span></button><button role="menuitem" data-mb="tab:el"><span>Shapes, frames and charts…</span></button><button role="menuitem" data-mb="tab:bible"><span>Bible passage…</span></button><button role="menuitem" data-mb="x:xQr"><span>QR slide for the notes</span></button></div></div><div class="mbw"><button class="mbb" id="mbSlide" aria-haspopup="menu" aria-expanded="false">Slide</button><div class="menu mbm" role="menu" aria-label="Slide" hidden><button role="menuitem" data-mb="new"><span>New slide<small>After this one</small></span></button><button role="menuitem" data-mb="x:fdup"><span>Duplicate slide</span></button><button role="menuitem" data-mb="x:fdel"><span>Delete slide</span></button><hr role="separator"><button role="menuitem" data-mb="tab:tpl"><span>Layout and style…</span></button><button role="menuitem" data-mb="tab:bg"><span>Background…</span></button><button role="menuitem" data-mb="tab:anim"><span>Animation and transition…</span></button><button role="menuitem" data-mb="x:notesBtn"><span>Speaker notes</span></button></div></div><div class="mbw"><button class="mbb" id="mbPresent" aria-haspopup="menu" aria-expanded="false">Present</button><div class="menu mbm" role="menu" aria-label="Present" hidden><button role="menuitem" data-mb="x:present"><span>Present<small>Full screen on this screen</small></span></button><button role="menuitem" data-mb="x:pPv"><span>Presenter view<small>Notes, next slide and a timer for you</small></span></button><button role="menuitem" data-mb="x:xNotes"><span>Message notes<small>Your outline to read or print</small></span></button></div></div></nav>
   <input id="deckName" aria-label="Deck name" value="Untitled deck">
   <div class="sp"></div>
   <span class="mbs" title="Changes save by themselves in this browser. For a file to open on another computer, use File, then Save to this computer.">Saved on this device</span>
@@ -739,7 +746,7 @@ body.wzon{overflow:hidden}
   </div>
  </main>
 </div>
-<input type="file" id="file" accept="image/*" multiple hidden>
+<input type="file" id="file" accept="image/*" multiple hidden><input type="file" id="vidfile" accept="video/*" hidden>
 <input type="file" id="vsfile" accept="image/*" hidden>
 <input type="file" id="bkfile" accept=".json,.html,.htm,application/json,text/html" hidden>
 <div id="pop" hidden></div>
@@ -1491,6 +1498,119 @@ async function bkLogoCols(src){
  }
  return out;
 }
+/* ================= video: YouTube links and clips kept in this browser ================= */
+// a video is a picture (its cover frame, used in the editor and every export) that plays when you present
+const VIDRE = /^(yt:[A-Za-z0-9_-]{11}|clip:[a-z0-9]{1,16})$/;
+const VURL = {};
+let VLIVE = false;
+function ytParse(s){
+ s = String(s || '').trim();
+ const m = s.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/|live\/|v\/))([A-Za-z0-9_-]{11})/) || s.match(/^([A-Za-z0-9_-]{11})$/);
+ if (!m) return null;
+ const t = s.match(/[?&#](?:t|start)=(?:(\d+)h)?(?:(\d+)m)?(\d+)?s?(?:&|$)/);
+ const start = t ? (+t[1] || 0) * 3600 + (+t[2] || 0) * 60 + (+t[3] || 0) : 0;
+ return {id:m[1], start};
+}
+// the play mark on a cover, so a printed or shared picture still says "video"
+function vidMark(g, W, H){
+ const r = Math.min(W, H) * .11, x = W / 2, y = H / 2;
+ g.save(); g.fillStyle = 'rgba(0,0,0,.45)'; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
+ g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = r * .08; g.stroke();
+ g.fillStyle = '#fff'; g.beginPath(); g.moveTo(x - r * .3, y - r * .45); g.lineTo(x + r * .5, y); g.lineTo(x - r * .3, y + r * .45); g.closePath(); g.fill(); g.restore();
+}
+async function ytCover(id){
+ const c = document.createElement('canvas'); c.width = 1280; c.height = 720; const g = c.getContext('2d');
+ try {
+  const r = await fetch(`https://i.ytimg.com/vi/${id}/hqdefault.jpg`, {mode:'cors'}); if (!r.ok) throw 0;
+  const u = URL.createObjectURL(await r.blob());
+  try { const im = await loadImg(u), sh = im.naturalWidth * 9 / 16; g.drawImage(im, 0, (im.naturalHeight - sh) / 2, im.naturalWidth, sh, 0, 0, 1280, 720); } finally { URL.revokeObjectURL(u); }
+ } catch(e) {
+  const gr = g.createLinearGradient(0, 0, 1280, 720); gr.addColorStop(0, '#1d1d2e'); gr.addColorStop(1, '#0b0b14'); g.fillStyle = gr; g.fillRect(0, 0, 1280, 720);
+  g.fillStyle = 'rgba(255,255,255,.75)'; g.font = '600 38px Inter, sans-serif'; g.textAlign = 'center'; g.fillText('YouTube video', 640, 590);
+  g.fillStyle = 'rgba(255,255,255,.45)'; g.font = '400 26px Inter, sans-serif'; g.fillText(id, 640, 636);
+ }
+ vidMark(g, 1280, 720);
+ return c.toDataURL('image/jpeg', .86);
+}
+// a frame from early in the clip as its cover
+function clipCover(url){
+ return new Promise((res, rej) => {
+  const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = url;
+  const fail = () => rej(new Error('video')); v.onerror = fail; const tm = setTimeout(fail, 15000);
+  v.onloadedmetadata = () => { v.currentTime = Math.min(1, (v.duration || 2) / 10); };
+  v.onseeked = () => {
+   clearTimeout(tm);
+   const w0 = v.videoWidth || 1280, h0 = v.videoHeight || 720, k = Math.min(1, 1280 / w0), c = document.createElement('canvas'); c.width = Math.round(w0 * k); c.height = Math.round(h0 * k);
+   const g = c.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, c.width, c.height); g.drawImage(v, 0, 0, c.width, c.height); vidMark(g, c.width, c.height);
+   res({cover:c.toDataURL('image/jpeg', .86), ar:c.width / c.height});
+  };
+ });
+}
+async function vidPrep(d = deck){
+ for (const s of d?.slides || []) for (const e of s.els){
+  const k = e.vid?.startsWith('clip:') && e.vid.slice(5);
+  if (k && !VURL[k]) try { const b = await LIBX.mget(k); if (b) VURL[k] = URL.createObjectURL(b); } catch(x) {}
+ }
+}
+function vidHTML(e, poster){
+ const [k, id] = e.vid.split(':');
+ if (k === 'yt'){
+  const q = new URLSearchParams({autoplay:e.auto ? 1 : 0, mute:e.mute ? 1 : 0, start:Math.floor(e.start) || 0, rel:0, playsinline:1, ...(e.loop ? {loop:1, playlist:id} : {})});
+  return `<div class="vidw"><iframe src="https://www.youtube-nocookie.com/embed/${id}?${q}" title="Video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`;
+ }
+ const u = VURL[id]; if (!u) return '';
+ return `<div class="vidw"><video src="${u}${e.start ? '#t=' + e.start : ''}"${poster ? ` poster="${poster}"` : ''} playsinline controls${e.auto ? ' autoplay' : ''}${e.mute ? ' muted' : ''}${e.loop ? ' loop' : ''}></video></div>`;
+}
+const vidBadge = () => '<span class="vbadge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Video</span>';
+function addVideo(vid, cover, ar = 16 / 9, start = 0){
+ const aid = uid(); deck.assets[aid] = cover;
+ let w = 1040, h = w / ar; if (h > 640){ h = 640; w = h * ar; }
+ addEls([{type:'image', src:aid, vid, auto:true, mute:false, loop:false, start, frame:'none', x:Math.round((1600 - w) / 2), y:Math.round((900 - h) / 2), w:Math.round(w), h:Math.round(h), r:16, anim:'scale', depth:.3}]);
+}
+async function addYouTube(text){
+ const y = ytParse(text);
+ if (!y){ toast('That does not look like a YouTube link. Copy it from the Share button on YouTube.', 6000); return false; }
+ addVideo('yt:' + y.id, await ytCover(y.id), 16 / 9, y.start);
+ toast('Video added. It plays when you present, with an internet connection.', 5000);
+ return true;
+}
+async function addClip(f){
+ if (!f || !/^video\//.test(f.type)){ toast('Choose a video file.'); return; }
+ if (f.size > 300e6){ toast('That video is over 300 MB. Trim it or use a YouTube link instead.', 6000); return; }
+ const url = URL.createObjectURL(f);
+ try {
+  const {cover, ar} = await clipCover(url), k = uid();
+  await LIBX.mput(k, f); VURL[k] = url;
+  addVideo('clip:' + k, cover, ar);
+  toast('Video added. It is kept in this browser, and plays when you present.', 5000);
+ } catch(e) { URL.revokeObjectURL(url); toast('That video could not be played here. Try an MP4 or WebM file.', 6000); }
+}
+// clips go into backup files, so a presentation opens with its videos on another computer
+async function clipsOf(decks){
+ const out = {};
+ for (const d of decks) for (const s of d.slides) for (const e of s.els){
+  const k = e.vid?.startsWith('clip:') && e.vid.slice(5);
+  if (k && !out[k]) try { const b = await LIBX.mget(k); if (b) out[k] = await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(b); }); } catch(x) {}
+ }
+ return out;
+}
+async function keepClips(o){
+ let n = 0;
+ for (const [k, v] of Object.entries(o?.clips || {})) if (IDRE.test(k) && /^data:video\/[\w.+-]+;base64,/.test(v)) try { await LIBX.mput(k, await (await fetch(v)).blob()); n++; } catch(x) {}
+ return n;
+}
+// PowerPoint: a YouTube video as an online video, a clip inside the file; both with their cover
+async function pptVid(sl, e, base){
+ try {
+  const im = await loadImg(srcOf(e.src)), c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight; c.getContext('2d').drawImage(im, 0, 0);
+  const cover = c.toDataURL('image/png'), [k, id] = e.vid.split(':');
+  if (k === 'yt'){ sl.addMedia({type:'online', link:`https://www.youtube.com/embed/${id}`, cover, ...base}); return true; }
+  const b = await LIBX.mget(id); if (!b) return false;
+  const data = await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(b); });
+  const extn = ({'video/webm':'webm', 'video/quicktime':'mov', 'video/x-m4v':'m4v', 'video/ogg':'ogv'})[b.type] || 'mp4';
+  sl.addMedia({type:'video', data:data.replace(/^data:/, ''), extn, cover, ...base}); return true;
+ } catch(x) { return false; }
+}
 let deck;
 const srcOf = id => (deck && deck.assets && has(deck.assets, id)) ? deck.assets[id] : '';
 function chars(text, i){
@@ -1559,7 +1679,8 @@ function elHTML(e, i, mode){
   const src = srcOf(e.src), PL0 = photoLook(e), F0 = FRAMES[e.frame] || FRAMES.none, mask = F0.d ? `;-webkit-mask:${maskURL(e.frame)} 0 0/100% 100% no-repeat;mask:${maskURL(e.frame)} 0 0/100% 100% no-repeat` : '';
   const zk = e.zm * (e.st ? coverK(e.w, e.h, e.st) : 1), cu = n => (n / 16 / zk).toFixed(3) + 'cqw';
   const ims = `object-position:${e.fx}% ${e.fy}%;transform-origin:${e.fx}% ${e.fy}%;filter:${photoFilter(PL0, '0.012cqw')}${cutFx(e, cu, col)};transform:${rotCSS(e)}scale(${e.zm})${e.flip ? ' scaleX(-1)' : ''}`;
-  const ph = src ? `<img src="${src}" alt="" draggable="false" style="${ims}">${photoOver(PL0)}` : `<div class="miss"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 15l5-5 4 4 3-3 4 4M15.5 8.5h.01"/></svg></div>`;
+  let ph = src ? `<img src="${src}" alt="" draggable="false" style="${ims}">${photoOver(PL0)}` : `<div class="miss"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 15l5-5 4 4 3-3 4 4M15.5 8.5h.01"/></svg></div>`;
+  if (e.vid) ph = mode === 'anim' && VLIVE ? (vidHTML(e, src) || ph + vidBadge()) : ph + vidBadge();
   inner = `<div class="imw${F0.kind ? ' fr-' + F0.kind : ''}" style="border-radius:${F0.d || F0.kind ? 0 : e.r / 16}cqw${mask}${e.shadow && !F0.d ? ';box-shadow:0 2cqh 5cqh -1cqh rgb(0 0 0/.5)' : ''}">${F0.kind ? `<div class="frin">${ph}</div>` : ph}</div>`;
   if (e.shadow && F0.d) inner = `<div class="frsh">${inner}</div>`;
  }
@@ -1594,7 +1715,7 @@ function cleanEl(e){
  else if (e.type === 'shape') Object.assign(o, {shape: has(SHAPES, e.shape) ? e.shape : 'rect', fill:cc(e.fill, 'ac'), stroke:cc(e.stroke, 'none'), sw:num(e.sw, 0, 0, 200), r:num(e.r, 0, 0, 2000)});
  else if (e.type === 'chart') Object.assign(o, {kind: has(CHARTS, e.kind) ? e.kind : 'col', pal: e.pal === 'multi' ? 'multi' : cc(e.pal, 'multi'), tc:cc(e.tc, 'ink'), vals: e.vals !== false,
   data:(Array.isArray(e.data) ? e.data : []).filter(d => d && typeof d === 'object').slice(0, 12).map(d => ({l:String(d.l ?? '').slice(0, 40), v:num(d.v, 0, -1e9, 1e9)}))});
- else Object.assign(o, {src: IDRE.test(e.src || '') ? e.src : '', r:num(e.r, 0, 0, 2000), filter: has(PFX, e.filter) ? e.filter : 'none', fi:num(e.fi, 100, 0, 100), flip:!!e.flip, shadow:!!e.shadow, ...(e.qr === true ? {qr:true} : {}), orig: IDRE.test(e.orig || '') ? e.orig : '', cut: IDRE.test(e.cut || '') ? e.cut : '',
+ else Object.assign(o, {src: IDRE.test(e.src || '') ? e.src : '', r:num(e.r, 0, 0, 2000), filter: has(PFX, e.filter) ? e.filter : 'none', fi:num(e.fi, 100, 0, 100), flip:!!e.flip, shadow:!!e.shadow, ...(e.qr === true ? {qr:true} : {}), ...(VIDRE.test(e.vid || '') ? {vid:e.vid, auto:e.auto !== false, mute:!!e.mute, loop:!!e.loop, start:Math.round(num(e.start, 0, 0, 86400))} : {}), orig: IDRE.test(e.orig || '') ? e.orig : '', cut: IDRE.test(e.cut || '') ? e.cut : '',
   st:Math.round(num(e.st, 0, -45, 45) * 2) / 2, edge:num(e.edge, 0, 0, 100), ol:num(e.ol, 0, 0, 30), olc:cc(e.olc, '#ffffff'), ds:num(e.ds, 0, 0, 100),
   adj:Object.fromEntries(Object.entries(ADJ).map(([k, [, lo, hi]]) => [k, num(e.adj?.[k], 0, lo, hi)]).filter(([, v]) => v)),
   frame: has(FRAMES, e.frame) ? e.frame : 'none', fx:num(e.fx, 50, 0, 100), fy:num(e.fy, 50, 0, 100), zm:num(e.zm, 1, 1, 5)});
@@ -2009,7 +2130,8 @@ function show(vp, s, dir, trans){
  const olds = [...vp.querySelectorAll(':scope > .slide')];
  olds.slice(0, -1).forEach(e => e.remove());
  const prev = olds[olds.length - 1];
- vp.insertAdjacentHTML('beforeend', slideHTML(s, 'anim'));
+ VLIVE = vp.id === 'pvp' || (vp.id === 'stage' && playing);
+ try { vp.insertAdjacentHTML('beforeend', slideHTML(s, 'anim')); } finally { VLIVE = false; }
  const el = vp.lastElementChild;
  vp.style.setProperty('--dir', dir);
  clearTimeout(vpTimers.get(vp));
@@ -2174,6 +2296,9 @@ function renderDrawer(){
   const ids = Object.keys(deck.assets);
   h = `${window.claude ? '' : photosHTML()}<h4 role="heading" aria-level="3">Your uploads</h4><button class="btn pri wide" data-upload="lib">Upload images</button>
    <p class="tip">Or drop images straight onto the slide, or paste one with Ctrl+V.</p>
+   <h4 role="heading" aria-level="3">Video</h4><div class="vyt"><input class="fld" data-vyt placeholder="Paste a YouTube link" aria-label="YouTube link"><button class="btn" data-vytadd>Add</button></div>
+   <button class="btn wide" data-vupload>Upload a video clip</button>
+   <p class="tip">Videos play when you present. YouTube needs an internet connection; uploaded clips are kept in this browser.</p>
    ${(() => { const im = selEls().find(x => x.type === 'image' && x.src); return im ? `<button class="btn wide pedit" data-peopen="${im.id}">${ic(IC.spacing)}Edit the selected photo</button>` : '<p class="tip">To adjust a photo, add a filter, crop it or remove its background, select it on the slide and click <b>Edit photo</b>.</p>'; })()}
    ${ids.length ? `<div class="g2">${ids.map(id => `<div class="ast"><button class="ast" style="width:100%" data-asset="${id}" draggable="true" aria-label="Add this image"><img src="${deck.assets[id]}" alt=""></button><button class="x" data-del-asset="${id}" aria-label="Delete upload">×</button></div>`).join('')}</div>` : '<div class="drop">Your uploaded images appear here.</div>'}`;
  } else if (tab === 'bg'){
@@ -2243,13 +2368,15 @@ function renderCtx(){
   <button class="cb" data-color="tc"><span class="cdot" style="background:${dotCol(f.tc)}"></span>Labels</button>
   <button class="cb${f.vals ? ' on' : ''}" data-t="vals">Numbers</button>
   ${ss.length === 1 ? `<button class="cb" data-act="cdata">${ic(IC.list)}Edit data</button>` : ''}`;
+ if (one === 'image' && ss.every(e => e.vid)) h += `<button class="cb${f.auto ? ' on' : ''}" data-t="auto">Play by itself</button><button class="cb${f.mute ? ' on' : ''}" data-t="mute">No sound</button><button class="cb${f.loop ? ' on' : ''}" data-t="loop">Loop</button>
+  <label class="rg">Start at <input class="num" type="number" data-p="start" value="${f.start}" min="0" max="86400" aria-label="Start at, in seconds"> s</label>`;
  if (one === 'image') h += `<label class="rg">Frame <select class="cs" data-p="frame">${opts(FRAMES_L, f.frame)}</select></label>
-  ${ss.length === 1 && f.src ? `<button class="cb pri" data-act="pedit">${ic(IC.spacing)}Edit photo</button><button class="cb" data-act="padj">Move and zoom</button>` : ''}
+  ${ss.length === 1 && f.src && !f.vid ? `<button class="cb pri" data-act="pedit">${ic(IC.spacing)}Edit photo</button><button class="cb" data-act="padj">Move and zoom</button>` : ''}
   <label class="rg">Filter <select class="cs" data-p="filter">${opts(PFX_L, f.filter)}</select></label>
   ${ss.every(e => e.frame === 'none') ? `<label class="rg">Corners<input type="range" data-p="r" min="0" max="500" value="${f.r}"></label>` : ''}
   <button class="cb${f.flip ? ' on' : ''}" data-t="flip">${ic(IC.flip)}Flip</button>
   <button class="cb${f.shadow ? ' on' : ''}" data-t="shadow">Shadow</button>
-  ${ss.length === 1 ? (f.src ? '<button class="cb" data-act="asbg">Set as background</button><button class="cb" data-act="replace">Replace</button>' : '<button class="cb" data-act="replace">Add a photo</button>') : ''}`;
+  ${ss.length === 1 && !f.vid ? (f.src ? '<button class="cb" data-act="asbg">Set as background</button><button class="cb" data-act="replace">Replace</button>' : '<button class="cb" data-act="replace">Add a photo</button>') : ''}`;
  const animMap = one === 'text' ? ANIMS : Object.fromEntries(Object.entries(ANIMS).filter(([k]) => k !== 'letters'));
  h += `${h ? '<span class="sep"></span>' : ''}
   <label class="rg">Animate <select class="cs" data-p="anim">${opts(animMap, f.anim)}</select></label>
@@ -2537,6 +2664,8 @@ async function readFiles(files){
  return ids;
 }
 let fileMode = 'lib';
+$('#vidfile').addEventListener('change', ev => { const f = ev.target.files[0]; ev.target.value = ''; addClip(f); });
+$('#drawer').addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target.matches('[data-vyt]')){ ev.preventDefault(); $('#drawer [data-vytadd]').click(); } });
 $('#file').addEventListener('change', async ev => {
  const ids = await readFiles(ev.target.files); ev.target.value = '';
  if (!ids.length) return;
@@ -2829,6 +2958,8 @@ $('#drawer').addEventListener('click', ev => {
   sel = sel.filter(i => elById(i)); save(); renderAll(); return;
  }
  if (d.upload) return pickFiles(d.upload);
+ if (d.vupload !== undefined) return $('#vidfile').click();
+ if (d.vytadd !== undefined){ const f = $('#drawer [data-vyt]'); addYouTube(f.value).then(ok => { if (ok && f.isConnected) f.value = ''; }); return; }
  if (d.peopen) return openPhotoEd(d.peopen);
  if (d.pedone !== undefined){ PE.id = ''; return renderDrawer(); }
  if (d.pesec){ PE.sec = d.pesec; PE.crop = null; renderDrawer(); const e = peEl(); if (d.pesec === 'crop' && e) peCropStart(e); return; }
@@ -3362,7 +3493,7 @@ $('#pexit').onclick = ev => { ev.stopPropagation(); stopPresent(); };
 $('#pnote').onclick = ev => { ev.stopPropagation(); toggleNotes(); };
 $('#pfs').onclick = ev => { ev.stopPropagation(); toggleFs(); };
 let downX = null;
-pres.addEventListener('pointerdown', ev => { if (!ev.target.closest('.pctl,.pnotes')) downX = ev.clientX; });
+pres.addEventListener('pointerdown', ev => { if (!ev.target.closest('.pctl,.pnotes,.vidw')) downX = ev.clientX; });
 pres.addEventListener('pointerup', ev => {
  if (downX === null) return; const dx = ev.clientX - downX; downX = null;
  if (Math.abs(dx) > 50) pGo(dx < 0 ? 1 : -1);
@@ -5152,6 +5283,7 @@ async function mbDo(a){
   case 'blank': await newDeck('Untitled presentation', [tplSlide(TPLS.length - 1, 'grace')]); return;
   case 'tpl': return openTpl();
   case 'brand': return openBrand();
+  case 'video': tab = 'up'; app.classList.remove('closed'); renderDrawer(); renderBar(); $('#drawer [data-vyt]')?.focus(); return;
   case 'home': return openHome();
   case 'fromtext': closeHome(); W.mode = 'new'; return openWiz('text');
   case 'save': return backupDecks([deck.id]);
@@ -5208,8 +5340,8 @@ if (!PLAYER){
 const LIBX = (() => {
  let dbp = null;
  const open = () => dbp || (dbp = new Promise((res, rej) => {
-  try { const r = indexedDB.open('designslide', 1);
-   r.onupgradeneeded = () => { r.result.createObjectStore('meta', {keyPath:'id'}); r.result.createObjectStore('decks', {keyPath:'id'}); };
+  try { const r = indexedDB.open('designslide', 2);
+   r.onupgradeneeded = () => { const db = r.result; for (const n of ['meta', 'decks']) if (!db.objectStoreNames.contains(n)) db.createObjectStore(n, {keyPath:'id'}); if (!db.objectStoreNames.contains('media')) db.createObjectStore('media'); };
    r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); } catch(e) { rej(e); }
  }));
  const run = async (stores, mode, fn) => { const db = await open(); return new Promise((res, rej) => {
@@ -5227,7 +5359,10 @@ const LIBX = (() => {
   del: async id => { localStorage.removeItem(LK + '.' + id); const a = rd(); delete a[id]; localStorage.setItem(LK, JSON.stringify(a)); }};
  let use = typeof indexedDB === 'undefined' ? ls : idb;
  const call = (k, ...a) => use[k](...a).catch(e => { if (use === idb){ use = ls; return ls[k](...a); } throw e; });
- return {all:() => call('all'), get:id => call('get', id), put:(m, d) => call('put', m, d), del:id => call('del', id)};
+ const noIdb = () => Promise.reject(new Error('This browser cannot keep videos.'));
+ return {all:() => call('all'), get:id => call('get', id), put:(m, d) => call('put', m, d), del:id => call('del', id),
+  mget:k => typeof indexedDB === 'undefined' ? noIdb() : run(['media'], 'readonly', t => t.objectStore('media').get(k)),
+  mput:(k, b) => typeof indexedDB === 'undefined' ? noIdb() : run(['media'], 'readwrite', t => { t.objectStore('media').put(b, k); })};
 })();
 function libMeta(d){
  const first = d.slides[0], used = [first.bg.img, ...first.els.map(e => e.src)].filter(id => id && has(d.assets, id));
@@ -5272,6 +5407,7 @@ const TL = {
 'Other talk':'Ibang pananalita','Match the text':'Iayon sa teksto','New from your text…':'Bago mula sa teksto mo…','Paste notes or open a Word document':'Mag-paste ng mga tala o magbukas ng Word document',
 'Generate from your text':'Gumawa mula sa teksto mo','Leave empty to use the first line of your text':'Iwanang blangko para gamitin ang unang linya ng teksto mo',
 "Paste my own text (NIV, ESV, NLT…)":"Idikit ang sarili kong teksto (NIV, ESV, NLT…)",// dropdowns and newer panels
+'Video':'Video','Video…':'Video…','A YouTube link or a clip':'Link ng YouTube o clip','Paste a YouTube link':'I-paste ang link ng YouTube','YouTube link':'Link ng YouTube','Add':'Idagdag','Upload a video clip':'Mag-upload ng video clip','Videos play when you present. YouTube needs an internet connection; uploaded clips are kept in this browser.':'Tumutugtog ang video kapag nagpe-present ka. Kailangan ng internet ang YouTube; nakatago sa browser na ito ang mga in-upload na clip.','Play by itself':'Kusang tumugtog','No sound':'Walang tunog','Loop':'Ulit-ulitin','Start at':'Simula sa',
 'Brand kit':'Brand kit','Brand kit…':'Brand kit…','Your logo, colours and fonts':'Ang logo, kulay at font mo','Set up brand kit':'I-set up ang brand kit','Edit brand kit':'Baguhin ang brand kit','Clear brand kit':'Burahin ang brand kit','Your brand':'Iyong brand','Name':'Pangalan','Logo':'Logo','Logo for dark backgrounds':'Logo para sa madilim na background','Upload':'Mag-upload','Replace':'Palitan','Remove':'Alisin','No logo yet':'Wala pang logo','Add colour':'Magdagdag ng kulay','Pick from the logo':'Kunin mula sa logo','Background':'Background','Dark':'Madilim','Light':'Maliwanag','Fonts':'Mga font','Headings':'Mga pamagat','Body text':'Teksto','Keep the template’s':'Gamitin ang sa template','Logo on slides':'Logo sa mga slide','Logo size':'Laki ng logo','None':'Wala','Top left':'Kaliwa sa itaas','Top right':'Kanan sa itaas','Bottom left':'Kaliwa sa ibaba','Bottom right':'Kanan sa ibaba','When you use your brand':'Kapag ginamit mo ang brand mo','Colours':'Mga kulay','Logo on every slide':'Logo sa bawat slide','Preview':'Silip','Done':'Tapos na','Apply to this presentation':'Ilapat sa presentasyong ito','Apply my brand to this presentation':'Ilapat ang brand ko sa presentasyong ito','Add my logo to this slide':'Idagdag ang logo ko sa slide na ito','Use my brand kit':'Gamitin ang brand kit ko','Add your brand':'Idagdag ang brand mo','Brand colours':'Mga kulay ng brand','My church':'Aking simbahan','Church or ministry name':'Pangalan ng simbahan o ministeryo','Fills in [CHURCH NAME] on templates.':'Pinupunan ang [CHURCH NAME] sa mga template.','A PNG or SVG with a clear background looks best.':'Pinakamaganda ang PNG o SVG na walang background.','Optional. A white or light version, used on dark slides.':'Opsyonal. Puti o maliwanag na bersyon, para sa madidilim na slide.','Your church’s name, logo, colours and fonts, ready for any presentation or template. Kept in this browser.':'Ang pangalan, logo, kulay at font ng simbahan mo, handa para sa anumang presentasyon o template. Nakatago sa browser na ito.','Add your church’s logo, colours and fonts once, then use them on any presentation or template.':'Idagdag nang isang beses ang logo, kulay at font ng simbahan mo, saka gamitin sa anumang presentasyon o template.','Add your church’s logo, colours and fonts once, then put them on any presentation.':'Idagdag nang isang beses ang logo, kulay at font ng simbahan mo, saka ilagay sa anumang presentasyon.',
 'Templates':'Mga template','See all templates':'Tingnan lahat ng template','Start from a template':'Magsimula sa template','Ready-made designs for a Message, Bible study, youth night and more':'Handang disenyo para sa Mensahe, Bible study, youth night at iba pa','New from a template…':'Bago mula sa template…','Start a new presentation from a template':'Magsimula ng bagong presentasyon mula sa template','Use this template':'Gamitin ang template na ito','Back to templates':'Bumalik sa mga template','Ready-made presentations. Pick one to see every slide, then make it yours.':'Handang presentasyon. Pumili ng isa para makita ang bawat slide, saka gawin itong iyo.','Replace the [BRACKETS] with your own details. You can change colours, fonts and slides afterwards.':'Palitan ang [BRACKETS] ng sarili mong detalye. Mababago mo pa ang kulay, font at slides pagkatapos.','Youth':'Kabataan','Seasons':'Mga panahon','Events':'Mga okasyon','All':'Lahat','Kind of template':'Uri ng template',
 'Paper and craft':'Papel at likhang-kamay',
@@ -5802,7 +5938,7 @@ function closeHome(){
  if (location.hash === '#presentations') try { history.replaceState(null, '', location.pathname + location.search); } catch(e) {}
  $('#home').hidden = true; document.body.classList.remove('wzon'); HM.focus = false; }
 function useDeck(d, slide = 0){
- deck = d; setBrandTheme(deck.brand || bkPalette()); cur = Math.max(0, Math.min(slide, deck.slides.length - 1)); sel = []; undoS = []; redoS = []; lastGroup = ''; syncUndo();
+ deck = d; setBrandTheme(deck.brand || bkPalette()); vidPrep(d); cur = Math.max(0, Math.min(slide, deck.slides.length - 1)); sel = []; undoS = []; redoS = []; lastGroup = ''; syncUndo();
  try { localStorage.setItem(KEY, JSON.stringify(deck)); } catch(e) {}
  renderAll();
 }
@@ -6231,6 +6367,7 @@ async function buildPptx(){
     try { sl.addChart({col:P.ChartType.bar, bar:P.ChartType.bar, line:P.ChartType.line, area:P.ChartType.area, pie:P.ChartType.pie, donut:P.ChartType.doughnut}[e.kind],
      [{name:'Values', labels:e.data.map(d => d.l), values:e.data.map(d => d.v)}], o); }
     catch(err){ const r = await rasterEl(e, t); sl.addImage({data:r.data, ...base}); }
+   } else if (e.type === 'image' && e.vid && await pptVid(sl, e, base)){
    } else {
     const r = await rasterEl(e, t);
     if (r) sl.addImage({data:r.data, x:U(e.x - r.pad), y:U(e.y - r.pad), w:U(e.w + r.pad * 2), h:U(e.h + r.pad * 2), rotate:e.rot});
@@ -7307,7 +7444,8 @@ async function backupDecks(ids){
   if (!decks.length){ toast('There are no presentations to back up yet.'); return; }
   const now = Date.now(), one = !!ids && decks.length === 1;
   const name = one ? fileNameOf(decks[0].name, 'designslide.json') : `DesignSlide backup ${new Date(now).toISOString().slice(0, 10)}.json`;
-  const data = new Blob([JSON.stringify({app:'DesignSlide', kind:'backup', version:1, exported:now, decks})], {type:'application/json'});
+  const clips = await clipsOf(decks);
+  const data = new Blob([JSON.stringify({app:'DesignSlide', kind:'backup', version:1, exported:now, decks, ...(Object.keys(clips).length ? {clips} : {})})], {type:'application/json'});
   if (!DL.local) toast('Ready. Confirm the download to save it.');
   await DL.save({filename:name, data});
   if (!ids) try { localStorage.setItem(BK_KEY, String(now)); } catch(e) {}
@@ -7327,9 +7465,10 @@ function bkRead(txt){
 }
 async function restoreFile(f){
  if (!f) return;
- if (f.size > 200e6){ toast('That file is too big to open.'); return; }
+ if (f.size > 900e6){ toast('That file is too big to open.'); return; }
  let txt = ''; try { txt = await f.text(); } catch(e) {}
  const decks = bkRead(txt);
+ if (decks.length && txt.includes('"clips"')) try { await keepClips(JSON.parse(txt)); } catch(e) {}
  if (!decks.length){ toast('That file is not a DesignSlide backup or presentation.', 6000); return; }
  await libNow();
  let have = new Map(); try { have = new Map((await LIBX.all()).map(m => [m.id, m])); } catch(e) {}
